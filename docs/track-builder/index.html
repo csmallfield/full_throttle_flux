@@ -247,6 +247,15 @@ pre.report { font-size: 13.5px; line-height: 1.5; max-height: 420px; overflow: a
   </div>
 </div>
 <figure><img class="shot" src="img/key_bank.jpg" alt="A bank key's gizmo above the road, with the ribbon coloured by bank and its angle label." width="1346" height="916" loading="lazy"></figure>
+<h3 id="key-placement">Where a key acts, and how far it reaches</h3>
+<p><strong>Position is the distance.</strong> You never type where a key goes. Move the key node in the viewport, next to the stretch of road you want it to control. The builder projects it onto the nearest point of the track, draws the marker there with a thin leader line back to the node, and writes the result into <code>distance</code>. To slide a key along the track, move the node. Keep it within 30 m of the centre line: further than that and the validator reports an error.</p>
+<p><strong>There is no falloff radius.</strong> A key holds its value at its own point only. Between two keys the value eases from one to the other, shaped by the first key's <code>ease</code>, so the reach of a key is the distance to its neighbours.</p>
+<ul>
+  <li><strong>One key on its own banks the whole track.</strong> With a single key there is nothing to ease towards, so its value applies everywhere.</li>
+  <li><strong>A closed lap wraps.</strong> The last key eases round to the first one across the start line.</li>
+  <li><strong>To keep a bank local, bracket it.</strong> Put a 0&deg; key where the roll-in should start and another where the road should be level again. The gap between a bracket key and the bank key is the roll-in or roll-out length: short is sharp, long is gentle.</li>
+</ul>
+<div class="tip">A typical banked corner uses 3 to 5 keys: <strong>0&deg;</strong> before the corner, <strong>25&deg;</strong> at turn-in, <strong>25&deg;</strong> again at the exit if the bank should hold through the corner, then <strong>0&deg;</strong> once the road straightens. Set the bracket keys to <code>smoother</code> for the gentlest roll-in, or the 25&deg; key to <code>hold</code> to keep the value flat until the next key.</div>
 <h3>Example: a steeper bank</h3>
 <p>One key's bank raised by 18&deg;. The ribbon's colour deepens on both sides of it, because the bank eases in and out over the distance to its neighbours.</p>
 <div class="ba" data-before="Saved" data-after="+18&deg;">
@@ -266,6 +275,7 @@ pre.report { font-size: 13.5px; line-height: 1.5; max-height: 420px; overflow: a
       <tr><td><code>linked</code></td><td>On: both halves move together.</td></tr>
       <tr><td><code>half_width_left</code>, <code>_right</code></td><td>6 to 45 m each. The standard road is 21.5 m each side.</td></tr>
     </table></div>
+    <p>Width keys are placed and blended exactly like bank keys (see <a href="#key-placement">where a key acts</a>): move the node beside the road, and bracket a narrow or wide section with 21.5 m keys on both sides, or the change runs on to the next key round the lap. They also have the same <code>ease</code> setting.</p>
     <p>Spread width keys out: the validator flags a change of more than 0.1 m per metre, where the wall would cut across the racing line. Under 10 m a side is tight for eight ships and respawns.</p>
   </div>
 </div>
