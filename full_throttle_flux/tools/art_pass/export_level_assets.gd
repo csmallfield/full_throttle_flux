@@ -57,45 +57,73 @@ func _initialize() -> void:
 	var layout: Node3D = (load(cfg.layout) as PackedScene).instantiate()
 	root.add_child(layout)
 	var guides := {}
+	var protos := {}
 	for gnode in layout.get_children():
 		for inst in gnode.get_children():
-			if not inst is Node3D:
+			if inst.has_method("export_instances"):
+				# a PrototypeScatter: every block is a placement of a prototype scene
+				for e in inst.export_instances():
+					var src := _proto(e.scene, protos)
+					manifest.assets.append(_entry(src, e.id, e.xf, String(gnode.name), e.scene, guides, base))
 				continue
-			var a := _asset_entry(inst as Node3D, String(gnode.name))
-			var scene: String = inst.scene_file_path
-			if not guides.has(scene):
-				var rel := "%s/%s/%s_guide.glb" % [a.district, a.id, a.id]
-				guides[scene] = rel if _export_guide(inst as Node3D, base.path_join(rel)) else ""
-			a["guide"] = guides[scene]
-			manifest.assets.append(a)
+			if not inst is Node3D or inst.scene_file_path == "":
+				continue
+			manifest.assets.append(_entry(inst, String(inst.name), (inst as Node3D).global_transform,
+					String(gnode.name), inst.scene_file_path, guides, base))
 	var f := FileAccess.open(base.path_join("%s_assets.json" % level), FileAccess.WRITE)
 	f.store_string(JSON.stringify(manifest, "\t", false))
 	f.close()
-	print("exported %d assets, %d guides -> %s" % [manifest.assets.size(), guides.size(), base])
+	print("exported %d placements, %d guides -> %s" % [manifest.assets.size(), guides.values().filter(func(g): return g != "").size(), base])
+	for n in protos.values():
+		n.queue_free()
 	layout.queue_free()
 	track.queue_free()
 	print("EXPORT OK")
 	quit()
 
-func _asset_entry(inst: Node3D, group: String) -> Dictionary:
-	var xf := inst.global_transform
+func _proto(scene: String, cache: Dictionary) -> Node3D:
+	if not cache.has(scene):
+		var n: Node3D = (load(scene) as PackedScene).instantiate()
+		root.add_child(n)
+		cache[scene] = n
+	return cache[scene]
+
+## One placement. `src` is a node holding the asset scene (for its metadata and
+## guide); `id` names the placement, which differs from the scene's id when one
+## scene is placed many times (deck lights, city prototypes).
+func _entry(src: Node3D, id: String, xf: Transform3D, group: String, scene: String, guides: Dictionary, base: String) -> Dictionary:
 	var b := xf.basis
 	var o := xf.origin
-	var size: Vector3 = inst.get_meta("ftf_greybox_size", Vector3.ZERO)
+	var source := String(src.get_meta("ftf_asset_id", id))
+	var district := String(src.get_meta("ftf_district", group.to_snake_case()))
+	var size: Vector3 = src.get_meta("ftf_greybox_size", Vector3.ZERO)
 	var tc := ArtLevels.track_coords(kit, xf * Vector3(0, size.y * 0.5, 0))
+	var gb := src.get_node_or_null("Greybox") as Node3D
+	var lights := src.find_children("*", "Light3D", true, false).size()
+	var greybox_mesh := gb != null and not gb.find_children("*", "MeshInstance3D", true, false).is_empty()
+	var any_mesh := not src.find_children("*", "MeshInstance3D", true, false).is_empty()
+	if not guides.has(scene):
+		var rel := "%s/%s/%s_guide.glb" % [district, source, source]
+		guides[scene] = rel if greybox_mesh and _export_guide(src, base.path_join(rel)) else ""
 	return {
-		"id": String(inst.get_meta("ftf_asset_id", inst.name)),
-		"district": String(inst.get_meta("ftf_district", group.to_snake_case())),
-		"tier": String(inst.get_meta("ftf_tier", "")),
-		"scene": inst.scene_file_path,
+		"id": id,
+		"source": source,
+		"district": district,
+		"tier": String(src.get_meta("ftf_tier", "")),
+		"kind": "mesh" if any_mesh else ("light" if lights > 0 else "empty"),
+		"scene": scene,
 		"matrix": [b.x.x, b.x.y, b.x.z, 0.0, b.y.x, b.y.y, b.y.z, 0.0,
 				b.z.x, b.z.y, b.z.z, 0.0, o.x, o.y, o.z, 1.0],
 		"translate": [o.x, o.y, o.z],
-		"rotate_y_deg": rad_to_deg(b.get_euler().y),
+		"rotate_y_deg": rad_to_deg(b.orthonormalized().get_euler().y),
+		"scale": [b.x.length(), b.y.length(), b.z.length()],
 		"greybox_size": [size.x, size.y, size.z],
+		"lights": lights,
 		"track_d": snappedf(tc.x, 0.1),
 		"track_lat": snappedf(tc.y, 0.1),
-		"has_art": inst.get_node_or_null("Greybox") == null or not (inst.get_node("Greybox") as Node3D).visible,
+		# art is in when the Greybox is hidden, or gone with something else in its place
+		"has_art": (not gb.visible) if gb else any_mesh,
+		"guide": guides[scene],
 	}
 
 func _plain_mat(src: Material) -> StandardMaterial3D:

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_s825m"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_bf48k"]
+
+[node name="hp_infill_CoreLow" type="Node3D" unique_id=300921263]
+metadata/ftf_asset_id = "hp_infill_CoreLow"
+metadata/ftf_district = "infill"
+metadata/ftf_tier = "prototype"
+metadata/ftf_greybox_size = Vector3(72, 27.5, 64)
+metadata/ftf_instances = 37
+metadata/ftf_stretch_min = Vector3(0.5060438, 0.6792916, 0.53259814)
+metadata/ftf_stretch_max = Vector3(1.1054763, 1.1568694, 1.2050089)
+metadata/ftf_note = "+X = long side, -Z/+Z = short sides, no front. Stretched per block to its footprint and height."
+
+[node name="Greybox" type="Node3D" parent="." unique_id=519200373]
+
+[node name="Block" type="MeshInstance3D" parent="Greybox" unique_id=978956568]
+transform = Transform3D(72, 0, 0, 0, 27.5, 0, 0, 0, 64, 0, 13.75, 0)
+material_override = ExtResource("1_s825m")
+cast_shadow = 0
+mesh = ExtResource("2_bf48k")

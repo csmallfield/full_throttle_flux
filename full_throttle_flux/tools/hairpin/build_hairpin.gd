@@ -11,7 +11,7 @@ const OUT := "res://scenes/tracks/hairpin_alley"
 const TRACK := "res://scenes/tracks/test_circuit_6_live.tscn"
 ## Districts converted to per-asset scenes for the art pass. Their placement
 ## now lives in hairpin_layout.tscn, so this script no longer generates them.
-const FROZEN := ["frontage", "landmarks"]
+const FROZEN := ["frontage", "landmarks", "tunnels", "signs", "ground", "lights", "infill"]
 const LAYOUT := OUT + "/hairpin_layout.tscn"
 
 func _initialize() -> void:

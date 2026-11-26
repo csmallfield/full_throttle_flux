@@ -22,6 +22,29 @@ const LEVELS := {
 		"districts": {
 			"landmarks": {"tier": "hero", "group": "child"},
 			"frontage": {"tier": "family", "group": "prefix"},
+			# one scene per tunnel: bore, ribs, neon, portals, the megablock it cuts through
+			"tunnels": {"tier": "hero", "group": "child"},
+			# one scene per corner: billboard + approach gantry
+			"signs": {"tier": "family", "group": "child"},
+			"ground": {"tier": "family", "group": "prefix", "side": false,
+				"rename": {"Cap": "Pylon"}, "hero": ["Street"]},
+			"lights": {"group": "lights",
+				"attach": {
+					"TunnelLights": {"to": "tunnels", "by": "prefix"},  # GateTunnel_03 -> GateTunnel
+					"SignSpill": {"to": "signs", "by": "nearest"},      # nearest corner billboard
+				},
+				"shared": {"DeckLights": "DeckLight"}},
+			# background city: first matching class wins (long side and height in metres)
+			"infill": {"group": "prototypes", "scatter_name": "BackgroundCity", "classes": [
+				{"name": "CoreLow", "mat": "night_windows", "long_max": 95.0, "h_max": 32.0},
+				{"name": "CoreMid", "mat": "night_windows", "long_max": 95.0, "h_max": 50.0},
+				{"name": "CoreHigh", "mat": "night_windows", "long_max": 95.0},
+				{"name": "SkylineLow", "mat": "night_windows", "h_max": 32.0},
+				{"name": "SkylineMid", "mat": "night_windows", "h_max": 50.0},
+				{"name": "SkylineHigh", "mat": "night_windows"},
+				{"name": "TowerShort", "mat": "night_windows_tower", "h_max": 70.0},
+				{"name": "TowerTall", "mat": "night_windows_tower"},
+			]},
 		},
 	},
 }

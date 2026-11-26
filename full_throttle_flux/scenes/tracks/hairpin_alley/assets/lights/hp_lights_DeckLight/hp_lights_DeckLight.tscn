@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[node name="hp_lights_DeckLight" type="Node3D" unique_id=1277662835]
+metadata/ftf_asset_id = "hp_lights_DeckLight"
+metadata/ftf_district = "lights"
+metadata/ftf_tier = "family"
+metadata/ftf_note = "shared by 146 placements; -Z faces the road"
+
+[node name="Lights" type="Node3D" parent="." unique_id=1184245802]
+
+[node name="Light" type="OmniLight3D" parent="Lights" unique_id=1696277882]
+light_color = Color(1, 0.74, 0.5, 1)
+light_energy = 18.0
+light_specular = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 700.0
+distance_fade_length = 200.0
+omni_range = 60.0

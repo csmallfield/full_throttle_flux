@@ -1,6 +1,8 @@
 # Art pass: from gray box to finished assets
 
-This is the pipeline for replacing the gray box scenery with modelled, textured and shaded assets. Hairpin Alley's **landmarks** and **frontage** are the pilot. Everything else is still generated gray box.
+This is the pipeline for replacing the gray box scenery with modelled, textured and shaded assets. **Hairpin Alley is fully converted.** Utopia and Swoopy are still generated gray box.
+
+Greebles are not part of this: they are one library shared by every level, and where they go is level editing in Godot (the Track Builder's zones), so they are handled on their own.
 
 ## The idea
 
@@ -13,13 +15,14 @@ This is the pipeline for replacing the gray box scenery with modelled, textured 
 
 ```
 scenes/tracks/hairpin_alley/
-  hairpin_layout.tscn                          Landmarks/ and Frontage/ groups, one instance per asset
+  hairpin_layout.tscn                          one group per district, one instance per placement
   assets/<district>/<id>/<id>.tscn             the asset scene
   assets/<district>/<id>/<your art>.fbx|.glb   your finished model + textures go here
 tools/art_pass/
   art_levels.gd            per-level settings (which districts, how they group, output folder)
   bake_assets.gd           one-time: district -> asset scenes + layout
   export_level_assets.gd   re-runnable: layout -> guides, track mesh, JSON
+  prototype_scatter.gd     draws a few prototype scenes many times (the background city)
   blender/glb_to_fbx.py    batch glTF -> FBX (or back) for Maya
   maya/ftf_level_import.py builds the whole level in Maya from the JSON
 ```
@@ -31,7 +34,9 @@ hp_frontage_L_B000          Node3D at the pivot (metadata: id, district, tier, g
   Greybox                   the original gray box meshes, positioned relative to the pivot
 ```
 
-Inside it you are free to add anything: mesh instances, lights, decals, sub-scenes. When your art is in, **hide `Greybox`** (or delete it). The exporter treats a hidden or missing `Greybox` as "has art".
+Inside it you are free to add anything: mesh instances, lights, decals, sub-scenes. When your art is in, **hide `Greybox`** (or delete it). The exporter treats a hidden `Greybox`, or a missing one with other meshes in its place, as "has art".
+
+Assets that came with lights have a `Lights` node next to `Greybox` (tunnels have their ceiling lights, corner signs their coloured spill light). Lights are not hidden with the gray box; keep, move or replace them.
 
 ### Conventions
 
@@ -52,8 +57,38 @@ Inside it you are free to add anything: mesh instances, lights, decals, sub-scen
 * `hp_frontage_L_B000`: left-side building 0 (podium, tower, ad screen, beacon)
 * `hp_frontage_R_B012`: right side
 * `hp_frontage_O_SkyBridge04`, `hp_frontage_O_Cantilever02`: oversailing floors and bridges
+* `hp_tunnels_GateTunnel` .. `hp_tunnels_HomeBore`: a whole tunnel, with its bore, ribs, neon lines, portals and signs, the megablock it is cut through, and its lights
+* `hp_signs_Corner03_L140`: a corner's arrow billboard, plus its approach gantry (corners over 90°) and spill light
+* `hp_ground_Street`: the street plane; `hp_ground_Pylon00` ..: the deck pylons with their caps
+* `hp_lights_DeckLight`: **one** scene, placed 146 times (`hp_lights_DeckLight_L000` ..)
+* `hp_infill_CoreLow` .. `hp_infill_TowerTall`: the eight background city prototypes (below)
 
-Tiers: `hero` (one-offs, modelled individually) and `family` (many similar assets that will share archetypes).
+Tiers: `hero` (one-offs, modelled individually), `family` (many similar assets that will share archetypes) and `prototype` (one model drawn many times).
+
+### Shared scenes
+
+The deck lights and the city prototypes are scenes placed many times. Each placement has its own id in the layout and the JSON (`hp_lights_DeckLight_L012`, `hp_infill_CoreMid_0143`), and its `source` is the scene's id. Change the scene once and every placement follows.
+
+### The background city
+
+The 611 blocks behind the frontage are drawn by a `PrototypeScatter` (`Infill/BackgroundCity` in the layout) from eight prototype scenes. Each block is a placement that **stretches** its prototype to the block's own footprint and height, so the skyline and the clearance from the track stay exactly as they were.
+
+| Prototype | Blocks | Size (long × high × short, m) | Stretch: footprint / height |
+|---|---|---|---|
+| `CoreLow` | 37 | 72 × 28 × 64 | 0.51–1.11 / 0.68–1.16 |
+| `CoreMid` | 72 | 73 × 40 × 64 | 0.52–1.10 / 0.82–1.26 |
+| `CoreHigh` | 101 | 73 × 74 × 65 | 0.50–1.09 / 0.68–1.59 |
+| `SkylineLow` | 201 | 128 × 27 × 114 | 0.84–1.09 / 0.93–1.18 |
+| `SkylineMid` | 152 | 132 × 38 × 115 | 0.84–1.06 / 0.86–1.31 |
+| `SkylineHigh` | 8 | 124 × 58 × 118 | 0.90–1.08 / 0.86–1.11 |
+| `TowerShort` | 14 | 45 × 36 × 43 | 0.88–1.06 / 0.57–1.60 |
+| `TowerTall` | 26 | 75 × 136 × 66 | 0.45–1.07 / 0.89–1.28 |
+
+* **Core** blocks are the dense inner grid (60–80 m), **Skyline** the outer ring (105–140 m), and **Tower** the ones with the taller night-windows-tower material. Each prototype scene stores its ranges (`ftf_stretch_min` / `ftf_stretch_max` metadata).
+* The low end of the footprint stretch (about 0.5) comes from blocks the gray box shrank to fit between passes of the track.
+* Model prototypes so they survive stretching: windows and floors from a world-space or tiling shader (as the gray box does), and details that tolerate ±30%.
+* Every mesh inside a prototype becomes one MultiMesh per chunk. Lights inside prototypes are ignored, and per-instance shader parameters aren't available.
+* To change the classes (more prototypes, different breaks), edit the `infill` classes in `art_levels.gd`. The district is already baked, so re-baking needs the old gray box scene from git history.
 
 ## Outside the repo
 
@@ -67,18 +102,22 @@ D:\03_projects\FTF_MPJ\data\level_assets\hairpin_alley\
 
 Guides carry one plain material per gray box material, named after it (`night_windows`, `night_windows_tower`, `night_screen`, `beacon_red`, `neon_cyan`, ...), so you can see which parts were glass, screens or neon.
 
-Each asset in the JSON:
+Each placement in the JSON:
 
 ```json
 {
   "id": "hp_frontage_O_SkyBridge00",
+  "source": "hp_frontage_O_SkyBridge00",
   "district": "frontage",
   "tier": "family",
+  "kind": "mesh",
   "scene": "res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_SkyBridge00/hp_frontage_O_SkyBridge00.tscn",
   "matrix": [16 floats],
   "translate": [-237.95, 70.17, 38.66],
   "rotate_y_deg": -162.04,
+  "scale": [1.0, 1.0, 1.0],
   "greybox_size": [12.25, 7.0, 112.0],
+  "lights": 0,
   "track_d": 237.8,
   "track_lat": 0.0,
   "has_art": false,
@@ -87,6 +126,8 @@ Each asset in the JSON:
 ```
 
 `matrix` is X axis, Y axis, Z axis, translation (four floats each), in metres. That is the order Maya's `xform -matrix` takes. Note that `xform -matrix` reads translation in Maya's internal unit (cm) whatever the scene's working unit, so multiply the last row by 100 (the level importer does). `track_d` is the distance along the lap and `track_lat` the sideways offset (+ = right of travel), so you can find the asset while driving.
+
+`source` is the scene's id (it differs from `id` for shared scenes). `kind` is `mesh`, or `light` for a light-only asset with no guide. `scale` is 1 except for stretched city blocks. Guides are stored per source, so the 611 city blocks share eight guides.
 
 ## Commands
 
@@ -111,18 +152,28 @@ godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scen
 
 For families: make an archetype scene (for example `assets/frontage/_archetypes/podium_tower_a.tscn`), then replace the contents of each member's scene with an instance of it, or make the member an inherited scene. Each placement keeps its own ID and scene, so any single one can still become special.
 
-## Pilot results (Hairpin Alley)
+## Hairpin Alley, converted
 
-* 121 assets: 4 hero (landmarks), 117 family (frontage: 102 buildings, 8 sky-bridges, 7 cantilevers).
-* All 206 gray box meshes sit where they were (worst difference 0.7 mm), with the same materials and screen parameters.
+| District | Scenes | Placements | Notes |
+|---|---|---|---|
+| landmarks | 4 | 4 | hairpin towers |
+| frontage | 117 | 117 | 102 buildings, 8 sky-bridges, 7 cantilevers |
+| tunnels | 7 | 7 | each with its megablock and 9–11 lights (69 in all) |
+| signs | 14 | 14 | 13 carry a spill light |
+| ground | 141 | 141 | street plane + 140 pylons |
+| lights | 1 | 146 | deck lights |
+| infill | 8 | 611 | background city prototypes |
+
+* Everything sits where it was: all 1,370 meshes and 228 lights within 1 mm, and all 611 city blocks within 0.03 mm, with the same materials, light settings and screen parameters.
 * Clearance: 1,370 meshes checked, 0 intrusions.
+* `build_hairpin.gd` no longer generates any district. It still rebuilds the city scene (layout + track dressing) and the lighting.
+* **Tunnel walls fixed along the way:** the gray box kit named each swept mesh after its part (`wall_l`, `ceiling`, `neon_l`) but not its tunnel. All seven tunnels wrote the same five files, so only HomeBore had walls, a ceiling and neon lines, and the other tunnels drew HomeBore's, stacked seven times. The kit now includes the group names (`gen_tunnels_gate_tunnel_bore_wall_l`), and every tunnel has its own.
 * The **core spire** the Hairpin README describes was never built: its placement check rejects the spot and the group is empty. It isn't in the layout.
 
-## Next districts
+## Next
 
-* **Tunnels**, one scene per tunnel (`GateTunnel`, `MarketBore`, ...), with the swept walls, ceiling and neon inside it as sub-parts. The guide plus the baked track let you build bespoke tunnels that follow the road exactly.
-* **Background cities and greebles** stay instanced. The plan is to export the *prototypes* (the handful of block shapes behind the MultiMesh cities, and the greeble library) rather than every instance, so you can see the library size, then swap your models into the instancing.
-* Utopia and Swoopy, following the same steps.
+* Utopia and Swoopy, following the same steps. Swoopy's 11,900-block city is a `PrototypeScatter` candidate.
+* The greeble library, on its own: one export of every greeble preset, shared by all levels.
 
 ---
 
@@ -164,12 +215,13 @@ FTF_hairpin_alley
     ...
 ```
 
-* **Your art replaces the guide automatically:** if the asset's working folder has `<id>.ma`, `<id>.mb` or `<id>_art.fbx`, that file is **referenced** instead of the guide. Edit the asset file, reload the reference, and the level scene follows.
-* Every placed node has `ftf_id`, `ftf_district`, `ftf_tier`, `ftf_scene`, `track_d`, `track_lat` and `ftf_has_art` attributes.
+* **Your art replaces the guide automatically:** if the asset's (or, for shared scenes, the source's) working folder has `<id>.ma`, `<id>.mb` or `<id>_art.fbx`, that file is **referenced** instead of the guide. Edit the asset file, reload the reference, and the level scene follows.
+* Light-only placements (deck lights) appear as 1 m locators.
+* Every placed node has `ftf_id`, `ftf_source`, `ftf_district`, `ftf_tier`, `ftf_scene`, `track_d`, `track_lat` and `ftf_has_art` attributes.
 * Selection sets per tier (`ftf_hairpin_alley_hero`, `ftf_hairpin_alley_family`).
 * `ftf.select_near("hairpin_alley", 2400, 300)` selects everything within 300 m of track distance 2,400.
 * Press the button again to rebuild. It removes only what it made (the `FTF_<level>` group, `ftf_*` namespaces and references, the level's layers and sets).
-* Works in a cm or m scene. Building Hairpin takes about 7 seconds.
+* Works in a cm or m scene. Building the whole of Hairpin (1,040 placements from 291 sources) takes about 50 seconds.
 * Tested in Maya 2027 and 2025: positions match Godot to the centimetre.
 
 Placements are instances of the library source, so once families share archetypes (an `archetype` field in the JSON), many placements will point at one file. That's where Bifrost or MASH setups can take over.

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_concrete.tres" id="1_k7q16"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_3nh3f"]
+
+[node name="hp_ground_Pylon143" type="Node3D" unique_id=2127157305]
+metadata/ftf_asset_id = "hp_ground_Pylon143"
+metadata/ftf_district = "ground"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(7.567322, 100.525536, 43.586807)
+metadata/ftf_source_nodes = PackedStringArray("DeckPylons/Pylon143", "DeckPylons/Cap143")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=200118102]
+
+[node name="Pylon143" type="MeshInstance3D" parent="Greybox" unique_id=583652431]
+transform = Transform3D(0, 0, -6, 0, 88.82103, 0, 15.6, 0, 0, 0.113000005, 44.411003, 1.051)
+material_override = ExtResource("1_k7q16")
+mesh = ExtResource("2_3nh3f")
+
+[node name="Cap143" type="MeshInstance3D" parent="Greybox" unique_id=2123200971]
+transform = Transform3D(-0.2775116, 0.092334695, -7.197488, -10.502927, 3.4946404, 0.19017084, 42.727177, 0.8596303, 0, 0, 93.43201, 0)
+material_override = ExtResource("1_k7q16")
+mesh = ExtResource("2_3nh3f")

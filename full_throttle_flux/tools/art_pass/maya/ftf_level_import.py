@@ -52,10 +52,17 @@ def _ns(name):
     return "ftf_" + "".join(c if c.isalnum() else "_" for c in name)
 
 
+def _source(asset):
+    """The asset scene's id. Shared scenes (deck lights, city prototypes) have
+    many placements, each with its own id, but one source and one art file."""
+    return asset.get("source") or asset["id"]
+
+
 def _find_art(base, asset):
-    folder = os.path.join(base, asset["district"], asset["id"])
+    sid = _source(asset)
+    folder = os.path.join(base, asset["district"], sid)
     for pat in ART_NAMES:
-        p = os.path.join(folder, pat.format(id=asset["id"]))
+        p = os.path.join(folder, pat.format(id=sid))
         if os.path.isfile(p):
             return p
     return None
@@ -137,7 +144,7 @@ def _cleanup(level):
 
 
 def _tag(node, asset, has_art):
-    for attr, val in (("ftf_id", asset["id"]), ("ftf_district", asset["district"]),
+    for attr, val in (("ftf_id", asset["id"]), ("ftf_source", _source(asset)), ("ftf_district", asset["district"]),
                       ("ftf_tier", asset.get("tier", "")), ("ftf_scene", asset.get("scene", ""))):
         mc.addAttr(node, longName=attr, dataType="string")
         mc.setAttr(node + "." + attr, val, type="string")
@@ -204,20 +211,28 @@ def build(json_path=None, use_art=True, with_track=True):
                 mc.progressWindow(e=True, progress=i, status=a["id"])
             art = _find_art(base, a) if use_art else None
             src = art or _guide_fbx(base, a)
-            if src is None:
-                missing.append(a["id"])
-                continue
-            if src not in sources:
-                g = _load(src, _ns(("art_" if art else "guide_") + a["id"]),
-                          "src_" + a["id"], reference=bool(art))
-                sources[src] = mc.ls(mc.parent(g, lib), long=True)[0]
             d = a["district"]
             if d not in districts:
                 districts[d] = mc.ls(mc.group(empty=True, name=d, parent=top), long=True)[0]
                 lay = mc.createDisplayLayer(name="ftf_%s_%s" % (level, d), empty=True)
                 mc.editDisplayLayerMembers(lay, districts[d], noRecurse=True)
-            node = mc.instance(sources[src], name="ftf_tmp_instance")[0]
-            node = mc.ls(mc.parent(node, districts[d]), long=True)[0]
+            if src is None and a.get("kind") == "light":
+                # light-only asset (deck lights): a 1 m locator marks it
+                node = mc.spaceLocator(name="ftf_tmp_locator")[0]
+                shape = mc.listRelatives(node, shapes=True, fullPath=True)[0]
+                mc.setAttr(shape + ".localScale", 100.0, 100.0, 100.0)
+                node = mc.ls(mc.parent(node, districts[d]), long=True)[0]
+            elif src is None:
+                missing.append(a["id"])
+                continue
+            else:
+                if src not in sources:
+                    sid = _source(a)
+                    g = _load(src, _ns(("art_" if art else "guide_") + sid),
+                              "src_" + sid, reference=bool(art))
+                    sources[src] = mc.ls(mc.parent(g, lib), long=True)[0]
+                node = mc.instance(sources[src], name="ftf_tmp_instance")[0]
+                node = mc.ls(mc.parent(node, districts[d]), long=True)[0]
             node = mc.ls(mc.rename(node, a["id"]), long=True)[0]
             mc.setAttr(node + ".visibility", True)
             m = list(a["matrix"])

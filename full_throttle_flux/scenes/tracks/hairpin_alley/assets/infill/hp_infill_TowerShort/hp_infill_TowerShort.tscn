@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows_tower.tres" id="1_iuda1"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_14elv"]
+
+[node name="hp_infill_TowerShort" type="Node3D" unique_id=2139353461]
+metadata/ftf_asset_id = "hp_infill_TowerShort"
+metadata/ftf_district = "infill"
+metadata/ftf_tier = "prototype"
+metadata/ftf_greybox_size = Vector3(45, 35.5, 42.5)
+metadata/ftf_instances = 14
+metadata/ftf_stretch_min = Vector3(0.87603927, 0.56595075, 0.85426843)
+metadata/ftf_stretch_max = Vector3(1.0619628, 1.6043612, 1.0967451)
+metadata/ftf_note = "+X = long side, -Z/+Z = short sides, no front. Stretched per block to its footprint and height."
+
+[node name="Greybox" type="Node3D" parent="." unique_id=644784974]
+
+[node name="Block" type="MeshInstance3D" parent="Greybox" unique_id=1028509093]
+transform = Transform3D(45, 0, 0, 0, 35.5, 0, 0, 0, 42.5, 0, 17.75, 0)
+material_override = ExtResource("1_iuda1")
+cast_shadow = 0
+mesh = ExtResource("2_14elv")

@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_dark.tres" id="1_wde3f"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_pssex"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_concrete.tres" id="3_s1y7t"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="4_wtwut"]
+[ext_resource type="QuadMesh" path="res://scenes/tracks/hairpin_alley/meshes/unit_quad.tres" id="5_5ma2a"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/neon_white.tres" id="6_twkk5"]
+
+[node name="hp_signs_Corner05_R79" type="Node3D" unique_id=1678567206]
+metadata/ftf_asset_id = "hp_signs_Corner05_R79"
+metadata/ftf_district = "signs"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(48.00006, 64.7607, 2.4000244)
+metadata/ftf_source_nodes = PackedStringArray("Corner05_R79/Frame", "Corner05_R79/Leg-3", "Corner05_R79/Leg3", "Corner05_R79/Screen", "Corner05_R79/TopNeon", "lights/SignSpill/Spill05")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=941234695]
+
+[node name="Frame" type="MeshInstance3D" parent="Greybox" unique_id=72186325]
+transform = Transform3D(-48.000004, 0, 0, 0, 18, 0, 0, 0, -2, 0, 55.161003, 0.2)
+material_override = ExtResource("1_wde3f")
+mesh = ExtResource("2_pssex")
+
+[node name="Leg-3" type="MeshInstance3D" parent="Greybox" unique_id=845638930]
+transform = Transform3D(-2, 0, 0, 0, 47.160698, 0, 0, 0, -2, 16.1, 23.580002, 0.2)
+material_override = ExtResource("3_s1y7t")
+mesh = ExtResource("2_pssex")
+
+[node name="Leg3" type="MeshInstance3D" parent="Greybox" unique_id=318243921]
+transform = Transform3D(-2, 0, 0, 0, 47.160698, 0, 0, 0, -2, -16.1, 23.580002, 0.2)
+material_override = ExtResource("3_s1y7t")
+mesh = ExtResource("2_pssex")
+
+[node name="Screen" type="MeshInstance3D" parent="Greybox" unique_id=65227017]
+transform = Transform3D(-46, 0, 0, 0, 16, 0, 0, 0, -1, 0, 55.161003, -1.2)
+material_override = ExtResource("4_wtwut")
+cast_shadow = 0
+instance_shader_parameters/arrow_dir = 1.0
+instance_shader_parameters/pattern_seed = 0.0
+instance_shader_parameters/screen_color = Color(1, 0.58, 0.15, 1)
+mesh = ExtResource("5_5ma2a")
+
+[node name="TopNeon" type="MeshInstance3D" parent="Greybox" unique_id=72157921]
+transform = Transform3D(-48.000004, 0, 0, 0, 0.6, 0, 0, 0, -0.6, 0, 64.461006, -0.6)
+material_override = ExtResource("6_twkk5")
+mesh = ExtResource("2_pssex")
+
+[node name="Lights" type="Node3D" parent="." unique_id=68738733]
+
+[node name="Spill05" type="OmniLight3D" parent="Lights" unique_id=156728932]
+transform = Transform3D(-0.9213272, 0, 0.38878816, 0, 1, 0, -0.38878816, 0, -0.9213272, 0, 53.172, -1.2)
+light_color = Color(1, 0.58, 0.15, 1)
+light_energy = 40.0
+light_specular = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 700.0
+distance_fade_length = 200.0
+omni_range = 90.0
