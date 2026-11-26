@@ -1,0 +1,492 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/landmarks/hp_landmarks_Pin00/hp_landmarks_Pin00.tscn" id="1_7mf2x"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/landmarks/hp_landmarks_Pin01/hp_landmarks_Pin01.tscn" id="2_7he2j"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/landmarks/hp_landmarks_Pin02/hp_landmarks_Pin02.tscn" id="3_s83y6"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/landmarks/hp_landmarks_Pin03/hp_landmarks_Pin03.tscn" id="4_2jrcw"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B000/hp_frontage_L_B000.tscn" id="5_2afn4"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B001/hp_frontage_L_B001.tscn" id="6_77v56"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B002/hp_frontage_L_B002.tscn" id="7_32p3k"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B003/hp_frontage_L_B003.tscn" id="8_bu3im"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B004/hp_frontage_L_B004.tscn" id="9_lnggn"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B005/hp_frontage_L_B005.tscn" id="10_3ccx4"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B006/hp_frontage_L_B006.tscn" id="11_0mva8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B007/hp_frontage_L_B007.tscn" id="12_augs1"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B008/hp_frontage_L_B008.tscn" id="13_bojgg"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B009/hp_frontage_L_B009.tscn" id="14_m35oh"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B010/hp_frontage_L_B010.tscn" id="15_itrm4"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B011/hp_frontage_L_B011.tscn" id="16_i31ib"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B012/hp_frontage_L_B012.tscn" id="17_4gqc1"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B013/hp_frontage_L_B013.tscn" id="18_ve5ip"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B014/hp_frontage_L_B014.tscn" id="19_lo76d"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B015/hp_frontage_L_B015.tscn" id="20_s3fyi"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B016/hp_frontage_L_B016.tscn" id="21_esbm4"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B017/hp_frontage_L_B017.tscn" id="22_jlgqm"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B018/hp_frontage_L_B018.tscn" id="23_mepc2"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B019/hp_frontage_L_B019.tscn" id="24_seb7w"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B020/hp_frontage_L_B020.tscn" id="25_kt6uu"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B021/hp_frontage_L_B021.tscn" id="26_b2c0l"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B022/hp_frontage_L_B022.tscn" id="27_5mrkc"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B023/hp_frontage_L_B023.tscn" id="28_l5dif"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B024/hp_frontage_L_B024.tscn" id="29_xjyui"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B025/hp_frontage_L_B025.tscn" id="30_yd1je"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B026/hp_frontage_L_B026.tscn" id="31_y1vru"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B027/hp_frontage_L_B027.tscn" id="32_ymrgl"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B028/hp_frontage_L_B028.tscn" id="33_j4pl0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B029/hp_frontage_L_B029.tscn" id="34_1a510"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B030/hp_frontage_L_B030.tscn" id="35_r6xna"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B031/hp_frontage_L_B031.tscn" id="36_neilh"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B032/hp_frontage_L_B032.tscn" id="37_fj7cw"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B033/hp_frontage_L_B033.tscn" id="38_geoiv"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B034/hp_frontage_L_B034.tscn" id="39_dbko0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B035/hp_frontage_L_B035.tscn" id="40_tx0nl"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B036/hp_frontage_L_B036.tscn" id="41_fne4c"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B037/hp_frontage_L_B037.tscn" id="42_ehwgu"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B038/hp_frontage_L_B038.tscn" id="43_7coiu"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B039/hp_frontage_L_B039.tscn" id="44_5bk0s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B040/hp_frontage_L_B040.tscn" id="45_obmmt"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B041/hp_frontage_L_B041.tscn" id="46_7jsry"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B042/hp_frontage_L_B042.tscn" id="47_06got"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B000/hp_frontage_R_B000.tscn" id="48_cfpd4"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B001/hp_frontage_R_B001.tscn" id="49_acfcb"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B002/hp_frontage_R_B002.tscn" id="50_6ta4m"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B003/hp_frontage_R_B003.tscn" id="51_n0l87"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B004/hp_frontage_R_B004.tscn" id="52_jwfog"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B005/hp_frontage_R_B005.tscn" id="53_w6aic"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B006/hp_frontage_R_B006.tscn" id="54_flp8i"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B007/hp_frontage_R_B007.tscn" id="55_mw085"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B008/hp_frontage_R_B008.tscn" id="56_ywups"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B009/hp_frontage_R_B009.tscn" id="57_bspmp"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B010/hp_frontage_R_B010.tscn" id="58_yt1de"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B011/hp_frontage_R_B011.tscn" id="59_estjf"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B012/hp_frontage_R_B012.tscn" id="60_avgdd"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B013/hp_frontage_R_B013.tscn" id="61_vsbn5"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B014/hp_frontage_R_B014.tscn" id="62_0xc4a"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B015/hp_frontage_R_B015.tscn" id="63_747hh"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B016/hp_frontage_R_B016.tscn" id="64_t3dl0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B017/hp_frontage_R_B017.tscn" id="65_17atq"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B018/hp_frontage_R_B018.tscn" id="66_pp5vk"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B019/hp_frontage_R_B019.tscn" id="67_k4rim"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B020/hp_frontage_R_B020.tscn" id="68_1kyjb"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B021/hp_frontage_R_B021.tscn" id="69_64yb7"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B022/hp_frontage_R_B022.tscn" id="70_jjiwf"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B023/hp_frontage_R_B023.tscn" id="71_mpg3q"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B024/hp_frontage_R_B024.tscn" id="72_2nyvq"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B025/hp_frontage_R_B025.tscn" id="73_tgqhu"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B026/hp_frontage_R_B026.tscn" id="74_tnm8q"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B027/hp_frontage_R_B027.tscn" id="75_7o8of"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B028/hp_frontage_R_B028.tscn" id="76_oe0w0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B029/hp_frontage_R_B029.tscn" id="77_q8kpw"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B030/hp_frontage_R_B030.tscn" id="78_k8jum"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B031/hp_frontage_R_B031.tscn" id="79_spnsc"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B032/hp_frontage_R_B032.tscn" id="80_d4pps"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B033/hp_frontage_R_B033.tscn" id="81_qfqtm"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B034/hp_frontage_R_B034.tscn" id="82_7fg7h"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B035/hp_frontage_R_B035.tscn" id="83_hrblw"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B036/hp_frontage_R_B036.tscn" id="84_pjtf8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B037/hp_frontage_R_B037.tscn" id="85_xkq2s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B038/hp_frontage_R_B038.tscn" id="86_07see"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B039/hp_frontage_R_B039.tscn" id="87_bb5df"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B040/hp_frontage_R_B040.tscn" id="88_n3i2e"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B041/hp_frontage_R_B041.tscn" id="89_bse17"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B042/hp_frontage_R_B042.tscn" id="90_qr3k5"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B043/hp_frontage_R_B043.tscn" id="91_jojur"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B044/hp_frontage_R_B044.tscn" id="92_pyfk2"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B045/hp_frontage_R_B045.tscn" id="93_flxeg"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B046/hp_frontage_R_B046.tscn" id="94_f80lq"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B047/hp_frontage_R_B047.tscn" id="95_gw26o"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B048/hp_frontage_R_B048.tscn" id="96_5an5g"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B049/hp_frontage_R_B049.tscn" id="97_ai36x"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B050/hp_frontage_R_B050.tscn" id="98_1v2kl"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B051/hp_frontage_R_B051.tscn" id="99_hivuh"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B052/hp_frontage_R_B052.tscn" id="100_ixae0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B053/hp_frontage_R_B053.tscn" id="101_ad1p2"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B054/hp_frontage_R_B054.tscn" id="102_24o6s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B055/hp_frontage_R_B055.tscn" id="103_lb5ke"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B056/hp_frontage_R_B056.tscn" id="104_m1rj8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B057/hp_frontage_R_B057.tscn" id="105_78inw"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_R_B058/hp_frontage_R_B058.tscn" id="106_eutrv"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_SkyBridge00/hp_frontage_O_SkyBridge00.tscn" id="107_t1kws"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_SkyBridge01/hp_frontage_O_SkyBridge01.tscn" id="108_ctrq5"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_Cantilever02/hp_frontage_O_Cantilever02.tscn" id="109_sqb00"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_Cantilever03/hp_frontage_O_Cantilever03.tscn" id="110_r2831"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_SkyBridge04/hp_frontage_O_SkyBridge04.tscn" id="111_wae7r"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_Cantilever05/hp_frontage_O_Cantilever05.tscn" id="112_ttto4"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_SkyBridge06/hp_frontage_O_SkyBridge06.tscn" id="113_8bn6k"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_SkyBridge07/hp_frontage_O_SkyBridge07.tscn" id="114_y38ry"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_Cantilever08/hp_frontage_O_Cantilever08.tscn" id="115_nf6j8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_Cantilever09/hp_frontage_O_Cantilever09.tscn" id="116_6j74j"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_SkyBridge10/hp_frontage_O_SkyBridge10.tscn" id="117_1u66l"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_SkyBridge11/hp_frontage_O_SkyBridge11.tscn" id="118_3ss6b"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_SkyBridge12/hp_frontage_O_SkyBridge12.tscn" id="119_4xy0t"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_Cantilever13/hp_frontage_O_Cantilever13.tscn" id="120_m27p8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_O_Cantilever14/hp_frontage_O_Cantilever14.tscn" id="121_710a4"]
+
+[node name="Hairpin_Layout" type="Node3D" unique_id=1933098876]
+
+[node name="Landmarks" type="Node3D" parent="." unique_id=641112147]
+
+[node name="hp_landmarks_Pin00" parent="Landmarks" unique_id=757876496 instance=ExtResource("1_7mf2x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -851.39075, -24, -35.714314)
+
+[node name="hp_landmarks_Pin01" parent="Landmarks" unique_id=2128667171 instance=ExtResource("2_7he2j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -572.95703, -24, -260.66156)
+
+[node name="hp_landmarks_Pin02" parent="Landmarks" unique_id=1129326909 instance=ExtResource("3_s83y6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.59002, -24, -268.5561)
+
+[node name="hp_landmarks_Pin03" parent="Landmarks" unique_id=1059336640 instance=ExtResource("4_2jrcw")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -476.53607, -24, -714.7943)
+
+[node name="Frontage" type="Node3D" parent="." unique_id=2126767909]
+
+[node name="hp_frontage_L_B000" parent="Frontage" unique_id=1155881796 instance=ExtResource("5_2afn4")]
+transform = Transform3D(0.99859494, 0, 0.052991528, 0, 1, 0, -0.052991528, 0, 0.99859494, -32.510445, -24, 74.43521)
+
+[node name="hp_frontage_L_B001" parent="Frontage" unique_id=658335452 instance=ExtResource("6_77v56")]
+transform = Transform3D(0.98693204, 0, 0.16113693, 0, 1, 0, -0.16113693, 0, 0.98693204, -118.97352, -24.000004, 100.97629)
+
+[node name="hp_frontage_L_B002" parent="Frontage" unique_id=1915981954 instance=ExtResource("7_32p3k")]
+transform = Transform3D(0.97804844, 0, 0.20837756, 0, 1, 0, -0.20837756, 0, 0.97804844, -233.84653, -24.000002, 123.490814)
+
+[node name="hp_frontage_L_B003" parent="Frontage" unique_id=2039691567 instance=ExtResource("8_bu3im")]
+transform = Transform3D(0.9873104, 0, 0.15880227, 0, 1, 0, -0.15880227, 0, 0.9873104, -331.27267, -24.000004, 135.45699)
+
+[node name="hp_frontage_L_B004" parent="Frontage" unique_id=431121265 instance=ExtResource("9_lnggn")]
+transform = Transform3D(0.9955479, 0, -0.094257236, 0, 1, 0, 0.094257236, 0, 0.9955479, -711.04004, -24, 155.02374)
+
+[node name="hp_frontage_L_B005" parent="Frontage" unique_id=1654448192 instance=ExtResource("10_3ccx4")]
+transform = Transform3D(0.94306326, 0, -0.33261347, 0, 1, 0, 0.33261347, 0, 0.94306326, -832.33185, -24.000004, 126.42322)
+
+[node name="hp_frontage_L_B006" parent="Frontage" unique_id=538432642 instance=ExtResource("11_0mva8")]
+transform = Transform3D(0.8430059, 0, -0.53790426, 0, 1, 0, 0.53790426, 0, 0.8430059, -903.3978, -24, 87.53412)
+
+[node name="hp_frontage_L_B007" parent="Frontage" unique_id=452874645 instance=ExtResource("12_augs1")]
+transform = Transform3D(-0.9007254, 0, -0.43438894, 0, 1, 0, 0.43438894, 0, -0.9007254, -918.7103, -24, -145.67908)
+
+[node name="hp_frontage_L_B008" parent="Frontage" unique_id=587622769 instance=ExtResource("13_bojgg")]
+transform = Transform3D(-0.9135216, 0, -0.40679032, 0, 1, 0, 0.40679032, 0, -0.9135216, -628.21094, -24, -367.79645)
+
+[node name="hp_frontage_L_B009" parent="Frontage" unique_id=1891344909 instance=ExtResource("14_m35oh")]
+transform = Transform3D(-0.9369001, 0, 0.34959722, 0, 1, 0, -0.34959722, 0, -0.9369001, -95.72593, -24.000004, -290.07715)
+
+[node name="hp_frontage_L_B010" parent="Frontage" unique_id=726292060 instance=ExtResource("15_itrm4")]
+transform = Transform3D(-0.983056, 0, 0.1833054, 0, 1, 0, -0.1833054, 0, -0.983056, -37.68918, -24, -273.879)
+
+[node name="hp_frontage_L_B011" parent="Frontage" unique_id=776131052 instance=ExtResource("16_i31ib")]
+transform = Transform3D(-0.9891451, 0, -0.14694205, 0, 1, 0, 0.14694205, 0, -0.9891451, -1.0019493, -24, -250.01872)
+
+[node name="hp_frontage_L_B012" parent="Frontage" unique_id=614700247 instance=ExtResource("17_4gqc1")]
+transform = Transform3D(-0.9188607, 0, -0.39458212, 0, 1, 0, 0.39458212, 0, -0.9188607, 12.098183, -24, -256.88477)
+
+[node name="hp_frontage_L_B013" parent="Frontage" unique_id=71239069 instance=ExtResource("18_ve5ip")]
+transform = Transform3D(-0.79745626, 0, -0.60337675, 0, 1, 0, 0.60337675, 0, -0.79745626, 26.467743, -24.000008, -262.51926)
+
+[node name="hp_frontage_L_B014" parent="Frontage" unique_id=1890278034 instance=ExtResource("19_lo76d")]
+transform = Transform3D(0.7643095, 0, -0.6448496, 0, 1, 0, 0.6448496, 0, 0.7643095, 19.150291, -24, -271.8369)
+
+[node name="hp_frontage_L_B015" parent="Frontage" unique_id=1070040599 instance=ExtResource("20_s3fyi")]
+transform = Transform3D(0.88485277, 0, -0.4658708, 0, 1, 0, 0.4658708, 0, 0.88485277, -37.388046, -24, -293.68555)
+
+[node name="hp_frontage_L_B016" parent="Frontage" unique_id=237780635 instance=ExtResource("21_esbm4")]
+transform = Transform3D(0.34272975, 0, -0.93943405, 0, 1, 0, 0.93943405, 0, 0.34272975, -728.04285, -24, -465.7291)
+
+[node name="hp_frontage_L_B017" parent="Frontage" unique_id=2027084118 instance=ExtResource("22_jlgqm")]
+transform = Transform3D(-0.9928301, 0, -0.11953418, 0, 1, 0, 0.11953418, 0, -0.9928301, -619.7342, -24, -707.8164)
+
+[node name="hp_frontage_L_B018" parent="Frontage" unique_id=2044041433 instance=ExtResource("23_mepc2")]
+transform = Transform3D(-0.999933, 0, -0.011576481, 0, 1, 0, 0.011576481, 0, -0.999933, -537.7707, -24, -716.8364)
+
+[node name="hp_frontage_L_B019" parent="Frontage" unique_id=304817571 instance=ExtResource("24_seb7w")]
+transform = Transform3D(-0.93367696, 0, -0.35811633, 0, 1, 0, 0.35811633, 0, -0.93367696, -487.12613, -24.000004, -699.8038)
+
+[node name="hp_frontage_L_B020" parent="Frontage" unique_id=888978105 instance=ExtResource("25_kt6uu")]
+transform = Transform3D(-0.8433224, 0, -0.53740793, 0, 1, 0, 0.53740793, 0, -0.8433224, -471.30362, -24, -707.5576)
+
+[node name="hp_frontage_L_B021" parent="Frontage" unique_id=1732544704 instance=ExtResource("26_b2c0l")]
+transform = Transform3D(0.62395704, 0, -0.7814586, 0, 1, 0, 0.7814586, 0, 0.62395704, -461.59174, -24.000008, -715.70557)
+
+[node name="hp_frontage_L_B022" parent="Frontage" unique_id=1008619915 instance=ExtResource("27_5mrkc")]
+transform = Transform3D(-0.8599445, 0, -0.5103875, 0, 1, 0, 0.5103875, 0, -0.8599445, -472.15778, -24, -892.997)
+
+[node name="hp_frontage_L_B023" parent="Frontage" unique_id=350600835 instance=ExtResource("28_l5dif")]
+transform = Transform3D(-0.82339543, 0, 0.56746805, 0, 1, 0, -0.56746805, 0, -0.82339543, -40.78543, -24.000004, -881.59045)
+
+[node name="hp_frontage_L_B024" parent="Frontage" unique_id=1639367378 instance=ExtResource("29_xjyui")]
+transform = Transform3D(-0.5462565, 0, 0.837618, 0, 1, 0, -0.837618, 0, -0.5462565, 31.76886, -24, -825.6206)
+
+[node name="hp_frontage_L_B025" parent="Frontage" unique_id=1076896787 instance=ExtResource("30_yd1je")]
+transform = Transform3D(-0.20897657, 0, 0.97792065, 0, 1, 0, -0.97792065, 0, -0.20897657, 44.446426, -24, -750.9275)
+
+[node name="hp_frontage_L_B026" parent="Frontage" unique_id=486667475 instance=ExtResource("31_y1vru")]
+transform = Transform3D(0.9740866, 0, 0.22617546, 0, 1, 0, -0.22617546, 0, 0.9740866, -261.99564, -24, -584.4606)
+
+[node name="hp_frontage_L_B027" parent="Frontage" unique_id=858398137 instance=ExtResource("32_ymrgl")]
+transform = Transform3D(-0.9995989, 0, 0.028320253, 0, 1, 0, -0.028320253, 0, -0.9995989, 27.52866, -24.000002, -621.26794)
+
+[node name="hp_frontage_L_B028" parent="Frontage" unique_id=1139197207 instance=ExtResource("33_j4pl0")]
+transform = Transform3D(-0.38834053, 0, 0.92151594, 0, 1, 0, -0.92151594, 0, -0.38834053, 206.40558, -24, -539.90283)
+
+[node name="hp_frontage_L_B029" parent="Frontage" unique_id=597062793 instance=ExtResource("34_1a510")]
+transform = Transform3D(0.042742718, 0, 0.99908614, 0, 1, 0, -0.99908614, 0, 0.042742718, 219.23517, -24.000002, -373.0362)
+
+[node name="hp_frontage_L_B030" parent="Frontage" unique_id=348816635 instance=ExtResource("35_r6xna")]
+transform = Transform3D(-0.2764974, 0, 0.9610147, 0, 1, 0, -0.9610147, 0, -0.2764974, 197.67111, -24, -291.53915)
+
+[node name="hp_frontage_L_B031" parent="Frontage" unique_id=607458071 instance=ExtResource("36_neilh")]
+transform = Transform3D(-0.50711906, 0, 0.861876, 0, 1, 0, -0.861876, 0, -0.50711906, 202.37904, -24, -277.03708)
+
+[node name="hp_frontage_L_B032" parent="Frontage" unique_id=2097836328 instance=ExtResource("37_fj7cw")]
+transform = Transform3D(-0.74393, 0, 0.6682576, 0, 1, 0, -0.6682576, 0, -0.74393, 211.68454, -24, -268.831)
+
+[node name="hp_frontage_L_B033" parent="Frontage" unique_id=518586768 instance=ExtResource("38_geoiv")]
+transform = Transform3D(-0.8825866, 0, 0.4701499, 0, 1, 0, -0.4701499, 0, -0.8825866, 223.88292, -24, -259.30505)
+
+[node name="hp_frontage_L_B034" parent="Frontage" unique_id=2040378201 instance=ExtResource("39_dbko0")]
+transform = Transform3D(-0.97630286, 0, 0.21640876, 0, 1, 0, -0.21640876, 0, -0.97630286, 237.52145, -24, -256.40674)
+
+[node name="hp_frontage_L_B035" parent="Frontage" unique_id=327334012 instance=ExtResource("40_tx0nl")]
+transform = Transform3D(-0.9937319, 0, -0.111789525, 0, 1, 0, 0.111789525, 0, -0.9937319, 248.09709, -24, -253.67763)
+
+[node name="hp_frontage_L_B036" parent="Frontage" unique_id=1072795117 instance=ExtResource("41_fne4c")]
+transform = Transform3D(-0.931698, 0, -0.36323375, 0, 1, 0, 0.36323375, 0, -0.931698, 262.156, -24, -257.7906)
+
+[node name="hp_frontage_L_B037" parent="Frontage" unique_id=859157987 instance=ExtResource("42_ehwgu")]
+transform = Transform3D(-0.8757453, 0, -0.4827734, 0, 1, 0, 0.4827734, 0, -0.8757453, 306.7127, -24, -314.79355)
+
+[node name="hp_frontage_L_B038" parent="Frontage" unique_id=1408036932 instance=ExtResource("43_7coiu")]
+transform = Transform3D(-0.7039885, 0, 0.7102114, 0, 1, 0, -0.7102114, 0, -0.7039885, 556.6965, -24, -290.5177)
+
+[node name="hp_frontage_L_B039" parent="Frontage" unique_id=1619675240 instance=ExtResource("44_5bk0s")]
+transform = Transform3D(-0.28322107, 0, 0.95905465, 0, 1, 0, -0.95905465, 0, -0.28322107, 617.73035, -24, -182.64767)
+
+[node name="hp_frontage_L_B040" parent="Frontage" unique_id=364906852 instance=ExtResource("45_obmmt")]
+transform = Transform3D(0.9409945, 0, 0.3384219, 0, 1, 0, -0.3384219, 0, 0.9409945, 502.8461, -24, 87.50839)
+
+[node name="hp_frontage_L_B041" parent="Frontage" unique_id=726591826 instance=ExtResource("46_7jsry")]
+transform = Transform3D(0.9942802, 0, -0.106802754, 0, 1, 0, 0.106802754, 0, 0.9942802, 122.39468, -24, 87.29293)
+
+[node name="hp_frontage_L_B042" parent="Frontage" unique_id=644958562 instance=ExtResource("47_06got")]
+transform = Transform3D(0.99788517, 0, -0.065001704, 0, 1, 0, 0.065001704, 0, 0.99788517, 35.04714, -24, 86.02219)
+
+[node name="hp_frontage_R_B000" parent="Frontage" unique_id=1366657550 instance=ExtResource("48_cfpd4")]
+transform = Transform3D(-0.9981734, 0, -0.06041407, 0, 1, 0, 0.06041407, 0, -0.9981734, -46.01883, -24, -75.46301)
+
+[node name="hp_frontage_R_B001" parent="Frontage" unique_id=93141970 instance=ExtResource("49_acfcb")]
+transform = Transform3D(-0.98521566, 0, -0.1713188, 0, 1, 0, 0.1713188, 0, -0.98521566, -158.967, -24, -50.930725)
+
+[node name="hp_frontage_R_B002" parent="Frontage" unique_id=1609283474 instance=ExtResource("50_6ta4m")]
+transform = Transform3D(-0.97836167, 0, -0.20690212, 0, 1, 0, 0.20690212, 0, -0.97836167, -285.5381, -24, -29.41994)
+
+[node name="hp_frontage_R_B003" parent="Frontage" unique_id=652753075 instance=ExtResource("51_n0l87")]
+transform = Transform3D(-0.9971958, 0, 0.07483671, 0, 1, 0, -0.07483671, 0, -0.9971958, -686.56177, -24.000004, 11.669971)
+
+[node name="hp_frontage_R_B004" parent="Frontage" unique_id=176640982 instance=ExtResource("52_jwfog")]
+transform = Transform3D(-0.9438229, 0, 0.3304517, 0, 1, 0, -0.3304517, 0, -0.9438229, -784.55225, -24, -7.2828217)
+
+[node name="hp_frontage_R_B005" parent="Frontage" unique_id=955293225 instance=ExtResource("53_w6aic")]
+transform = Transform3D(-0.7289504, 0, 0.68456656, 0, 1, 0, -0.68456656, 0, -0.7289504, -861.41235, -24, -33.33963)
+
+[node name="hp_frontage_R_B006" parent="Frontage" unique_id=1746703530 instance=ExtResource("54_flp8i")]
+transform = Transform3D(0.9155858, 0, 0.4021226, 0, 1, 0, -0.4021226, 0, 0.9155858, -863.89087, -24, -37.105865)
+
+[node name="hp_frontage_R_B007" parent="Frontage" unique_id=242072232 instance=ExtResource("55_mw085")]
+transform = Transform3D(0.9935972, 0, 0.1129807, 0, 1, 0, -0.1129807, 0, 0.9935972, -567.1914, -24.000004, -40.6128)
+
+[node name="hp_frontage_R_B008" parent="Frontage" unique_id=705320332 instance=ExtResource("56_ywups")]
+transform = Transform3D(-0.9776268, 0, 0.21034706, 0, 1, 0, -0.21034706, 0, -0.9776268, -512.5044, -24.000002, -248.7695)
+
+[node name="hp_frontage_R_B009" parent="Frontage" unique_id=552306647 instance=ExtResource("57_bspmp")]
+transform = Transform3D(-0.9635729, 0, 0.26744565, 0, 1, 0, -0.26744565, 0, -0.9635729, -568.6845, -24, -239.45197)
+
+[node name="hp_frontage_R_B010" parent="Frontage" unique_id=1017329725 instance=ExtResource("58_yt1de")]
+transform = Transform3D(-0.8254173, 0, 0.56452304, 0, 1, 0, -0.56452304, 0, -0.8254173, -578.3774, -24, -245.07602)
+
+[node name="hp_frontage_R_B011" parent="Frontage" unique_id=909418522 instance=ExtResource("59_estjf")]
+transform = Transform3D(-0.27690026, 0, 0.96089864, 0, 1, 0, -0.96089864, 0, -0.27690026, -587.94073, -24, -262.66727)
+
+[node name="hp_frontage_R_B012" parent="Frontage" unique_id=370880456 instance=ExtResource("60_avgdd")]
+transform = Transform3D(0.90971065, 0, 0.41524276, 0, 1, 0, -0.41524276, 0, 0.90971065, -585.0099, -24, -269.5124)
+
+[node name="hp_frontage_R_B013" parent="Frontage" unique_id=602628405 instance=ExtResource("61_vsbn5")]
+transform = Transform3D(0.9969902, 0, 0.07752798, 0, 1, 0, -0.07752798, 0, 0.9969902, -515.72894, -24, -265.9353)
+
+[node name="hp_frontage_R_B014" parent="Frontage" unique_id=340294328 instance=ExtResource("62_0xc4a")]
+transform = Transform3D(0.93961966, 0, -0.3422206, 0, 1, 0, 0.3422206, 0, 0.93961966, -143.84546, -24, -143.48811)
+
+[node name="hp_frontage_R_B015" parent="Frontage" unique_id=1951559230 instance=ExtResource("63_747hh")]
+transform = Transform3D(-0.8997136, 0, 0.43648076, 0, 1, 0, -0.43648076, 0, -0.8997136, 0.9993286, -24, -425.12463)
+
+[node name="hp_frontage_R_B016" parent="Frontage" unique_id=1298256424 instance=ExtResource("64_t3dl0")]
+transform = Transform3D(-0.9998635, 0, 0.016521567, 0, 1, 0, -0.016521567, 0, -0.9998635, -518.30664, -24, -478.444)
+
+[node name="hp_frontage_R_B017" parent="Frontage" unique_id=2103033861 instance=ExtResource("65_17atq")]
+transform = Transform3D(-0.95788354, 0, 0.28715703, 0, 1, 0, -0.28715703, 0, -0.95788354, -578.5858, -24, -481.77045)
+
+[node name="hp_frontage_R_B018" parent="Frontage" unique_id=2006278796 instance=ExtResource("66_pp5vk")]
+transform = Transform3D(-0.8574344, 0, 0.51459324, 0, 1, 0, -0.51459324, 0, -0.8574344, -593.11945, -24, -486.2274)
+
+[node name="hp_frontage_R_B019" parent="Frontage" unique_id=789228746 instance=ExtResource("67_k4rim")]
+transform = Transform3D(-0.6510056, 0, 0.7590729, 0, 1, 0, -0.7590729, 0, -0.6510056, -601.704, -24, -493.9498)
+
+[node name="hp_frontage_R_B020" parent="Frontage" unique_id=407285269 instance=ExtResource("68_1kyjb")]
+transform = Transform3D(-0.4026061, 0, 0.9153733, 0, 1, 0, -0.9153733, 0, -0.4026061, -606.9867, -24.000004, -505.54053)
+
+[node name="hp_frontage_R_B021" parent="Frontage" unique_id=1685761456 instance=ExtResource("69_64yb7")]
+transform = Transform3D(-0.20361672, 0, 0.9790507, 0, 1, 0, -0.9790507, 0, -0.20361672, -611.4551, -24, -521.8167)
+
+[node name="hp_frontage_R_B022" parent="Frontage" unique_id=1854166548 instance=ExtResource("70_jjiwf")]
+transform = Transform3D(-0.030254202, 0, 0.99954224, 0, 1, 0, -0.99954224, 0, -0.030254202, -591.9551, -24.000002, -550.48376)
+
+[node name="hp_frontage_R_B023" parent="Frontage" unique_id=1188412179 instance=ExtResource("71_mpg3q")]
+transform = Transform3D(0.2545575, 0, 0.96705765, 0, 1, 0, -0.96705765, 0, 0.2545575, -614.77155, -24, -583.5856)
+
+[node name="hp_frontage_R_B024" parent="Frontage" unique_id=1447621186 instance=ExtResource("72_2nyvq")]
+transform = Transform3D(0.9988551, 0, 0.04783844, 0, 1, 0, -0.04783844, 0, 0.9988551, -598.63495, -24, -590.4182)
+
+[node name="hp_frontage_R_B025" parent="Frontage" unique_id=835014674 instance=ExtResource("73_tgqhu")]
+transform = Transform3D(0.9995201, 0, -0.030976336, 0, 1, 0, 0.030976336, 0, 0.9995201, -571.1038, -24, -562.3157)
+
+[node name="hp_frontage_R_B026" parent="Frontage" unique_id=1213829736 instance=ExtResource("74_tnm8q")]
+transform = Transform3D(-0.5969392, 0, 0.8022865, 0, 1, 0, -0.8022865, 0, -0.5969392, -367.64832, -24.000002, -782.1544)
+
+[node name="hp_frontage_R_B027" parent="Frontage" unique_id=636639529 instance=ExtResource("75_7o8of")]
+transform = Transform3D(-0.326647, 0, 0.9451464, 0, 1, 0, -0.9451464, 0, -0.326647, -372.491, -24, -783.7316)
+
+[node name="hp_frontage_R_B028" parent="Frontage" unique_id=1818200740 instance=ExtResource("76_oe0w0")]
+transform = Transform3D(0.84670395, 0, -0.53206426, 0, 1, 0, 0.53206426, 0, 0.84670395, -133.2355, -24, -756.6815)
+
+[node name="hp_frontage_R_B029" parent="Frontage" unique_id=79017771 instance=ExtResource("77_q8kpw")]
+transform = Transform3D(0.68041754, 0, -0.7328246, 0, 1, 0, 0.7328246, 0, 0.68041754, -91.71106, -24, -761.99915)
+
+[node name="hp_frontage_R_B030" parent="Frontage" unique_id=304209359 instance=ExtResource("78_k8jum")]
+transform = Transform3D(0.5132861, 0, -0.85821754, 0, 1, 0, 0.85821754, 0, 0.5132861, -80.27179, -24, -749.18)
+
+[node name="hp_frontage_R_B031" parent="Frontage" unique_id=482350992 instance=ExtResource("79_spnsc")]
+transform = Transform3D(0.29054186, 0, -0.9568623, 0, 1, 0, 0.9568623, 0, 0.29054186, -75.73561, -24.000008, -734.51965)
+
+[node name="hp_frontage_R_B032" parent="Frontage" unique_id=189084638 instance=ExtResource("80_d4pps")]
+transform = Transform3D(0.040329795, 0, -0.9991864, 0, 1, 0, 0.9991864, 0, 0.040329795, -69.97558, -24, -695.9767)
+
+[node name="hp_frontage_R_B033" parent="Frontage" unique_id=980565528 instance=ExtResource("81_qfqtm")]
+transform = Transform3D(-0.9739206, 0, -0.22688921, 0, 1, 0, 0.22688921, 0, -0.9739206, -74.693115, -24, -691.6147)
+
+[node name="hp_frontage_R_B034" parent="Frontage" unique_id=2006476082 instance=ExtResource("82_7fg7h")]
+transform = Transform3D(-0.9868153, 0, -0.16185047, 0, 1, 0, 0.16185047, 0, -0.9868153, -134.68864, -24, -707.11566)
+
+[node name="hp_frontage_R_B035" parent="Frontage" unique_id=1280069488 instance=ExtResource("83_hrblw")]
+transform = Transform3D(-0.99978024, 0, 0.020963239, 0, 1, 0, -0.020963239, 0, -0.99978024, -190.87755, -24, -673.322)
+
+[node name="hp_frontage_R_B036" parent="Frontage" unique_id=1597442266 instance=ExtResource("84_pjtf8")]
+transform = Transform3D(-0.94386554, 0, 0.33032995, 0, 1, 0, -0.33032995, 0, -0.94386554, -202.67923, -24.000008, -672.812)
+
+[node name="hp_frontage_R_B037" parent="Frontage" unique_id=478305307 instance=ExtResource("85_xkq2s")]
+transform = Transform3D(-0.9697765, 0, -0.24399494, 0, 1, 0, 0.24399494, 0, -0.9697765, -299.9384, -24, -706.51056)
+
+[node name="hp_frontage_R_B038" parent="Frontage" unique_id=1329146898 instance=ExtResource("86_07see")]
+transform = Transform3D(0.9998589, 0, -0.016797252, 0, 1, 0, 0.016797252, 0, 0.9998589, 20.855305, -24, -498.24768)
+
+[node name="hp_frontage_R_B039" parent="Frontage" unique_id=1949542374 instance=ExtResource("87_bb5df")]
+transform = Transform3D(0.94952834, 0, -0.31368127, 0, 1, 0, 0.31368127, 0, 0.94952834, 63.12446, -24.000008, -510.9201)
+
+[node name="hp_frontage_R_B040" parent="Frontage" unique_id=1185893965 instance=ExtResource("88_n3i2e")]
+transform = Transform3D(0.7766625, 0, -0.6299169, 0, 1, 0, 0.6299169, 0, 0.7766625, 69.969086, -24.000008, -504.9435)
+
+[node name="hp_frontage_R_B041" parent="Frontage" unique_id=1577877578 instance=ExtResource("89_bse17")]
+transform = Transform3D(0.556876, 0, -0.8305957, 0, 1, 0, 0.8305957, 0, 0.556876, 77.75952, -24, -495.9685)
+
+[node name="hp_frontage_R_B042" parent="Frontage" unique_id=944705176 instance=ExtResource("90_qr3k5")]
+transform = Transform3D(0.32506743, 0, -0.9456909, 0, 1, 0, 0.9456909, 0, 0.32506743, 86.21161, -24.000004, -484.22528)
+
+[node name="hp_frontage_R_B043" parent="Frontage" unique_id=1901789926 instance=ExtResource("91_jojur")]
+transform = Transform3D(-0.034102965, 0, -0.9994183, 0, 1, 0, 0.9994183, 0, -0.034102965, 84.25685, -24, -409.13998)
+
+[node name="hp_frontage_R_B044" parent="Frontage" unique_id=379135107 instance=ExtResource("92_pyfk2")]
+transform = Transform3D(0.94219905, 0, 0.3350536, 0, 1, 0, -0.3350536, 0, 0.94219905, 301.5744, -24, -139.29485)
+
+[node name="hp_frontage_R_B045" parent="Frontage" unique_id=443131522 instance=ExtResource("93_flxeg")]
+transform = Transform3D(0.8679295, 0, 0.49668744, 0, 1, 0, -0.49668744, 0, 0.8679295, 380.5406, -24, -167.64854)
+
+[node name="hp_frontage_R_B046" parent="Frontage" unique_id=1992083615 instance=ExtResource("94_f80lq")]
+transform = Transform3D(0.97020775, 0, 0.24227436, 0, 1, 0, -0.24227436, 0, 0.97020775, 405.33542, -24.000004, -212.90042)
+
+[node name="hp_frontage_R_B047" parent="Frontage" unique_id=1131857440 instance=ExtResource("95_gw26o")]
+transform = Transform3D(0.9998469, 0, 0.01749863, 0, 1, 0, -0.01749863, 0, 0.9998469, 421.03793, -24.000008, -217.39609)
+
+[node name="hp_frontage_R_B048" parent="Frontage" unique_id=583420514 instance=ExtResource("96_5an5g")]
+transform = Transform3D(0.9732798, 0, -0.22962238, 0, 1, 0, 0.22962238, 0, 0.9732798, 435.93237, -24, -214.47403)
+
+[node name="hp_frontage_R_B049" parent="Frontage" unique_id=2082960487 instance=ExtResource("97_ai36x")]
+transform = Transform3D(0.8734755, 0, -0.48686814, 0, 1, 0, 0.48686814, 0, 0.8734755, 449.0429, -24, -210.53983)
+
+[node name="hp_frontage_R_B050" parent="Frontage" unique_id=1574978622 instance=ExtResource("98_1v2kl")]
+transform = Transform3D(0.73336846, 0, -0.6798314, 0, 1, 0, 0.6798314, 0, 0.73336846, 460.84735, -24, -200.26541)
+
+[node name="hp_frontage_R_B051" parent="Frontage" unique_id=1665610586 instance=ExtResource("99_hivuh")]
+transform = Transform3D(0.5877035, 0, -0.80907637, 0, 1, 0, 0.80907637, 0, 0.5877035, 471.8673, -24, -186.42929)
+
+[node name="hp_frontage_R_B052" parent="Frontage" unique_id=1915724748 instance=ExtResource("100_ixae0")]
+transform = Transform3D(0.32095855, 0, -0.94709325, 0, 1, 0, 0.94709325, 0, 0.32095855, 463.53928, -24, -142.3856)
+
+[node name="hp_frontage_R_B053" parent="Frontage" unique_id=858475795 instance=ExtResource("101_ad1p2")]
+transform = Transform3D(0.0065177972, 0, -0.9999788, 0, 1, 0, 0.9999788, 0, 0.0065177972, 478.78275, -24, -102.09395)
+
+[node name="hp_frontage_R_B054" parent="Frontage" unique_id=845998217 instance=ExtResource("102_24o6s")]
+transform = Transform3D(-0.47498456, 0, -0.87999415, 0, 1, 0, 0.87999415, 0, -0.47498456, 489.05945, -24.000008, -50.070297)
+
+[node name="hp_frontage_R_B055" parent="Frontage" unique_id=1837745526 instance=ExtResource("103_lb5ke")]
+transform = Transform3D(-0.6750024, 0, -0.7378155, 0, 1, 0, 0.7378155, 0, -0.6750024, 479.1594, -24, -38.349243)
+
+[node name="hp_frontage_R_B056" parent="Frontage" unique_id=1117362308 instance=ExtResource("104_m1rj8")]
+transform = Transform3D(-0.8799857, 0, -0.47500014, 0, 1, 0, 0.47500014, 0, -0.8799857, 471.12067, -24, -31.524551)
+
+[node name="hp_frontage_R_B057" parent="Frontage" unique_id=189230506 instance=ExtResource("105_78inw")]
+transform = Transform3D(-0.9946336, 0, 0.10345977, 0, 1, 0, -0.10345977, 0, -0.9946336, 120.37127, -24.000004, -63.333878)
+
+[node name="hp_frontage_R_B058" parent="Frontage" unique_id=1851404409 instance=ExtResource("106_eutrv")]
+transform = Transform3D(-0.9989542, 0, 0.0457229, 0, 1, 0, -0.0457229, 0, -0.9989542, 25.765762, -24, -59.78523)
+
+[node name="hp_frontage_O_SkyBridge00" parent="Frontage" unique_id=340128829 instance=ExtResource("107_t1kws")]
+transform = Transform3D(-0.95126194, 0, -0.30838406, 0, 1, 0, 0.30838406, 0, -0.95126194, -237.95494, 70.16519, 38.661137)
+
+[node name="hp_frontage_O_SkyBridge01" parent="Frontage" unique_id=744559603 instance=ExtResource("108_ctrq5")]
+transform = Transform3D(-0.99521375, 0, -0.09772186, 0, 1, 0, 0.09772186, 0, -0.99521375, -327.94205, 41.546703, 57.05027)
+
+[node name="hp_frontage_O_Cantilever02" parent="Frontage" unique_id=78377124 instance=ExtResource("109_sqb00")]
+transform = Transform3D(0.92549616, 0, -0.37875697, 0, 1, 0, 0.37875697, 0, 0.92549616, -834.52435, 42.200592, 81.66751)
+
+[node name="hp_frontage_O_Cantilever03" parent="Frontage" unique_id=1774969514 instance=ExtResource("110_r2831")]
+transform = Transform3D(0.9970854, 0, 0.07629382, 0, 1, 0, -0.07629382, 0, 0.9970854, -555.03503, 36.913994, -59.85046)
+
+[node name="hp_frontage_O_SkyBridge04" parent="Frontage" unique_id=831839191 instance=ExtResource("111_wae7r")]
+transform = Transform3D(0.955787, 0, -0.2940599, 0, 1, 0, 0.2940599, 0, 0.955787, -107.551636, 86.68893, -217.93712)
+
+[node name="hp_frontage_O_Cantilever05" parent="Frontage" unique_id=2032039602 instance=ExtResource("112_ttto4")]
+transform = Transform3D(-0.8485879, 0, 0.5290545, 0, 1, 0, -0.5290545, 0, -0.8485879, 42.03482, 46.228035, -363.1885)
+
+[node name="hp_frontage_O_SkyBridge06" parent="Frontage" unique_id=836976194 instance=ExtResource("113_8bn6k")]
+transform = Transform3D(-0.9980549, 0, -0.062340427, 0, 1, 0, 0.062340427, 0, -0.9980549, -457.38077, 49.55085, -422.50653)
+
+[node name="hp_frontage_O_SkyBridge07" parent="Frontage" unique_id=1258046868 instance=ExtResource("114_y38ry")]
+transform = Transform3D(0.9999478, 0, 0.010219572, 0, 1, 0, -0.010219572, 0, 0.9999478, -554.5637, 84.55497, -640.61096)
+
+[node name="hp_frontage_O_Cantilever08" parent="Frontage" unique_id=1336061148 instance=ExtResource("115_nf6j8")]
+transform = Transform3D(-0.6711088, 0, 0.7413589, 0, 1, 0, -0.7413589, 0, -0.6711088, -413.03296, 46.21829, -788.6597)
+
+[node name="hp_frontage_O_Cantilever09" parent="Frontage" unique_id=2049564236 instance=ExtResource("116_6j74j")]
+transform = Transform3D(-0.98515946, 0, -0.17164153, 0, 1, 0, 0.17164153, 0, -0.98515946, -136.14447, 49.411366, -661.6215)
+
+[node name="hp_frontage_O_SkyBridge10" parent="Frontage" unique_id=217181743 instance=ExtResource("117_1u66l")]
+transform = Transform3D(-0.32091743, 0, 0.9471072, 0, 1, 0, -0.9471072, 0, -0.32091743, -333.17395, 101.82684, -620.15564)
+
+[node name="hp_frontage_O_SkyBridge11" parent="Frontage" unique_id=1149977624 instance=ExtResource("118_3ss6b")]
+transform = Transform3D(0.984642, 0, -0.17458552, 0, 1, 0, 0.17458552, 0, 0.984642, 48.949806, 44.996128, -565.92596)
+
+[node name="hp_frontage_O_SkyBridge12" parent="Frontage" unique_id=1444011844 instance=ExtResource("119_4xy0t")]
+transform = Transform3D(0.08346607, 0, -0.9965106, 0, 1, 0, 0.9965106, 0, 0.08346607, 141.34338, 59.941, -341.24915)
+
+[node name="hp_frontage_O_Cantilever13" parent="Frontage" unique_id=1426626586 instance=ExtResource("120_m27p8")]
+transform = Transform3D(-0.8770967, 0, -0.48031378, 0, 1, 0, 0.48031378, 0, -0.8770967, 288.76538, 31.542162, -251.31679)
+
+[node name="hp_frontage_O_Cantilever14" parent="Frontage" unique_id=1324009744 instance=ExtResource("121_710a4")]
+transform = Transform3D(-0.9972041, 0, -0.07472561, 0, 1, 0, 0.07472561, 0, -0.9972041, -53.505417, 26.254332, -25.73468)

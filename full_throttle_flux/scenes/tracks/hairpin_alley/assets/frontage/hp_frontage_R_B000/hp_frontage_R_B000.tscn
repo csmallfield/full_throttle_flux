@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_l5kp5"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_n17ck"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows_tower.tres" id="3_ickri"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/neon_amber.tres" id="4_n3deh"]
+
+[node name="hp_frontage_R_B000" type="Node3D" unique_id=294999185]
+metadata/ftf_asset_id = "hp_frontage_R_B000"
+metadata/ftf_district = "frontage"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(81.35474, 123.592255, 88.27051)
+metadata/ftf_source_nodes = PackedStringArray("Right/B000", "Right/B000_Tower", "Right/B000_Blade")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1904559193]
+
+[node name="B000" type="MeshInstance3D" parent="Greybox" unique_id=1979187641]
+transform = Transform3D(0, 0, -81.3547, 0, 47.4969, 0, 86.920494, 0, 0, 0, 23.748001, 0.675)
+material_override = ExtResource("1_l5kp5")
+mesh = ExtResource("2_n17ck")
+
+[node name="B000_Tower" type="MeshInstance3D" parent="Greybox" unique_id=633598067]
+transform = Transform3D(0, 0, -62.578598, 0, 76.0953, 0, 51.900997, 0, 0, -1.4460001, 85.545006, -8.588)
+material_override = ExtResource("3_ickri")
+mesh = ExtResource("2_n17ck")
+
+[node name="B000_Blade" type="MeshInstance3D" parent="Greybox" unique_id=828779207]
+transform = Transform3D(0, 0, -4, 0, 17.6357, 0, 1, 0, 0, 17.58, 38.679, -43.635002)
+material_override = ExtResource("4_n3deh")
+mesh = ExtResource("2_n17ck")

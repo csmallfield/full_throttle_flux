@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_vj06l"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_64y8w"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/neon_amber.tres" id="3_dccis"]
+
+[node name="hp_frontage_L_B040" type="Node3D" unique_id=131872389]
+metadata/ftf_asset_id = "hp_frontage_L_B040"
+metadata/ftf_district = "frontage"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(36.600037, 43.208534, 64.37506)
+metadata/ftf_source_nodes = PackedStringArray("Left/B040", "Left/B040_Crown")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=731805891]
+
+[node name="B040" type="MeshInstance3D" parent="Greybox" unique_id=2047603158]
+transform = Transform3D(0, 0, 36, 0, 42.4085, 0, -63.775097, 0, 0, 0, 21.204, 0)
+material_override = ExtResource("1_vj06l")
+mesh = ExtResource("2_64y8w")
+
+[node name="B040_Crown" type="MeshInstance3D" parent="Greybox" unique_id=804129214]
+transform = Transform3D(0, 0, 36.6, 0, 0.79999995, 0, -64.3751, 0, 0, 0, 42.809002, 0)
+material_override = ExtResource("3_dccis")
+mesh = ExtResource("2_64y8w")

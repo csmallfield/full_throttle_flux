@@ -1,5 +1,7 @@
 # Hairpin Alley: night city greybox
 
+> **Art pass:** `frontage` and `landmarks` are now per-asset scenes placed by `hairpin_layout.tscn`, and `build_hairpin.gd` no longer generates them. See `FTF_ART_PASS.md` at the repo root. The core spire described below was never built (its placement check rejects the spot).
+
 The environment for **Hairpin Alley** (`test_circuit_6_live`). It's built with the same toolkit as Utopia, so read `scenes/tracks/utopia/README_UTOPIA_GREYBOX.md` for the shared systems: track space, clearance guards, zone dressing, the sky controller and detail swaps.
 
 The racing parts are untouched: MainSpline, groundGeo, the walls, the start line and the grid.

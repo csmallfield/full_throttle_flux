@@ -1,0 +1,267 @@
+"""Full Throttle Flux: build a whole level in Maya from its art pass export.
+
+Reads <level>_assets.json written by tools/art_pass/export_level_assets.gd
+(after tools/art_pass/blender/glb_to_fbx.py has made the FBX files) and builds:
+
+    FTF_<level>
+      track            referenced track FBX, on a reference layer (visible, not selectable)
+      _library         hidden: one copy of every source (guide or your art)
+      <district>       one group per district
+        <asset id>     an instance of its source, placed from the JSON
+
+Your art replaces the guide automatically: if <district>/<id>/ next to the
+guide holds <id>.ma, <id>.mb or <id>_art.fbx, that file is referenced instead.
+
+Usage (Script Editor, Python tab, or a shelf button):
+
+    import sys
+    sys.path.append(r"D:/06_GitHub/Godot/full_throttle_flux/full_throttle_flux/tools/art_pass/maya")
+    import ftf_level_import as ftf
+    ftf.build()                     # asks for the JSON
+    ftf.build(r"D:/03_projects/FTF_MPJ/data/level_assets/hairpin_alley/hairpin_alley_assets.json")
+    ftf.install_shelf_button()      # adds an "FTF" button to the current shelf
+
+Re-running rebuilds FTF_<level> and removes only what this script created
+(namespaces ftf_*, the level's layers and sets). Works in any linear working unit
+(cm, m, ...): FBX units and placements are converted on the way in.
+"""
+
+import json
+import os
+
+import maya.cmds as mc
+
+# xform -matrix reads translation in Maya's internal unit (cm) whatever the
+# scene's working unit, so placements are always converted metres -> cm.
+CM_PER_M = 100.0
+ART_NAMES = ("{id}.ma", "{id}.mb", "{id}_art.fbx")
+TAG = "ftf_level"
+
+
+def _ensure_fbx():
+    if not mc.pluginInfo("fbxmaya", q=True, loaded=True):
+        mc.loadPlugin("fbxmaya", quiet=True)
+
+
+def _file_type(path):
+    ext = os.path.splitext(path)[1].lower()
+    return {".ma": "mayaAscii", ".mb": "mayaBinary", ".fbx": "FBX"}[ext]
+
+
+def _ns(name):
+    return "ftf_" + "".join(c if c.isalnum() else "_" for c in name)
+
+
+def _find_art(base, asset):
+    folder = os.path.join(base, asset["district"], asset["id"])
+    for pat in ART_NAMES:
+        p = os.path.join(folder, pat.format(id=asset["id"]))
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def _guide_fbx(base, asset):
+    g = asset.get("guide") or ""
+    if not g:
+        return None
+    p = os.path.join(base, os.path.splitext(g)[0] + ".fbx")
+    return p if os.path.isfile(p) else None
+
+
+def _clean_imported(group):
+    """FBX from Blender lands with a 100x scale on its root and locator shapes
+    on its empties. Freeze the hierarchy and drop the locators."""
+    kids = mc.listRelatives(group, children=True, type="transform", fullPath=True) or []
+    for k in kids:
+        try:
+            mc.makeIdentity(k, apply=True, translate=False, rotate=True, scale=True, normal=0)
+        except RuntimeError:
+            pass  # referenced or locked nodes: leave as is
+    locs = mc.listRelatives(group, allDescendents=True, type="locator", fullPath=True) or []
+    if locs:
+        mc.delete(locs)
+
+
+def _load(path, ns, group_name, reference):
+    """Imports (or references) a file into its own namespace, grouped under
+    a new transform. Returns the group's full path.
+
+    FBX import ignores -namespace, so imports go in by setting the current
+    namespace instead; references honour the flag."""
+    before = set(mc.ls(assemblies=True, long=True))
+    ftype = _file_type(path)
+    if reference:
+        mc.file(path, reference=True, type=ftype, ignoreVersion=True,
+                namespace=ns, mergeNamespacesOnClash=False)
+    else:
+        mc.namespace(set=":")
+        if not mc.namespace(exists=":" + ns):
+            mc.namespace(add=ns)
+        mc.namespace(set=":" + ns)
+        try:
+            mc.file(path, i=True, type=ftype, ignoreVersion=True)
+        finally:
+            mc.namespace(set=":")
+    new = [n for n in mc.ls(assemblies=True, long=True) if n not in before]
+    grp = mc.ls(mc.group(empty=True, world=True, name=group_name), long=True)[0]
+    if new:
+        mc.parent(new, grp)
+    if not reference:
+        _clean_imported(grp)
+    return grp
+
+
+def _cleanup(level):
+    top = "FTF_" + level
+    # references this script made
+    for ref in mc.file(q=True, reference=True) or []:
+        try:
+            ns = mc.file(ref, q=True, namespace=True)
+        except RuntimeError:
+            continue
+        if ns.startswith("ftf_"):
+            owner = mc.ls(mc.referenceQuery(ref, nodes=True) or [], long=True)
+            if any(n.startswith("|" + top + "|") for n in owner) or not owner:
+                mc.file(ref, removeReference=True)
+    if mc.objExists(top):
+        mc.delete(top)
+    for ns in mc.namespaceInfo(":", listOnlyNamespaces=True) or []:
+        if ns.startswith("ftf_") and mc.namespace(exists=ns):
+            try:
+                mc.namespace(removeNamespace=ns, deleteNamespaceContent=True)
+            except RuntimeError:
+                pass
+    for n in mc.ls("ftf_%s_*" % level, type=("displayLayer", "objectSet")) or []:
+        mc.delete(n)
+
+
+def _tag(node, asset, has_art):
+    for attr, val in (("ftf_id", asset["id"]), ("ftf_district", asset["district"]),
+                      ("ftf_tier", asset.get("tier", "")), ("ftf_scene", asset.get("scene", ""))):
+        mc.addAttr(node, longName=attr, dataType="string")
+        mc.setAttr(node + "." + attr, val, type="string")
+    for attr in ("track_d", "track_lat"):
+        mc.addAttr(node, longName=attr, attributeType="double")
+        mc.setAttr(node + "." + attr, float(asset.get(attr, 0.0)))
+    mc.addAttr(node, longName="ftf_has_art", attributeType="bool")
+    mc.setAttr(node + ".ftf_has_art", bool(has_art))
+
+
+def build(json_path=None, use_art=True, with_track=True):
+    """Builds (or rebuilds) FTF_<level> from an assets JSON. Returns the top group."""
+    if json_path is None:
+        res = mc.fileDialog2(fileMode=1, caption="FTF level assets JSON",
+                             fileFilter="FTF assets (*_assets.json)")
+        if not res:
+            return None
+        json_path = res[0]
+    with open(json_path, "r") as f:
+        data = json.load(f)
+    if data.get("format") != "ftf-level-assets":
+        raise RuntimeError("%s is not an FTF level assets file" % json_path)
+    base = os.path.dirname(json_path)
+    level = data["level"]
+    unit = mc.currentUnit(q=True, linear=True)
+    k = CM_PER_M
+    _ensure_fbx()
+    _cleanup(level)
+
+    top = mc.ls(mc.group(empty=True, name="FTF_" + level), long=True)[0]
+    mc.addAttr(top, longName=TAG, dataType="string")
+    mc.setAttr(top + "." + TAG, json_path, type="string")
+    lib = mc.ls(mc.group(empty=True, name="_library", parent=top), long=True)[0]
+    mc.setAttr(lib + ".visibility", False)
+
+    if with_track and data.get("track", {}).get("glb"):
+        tpath = os.path.join(base, os.path.splitext(data["track"]["glb"])[0] + ".fbx")
+        if os.path.isfile(tpath):
+            g = _load(tpath, _ns("track_" + level), "track", reference=True)
+            g = mc.ls(mc.parent(g, top), long=True)[0]
+            for loc in mc.listRelatives(g, allDescendents=True, type="locator", fullPath=True) or []:
+                mc.setAttr(loc + ".visibility", False)  # Blender's empties, as reference edits
+            lay = mc.createDisplayLayer(name="ftf_%s_track" % level, empty=True)
+            mc.editDisplayLayerMembers(lay, g, noRecurse=True)
+            mc.setAttr(lay + ".displayType", 2)
+        else:
+            mc.warning("track FBX missing (%s): run glb_to_fbx.py" % tpath)
+
+    assets = data["assets"]
+    interactive = not mc.about(batch=True)
+    if interactive:
+        mc.progressWindow(title="FTF " + level, progress=0, maxValue=len(assets),
+                          status="placing assets", isInterruptable=True)
+    sources = {}
+    districts = {}
+    sets = {}
+    missing = []
+    placed = 0
+    try:
+        for i, a in enumerate(assets):
+            if interactive:
+                if mc.progressWindow(q=True, isCancelled=True):
+                    break
+                mc.progressWindow(e=True, progress=i, status=a["id"])
+            art = _find_art(base, a) if use_art else None
+            src = art or _guide_fbx(base, a)
+            if src is None:
+                missing.append(a["id"])
+                continue
+            if src not in sources:
+                g = _load(src, _ns(("art_" if art else "guide_") + a["id"]),
+                          "src_" + a["id"], reference=bool(art))
+                sources[src] = mc.ls(mc.parent(g, lib), long=True)[0]
+            d = a["district"]
+            if d not in districts:
+                districts[d] = mc.ls(mc.group(empty=True, name=d, parent=top), long=True)[0]
+                lay = mc.createDisplayLayer(name="ftf_%s_%s" % (level, d), empty=True)
+                mc.editDisplayLayerMembers(lay, districts[d], noRecurse=True)
+            node = mc.instance(sources[src], name="ftf_tmp_instance")[0]
+            node = mc.ls(mc.parent(node, districts[d]), long=True)[0]
+            node = mc.ls(mc.rename(node, a["id"]), long=True)[0]
+            mc.setAttr(node + ".visibility", True)
+            m = list(a["matrix"])
+            m[12], m[13], m[14] = m[12] * k, m[13] * k, m[14] * k
+            mc.xform(node, matrix=m, worldSpace=False)
+            _tag(node, a, bool(art))
+            tier = a.get("tier") or "untiered"
+            if tier not in sets:
+                sets[tier] = mc.sets(empty=True, name="ftf_%s_%s" % (level, tier))
+            mc.sets(node, add=sets[tier])
+            placed += 1
+    finally:
+        if interactive:
+            mc.progressWindow(endProgress=True)
+    mc.select(clear=True)
+    msg = "FTF %s: %d assets placed from %d sources (%s units)" % (level, placed, len(sources), unit)
+    if missing:
+        msg += "; %d without an FBX guide (run glb_to_fbx.py): %s" % (
+            len(missing), ", ".join(missing[:5]) + (" ..." if len(missing) > 5 else ""))
+        mc.warning(msg)
+    else:
+        print(msg)
+    return top
+
+
+def select_near(level, d, radius=300.0):
+    """Selects the assets whose track distance is within radius of d (metres)."""
+    nodes = []
+    for n in mc.ls("|FTF_%s|*|*" % level, type="transform", long=True) or []:
+        if mc.attributeQuery("track_d", node=n, exists=True):
+            if abs(mc.getAttr(n + ".track_d") - d) <= radius:
+                nodes.append(n)
+    mc.select(nodes, replace=True)
+    return nodes
+
+
+def install_shelf_button():
+    """Adds an FTF button to the current shelf that runs build()."""
+    import maya.mel as mel
+    shelf = mel.eval("$s = $gShelfTopLevel")
+    current = mc.tabLayout(shelf, q=True, selectTab=True)
+    here = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
+    cmd = ("import sys\nif %r not in sys.path: sys.path.append(%r)\n"
+           "import ftf_level_import as ftf\nimport importlib; importlib.reload(ftf)\nftf.build()" % (here, here))
+    mc.shelfButton(parent=current, label="FTF", imageOverlayLabel="FTF",
+                   image="pythonFamily.png", annotation="Build an FTF level from its assets JSON",
+                   command=cmd, sourceType="python")

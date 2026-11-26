@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_vvsyk"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_c8023"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="3_1dqo0"]
+[ext_resource type="QuadMesh" path="res://scenes/tracks/hairpin_alley/meshes/unit_quad.tres" id="4_vlsk5"]
+
+[node name="hp_frontage_R_B003" type="Node3D" unique_id=988739912]
+metadata/ftf_asset_id = "hp_frontage_R_B003"
+metadata/ftf_district = "frontage"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(89.9469, 89.44748, 52.93994)
+metadata/ftf_source_nodes = PackedStringArray("Right/B003", "Right/B003_Ad")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1078008098]
+
+[node name="B003" type="MeshInstance3D" parent="Greybox" unique_id=1183961632]
+transform = Transform3D(0, 0, -89.9469, 0, 89.447495, 0, 52.3899, 0, 0, 0, 44.724003, 0.275)
+material_override = ExtResource("1_vvsyk")
+mesh = ExtResource("2_c8023")
+
+[node name="B003_Ad" type="MeshInstance3D" parent="Greybox" unique_id=1856414229]
+transform = Transform3D(-29.4966, 0, 0, 0, 14.7483, 0, 0, 0, -1, -22.247002, 70.174, -26.470001)
+material_override = ExtResource("3_1dqo0")
+cast_shadow = 0
+instance_shader_parameters/arrow_dir = 0.0
+instance_shader_parameters/pattern_seed = 6.4881837368011475
+instance_shader_parameters/screen_color = Color(0.2, 0.9, 1, 1)
+mesh = ExtResource("4_vlsk5")

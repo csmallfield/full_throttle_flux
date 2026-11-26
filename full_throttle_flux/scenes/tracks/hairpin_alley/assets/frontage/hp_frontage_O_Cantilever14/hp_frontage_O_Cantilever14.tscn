@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_kjys0"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_mkw1g"]
+
+[node name="hp_frontage_O_Cantilever14" type="Node3D" unique_id=1201431927]
+metadata/ftf_asset_id = "hp_frontage_O_Cantilever14"
+metadata/ftf_district = "frontage"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(34.180458, 26.220339, 24.000006)
+metadata/ftf_source_nodes = PackedStringArray("Oversail/Cantilever14")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=601928484]
+
+[node name="Cantilever14" type="MeshInstance3D" parent="Greybox" unique_id=823845389]
+transform = Transform3D(0, 0, -34.1805, 0, 26.220299, 0, 24, 0, 0, 0, 13.110001, 0)
+material_override = ExtResource("1_kjys0")
+mesh = ExtResource("2_mkw1g")
