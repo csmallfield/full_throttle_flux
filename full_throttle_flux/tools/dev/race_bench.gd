@@ -464,6 +464,13 @@ func _drive_player(ship: Node) -> void:
 		break
 	if donor == null:
 		return
+	# These laps are the AI's: never file them with the player's recordings.
+	# RB_RECORD=1 keeps the recorder on, to time its save. Careful: the AI's lap
+	# lands in user://recordings as a player lap, and if the bucket is full it
+	# pushes the slowest kept lap out for good. Delete the new file afterwards.
+	if _env("RB_RECORD", "0") != "1":
+		for rec in get_tree().current_scene.find_children("*", "LapRecorder", true, false):
+			rec.stop()
 	var ai := AIShipController.new()
 	ai.ship = ship
 	ai.skill_level = 1.0

@@ -132,8 +132,17 @@ func complete_lap(lap_number: int, lap_time: float) -> void:
 		lap_rejected.emit(why)
 		return
 	
+	# Saving compresses the lap and lists the bucket: tens of milliseconds,
+	# which was a dropped frame or two on every crossing of the line. So it
+	# runs on a worker thread; `rec` is no longer written to (the next lap has
+	# its own), and the result comes back on the main thread.
+	_saving.append(WorkerThreadPool.add_task(
+			_save_in_background.bind(get_instance_id(), rec, lap_number, lap_time, verbose)))
+
+
+static func _save_in_background(recorder_id: int, rec: LapRecording, lap_number: int, lap_time: float, say: bool) -> void:
 	var result := RecordingStore.save_lap(rec)
-	if verbose:
+	if say:
 		if result.saved:
 			print("LapRecorder: L%d%s %.3fs kept, rank %d of %d (%s)" % [
 				lap_number, "s" if rec.standing_start else "", lap_time,
@@ -141,7 +150,32 @@ func complete_lap(lap_number: int, lap_time: float) -> void:
 		else:
 			print("LapRecorder: L%d %.3fs not in the top %d" % [
 				lap_number, lap_time, RecordingStore.KEEP])
-	lap_saved.emit(rec, result.rank)
+	_report_saved.call_deferred(recorder_id, rec, int(result.rank))
+
+
+## Save tasks not collected yet. A task that is never waited for keeps its
+## lap alive until the engine shuts down, which crashed on exit.
+static var _saving: Array[int] = []
+
+
+## Collects finished save tasks; with `all`, waits for the unfinished ones too.
+static func _collect_saves(all: bool = false) -> void:
+	for id: int in _saving.duplicate():
+		if all or WorkerThreadPool.is_task_completed(id):
+			WorkerThreadPool.wait_for_task_completion(id)
+			_saving.erase(id)
+
+
+func _exit_tree() -> void:
+	_collect_saves(true)
+
+
+## On the main thread. The recorder may be gone by now (race left, game quit).
+static func _report_saved(recorder_id: int, rec: LapRecording, rank: int) -> void:
+	_collect_saves()
+	var recorder := instance_from_id(recorder_id) as LapRecorder
+	if recorder:
+		recorder.lap_saved.emit(rec, rank)
 
 ## Stop recording for good. Called when the player's ship is handed over to
 ## the AI at the finish, so the cool-down laps the AI flies are never filed as
