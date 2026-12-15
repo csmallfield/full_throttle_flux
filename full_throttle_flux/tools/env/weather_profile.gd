@@ -10,6 +10,7 @@ extends SceneTree
 ## usage: godot --path . -s res://tools/env/weather_profile.gd
 ##   optional: WP_TRACK=test_circuit_3_live  WP_BLOCK=5 (seconds per preset)
 ##             WP_SETTLE=1.5  WP_ONLY="rain_heavy,fog_heavy"  WP_QUALITY=0|1|2
+##             WP_VSYNC=0 (so the fps column means something)  WP_WINDOW=fullscreen
 
 const PRESETS := ["clear", "rain_light", "rain_medium", "rain_heavy", "snow_light", "snow_medium",
 	"snow_heavy", "fog_light", "fog_medium", "fog_heavy", "dust_storm_light", "dust_storm_medium",
@@ -20,6 +21,10 @@ func _initialize() -> void:
 	await process_frame
 	if OS.has_environment("WP_QUALITY"):
 		FxSettings.active().quality = int(OS.get_environment("WP_QUALITY")) as FxSettings.Quality
+	if OS.get_environment("WP_VSYNC") == "0":
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	if OS.get_environment("WP_WINDOW") == "fullscreen":
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	var gm = root.get_node("GameManager")
 	gm.select_track_by_id(OS.get_environment("WP_TRACK") if OS.has_environment("WP_TRACK") else "test_circuit_3_live")
 	if "selected_mode" in gm:
