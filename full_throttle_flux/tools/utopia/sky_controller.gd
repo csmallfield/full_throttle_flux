@@ -13,7 +13,7 @@ class_name UtopiaSkyController
 @export var sun: NodePath
 @export var sky_fill: NodePath
 
-@export_enum("golden_afternoon", "clear_noon", "fair_cumulus", "storm_light", "overcast", "dusk", "night", "high_altitude") var preset := "golden_afternoon":
+@export_enum("golden_afternoon", "clear_noon", "fair_cumulus", "storm_light", "overcast", "dark_storm", "dusk", "night", "high_altitude") var preset := "golden_afternoon":
 	set(v):
 		preset = v
 		if _ready_done:
@@ -46,6 +46,13 @@ class_name UtopiaSkyController
 ## grounded tracks; ~0 for sky-high tracks where you look DOWN into haze.
 @export_range(0.0, 1.0) var ground_darken := 0.5:
 	set(v): ground_darken = v; _apply()
+
+## A squall: how much darker the sky is on one side, most of all near the
+## horizon, and where that is (compass deg).
+@export_range(0.0, 1.0) var dark_side := 0.0:
+	set(v): dark_side = v; _apply()
+@export_range(0.0, 360.0) var dark_side_deg := 130.0:
+	set(v): dark_side_deg = v; _apply()
 
 @export_group("Cloud quality")
 ## low     = quarter-res clouds, 20 steps, 2 light taps   (cheapest)
@@ -91,8 +98,14 @@ class_name UtopiaSkyController
 ## How much the cloud deck slides past as the camera travels (0 = painted dome).
 @export_range(0.0, 1.0) var cloud_parallax := 1.0:
 	set(v): cloud_parallax = v; _apply()
+## How far the edges of cloud fields and gaps are torn, metres. 0 = clouds and
+## gaps come out squarish (the weather map's grid). Small clouds take about
+## 150, a closed deck 300 or more; beyond that they look shredded.
+@export_range(0.0, 1000.0) var field_tear := 170.0:
+	set(v): field_tear = v; _apply()
 ## Size of the individual billows (larger = bigger, smoother cloud masses).
-@export_range(0.3, 3.0) var billow_size := 1.0:
+## Round cloud edges come from these: near 1 with field_tear, clouds stay blocky.
+@export_range(0.3, 3.0) var billow_size := 0.6:
 	set(v): billow_size = v; _apply()
 ## How much fine erosion eats into the cloud edges.
 @export_range(0.0, 1.0) var cloud_detail := 0.45:
@@ -125,45 +138,66 @@ const PRESETS := {
 		"fog_density": 0.0006, "ambient_energy": 0.2, "exposure": 1.3, "ground_darken": 0.5,
 		"coverage": 0.35, "cloud_density": 0.8, "cloud_absorption": 1.8, "cloud_shadow_color": Color(0.03, 0.03, 0.06),
 		"cirrus_amount": 0.0, "wind_speed": 12.0, "god_ray_intensity": 0.0,
-		"star_intensity": 1.2, "city_glow": 0.45, "city_glow_color": Color(0.95, 0.5, 0.35)},
+		"star_intensity": 1.2, "city_glow": 0.45, "city_glow_color": Color(0.95, 0.5, 0.35),
+		"field_tear": 130.0, "billow_size": 0.55},
 	"golden_afternoon": {"sun_azimuth": 215.0, "sun_elevation": 23.0, "sun_energy": 3.0, "sun_tint": Color(1, 1, 1),
 		"zenith_color": Color(0.15, 0.29, 0.52), "horizon_color": Color(0.93, 0.75, 0.58), "fog_color": Color(0.74, 0.70, 0.68),
 		"fog_density": 0.00014, "ambient_energy": 0.36, "exposure": 0.92, "ground_darken": 0.5,
 		"coverage": 0.52, "cloud_density": 1.1, "cloud_absorption": 1.8, "cloud_shadow_color": Color(0.38, 0.40, 0.52),
-		"cirrus_amount": 0.2, "wind_speed": 18.0, "god_ray_intensity": 0.45, "star_intensity": 0.0, "city_glow": 0.0},
+		"cirrus_amount": 0.2, "wind_speed": 18.0, "god_ray_intensity": 0.45, "star_intensity": 0.0, "city_glow": 0.0,
+		"field_tear": 170.0, "billow_size": 0.6},
 	"clear_noon": {"sun_azimuth": 200.0, "sun_elevation": 62.0, "sun_energy": 3.4, "sun_tint": Color(1, 1, 1),
 		"zenith_color": Color(0.09, 0.28, 0.66), "horizon_color": Color(0.70, 0.81, 0.94), "fog_color": Color(0.72, 0.79, 0.88),
 		"fog_density": 0.00012, "ambient_energy": 0.45, "exposure": 0.85, "ground_darken": 0.5,
 		"coverage": 0.28, "cloud_density": 0.9, "cloud_absorption": 1.4, "cloud_shadow_color": Color(0.45, 0.52, 0.65),
-		"cirrus_amount": 0.15, "wind_speed": 12.0, "god_ray_intensity": 0.2, "star_intensity": 0.0, "city_glow": 0.0},
+		"cirrus_amount": 0.15, "wind_speed": 12.0, "god_ray_intensity": 0.2, "star_intensity": 0.0, "city_glow": 0.0,
+		"field_tear": 120.0, "billow_size": 0.55},
 	"fair_cumulus": {"sun_azimuth": 220.0, "sun_elevation": 42.0, "sun_energy": 3.2, "sun_tint": Color(1, 1, 1),
 		"zenith_color": Color(0.11, 0.31, 0.64), "horizon_color": Color(0.78, 0.85, 0.94), "fog_color": Color(0.74, 0.80, 0.88),
 		"fog_density": 0.00013, "ambient_energy": 0.42, "exposure": 0.88, "ground_darken": 0.5,
 		"coverage": 0.55, "cloud_density": 1.2, "cloud_absorption": 1.8, "cloud_shadow_color": Color(0.42, 0.47, 0.60),
-		"cirrus_amount": 0.1, "wind_speed": 22.0, "god_ray_intensity": 0.35, "star_intensity": 0.0, "city_glow": 0.0},
+		"cirrus_amount": 0.1, "wind_speed": 22.0, "god_ray_intensity": 0.35, "star_intensity": 0.0, "city_glow": 0.0,
+		"field_tear": 170.0, "billow_size": 0.6},
 	"storm_light": {"sun_azimuth": 230.0, "sun_elevation": 14.0, "sun_energy": 3.6, "sun_tint": Color(1, 0.95, 0.9),
 		"zenith_color": Color(0.17, 0.20, 0.28), "horizon_color": Color(0.82, 0.60, 0.44), "fog_color": Color(0.52, 0.50, 0.50),
 		"fog_density": 0.0002, "ambient_energy": 0.24, "exposure": 1.0, "ground_darken": 0.5,
 		"coverage": 0.8, "cloud_density": 1.7, "cloud_absorption": 2.6, "cloud_shadow_color": Color(0.20, 0.22, 0.30),
-		"cirrus_amount": 0.0, "wind_speed": 40.0, "god_ray_intensity": 1.0, "star_intensity": 0.0, "city_glow": 0.0},
+		"cirrus_amount": 0.0, "wind_speed": 40.0, "god_ray_intensity": 1.0, "star_intensity": 0.0, "city_glow": 0.0,
+		"field_tear": 220.0, "billow_size": 0.85},
 	"overcast": {"sun_azimuth": 215.0, "sun_elevation": 35.0, "sun_energy": 0.7, "sun_tint": Color(0.95, 0.97, 1.0),
 		"zenith_color": Color(0.52, 0.56, 0.62), "horizon_color": Color(0.74, 0.75, 0.77), "fog_color": Color(0.70, 0.71, 0.73),
 		"fog_density": 0.0003, "ambient_energy": 0.95, "exposure": 1.05, "ground_darken": 0.5,
 		"coverage": 1.0, "cloud_density": 1.3, "cloud_absorption": 2.0, "cloud_shadow_color": Color(0.50, 0.52, 0.58),
-		"cirrus_amount": 0.0, "wind_speed": 14.0, "god_ray_intensity": 0.0, "star_intensity": 0.0, "city_glow": 0.0},
+		"cirrus_amount": 0.0, "wind_speed": 14.0, "god_ray_intensity": 0.0, "star_intensity": 0.0, "city_glow": 0.0,
+		"field_tear": 240.0, "billow_size": 0.95},
+	# From Worldbuilder: a low, heavy deck with a squall on one side. The only
+	# preset that moves the cloud deck; see preset_values().
+	"dark_storm": {"sun_azimuth": 220.0, "sun_elevation": 48.0, "sun_energy": 1.3, "sun_tint": Color(0.80, 0.92, 1.0),
+		"zenith_color": Color(0.075, 0.09, 0.105), "horizon_color": Color(0.33, 0.36, 0.375), "fog_color": Color(0.24, 0.265, 0.285),
+		"fog_density": 0.0008, "ambient_energy": 1.7, "exposure": 2.35, "ground_darken": 0.25,
+		"coverage": 0.93, "cloud_density": 2.2, "cloud_absorption": 3.0, "cloud_shadow_color": Color(0.11, 0.13, 0.15),
+		"cirrus_amount": 0.0, "wind_speed": 45.0, "god_ray_intensity": 0.0, "star_intensity": 0.0, "city_glow": 0.0,
+		"cloud_bottom": 620.0, "cloud_thickness": 800.0, "cloud_detail": 0.6, "dark_side": 0.65, "dark_side_deg": 130.0,
+		"field_tear": 420.0, "billow_size": 0.65},
 	# Swoopy: thin, clean air high above a hazy city. Deep zenith, pale
 	# horizon, fair-weather cumulus up high, crisp sun.
 	"high_altitude": {"sun_azimuth": 205.0, "sun_elevation": 33.0, "sun_energy": 3.3, "sun_tint": Color(1, 0.98, 0.95),
 		"zenith_color": Color(0.05, 0.20, 0.52), "horizon_color": Color(0.74, 0.82, 0.92), "fog_color": Color(0.70, 0.78, 0.88),
 		"fog_density": 0.00016, "ambient_energy": 0.42, "exposure": 0.86, "ground_darken": 0.04,
 		"coverage": 0.42, "cloud_density": 1.0, "cloud_absorption": 1.6, "cloud_shadow_color": Color(0.44, 0.50, 0.64),
-		"cirrus_amount": 0.3, "wind_speed": 26.0, "god_ray_intensity": 0.3, "star_intensity": 0.0, "city_glow": 0.0},
+		"cirrus_amount": 0.3, "wind_speed": 26.0, "god_ray_intensity": 0.3, "star_intensity": 0.0, "city_glow": 0.0,
+		"field_tear": 140.0, "billow_size": 0.6},
 	"dusk": {"sun_azimuth": 250.0, "sun_elevation": 4.0, "sun_energy": 1.8, "sun_tint": Color(1, 0.9, 0.85),
 		"zenith_color": Color(0.09, 0.11, 0.28), "horizon_color": Color(1.0, 0.50, 0.28), "fog_color": Color(0.56, 0.40, 0.38),
 		"fog_density": 0.00018, "ambient_energy": 0.22, "exposure": 1.1, "ground_darken": 0.5,
 		"coverage": 0.35, "cloud_density": 1.0, "cloud_absorption": 1.6, "cloud_shadow_color": Color(0.25, 0.20, 0.32),
-		"cirrus_amount": 0.35, "wind_speed": 10.0, "god_ray_intensity": 0.8, "star_intensity": 0.0, "city_glow": 0.0},
+		"cirrus_amount": 0.35, "wind_speed": 10.0, "god_ray_intensity": 0.8, "star_intensity": 0.0, "city_glow": 0.0,
+		"field_tear": 130.0, "billow_size": 0.55},
 }
+
+## What the presets that don't name these get (only dark_storm does), so that
+## leaving dark_storm puts the deck back.
+const PRESET_REST := {"cloud_bottom": 1400.0, "cloud_thickness": 900.0, "cloud_detail": 0.45, "dark_side": 0.0}
 
 const SKY_DIR := "res://scenes/tracks/utopia/sky/"
 ## quality -> [shader variant, march steps, light steps]
@@ -188,8 +222,9 @@ func apply_preset(name: String) -> void:
 		push_warning("UtopiaSkyController: unknown preset " + name)
 		return
 	_suspend = true
-	for k in PRESETS[name]:
-		set(k, PRESETS[name][k])
+	var values := preset_values(name)
+	for k in values:
+		set(k, values[k])
 	_suspend = false
 	_apply()
 
@@ -200,8 +235,17 @@ func transition_to(name: String, seconds := 6.0) -> void:
 	if _tween:
 		_tween.kill()
 	_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
-	for k in PRESETS[name]:
-		_tween.tween_property(self, k, PRESETS[name][k], seconds)
+	var values := preset_values(name)
+	for k in values:
+		_tween.tween_property(self, k, values[k], seconds)
+
+## Everything a preset sets: its own values over PRESET_REST. Empty if unknown.
+static func preset_values(name: String) -> Dictionary:
+	if not PRESETS.has(name):
+		return {}
+	var out := PRESET_REST.duplicate()
+	out.merge(PRESETS[name], true)
+	return out
 
 ## Light colour for a sun elevation: deep orange at the horizon -> near white.
 static func sun_color_for(elev: float) -> Color:
@@ -274,9 +318,13 @@ func _apply() -> void:
 		mat.set_shader_parameter("zenith_color", zenith_color)
 		mat.set_shader_parameter("horizon_color", horizon_color)
 		mat.set_shader_parameter("ground_color", fog_color.darkened(ground_darken))
+		mat.set_shader_parameter("dark_side", dark_side)
+		var dw := deg_to_rad(dark_side_deg)
+		mat.set_shader_parameter("dark_way", Vector2(sin(dw), -cos(dw)))
 		mat.set_shader_parameter("coverage", coverage)
 		mat.set_shader_parameter("density", cloud_density)
 		mat.set_shader_parameter("cloud_absorption", cloud_absorption)
+		mat.set_shader_parameter("field_tear", field_tear)
 		mat.set_shader_parameter("cloud_bottom", cloud_bottom)
 		mat.set_shader_parameter("cloud_thickness", cloud_thickness)
 		mat.set_shader_parameter("cloud_shadow_color", cloud_shadow_color)

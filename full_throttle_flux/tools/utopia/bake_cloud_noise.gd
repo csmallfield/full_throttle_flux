@@ -3,7 +3,7 @@ extends SceneTree
 ## resources the sky shader samples:
 ##   sky/cloud_shape_128.res, sky/cloud_detail_64.res
 ##   python3 tools/utopia/gen_cloud_noise.py
-##   godot --path . -s res://tools/utopia/bake_cloud_noise.gd   (NOT --headless:
+##   godot --path . -s res://tools/utopia/bake_cloud_noise.gd, then add_mips.gd   (NOT --headless:
 ##   the dummy renderer drops texture data, the .res would save empty)
 
 const DIR := "res://scenes/tracks/utopia/sky/"

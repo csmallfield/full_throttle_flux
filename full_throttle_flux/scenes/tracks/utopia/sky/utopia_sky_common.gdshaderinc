@@ -3,6 +3,7 @@
 //   utopia_sky_half.gdshader     clouds at half resolution    (medium)
 //   utopia_sky_quarter.gdshader  clouds at quarter resolution (low)
 // UtopiaSkyController.cloud_quality picks the variant + step counts.
+// field_tear, the noise's smaller copies and dark_side came back from Worldbuilder (its WorldSky).
 //
 // * Atmosphere: art-directed gradient + sun glow/halo/disk, follows LIGHT0.
 // * Cumulus: raymarched on a curved shell (sinks to the horizon) through a
@@ -30,15 +31,21 @@ uniform float star_intensity : hint_range(0.0, 4.0) = 0.0;
 uniform vec3 city_glow_color : source_color = vec3(1.0, 0.45, 0.25);
 uniform float city_glow : hint_range(0.0, 4.0) = 0.0;
 
+// a squall: the sky is this much darker on one side, most of all low down
+uniform float dark_side : hint_range(0.0, 1.0) = 0.0;
+uniform vec2 dark_way = vec2(1.0, 0.0);         // x and z, toward it
+
 group_uniforms clouds;
-uniform sampler3D shape_noise : repeat_enable, filter_linear;   // 128^3 Perlin-Worley
-uniform sampler3D detail_noise : repeat_enable, filter_linear;  // 64^3 Worley FBM
+uniform sampler3D shape_noise : repeat_enable, filter_linear_mipmap;   // 128^3 Perlin-Worley
+uniform sampler3D detail_noise : repeat_enable, filter_linear_mipmap;  // 64^3 Worley FBM
 uniform sampler2D weather_map : repeat_enable, filter_linear;
 uniform float coverage : hint_range(0.0, 1.0) = 0.45;
 uniform float density : hint_range(0.0, 4.0) = 1.0;
 uniform float cloud_bottom = 1400.0;        // m
 uniform float cloud_thickness = 900.0;      // m
 uniform float weather_scale = 0.00012;      // 1/m: size of cloud fields
+// how far the edges of cloud fields are torn, m. The weather map is plain Perlin noise: its clouds and gaps are square, along x and z
+uniform float field_tear : hint_range(0.0, 1000.0) = 0.0;
 uniform float shape_scale = 0.00045;        // 1/m: size of billows
 uniform float detail_scale = 0.0021;        // 1/m: erosion detail
 uniform float detail_strength : hint_range(0.0, 1.0) = 0.45;
@@ -104,24 +111,41 @@ vec3 atmosphere(vec3 dir, vec3 sun_dir, vec3 sun_col, float glow) {
 	return sky * sky_energy;
 }
 
+float squall(vec3 dir) {
+	if (dark_side <= 0.0) return 1.0;
+	float there = smoothstep(-0.35, 0.95, dot(normalize(dir.xz + vec2(1e-5)), dark_way));
+	return 1.0 - dark_side * there * exp(-max(dir.y, 0.0) * 1.6);
+}
+
 vec2 wind_offset() {
 	return normalize(wind_direction + vec2(1e-5)) * wind_speed * TIME;
 }
 
-float cloud_density(vec3 p, float hfrac, vec2 wind, float lod) {
+// For one ray, where it meets the cloud: in there it changes too little to matter, and this way it costs four looks, not four a step.
+vec2 torn_by(vec2 wp) {
+	if (field_tear <= 0.0) return vec2(0.0);
+	vec2 uv = mat2(vec2(0.80, 0.60), vec2(-0.60, 0.80)) * wp * weather_scale;    // turned, so that it doesn't line up with what it tears
+	vec2 broad = vec2(texture(weather_map, uv * 2.7).r, texture(weather_map, uv.yx * 2.7 + 0.41).r) - 0.5;
+	vec2 fine = vec2(texture(weather_map, uv * 8.3 + 0.17).r, texture(weather_map, uv.yx * 8.3 + 0.73).r) - 0.5;
+	return (broad * 2.0 + fine * 0.8) * field_tear;
+}
+
+// `blur`: which of the noise's smaller copies is read (tools/utopia/add_mips.gd). Steps are longer than a texel, so full detail is mostly wasted on them, and
+// reading all over a large picture is slow.
+float cloud_density(vec3 p, float hfrac, vec2 wind, vec2 tear, float lod, float blur) {
 	vec2 wp = p.xz + wind;
-	float w = texture(weather_map, wp * weather_scale).r;
+	float w = texture(weather_map, (wp + tear) * weather_scale).r;
 	float cov = remap01(w, 1.0 - coverage, 1.0 - coverage + 0.35);
 	cov *= smoothstep(0.0, 0.15, coverage);
 	// cumulus profile: flat base, rounded top that grows with local coverage
 	float profile = smoothstep(0.0, 0.08, hfrac) * smoothstep(1.0, 0.25 + 0.4 * (1.0 - cov), hfrac);
 	vec3 sp = vec3(wp.x, p.y, wp.y) * shape_scale + vec3(0.0, TIME * evolution_speed, 0.0);
-	float n = texture(shape_noise, sp).r;
+	float n = textureLod(shape_noise, sp, blur).r;
 	float base = remap01(n * profile * cov, 0.12, 0.12 + edge_softness);
 	if (base <= 0.0) return 0.0;
 	if (lod > 0.0) {
 		// erosion: wispy at the base, billowy (inverted) toward the top
-		float det = texture(detail_noise, vec3(wp.x, p.y, wp.y) * detail_scale + vec3(TIME * evolution_speed * 2.0)).r;
+		float det = textureLod(detail_noise, vec3(wp.x, p.y, wp.y) * detail_scale + vec3(TIME * evolution_speed * 2.0), blur).r;
 		det = mix(det, 1.0 - det, clamp(hfrac * 3.0, 0.0, 1.0));
 		base = remap01(base, det * detail_strength * lod, 1.0);
 	}
@@ -148,10 +172,12 @@ vec4 march_clouds(vec3 ro, vec3 rd, vec3 sun_dir, vec3 sun_col, vec3 amb, float 
 	int steps = min(int(float(march_steps) * mix(1.0, 1.75, smoothstep(0.35, 0.04, rd.y))), 128);
 	float dt = span / float(steps);
 	vec2 wind = wind_offset();
+	vec2 tear = torn_by(ro.xz + rd.xz * t0 + wind);
 	float mu = dot(rd, sun_dir);
 	float phase = mix(hg(mu, 0.6), hg(mu, -0.25), 0.3) * 12.566;
 	phase = mix(1.0, phase, silver_lining);
 	float lod = 1.0 - smoothstep(detail_fade_distance * 0.5, detail_fade_distance, t0);
+	float blur = floor(clamp(log2(dt * shape_scale * 128.0) - 1.0 + dither, 0.0, 2.9));    // a whole one: two copies mixed cost twice as much
 	float ls = cloud_thickness * 0.36 / float(light_steps);
 	float T = 1.0;
 	vec3 col = vec3(0.0);
@@ -161,7 +187,7 @@ vec4 march_clouds(vec3 ro, vec3 rd, vec3 sun_dir, vec3 sun_col, vec3 amb, float 
 		vec3 p = ro + rd * t;
 		float alt = length(p - vec3(0.0, -planet_radius, 0.0)) - planet_radius;
 		float hfrac = clamp((alt - cloud_bottom) / cloud_thickness, 0.0, 1.0);
-		float d = cloud_density(p, hfrac, wind, lod);
+		float d = cloud_density(p, hfrac, wind, tear, lod, blur);
 		if (d > 0.001) {
 			// light march toward the sun, jittered, growing steps
 			float dl = 0.0;
@@ -170,7 +196,7 @@ vec4 march_clouds(vec3 ro, vec3 rd, vec3 sun_dir, vec3 sun_col, vec3 amb, float 
 				if (j >= light_steps) break;
 				vec3 lp = p + sun_dir * lt;
 				float la = length(lp - vec3(0.0, -planet_radius, 0.0)) - planet_radius;
-				dl += cloud_density(lp, clamp((la - cloud_bottom) / cloud_thickness, 0.0, 1.0), wind, lod * 0.5) * ls;
+				dl += cloud_density(lp, clamp((la - cloud_bottom) / cloud_thickness, 0.0, 1.0), wind, tear, lod * 0.5, blur + 1.0) * ls;
 				lt += ls;
 			}
 			float sigma = d * cloud_absorption * 0.004;
@@ -225,7 +251,7 @@ void sky() {
 		vec3 c = atmosphere(EYEDIR, sun_dir, sun_col, 0.25);
 		float veil = coverage * smoothstep(-0.05, 0.25, EYEDIR.y) * 0.7;
 		c = mix(c, amb * mix(cloud_shadow_color, vec3(1.0), 0.6), veil);
-		COLOR = c;
+		COLOR = c * squall(EYEDIR);
 	}
 #ifdef CLOUDS_LOWRES
 	else if (CLOUD_PASS) {
@@ -254,6 +280,6 @@ void sky() {
 #else
 		vec4 cl = clouds_all(ro, EYEDIR, sun_dir, sun_col, amb, dither);
 #endif
-		COLOR = c * (1.0 - cl.a) + cl.rgb;
+		COLOR = (c * (1.0 - cl.a) + cl.rgb) * squall(EYEDIR);
 	}
 }

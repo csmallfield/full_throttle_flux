@@ -124,4 +124,6 @@ cloud_absorption = 1.8
 cloud_shadow_color = Color(0.03, 0.03, 0.06, 1)
 cirrus_amount = 0.0
 wind_speed = 12.0
+field_tear = 130.0
+billow_size = 0.55
 god_ray_intensity = 0.0

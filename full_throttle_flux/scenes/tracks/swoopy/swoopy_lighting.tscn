@@ -120,4 +120,5 @@ ground_darken = 0.04
 coverage = 0.42
 cloud_shadow_color = Color(0.44, 0.5, 0.64, 1)
 wind_speed = 26.0
+field_tear = 140.0
 god_ray_intensity = 0.3

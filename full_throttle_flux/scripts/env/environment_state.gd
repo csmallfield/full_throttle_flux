@@ -39,7 +39,7 @@ const SSR_WETNESS := 0.15
 ## controller (sun azimuth/elevation/energy, colours, exposure) is time of day
 ## and stays as the track authored it.
 const SKY_WEATHER_KEYS := ["coverage", "cloud_density", "cloud_absorption",
-	"cloud_shadow_color", "cirrus_amount", "wind_speed", "god_ray_intensity"]
+	"cloud_shadow_color", "cirrus_amount", "wind_speed", "god_ray_intensity", "field_tear"]
 const SKY_FOG_KEYS := ["fog_density", "volumetric_density"]
 ## Phase 4: the sky's mood, blended toward the preset by WeatherPreset.sky_mood
 ## (colours and ambient), and the sun's energy for sun_scale.

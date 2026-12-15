@@ -254,9 +254,9 @@ func set_v(key: String, value: Variant, user := true) -> void:
 		changed.emit()
 
 
-## Every key of a sky preset (UtopiaSkyController.PRESETS), as one edit.
+## Everything a sky preset sets (UtopiaSkyController.preset_values), as one edit.
 func start_from_preset(name: String) -> void:
-	var src: Dictionary = UtopiaSkyController.PRESETS.get(name, {})
+	var src: Dictionary = UtopiaSkyController.preset_values(name)
 	for k: String in src:
 		if sky_vals.has(k):
 			set_v("sky/" + k, src[k])
