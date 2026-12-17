@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows_tower.tres" id="1_d3xsj"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="2_wjvcm"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/neon_amber.tres" id="3_bgj1s"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_concrete.tres" id="4_0lcx3"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_taper.tres" id="5_020j5"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cone.tres" id="6_cn3vk"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/beacon_red.tres" id="7_xf4rm"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="8_m47lo"]
+
+[node name="hp_landmarks_Pin02" type="Node3D" unique_id=901993001]
+metadata/ftf_asset_id = "hp_landmarks_Pin02"
+metadata/ftf_district = "landmarks"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(41.093197, 293.74435, 41.0932)
+metadata/ftf_source_nodes = PackedStringArray("Pin02/Shaft", "Pin02/Ring1", "Pin02/Ring2", "Pin02/Crown", "Pin02/Mast", "Pin02/Beacon")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=2100557950]
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=1196821170]
+transform = Transform3D(-38.6932, 0, 0, 0, 222.4944, 0, 0, 0, -38.6932, 0, 111.247, 0)
+material_override = ExtResource("1_d3xsj")
+mesh = ExtResource("2_wjvcm")
+
+[node name="Ring1" type="MeshInstance3D" parent="Greybox" unique_id=754405714]
+transform = Transform3D(-41.0932, 0, 0, 0, 1.1999999, 0, 0, 0, -41.0932, 0, 83.358, 0)
+material_override = ExtResource("3_bgj1s")
+mesh = ExtResource("2_wjvcm")
+
+[node name="Ring2" type="MeshInstance3D" parent="Greybox" unique_id=24937643]
+transform = Transform3D(-41.0932, 0, 0, 0, 1.1999999, 0, 0, 0, -41.0932, 0, 203.09401, 0)
+material_override = ExtResource("3_bgj1s")
+mesh = ExtResource("2_wjvcm")
+
+[node name="Crown" type="MeshInstance3D" parent="Greybox" unique_id=1038995168]
+transform = Transform3D(-23.215899, 0, 0, 0, 30, 0, 0, 0, -23.215899, 0, 237.49402, 0)
+material_override = ExtResource("4_0lcx3")
+mesh = ExtResource("5_020j5")
+
+[node name="Mast" type="MeshInstance3D" parent="Greybox" unique_id=1994869952]
+transform = Transform3D(-2, 0, 0, 0, 40, 0, 0, 0, -2, 0, 272.49402, 0)
+material_override = ExtResource("4_0lcx3")
+mesh = ExtResource("6_cn3vk")
+
+[node name="Beacon" type="MeshInstance3D" parent="Greybox" unique_id=2039381747]
+transform = Transform3D(-2.5, 0, 0, 0, 2.5, 0, 0, 0, -2.5, 0, 292.49402, 0)
+material_override = ExtResource("7_xf4rm")
+mesh = ExtResource("8_m47lo")

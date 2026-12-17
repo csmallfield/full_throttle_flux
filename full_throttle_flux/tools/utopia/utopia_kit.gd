@@ -155,6 +155,19 @@ func group(parent: Node, name: String) -> Node3D:
 # GENERATED MESHES
 # ---------------------------------------------------------------------------
 
+## File tag for a swept mesh. Includes the parent and grandparent groups so
+## that repeated structures in one district (seven tunnels, each with
+## Bore/WallL) get their own files instead of overwriting one.
+func _gen_tag(parent: Node, name: String) -> String:
+	var parts: Array[String] = [name]
+	var p := parent
+	for i in 2:
+		if p == null or p.get_parent() == null:
+			break  # stop at the district root
+		parts.push_front(String(p.name))
+		p = p.get_parent()
+	return "_".join(parts).to_snake_case()
+
 func _save_mesh(mesh: ArrayMesh, tag: String) -> ArrayMesh:
 	_gen_count += 1
 	var path := "%s/gen_%s_%s.res" % [gen_mesh_dir, current_district, tag]
@@ -288,7 +301,7 @@ func ribbon(parent: Node, name: String, d0: float, d1: float, lat0: float, lat1:
 			break
 		d += step
 	st.generate_normals()
-	var mesh := _save_mesh(st.commit(), name.to_snake_case())
+	var mesh := _save_mesh(st.commit(), _gen_tag(parent, name))
 	# winding may be flipped depending on lat order; keep both sides visible
 	var mi := mesh_node(parent, name, mesh, Transform3D.IDENTITY, mat)
 	return mi
@@ -325,7 +338,7 @@ func ribbon_wall(parent: Node, name: String, d0: float, d1: float, lat: float, t
 			break
 		d += step
 	st.generate_normals()
-	var mesh := _save_mesh(st.commit(), name.to_snake_case())
+	var mesh := _save_mesh(st.commit(), _gen_tag(parent, name))
 	return mesh_node(parent, name, mesh, Transform3D.IDENTITY, mat)
 
 ## Tunnel through a building: side walls + ceiling following the track,

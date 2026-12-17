@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_concrete.tres" id="1_bgn6f"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_mc8o2"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="3_dp46a"]
+[ext_resource type="QuadMesh" path="res://scenes/tracks/hairpin_alley/meshes/unit_quad.tres" id="4_6vyla"]
+
+[node name="hp_signs_Corner06_L116" type="Node3D" unique_id=190079372]
+metadata/ftf_asset_id = "hp_signs_Corner06_L116"
+metadata/ftf_district = "signs"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(2.6999512, 75.16212, 82)
+metadata/ftf_source_nodes = PackedStringArray("Corner06_L116/GantryLegL", "Corner06_L116/GantryLegR", "Corner06_L116/GantryBeam", "Corner06_L116/GantryScreen")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=652460648]
+
+[node name="GantryLegL" type="MeshInstance3D" parent="Greybox" unique_id=1016757873]
+transform = Transform3D(0, 0, -2.6, 0, 75.16212, 0, 2.6, 0, 0, 0.05, 37.581, -39)
+material_override = ExtResource("1_bgn6f")
+mesh = ExtResource("2_mc8o2")
+
+[node name="GantryLegR" type="MeshInstance3D" parent="Greybox" unique_id=1695711683]
+transform = Transform3D(0, 0, -2.6, 0, 75.16212, 0, 2.6, 0, 0, 0.05, 37.581, 39)
+material_override = ExtResource("1_bgn6f")
+mesh = ExtResource("2_mc8o2")
+
+[node name="GantryBeam" type="MeshInstance3D" parent="Greybox" unique_id=662637324]
+transform = Transform3D(0, 0, -2.4, 0, 2, 0, 82, 0, 0, 0.05, 74.162, 0)
+material_override = ExtResource("1_bgn6f")
+mesh = ExtResource("2_mc8o2")
+
+[node name="GantryScreen" type="MeshInstance3D" parent="Greybox" unique_id=1772379105]
+transform = Transform3D(0, 0, -1, 0, 5, 0, 30, 0, 0, -1.35, 70.662, 0)
+material_override = ExtResource("3_dp46a")
+cast_shadow = 0
+instance_shader_parameters/arrow_dir = -1.0
+instance_shader_parameters/pattern_seed = 0.0
+instance_shader_parameters/screen_color = Color(1, 0.2, 0.7, 1)
+mesh = ExtResource("4_6vyla")

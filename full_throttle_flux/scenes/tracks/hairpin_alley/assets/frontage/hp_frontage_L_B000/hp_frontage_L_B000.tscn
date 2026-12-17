@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_q5a21"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_xunux"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows_tower.tres" id="3_8x3px"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="4_627ot"]
+[ext_resource type="QuadMesh" path="res://scenes/tracks/hairpin_alley/meshes/unit_quad.tres" id="5_ryo12"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/beacon_red.tres" id="6_u0vhe"]
+
+[node name="hp_frontage_L_B000" type="Node3D" unique_id=1201600991]
+metadata/ftf_asset_id = "hp_frontage_L_B000"
+metadata/ftf_district = "frontage"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(71.498245, 171.38327, 54.3942)
+metadata/ftf_source_nodes = PackedStringArray("Left/B000", "Left/B000_Tower", "Left/B000_Ad", "Left/B000_Beacon")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1054133227]
+
+[node name="B000" type="MeshInstance3D" parent="Greybox" unique_id=1762931276]
+transform = Transform3D(0, 0, 71.4982, 0, 45.8253, 0, -53.8442, 0, 0, 0, 22.913002, 0.275)
+material_override = ExtResource("1_q5a21")
+mesh = ExtResource("2_xunux")
+
+[node name="B000_Tower" type="MeshInstance3D" parent="Greybox" unique_id=1181716920]
+transform = Transform3D(0, 0, 48.2156, 0, 123.058, 0, -33.494198, 0, 0, -4.057, 107.354004, 0.043)
+material_override = ExtResource("3_8x3px")
+mesh = ExtResource("2_xunux")
+
+[node name="B000_Ad" type="MeshInstance3D" parent="Greybox" unique_id=170317233]
+transform = Transform3D(-21.0457, 0, 0, 0, 10.5229, 0, 0, 0, -1, -16.738, 35.625, -27.197)
+material_override = ExtResource("4_627ot")
+cast_shadow = 0
+instance_shader_parameters/arrow_dir = 0.0
+instance_shader_parameters/pattern_seed = 6.8373632
+instance_shader_parameters/screen_color = Color(1, 0.2, 0.7, 1)
+mesh = ExtResource("5_ryo12")
+
+[node name="B000_Beacon" type="MeshInstance3D" parent="Greybox" unique_id=1533231795]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -4.057, 170.38301, 0.043)
+material_override = ExtResource("6_u0vhe")
+mesh = ExtResource("2_xunux")

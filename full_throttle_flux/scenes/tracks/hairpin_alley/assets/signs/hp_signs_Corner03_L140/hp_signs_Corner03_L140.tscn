@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_dark.tres" id="1_ioebm"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_juv4x"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_concrete.tres" id="3_rm2pr"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="4_oos7q"]
+[ext_resource type="QuadMesh" path="res://scenes/tracks/hairpin_alley/meshes/unit_quad.tres" id="5_5u0pl"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/neon_white.tres" id="6_eoiam"]
+
+[node name="hp_signs_Corner03_L140" type="Node3D" unique_id=1416545646]
+metadata/ftf_asset_id = "hp_signs_Corner03_L140"
+metadata/ftf_district = "signs"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(223.52747, 86.30249, 82.021454)
+metadata/ftf_source_nodes = PackedStringArray("Corner03_L140/Frame", "Corner03_L140/Leg-3", "Corner03_L140/Leg3", "Corner03_L140/Screen", "Corner03_L140/TopNeon", "Corner03_L140/GantryLegL", "Corner03_L140/GantryLegR", "Corner03_L140/GantryBeam", "Corner03_L140/GantryScreen", "lights/SignSpill/Spill03")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1305745051]
+
+[node name="Frame" type="MeshInstance3D" parent="Greybox" unique_id=1983061231]
+transform = Transform3D(0, 0, -2, 0, 22, 0, 61.999996, 0, 0, 110.76401, 74.702, -2.6620002)
+material_override = ExtResource("1_ioebm")
+mesh = ExtResource("2_juv4x")
+
+[node name="Leg-3" type="MeshInstance3D" parent="Greybox" unique_id=1118995053]
+transform = Transform3D(0, 0, -2, 0, 64.70249, 0, 2, 0, 0, 110.76401, 32.351, -23.662)
+material_override = ExtResource("3_rm2pr")
+mesh = ExtResource("2_juv4x")
+
+[node name="Leg3" type="MeshInstance3D" parent="Greybox" unique_id=428599369]
+transform = Transform3D(0, 0, -2, 0, 64.70249, 0, 2, 0, 0, 110.76401, 32.351, 18.338001)
+material_override = ExtResource("3_rm2pr")
+mesh = ExtResource("2_juv4x")
+
+[node name="Screen" type="MeshInstance3D" parent="Greybox" unique_id=490932126]
+transform = Transform3D(0, 0, -1, 0, 20, 0, 60, 0, 0, 109.364006, 74.702, -2.6620002)
+material_override = ExtResource("4_oos7q")
+cast_shadow = 0
+instance_shader_parameters/arrow_dir = -1.0
+instance_shader_parameters/pattern_seed = 0.0
+instance_shader_parameters/screen_color = Color(1, 0.2, 0.7, 1)
+mesh = ExtResource("5_5u0pl")
+
+[node name="TopNeon" type="MeshInstance3D" parent="Greybox" unique_id=852678308]
+transform = Transform3D(0, 0, -0.6, 0, 0.6, 0, 61.999996, 0, 0, 109.964005, 86.00201, -2.6620002)
+material_override = ExtResource("6_eoiam")
+mesh = ExtResource("2_juv4x")
+
+[node name="GantryLegL" type="MeshInstance3D" parent="Greybox" unique_id=228497673]
+transform = Transform3D(-0.1234622, 0, -2.5970669, 0, 80.88276, 0, 2.5970669, 0, -0.1234622, -106.700005, 40.441, -38.956)
+material_override = ExtResource("3_rm2pr")
+mesh = ExtResource("2_juv4x")
+
+[node name="GantryLegR" type="MeshInstance3D" parent="Greybox" unique_id=974891863]
+transform = Transform3D(-0.1234622, 0, -2.5970669, 0, 80.88276, 0, 2.5970669, 0, -0.1234622, -110.40301, 40.441, 38.956)
+material_override = ExtResource("3_rm2pr")
+mesh = ExtResource("2_juv4x")
+
+[node name="GantryBeam" type="MeshInstance3D" parent="Greybox" unique_id=1375312262]
+transform = Transform3D(-3.8938065, 0, -2.3972926, 0, 2, 0, 81.9075, 0, -0.113965094, -108.552, 79.883, 0)
+material_override = ExtResource("3_rm2pr")
+mesh = ExtResource("2_juv4x")
+
+[node name="GantryScreen" type="MeshInstance3D" parent="Greybox" unique_id=875383580]
+transform = Transform3D(-1.4245634, 0, -0.9988719, 0, 5, 0, 29.966158, 0, -0.04748544, -109.950005, 76.383, -0.066)
+material_override = ExtResource("4_oos7q")
+cast_shadow = 0
+instance_shader_parameters/arrow_dir = -1.0
+instance_shader_parameters/pattern_seed = 0.0
+instance_shader_parameters/screen_color = Color(1, 0.2, 0.7, 1)
+mesh = ExtResource("5_5u0pl")
+
+[node name="Lights" type="Node3D" parent="." unique_id=1734469652]
+
+[node name="Spill03" type="OmniLight3D" parent="Lights" unique_id=838766986]
+transform = Transform3D(0.94811934, 0, 0.3179146, 0, 1, 0, -0.3179146, 0, 0.94811934, 109.364006, 71.695, -2.6620002)
+light_color = Color(1, 0.2, 0.7, 1)
+light_energy = 40.0
+light_specular = 0.4
+distance_fade_enabled = true
+distance_fade_begin = 700.0
+distance_fade_length = 200.0
+omni_range = 90.0

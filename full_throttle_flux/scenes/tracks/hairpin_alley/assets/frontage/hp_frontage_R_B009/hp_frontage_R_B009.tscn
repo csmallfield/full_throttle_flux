@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows_tower.tres" id="1_ls25l"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_1g4ic"]
+
+[node name="hp_frontage_R_B009" type="Node3D" unique_id=1767065923]
+metadata/ftf_asset_id = "hp_frontage_R_B009"
+metadata/ftf_district = "frontage"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(22, 145.97519, 24)
+metadata/ftf_source_nodes = PackedStringArray("Right/B009")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=711684552]
+
+[node name="B009" type="MeshInstance3D" parent="Greybox" unique_id=1949719363]
+transform = Transform3D(0, 0, -22, 0, 145.97519, 0, 24, 0, 0, 0, 72.98801, 0)
+material_override = ExtResource("1_ls25l")
+mesh = ExtResource("2_1g4ic")

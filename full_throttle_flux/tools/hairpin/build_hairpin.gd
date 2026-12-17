@@ -9,6 +9,10 @@ extends SceneTree
 
 const OUT := "res://scenes/tracks/hairpin_alley"
 const TRACK := "res://scenes/tracks/test_circuit_6_live.tscn"
+## Districts converted to per-asset scenes for the art pass. Their placement
+## now lives in hairpin_layout.tscn, so this script no longer generates them.
+const FROZEN := ["frontage", "landmarks", "tunnels", "signs", "ground", "lights", "infill"]
+const LAYOUT := OUT + "/hairpin_layout.tscn"
 
 func _initialize() -> void:
 	var track: Node3D = load(TRACK).instantiate()
@@ -21,7 +25,7 @@ func _initialize() -> void:
 	var layout := HairpinLayout.new(kit)
 	print("corners: ", layout.corners.size())
 	var only := OS.get_cmdline_user_args()
-	var ids: Array = layout.district_ids()
+	var ids: Array = layout.district_ids().filter(func(id): return not FROZEN.has(id))
 	for id in ids:
 		if only.size() > 0 and not only.has(id):
 			continue
@@ -44,6 +48,10 @@ func _initialize() -> void:
 		var inst: Node3D = load("%s/districts/hairpin_%s.tscn" % [OUT, id]).instantiate()
 		city.add_child(inst)
 		inst.owner = city
+	if ResourceLoader.exists(LAYOUT):
+		var lay: Node3D = load(LAYOUT).instantiate()
+		city.add_child(lay)
+		lay.owner = city
 	if ResourceLoader.exists(OUT + "/hairpin_track_dressing.tscn"):
 		var dr: Node3D = load(OUT + "/hairpin_track_dressing.tscn").instantiate()
 		city.add_child(dr)

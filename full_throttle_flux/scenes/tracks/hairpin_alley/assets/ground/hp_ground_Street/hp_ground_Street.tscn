@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_street.tres" id="1_nrup5"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_covr8"]
+
+[node name="hp_ground_Street" type="Node3D" unique_id=761618351]
+metadata/ftf_asset_id = "hp_ground_Street"
+metadata/ftf_district = "ground"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(6000, 2, 5000)
+metadata/ftf_source_nodes = PackedStringArray("Street")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=435475010]
+
+[node name="Street" type="MeshInstance3D" parent="Greybox" unique_id=1765225882]
+transform = Transform3D(6000, 0, 0, 0, 2, 0, 0, 0, 5000, 0, 1, 0)
+material_override = ExtResource("1_nrup5")
+mesh = ExtResource("2_covr8")

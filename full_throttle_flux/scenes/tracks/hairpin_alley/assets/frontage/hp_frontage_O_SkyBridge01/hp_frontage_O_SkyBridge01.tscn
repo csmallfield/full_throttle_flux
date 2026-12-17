@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_72s38"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_wloal"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/neon_cyan.tres" id="3_8bah7"]
+
+[node name="hp_frontage_O_SkyBridge01" type="Node3D" unique_id=1219674899]
+metadata/ftf_asset_id = "hp_frontage_O_SkyBridge01"
+metadata/ftf_district = "frontage"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(11.529236, 7, 112.000015)
+metadata/ftf_source_nodes = PackedStringArray("Oversail/SkyBridge01", "Oversail/SkyBridgeTrim01")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=433872035]
+
+[node name="SkyBridge01" type="MeshInstance3D" parent="Greybox" unique_id=315922298]
+transform = Transform3D(0, 0, -11.5292, 0, 7, 0, 112, 0, 0, 0, 3.5000002, 0)
+material_override = ExtResource("1_72s38")
+mesh = ExtResource("2_wloal")
+
+[node name="SkyBridgeTrim01" type="MeshInstance3D" parent="Greybox" unique_id=1441553907]
+transform = Transform3D(8.9436, 0, -0.5981, 0, 0.5, 0, 111.642395, 0, 0.0479, 0, 0.35000002, 0)
+material_override = ExtResource("3_8bah7")
+mesh = ExtResource("2_wloal")
