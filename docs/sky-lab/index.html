@@ -97,6 +97,14 @@ td code { overflow-wrap: normal; white-space: nowrap; }
 .widgets { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; align-items: start; margin: 16px 0 24px; }
 .widgets figure { margin: 0; }
 .widgets img { width: auto; max-width: 100%; }
+img.shot { cursor: zoom-in; }
+.ba img { cursor: auto; }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 2vh 2vw; background: rgba(8, 10, 14, .92); cursor: zoom-out; }
+.lightbox.on { display: flex; }
+.lightbox img { max-width: 96vw; max-height: 88vh; width: auto; height: auto; border-radius: 4px; box-shadow: 0 4px 30px rgba(0, 0, 0, .6); }
+.lightbox p { margin: 0; max-width: 60em; color: #c9d0da; font-size: 14.5px; text-align: center; }
+.lightbox button { position: absolute; top: 12px; right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; font-size: 24px; line-height: 40px; cursor: pointer; }
+.lightbox button:focus-visible { outline: 2px solid #ff7a2f; }
 </style>
 </head>
 <body>
@@ -160,7 +168,7 @@ td code { overflow-wrap: normal; white-space: nowrap; }
 <h2>The screen</h2>
 <figure>
   <div class="callouts">
-    <a href="img/overview.jpg"><img class="shot" src="img/overview.jpg" alt="The full Sky Lab window: a top bar, the 3D track view, tabs on the right, and a sun dial, exposure histogram and readout along the bottom." width="1920" height="1080"></a>
+    <img class="shot" src="img/overview.jpg" alt="The full Sky Lab window: a top bar, the 3D track view, tabs on the right, and a sun dial, exposure histogram and readout along the bottom." width="1920" height="1080">
     <a class="pin" style="left:30%;top:2%" href="#topbar">1</a>
     <a class="pin" style="left:36%;top:40%" href="#first">2</a>
     <a class="pin" style="left:70%;top:7%" href="#sky">3</a>
@@ -232,7 +240,7 @@ td code { overflow-wrap: normal; white-space: nowrap; }
 <section id="sky">
 <h2>Sky tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_sky.jpg"><img class="shot" src="img/tab_sky.jpg" alt="The Sky tab: Start from, then the Sun and Clouds groups open." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_sky.jpg" alt="The Sky tab: Start from, then the Sun and Clouds groups open." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>Everything on the track's sky controller, grouped as in its Inspector. It's saved to the track's lighting scene, so it reaches this track only.</p>
     <div class="tablewrap"><table>
@@ -249,7 +257,7 @@ td code { overflow-wrap: normal; white-space: nowrap; }
 <h3>What the weather changes</h3>
 <p>Each row's badge says how far it reaches. Under a weather that changes a value, the badge says so instead, in orange. An edit there still saves, but you'll only see it in weathers that leave the value alone.</p>
 <div class="tabshot">
-  <figure><a href="img/tab_sky_badges.jpg"><img class="shot" src="img/tab_sky_badges.jpg" alt="The Clouds group under rain: coverage, cloud density and others marked weather sets it." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_sky_badges.jpg" alt="The Clouds group under rain: coverage, cloud density and others marked weather sets it." width="470" height="818" loading="lazy"></figure>
   <div>
     <div class="tablewrap"><table>
       <tr><th>Badge</th><th>Means</th></tr>
@@ -295,7 +303,7 @@ td code { overflow-wrap: normal; white-space: nowrap; }
 <section id="post">
 <h2>Post tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_post.jpg"><img class="shot" src="img/tab_post.jpg" alt="The Post tab: distance fog, height fog, tonemap, glow, ambient occlusion and grading groups." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_post.jpg" alt="The Post tab: distance fog, height fog, tonemap, glow, ambient occlusion and grading groups." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>The track's Environment, minus what the sky controller drives. It's saved to the same lighting scene as the sky.</p>
     <div class="tablewrap"><table>
@@ -327,7 +335,7 @@ td code { overflow-wrap: normal; white-space: nowrap; }
 <section id="weather">
 <h2>Weather tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_weather.jpg"><img class="shot" src="img/tab_weather.jpg" alt="The Weather tab editing Rain medium: kind, intensity, surface targets, wind and sky." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_weather.jpg" alt="The Weather tab editing Rain medium: kind, intensity, surface targets, wind and sky." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>The weather chosen in the top bar. Each is a file in <code>resources/weather</code>, so an edit reaches every track that uses it.</p>
     <div class="tablewrap"><table>
@@ -362,7 +370,7 @@ td code { overflow-wrap: normal; white-space: nowrap; }
 <section id="falling">
 <h2>Falling tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_falling.jpg"><img class="shot" src="img/tab_falling.jpg" alt="The Falling tab for rain: fall, near streaks, far layer and colour groups." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_falling.jpg" alt="The Falling tab for rain: fall, near streaks, far layer and colour groups." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>How the current weather's kind looks as it falls. There's one look per kind, shared by light, medium and heavy and by every track: the weather's <code>precipitation</code> sets how much falls. Clear and fog have nothing to edit.</p>
     <div class="tablewrap"><table>
@@ -392,7 +400,7 @@ td code { overflow-wrap: normal; white-space: nowrap; }
 <section id="track">
 <h2>Track tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_track.jpg"><img class="shot" src="img/tab_track.jpg" alt="The Track tab: dust and dust colour." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_track.jpg" alt="The Track tab: dust and dust colour." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>The track's own environment, where it has one: how dusty its road is in dry weather, and the colour of its dust, used by dust trails, the dusty road and dust storms. Saved to the track's <code>TrackEnvironment</code> file.</p>
     <p>Which weathers a track allows, and the one a race starts in, also live there, and are edited in its Inspector for now.</p>
@@ -501,6 +509,54 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-20% 0px -70% 0px' });
   document.querySelectorAll('section[id]').forEach(function (s) { spy.observe(s); });
 }
+</script>
+<script>
+// Click (or Enter on) any screenshot to see it full size; click, Esc or the close button to go back.
+(function () {
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Full-size picture');
+  var big = document.createElement('img');
+  var cap = document.createElement('p');
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close');
+  close.textContent = '\u00d7';
+  box.append(close, big, cap);
+  document.body.appendChild(box);
+  var opener = null;
+  function show(img) {
+    opener = img;
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    var fc = img.closest('figure') && img.closest('figure').querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent : '';
+    cap.hidden = !fc;
+    box.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    close.focus();
+  }
+  function hide() {
+    if (!box.classList.contains('on')) return;
+    box.classList.remove('on');
+    big.removeAttribute('src');
+    document.documentElement.style.overflow = '';
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('img.shot').forEach(function (img) {
+    if (img.closest('.ba')) return;
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function (e) { e.preventDefault(); show(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(img); }
+    });
+  });
+  box.addEventListener('click', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+})();
 </script>
 </body>
 </html>

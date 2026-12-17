@@ -90,6 +90,14 @@ ol.steps li { margin: 8px 0; }
   .legend { columns: 1; }
   .pin { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 12px; }
 }
+img.shot { cursor: zoom-in; }
+.ba img { cursor: auto; }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 2vh 2vw; background: rgba(8, 10, 14, .92); cursor: zoom-out; }
+.lightbox.on { display: flex; }
+.lightbox img { max-width: 96vw; max-height: 88vh; width: auto; height: auto; border-radius: 4px; box-shadow: 0 4px 30px rgba(0, 0, 0, .6); }
+.lightbox p { margin: 0; max-width: 60em; color: #c9d0da; font-size: 14.5px; text-align: center; }
+.lightbox button { position: absolute; top: 12px; right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; font-size: 24px; line-height: 40px; cursor: pointer; }
+.lightbox button:focus-visible { outline: 2px solid #ff7a2f; }
 </style>
 </head>
 <body>
@@ -157,7 +165,7 @@ ol.steps li { margin: 8px 0; }
 <h2>The screen</h2>
 <figure>
   <div class="callouts">
-    <a href="img/overview.jpg"><img class="shot" src="img/overview.jpg" alt="The full Surface Lab window: a top bar, the 3D track view, tabs on the right, and three analysis views along the bottom." width="1920" height="1080"></a>
+    <img class="shot" src="img/overview.jpg" alt="The full Surface Lab window: a top bar, the 3D track view, tabs on the right, and three analysis views along the bottom." width="1920" height="1080">
     <a class="pin" style="left:30%;top:2%" href="#topbar">1</a>
     <a class="pin" style="left:36%;top:42%" href="#first">2</a>
     <a class="pin" style="left:70%;top:6%" href="#bands">3</a>
@@ -277,7 +285,7 @@ ol.steps li { margin: 8px 0; }
 <section id="bands">
 <h2>Bands tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_bands.jpg"><img class="shot" src="img/tab_bands.jpg" alt="The Bands tab: a profile menu, a list of bands, editing buttons, and settings for the selected band." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_bands.jpg" alt="The Bands tab: a profile menu, a list of bands, editing buttons, and settings for the selected band." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>A <strong>profile</strong> is the list of lanes across the road. Each zone of a track picks one. <strong>Follow camera</strong> shows the profile and greeble style under the camera, and turns itself off when you pick one by hand. It also pauses while you edit, so the panel doesn't change under your slider.</p>
     <p>With <strong>Mirror</strong> on, the list runs from the left edge to the centre, and the right half copies it in reverse.</p>
@@ -304,7 +312,7 @@ ol.steps li { margin: 8px 0; }
 <section id="road">
 <h2>Road tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_road.jpg"><img class="shot" src="img/tab_road.jpg" alt="The Road tab: a variation menu, a search box, and collapsible groups of settings with the lights group open." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_road.jpg" alt="The Road tab: a variation menu, a search box, and collapsible groups of settings with the lights group open." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>Everything the road shader exposes, about 90 settings grouped by module: ribs, grates, vents, lights, edges, wear, decals and materials. The rows are generated from the shader, so new parameters appear by themselves. Type in the search box to find one by name.</p>
     <h3 style="margin-top:12px">All tracks or this track</h3>
@@ -339,7 +347,7 @@ ol.steps li { margin: 8px 0; }
 <section id="mask">
 <h2>Mask tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_mask.jpg"><img class="shot" src="img/tab_mask.jpg" alt="The Mask tab: a recipe menu, then settings for mode, layers A and B, shape and response." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_mask.jpg" alt="The Mask tab: a recipe menu, then settings for mode, layers A and B, shape and response." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>The surface mask gets many looks from a couple of images. It combines one or two tiling textures into a single value, then uses that value to push roughness, metallic and specular up and down. If you've layered noises at different scales in Maya and Arnold, this is the same idea.</p>
     <p>A <strong>recipe</strong> is one saved setup, kept in <code>resources/track_surface/masks</code>. Choose one from the menu, or type a name and press <strong>New</strong>.</p>
@@ -387,7 +395,7 @@ ol.steps li { margin: 8px 0; }
 <section id="walls">
 <h2>Walls tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_walls.jpg"><img class="shot" src="img/tab_walls.jpg" alt="The Walls tab: a search box and groups of settings, with the wall group open." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_walls.jpg" alt="The Walls tab: a search box and groups of settings, with the wall group open." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>The same layout as the Road tab, for the wall shader. The <strong>wall</strong> group holds the wall's own colours and panels, including the guide strip and LED row heights. The walls have their own copies of the lights, edges and wear settings, so changing a road light doesn't change a wall light.</p>
     <p>If a previewed variation overrides a setting, its badge reads <strong>variation overrides</strong>, and your edit won't show until you clear the override or the variation.</p>
@@ -404,7 +412,7 @@ ol.steps li { margin: 8px 0; }
 <section id="greebles">
 <h2>Greebles tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_greebles.jpg"><img class="shot" src="img/tab_greebles.jpg" alt="The Greebles tab: a style menu, bay length, a list of rules with instance counts, and settings for the selected rule." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_greebles.jpg" alt="The Greebles tab: a style menu, bay length, a list of rules with instance counts, and settings for the selected rule." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>A <strong>style</strong> is a bay length plus a list of <strong>rules</strong>. Each rule scatters one mesh along the track. The list shows each rule's layer, mesh and how many pieces it places. <strong>Add</strong>, <strong>Copy</strong> and <strong>Delete</strong> edit the list, and <strong>Solo rule</strong> shows the selected rule alone.</p>
     <div class="tablewrap"><table>
@@ -430,7 +438,7 @@ ol.steps li { margin: 8px 0; }
 <section id="materials">
 <h2>Materials tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_materials.jpg"><img class="shot" src="img/tab_materials.jpg" alt="The Materials tab: groups for light, mid, dark, accent, glow, cool glow and floor, with glow open." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_materials.jpg" alt="The Materials tab: groups for light, mid, dark, accent, glow, cool glow and floor, with glow open." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>The shared materials on the greeble meshes: <code>light</code>, <code>mid</code>, <code>dark</code>, <code>accent</code>, <code>glow</code>, <code>glow_cool</code> and <code>floor</code>. Each has colour, roughness, metallic and emission. This is the main way to set the greebles' overall tone against the road.</p>
     <div class="note">These are shared by every greeble mesh, on every track, so assume a change reaches everything, the circuits' baked dressing included. There's no per-track greeble colour yet.</div>
@@ -447,7 +455,7 @@ ol.steps li { margin: 8px 0; }
 <section id="cost">
 <h2>Cost tab</h2>
 <div class="tabshot">
-  <figure><a href="img/tab_cost.jpg"><img class="shot" src="img/tab_cost.jpg" alt="The Cost tab: GPU and CPU time, draw calls and triangles, greeble totals by layer, and instances and triangles per rule." width="470" height="818" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/tab_cost.jpg" alt="The Cost tab: GPU and CPU time, draw calls and triangles, greeble totals by layer, and instances and triangles per rule." width="470" height="818" loading="lazy"></figure>
   <div>
     <p>What your look costs, so you can spend it deliberately:</p>
     <ul>
@@ -554,6 +562,54 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-20% 0px -70% 0px' });
   document.querySelectorAll('section[id]').forEach(function (s) { spy.observe(s); });
 }
+</script>
+<script>
+// Click (or Enter on) any screenshot to see it full size; click, Esc or the close button to go back.
+(function () {
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Full-size picture');
+  var big = document.createElement('img');
+  var cap = document.createElement('p');
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close');
+  close.textContent = '\u00d7';
+  box.append(close, big, cap);
+  document.body.appendChild(box);
+  var opener = null;
+  function show(img) {
+    opener = img;
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    var fc = img.closest('figure') && img.closest('figure').querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent : '';
+    cap.hidden = !fc;
+    box.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    close.focus();
+  }
+  function hide() {
+    if (!box.classList.contains('on')) return;
+    box.classList.remove('on');
+    big.removeAttribute('src');
+    document.documentElement.style.overflow = '';
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('img.shot').forEach(function (img) {
+    if (img.closest('.ba')) return;
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function (e) { e.preventDefault(); show(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(img); }
+    });
+  });
+  box.addEventListener('click', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+})();
 </script>
 </body>
 </html>
