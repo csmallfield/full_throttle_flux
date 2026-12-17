@@ -132,6 +132,7 @@ img.shot { cursor: zoom-in; }
     <li><a href="#families">Families</a></li>
     <li><a href="#clearance">Clearance</a></li>
     <li class="group">Reference</li>
+    <li><a href="#greebles">Greebles</a></li>
     <li><a href="#newdistrict">Converting a district</a></li>
     <li><a href="#commands">Commands</a></li>
     <li><a href="#json">The JSON</a></li>
@@ -156,7 +157,7 @@ img.shot { cursor: zoom-in; }
   <li><strong>A Maya importer</strong> that builds the whole level from that JSON, so you can model in context.</li>
 </ul>
 <p>When an asset's scene gets real art, every place it is used in the level updates. Placement never leaves Godot.</p>
-<div class="note"><strong>Greebles are separate.</strong> They are one library shared by every level, and where they go is level editing (the <a href="../track-builder/">Track Builder</a>'s zones), so they are not part of this.</div>
+<div class="note"><strong>Greebles are separate.</strong> They are one library shared by every level, and where they go is level editing (the <a href="../track-builder/">Track Builder</a>'s zones), so they have <a href="#greebles">their own export</a>.</div>
 </section>
 
 <section id="loop">
@@ -457,6 +458,19 @@ ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code><
 <p>It must still report 0 intrusions. Hairpin's gray box checks 1,370 meshes with none.</p>
 </section>
 
+<section id="greebles">
+<h2>Greebles</h2>
+<p>The track dressing (railings, wall ribs, lamps, gantries, the studs on the road) comes from one library of 26 greebles, shared by every level through the dressing styles. It is exported once, to the shared folder, so it serves future levels too:</p>
+<pre><code>godot --path . -s res://tools/art_pass/export_greebles.gd</code></pre>
+<p>That writes <code>D:\03_projects\FTF_MPJ\data\level_assets\shared\greebles\</code>: a guide per greeble in its own folder, and <code>greebles.json</code> with each one's size, the rules that use it and how many times each level places it. Convert it to FBX like a level, then press <strong>FTF</strong> in Maya and pick <code>greebles.json</code>: every greeble appears once, at true size, in a row per layer. It can share a scene with a level.</p>
+<ul>
+  <li><strong>Pivot:</strong> the attachment point on its rail. +Y is the road's normal, −Z the direction of travel, +X toward the track. Right-hand placements are turned around, so arrows need a right-hand variant (<code>gb_chevron_sign_r</code>).</li>
+  <li><strong>Stretched pieces:</strong> railings (6 m) and pipe runs (1 m) are stretched along Z to fill their slot.</li>
+  <li><strong>Bringing art back:</strong> overwrite the greeble's <code>.tres</code> in <code>scenes/tracks/utopia/greebles/</code> with your mesh, same pivot and axes. Every level picks it up with no rebuild.</li>
+  <li>Nothing is listed by hand: new greebles, styles and levels are found when you export again.</li>
+</ul>
+</section>
+
 <section id="newdistrict">
 <h2>Converting a district</h2>
 <p>For a new level or a new gray box district, the bake does the conversion once:</p>
@@ -482,6 +496,7 @@ ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code><
     <tr><td>Build in Maya</td><td>the <strong>FTF</strong> shelf button, or <code>ftf.build(r"&lt;json&gt;")</code></td></tr>
     <tr><td>Select near a spot</td><td><code>ftf.select_near("hairpin_alley", &lt;lap metres&gt;, &lt;radius&gt;)</code></td></tr>
     <tr><td>Check clearance</td><td><code>godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_6_live.tscn HairpinCity</code><br>Utopia: <code>test_circuit_3_live.tscn UtopiaCity</code>; Swoopy: <code>test_circuit_5_live.tscn SwoopyCity</code></td></tr>
+    <tr><td>Export the greebles</td><td><code>godot --path . -s res://tools/art_pass/export_greebles.gd</code></td></tr>
     <tr><td>Bake a district</td><td><code>godot --path . -s res://tools/art_pass/bake_assets.gd -- &lt;level&gt; &lt;district&gt; [...] [--force]</code></td></tr>
   </tbody>
 </table></div>
@@ -521,7 +536,6 @@ ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code><
 <ul>
   <li><strong>Placement only goes one way</strong>, from Godot to Maya. Moving an asset in Maya does nothing in the game; move it in the <a href="#layout">layout</a> and export again. A small write-back (a JSON of moves applied to the layout) can be added if it's missed.</li>
   <li><strong>Prototypes can't hold lights</strong> or per-instance shader parameters.</li>
-  <li><strong>Greebles</strong> are not part of this pass; they will get their own export.</li>
 </ul>
 <p>Fuller technical notes are in <a href="https://github.com/csmallfield/full_throttle_flux/blob/main/FTF_ART_PASS.md"><code>FTF_ART_PASS.md</code></a>. To retake the pictures on this page: the in-game ones with <code>tools/art_pass/art_pass_tour.gd</code>, the editor ones by opening <code>tools/art_pass/art_pass_tour.tscn</code> in the editor, both with <code>ART_TOUR</code> set to a folder; and the Maya ones with <code>tools/art_pass/maya/ftf_tour_shots.py</code>. Each script says how at its top.</p>
 </section>
