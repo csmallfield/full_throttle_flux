@@ -208,7 +208,10 @@ $UtopiaLighting/SkyController.transition_to("storm_light", 8.0)
 | fair_cumulus | 42° | Big fair-weather cumulus | Light |
 | storm_light | Low, 14° | 80% heavy cover, dark bases, strong wind | Strong shafts through gaps |
 | overcast | Diffuse | Full cover; the sun is dimmed and ambient takes over | Off |
+| dark_storm | 48°, dim | Low, heavy deck, darker on one side (`dark_side`). From Worldbuilder; its exposure was tuned on a sea, not a city | Off |
 | dusk | 4° | Orange horizon, cirrus | Warm |
+
+Each preset also sets `field_tear` (how far the edges of cloud fields are torn, in metres) and `billow_size`. Without the tear, clouds and gaps come out squarish, because the weather map is grid-aligned noise.
 
 Snapping between presets is instant for the sun and the sky. The ambient/reflection cubemap updates incrementally, so it catches up over roughly a second. `transition_to()` hides this.
 
@@ -219,7 +222,7 @@ Snapping between presets is instant for the sun and the sky. The ambient/reflect
 | Everyday controls: sun, colours, coverage, wind, quality, billow size, detail, edge softness, dither | `UtopiaLighting/SkyController` in the inspector |
 | Weather presets | `PRESETS` in `tools/utopia/sky_controller.gd` |
 | Every shader uniform, including advanced ones (cloud heights and scales, phase, horizon fade, cirrus, sun disk) | `sky/utopia_sky_material.tres`. The controller overwrites the ones it drives. |
-| Cloud shapes themselves | Regenerate the noise volumes: `python3 tools/utopia/gen_cloud_noise.py`, then `godot --path . -s res://tools/utopia/bake_cloud_noise.gd`. The bake must run **without** `--headless`. |
+| Cloud shapes themselves | Regenerate the noise volumes: `python3 tools/utopia/gen_cloud_noise.py`, then `godot --path . -s res://tools/utopia/bake_cloud_noise.gd`, then `add_mips.gd` the same way (the shader reads the noise's mipmaps). Both must run **without** `--headless`. |
 
 ### Cloud quality
 
