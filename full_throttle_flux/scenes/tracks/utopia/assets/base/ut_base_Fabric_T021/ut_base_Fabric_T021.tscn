@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_sa01q"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_nfchn"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="3_7s338"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_taper.tres" id="4_2yaa3"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="5_5w177"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="6_yx547"]
+
+[node name="ut_base_Fabric_T021" type="Node3D" unique_id=769572732]
+metadata/ftf_asset_id = "ut_base_Fabric_T021"
+metadata/ftf_district = "base"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(71.82507, 196.63528, 71.82509)
+metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_tower_310/T021/Podium", "Fabric/Band_tower_310/T021/Shaft", "Fabric/Band_tower_310/T021/Disc")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1199785589]
+
+[node name="Podium" type="MeshInstance3D" parent="Greybox" unique_id=18492449]
+transform = Transform3D(-71.82508, 0, 1.1444092e-05, 0, 26.84924, 0, -1.1444092e-05, 0, -71.82508, 0, 13.425, 0)
+material_override = ExtResource("1_sa01q")
+mesh = ExtResource("2_nfchn")
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=444173781]
+transform = Transform3D(28.96941, 0, 18.063303, 0, 169.78604, 0, -18.063303, 0, 28.96941, 0, 111.742004, 0)
+material_override = ExtResource("3_7s338")
+mesh = ExtResource("4_2yaa3")
+
+[node name="Disc" type="MeshInstance3D" parent="Greybox" unique_id=1375772151]
+transform = Transform3D(35.922066, 0, 22.398495, 0, 6, 0, -22.398495, 0, 35.922066, 0, 152.095, 0)
+material_override = ExtResource("5_5w177")
+mesh = ExtResource("6_yx547")

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_mcffy"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_04h3t"]
+
+[node name="ut_spirerun_Flanks_R02" type="Node3D" unique_id=1905422765]
+metadata/ftf_asset_id = "ut_spirerun_Flanks_R02"
+metadata/ftf_district = "spirerun"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(50, 58.500557, 40)
+metadata/ftf_source_nodes = PackedStringArray("Flanks/R02")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=832386252]
+
+[node name="R02" type="MeshInstance3D" parent="Greybox" unique_id=1528071219]
+transform = Transform3D(0, 0, -50, 0, 58.500557, 0, 40, 0, 0, 0, 29.250002, 0)
+material_override = ExtResource("1_mcffy")
+mesh = ExtResource("2_04h3t")

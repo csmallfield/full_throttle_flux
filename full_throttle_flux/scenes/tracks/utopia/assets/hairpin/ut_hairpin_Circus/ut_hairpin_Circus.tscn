@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_yogn4"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_q8nym"]
+
+[node name="ut_hairpin_Circus" type="Node3D" unique_id=401273449]
+metadata/ftf_asset_id = "ut_hairpin_Circus"
+metadata/ftf_district = "hairpin"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(230.25208, 78.00001, 346)
+metadata/ftf_source_nodes = PackedStringArray("Circus/Bay00", "Circus/Bay01", "Circus/Bay02", "Circus/Bay03", "Circus/Bay04", "Circus/Bay05", "Circus/Bay06", "Circus/Bay12", "Circus/Bay13")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=771564831]
+
+[node name="Bay00" type="MeshInstance3D" parent="Greybox" unique_id=695771800]
+transform = Transform3D(28.977776, 0, 6.7292957, 0, 60, 0, -7.764571, 0, 25.114073, -97.273, 30.000002, -154.548)
+material_override = ExtResource("1_yogn4")
+mesh = ExtResource("2_q8nym")
+
+[node name="Bay01" type="MeshInstance3D" parent="Greybox" unique_id=455358266]
+transform = Transform3D(30.000004, 0, 0, 0, 78.00001, 0, 0, 0, 26, -55.862003, 39, -160)
+material_override = ExtResource("1_yogn4")
+mesh = ExtResource("2_q8nym")
+
+[node name="Bay02" type="MeshInstance3D" parent="Greybox" unique_id=1216282426]
+transform = Transform3D(28.977776, 0, -6.7292957, 0, 60, 0, 7.764571, 0, 25.114073, -14.450001, 30.000002, -154.548)
+material_override = ExtResource("1_yogn4")
+mesh = ExtResource("2_q8nym")
+
+[node name="Bay03" type="MeshInstance3D" parent="Greybox" unique_id=764353879]
+transform = Transform3D(25.980766, 0, -13, 0, 78.00001, 0, 15, 0, 22.516665, 24.138, 39, -138.56401)
+material_override = ExtResource("1_yogn4")
+mesh = ExtResource("2_q8nym")
+
+[node name="Bay04" type="MeshInstance3D" parent="Greybox" unique_id=2004874025]
+transform = Transform3D(21.213205, 0, -18.384777, 0, 60, 0, 21.213205, 0, 18.384777, 57.276, 30.000002, -113.13701)
+material_override = ExtResource("1_yogn4")
+mesh = ExtResource("2_q8nym")
+
+[node name="Bay05" type="MeshInstance3D" parent="Greybox" unique_id=784663356]
+transform = Transform3D(15, 0, -22.516665, 0, 78.00001, 0, 25.980766, 0, 13, 82.703, 39, -80)
+material_override = ExtResource("1_yogn4")
+mesh = ExtResource("2_q8nym")
+
+[node name="Bay06" type="MeshInstance3D" parent="Greybox" unique_id=214290111]
+transform = Transform3D(7.764571, 0, -25.114073, 0, 60, 0, 28.977776, 0, 6.7292957, 98.687004, 30.000002, -41.411003)
+material_override = ExtResource("1_yogn4")
+mesh = ExtResource("2_q8nym")
+
+[node name="Bay12" type="MeshInstance3D" parent="Greybox" unique_id=447275298]
+transform = Transform3D(-28.977776, 0, -6.7292957, 0, 60, 0, 7.764571, 0, -25.114073, -14.450001, 30.000002, 154.548)
+material_override = ExtResource("1_yogn4")
+mesh = ExtResource("2_q8nym")
+
+[node name="Bay13" type="MeshInstance3D" parent="Greybox" unique_id=897095616]
+transform = Transform3D(-30.000004, 0, 0, 0, 78.00001, 0, 0, 0, -26, -55.862003, 39, 160)
+material_override = ExtResource("1_yogn4")
+mesh = ExtResource("2_q8nym")

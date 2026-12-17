@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_yycjw"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="2_bkoa4"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="3_5lef6"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="4_c12qg"]
+[ext_resource type="SphereMesh" path="res://scenes/tracks/utopia/meshes/unit_dome.tres" id="5_bwnav"]
+
+[node name="ut_corner_Dome" type="Node3D" unique_id=743476156]
+metadata/ftf_asset_id = "ut_corner_Dome"
+metadata/ftf_district = "corner"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(220, 176, 220)
+metadata/ftf_source_nodes = PackedStringArray("Dome/Plinth", "Dome/Drum", "Dome/Gallery", "Dome/Shell", "Dome/Lantern")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=725856469]
+
+[node name="Plinth" type="MeshInstance3D" parent="Greybox" unique_id=1979116512]
+transform = Transform3D(220, 0, 0, 0, 34, 0, 0, 0, 220, 0, 17, 0)
+material_override = ExtResource("1_yycjw")
+mesh = ExtResource("2_bkoa4")
+
+[node name="Drum" type="MeshInstance3D" parent="Greybox" unique_id=1944048679]
+transform = Transform3D(164, 0, 0, 0, 48, 0, 0, 0, 164, 0, 58.000004, 0)
+material_override = ExtResource("3_5lef6")
+mesh = ExtResource("2_bkoa4")
+
+[node name="Gallery" type="MeshInstance3D" parent="Greybox" unique_id=1708114915]
+transform = Transform3D(172, 0, 0, 0, 4, 0, 0, 0, 172, 0, 84.00001, 0)
+material_override = ExtResource("4_c12qg")
+mesh = ExtResource("2_bkoa4")
+
+[node name="Shell" type="MeshInstance3D" parent="Greybox" unique_id=1751209809]
+transform = Transform3D(160, 0, 0, 0, 68, 0, 0, 0, 160, 0, 86.00001, 0)
+material_override = ExtResource("3_5lef6")
+mesh = ExtResource("5_bwnav")
+
+[node name="Lantern" type="MeshInstance3D" parent="Greybox" unique_id=439460211]
+transform = Transform3D(24, 0, 0, 0, 26, 0, 0, 0, 24, 0, 163.00002, 0)
+material_override = ExtResource("4_c12qg")
+mesh = ExtResource("2_bkoa4")

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_2d1ag"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_xrreu"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_floor.tres" id="3_s628i"]
+
+[node name="ut_base_Fabric_R094" type="Node3D" unique_id=380576723]
+metadata/ftf_asset_id = "ut_base_Fabric_R094"
+metadata/ftf_district = "base"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(175.34268, 36, 298.70874)
+metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_terrace_1020/R094/Step0_0", "Fabric/Band_terrace_1020/R094/Step0_1", "Fabric/Band_terrace_1020/R094/Step1_0", "Fabric/Band_terrace_1020/R094/Step1_1", "Fabric/Band_terrace_1020/R094/Step2_0", "Fabric/Band_terrace_1020/R094/Step2_1")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1254444734]
+
+[node name="Step0_0" type="MeshInstance3D" parent="Greybox" unique_id=793576315]
+transform = Transform3D(-6.3896294, 0, 72.40294, 0, 36.000004, 0, -93.78259, 0, -4.9329834, 27.902, 18, -99.997)
+material_override = ExtResource("1_2d1ag")
+mesh = ExtResource("2_xrreu")
+
+[node name="Step0_1" type="MeshInstance3D" parent="Greybox" unique_id=214169601]
+transform = Transform3D(0, 0, 72.57083, 0, 36, 0, -94, 0, 0, -44.585003, 18, -97.53001)
+material_override = ExtResource("1_2d1ag")
+mesh = ExtResource("2_xrreu")
+
+[node name="Step1_0" type="MeshInstance3D" parent="Greybox" unique_id=1741700139]
+transform = Transform3D(-6.3897095, 0, 79.18868, 0, 27, 0, -93.78258, 0, -5.395378, 34.696003, 13.500001, -0.28500003)
+material_override = ExtResource("1_2d1ag")
+mesh = ExtResource("2_xrreu")
+
+[node name="Step1_1" type="MeshInstance3D" parent="Greybox" unique_id=329286453]
+transform = Transform3D(-4.196167e-05, 0, 79.37222, 0, 27, 0, -94, 0, -3.8146973e-05, -44.584003, 13.500001, 2.4120002)
+material_override = ExtResource("1_2d1ag")
+mesh = ExtResource("2_xrreu")
+
+[node name="Step2_0" type="MeshInstance3D" parent="Greybox" unique_id=593427013]
+transform = Transform3D(-6.3896103, 0, 85.97424, 0, 18, 0, -93.782585, 0, -5.8576126, 41.489002, 9, 99.426)
+material_override = ExtResource("3_s628i")
+mesh = ExtResource("2_xrreu")
+
+[node name="Step2_1" type="MeshInstance3D" parent="Greybox" unique_id=429866642]
+transform = Transform3D(-8.010864e-05, 0, 86.17361, 0, 18, 0, -94, 0, -6.866455e-05, -44.584003, 9, 102.354004)
+material_override = ExtResource("3_s628i")
+mesh = ExtResource("2_xrreu")

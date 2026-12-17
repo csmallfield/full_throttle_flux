@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_1tyrv"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_taper.tres" id="2_diru2"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_b17vy"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="4_u8uf0"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cone.tres" id="5_7qr6f"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="6_tyb77"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="7_ny7rc"]
+
+[node name="ut_spiral_CrestBeacons" type="Node3D" unique_id=1637104053]
+metadata/ftf_asset_id = "ut_spiral_CrestBeacons"
+metadata/ftf_district = "spiral"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(133.25998, 360, 113.91547)
+metadata/ftf_source_nodes = PackedStringArray("CrestBeacons/BeaconA/Shaft", "CrestBeacons/BeaconA/Pod", "CrestBeacons/BeaconA/Spike", "CrestBeacons/BeaconB/Shaft", "CrestBeacons/BeaconB/Fin", "CrestBeacons/BeaconB/Glaze", "CrestBeacons/BeaconLink")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=228440539]
+
+[node name="BeaconA" type="Node3D" parent="Greybox" unique_id=66443838]
+transform = Transform3D(-0.9396926, 0, 0.34202015, 0, 1, 0, -0.34202015, 0, -0.9396926, 392.93503, 40, -670.596)
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox/BeaconA" unique_id=1365090379]
+transform = Transform3D(30, 0, 0, 0, 295.2, 0, 0, 0, 30, 112, 107.600006, -770)
+material_override = ExtResource("1_1tyrv")
+mesh = ExtResource("2_diru2")
+
+[node name="Pod" type="MeshInstance3D" parent="Greybox/BeaconA" unique_id=849712602]
+transform = Transform3D(66, 0, 0, 0, 10, 0, 0, 0, 66, 112, 231.4, -770)
+material_override = ExtResource("3_b17vy")
+mesh = ExtResource("4_u8uf0")
+
+[node name="Spike" type="MeshInstance3D" parent="Greybox/BeaconA" unique_id=1588971825]
+transform = Transform3D(7.2, 0, 0, 0, 64.8, 0, 0, 0, 7.2, 112, 287.6, -770)
+material_override = ExtResource("1_1tyrv")
+mesh = ExtResource("5_7qr6f")
+
+[node name="BeaconB" type="Node3D" parent="Greybox" unique_id=1120746542]
+transform = Transform3D(-0.9396926, 0, 0.34202015, 0, 1, 0, -0.34202015, 0, -0.9396926, 392.93503, 40, -670.596)
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox/BeaconB" unique_id=532560345]
+transform = Transform3D(37.587704, 0, 6.156362, 0, 290, 0, -13.680805, 0, 16.914467, 196, 105, -735)
+material_override = ExtResource("1_1tyrv")
+mesh = ExtResource("6_tyb77")
+
+[node name="Fin" type="MeshInstance3D" parent="Greybox/BeaconB" unique_id=1714993241]
+transform = Transform3D(3.7587705, 0, 6.8404026, 0, 304, 0, -1.3680805, 0, 18.793852, 216.67323, 112, -742.5244)
+material_override = ExtResource("3_b17vy")
+mesh = ExtResource("6_tyb77")
+
+[node name="Glaze" type="MeshInstance3D" parent="Greybox/BeaconB" unique_id=1651879981]
+transform = Transform3D(30.821917, 0, 0.5130302, 0, 282, 0, -11.21826, 0, 1.409539, 199.14659, 101, -726.35486)
+material_override = ExtResource("7_ny7rc")
+mesh = ExtResource("6_tyb77")
+
+[node name="BeaconLink" type="MeshInstance3D" parent="Greybox" unique_id=1707653374]
+transform = Transform3D(5.4170494, 0, 67.69934, 0, 8, 0, -5.8869, 0, 62.296066, -8.977, 194.00002, -16.618)
+material_override = ExtResource("3_b17vy")
+mesh = ExtResource("6_tyb77")

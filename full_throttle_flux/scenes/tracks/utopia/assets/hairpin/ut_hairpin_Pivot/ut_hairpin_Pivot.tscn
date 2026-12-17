@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_j6qej"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="2_qdued"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_assi8"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_taper.tres" id="4_5des4"]
+
+[node name="ut_hairpin_Pivot" type="Node3D" unique_id=2075388316]
+metadata/ftf_asset_id = "ut_hairpin_Pivot"
+metadata/ftf_district = "hairpin"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(188, 272.87927, 188)
+metadata/ftf_source_nodes = PackedStringArray("Pivot/Stem", "Pivot/Collar", "Pivot/Canopy", "Pivot/CanopyEdge", "Pivot/Upper", "Pivot/Disc")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=29840575]
+
+[node name="Stem" type="MeshInstance3D" parent="Greybox" unique_id=913646753]
+transform = Transform3D(0, 0, 40, 0, 114.87926, 0, -40, 0, 0, 0, 57.440002, 0)
+material_override = ExtResource("1_j6qej")
+mesh = ExtResource("2_qdued")
+
+[node name="Collar" type="MeshInstance3D" parent="Greybox" unique_id=1149336732]
+transform = Transform3D(0, 0, 52, 0, 10, 0, -52, 0, 0, 0, 109.879005, 0)
+material_override = ExtResource("3_assi8")
+mesh = ExtResource("2_qdued")
+
+[node name="Canopy" type="MeshInstance3D" parent="Greybox" unique_id=1805668077]
+transform = Transform3D(2.194178e-06, 0, 184, 0, 5, 0, -184, 0, 2.194178e-06, 0, 117.379005, 0)
+material_override = ExtResource("1_j6qej")
+mesh = ExtResource("2_qdued")
+
+[node name="CanopyEdge" type="MeshInstance3D" parent="Greybox" unique_id=1443377952]
+transform = Transform3D(2.2418776e-06, 0, 188, 0, 3, 0, -188, 0, 2.2418776e-06, 0, 121.379005, 0)
+material_override = ExtResource("3_assi8")
+mesh = ExtResource("2_qdued")
+
+[node name="Upper" type="MeshInstance3D" parent="Greybox" unique_id=327760358]
+transform = Transform3D(0, 0, 32, 0, 150, 0, -32, 0, 0, 0, 197.87901, 0)
+material_override = ExtResource("1_j6qej")
+mesh = ExtResource("4_5des4")
+
+[node name="Disc" type="MeshInstance3D" parent="Greybox" unique_id=186797347]
+transform = Transform3D(0, 0, 60, 0, 6, 0, -60, 0, 0, 0, 237.87901, 0)
+material_override = ExtResource("3_assi8")
+mesh = ExtResource("2_qdued")

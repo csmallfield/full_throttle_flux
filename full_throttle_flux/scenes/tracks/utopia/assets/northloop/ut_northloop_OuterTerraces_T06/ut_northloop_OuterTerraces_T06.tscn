@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_d1ps5"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_fse6a"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="3_03uaf"]
+
+[node name="ut_northloop_OuterTerraces_T06" type="Node3D" unique_id=1806783857]
+metadata/ftf_asset_id = "ut_northloop_OuterTerraces_T06"
+metadata/ftf_district = "northloop"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(44, 69.6585, 70)
+metadata/ftf_source_nodes = PackedStringArray("OuterTerraces/T06_0", "OuterTerraces/T06_1", "OuterTerraces/T06_2")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1302216816]
+
+[node name="T06_0" type="MeshInstance3D" parent="Greybox" unique_id=1134355891]
+transform = Transform3D(0, 0, 44, 0, 45.658504, 0, -22, 0, 0, 0, 22.829, -24.000002)
+material_override = ExtResource("1_d1ps5")
+mesh = ExtResource("2_fse6a")
+
+[node name="T06_1" type="MeshInstance3D" parent="Greybox" unique_id=647973041]
+transform = Transform3D(0, 0, 44, 0, 57.658504, 0, -22, 0, 0, 0, 28.829, 0)
+material_override = ExtResource("3_03uaf")
+mesh = ExtResource("2_fse6a")
+
+[node name="T06_2" type="MeshInstance3D" parent="Greybox" unique_id=1575611129]
+transform = Transform3D(0, 0, 44, 0, 69.6585, 0, -22, 0, 0, 0, 34.829002, 24.000002)
+material_override = ExtResource("1_d1ps5")
+mesh = ExtResource("2_fse6a")

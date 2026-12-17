@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_jdtw4"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_taper.tres" id="2_mfvte"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_ecppf"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="4_fdhjj"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cone.tres" id="5_bfevk"]
+
+[node name="ut_viaduct_Companions_C3" type="Node3D" unique_id=909269123]
+metadata/ftf_asset_id = "ut_viaduct_Companions_C3"
+metadata/ftf_district = "viaduct"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(66, 180, 66)
+metadata/ftf_source_nodes = PackedStringArray("Companions/C3/Shaft", "Companions/C3/Pod", "Companions/C3/Spike")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=582641457]
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=1866980066]
+transform = Transform3D(0, 0, -30, 0, 147.6, 0, 30, 0, 0, 0, 73.8, 0)
+material_override = ExtResource("1_jdtw4")
+mesh = ExtResource("2_mfvte")
+
+[node name="Pod" type="MeshInstance3D" parent="Greybox" unique_id=523205480]
+transform = Transform3D(-2.8849515e-06, 0, -66, 0, 10, 0, 66, 0, -2.8849515e-06, 0, 138.20001, 0)
+material_override = ExtResource("3_ecppf")
+mesh = ExtResource("4_fdhjj")
+
+[node name="Spike" type="MeshInstance3D" parent="Greybox" unique_id=2039580619]
+transform = Transform3D(0, 0, -7.2, 0, 32.4, 0, 7.2, 0, 0, 0, 163.8, 0)
+material_override = ExtResource("1_jdtw4")
+mesh = ExtResource("5_bfevk")

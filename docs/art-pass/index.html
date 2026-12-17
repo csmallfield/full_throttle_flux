@@ -116,6 +116,7 @@ img.shot { cursor: zoom-in; }
     <li><a href="#what">What it is</a></li>
     <li><a href="#loop">The loop</a></li>
     <li><a href="#hairpin">Hairpin Alley</a></li>
+    <li><a href="#others">Utopia and Swoopy</a></li>
     <li class="group">In Godot</li>
     <li><a href="#assets">Asset scenes</a></li>
     <li><a href="#conventions">Pivot and facing</a></li>
@@ -172,7 +173,7 @@ img.shot { cursor: zoom-in; }
 
 <section id="hairpin">
 <h2>Hairpin Alley, converted</h2>
-<p>Hairpin Alley is the first level through the pipeline, and it is fully converted. Utopia and Swoopy are still generated gray box. Drag across the picture to see the level by district.</p>
+<p>Hairpin Alley was the first level through the pipeline. <a href="#others">Utopia and Swoopy</a> followed, so all three levels are converted. Drag across the picture to see Hairpin by district.</p>
 <div class="ba" data-before="As it renders" data-after="By district">
   <img src="img/level_aerial.jpg" alt="Hairpin Alley from high above at night: the track winding between lit towers, with the background city to the edges." width="1280" height="720">
   <div class="after"><img src="img/districts.jpg" alt="The same view with each district in its own colour." width="1280" height="720"></div>
@@ -190,6 +191,24 @@ img.shot { cursor: zoom-in; }
   </tbody>
 </table></div>
 <p>Everything sits exactly where the gray box put it: all 1,370 meshes and 228 lights within 1 mm, with the same materials and light settings. The clearance check reports 0 intrusions.</p>
+</section>
+
+<section id="others">
+<h2>Utopia and Swoopy</h2>
+<p>Both went through the same steps as Hairpin. Their exports sit next to Hairpin's, in <code>D:\03_projects\FTF_MPJ\data\level_assets\utopia\</code> and <code>...\swoopy\</code>.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Level</th><th>Prefix</th><th>Scenes</th><th>Placements</th><th>What became an asset</th></tr></thead>
+  <tbody>
+    <tr><td>Utopia</td><td><code>ut</code></td><td>246</td><td>246</td><td>Set pieces stay whole (<code>ut_concourse_Gate</code>, <code>ut_canyon_Atrium</code>, <code>ut_hairpin_Pivot</code>): 32 hero. Rows of buildings, walls, pylons, portals and towers are one asset each (<code>ut_arcade_Flanks_N03</code>), as are the radial city's 102 buildings (<code>ut_base_Fabric_T003</code>): 213 family. The water is <code>env</code>.</td></tr>
+    <tr><td>Swoopy</td><td><code>sw</code></td><td>237</td><td>12,107</td><td>Every girder, support, truss link, overhead cluster and service deck (199 family), the 11 needles and 8 spires (hero), the clouds, ground and river (<code>env</code>), and a city of 11,885 blocks drawn from 15 <a href="#city">prototypes</a>.</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Everything sits where it was, to the millimetre, with the same materials, and both levels still report 0 <a href="#clearance">clearance</a> intrusions.</li>
+  <li>In Swoopy's names the number is usually the distance along the lap: <code>sw_piers_Trestle_2124</code>, <code>sw_overhead_Gallery_0295</code>.</li>
+  <li>Swoopy's city prototypes are split by footprint (a 27 m lot, a 54 × 27 m bar, a 54 × 54 m block) and height, and by its two materials (<code>A_</code> has the towers). Footprints hardly stretch; heights stretch 0.4–2.2 times. The full table is in <code>FTF_ART_PASS.md</code>.</li>
+  <li>The <code>env</code> tier marks water, ground and cloud planes: their look comes from shaders, so they're placed like assets but not modelled like buildings.</li>
+</ul>
 </section>
 
 <section id="assets">
@@ -440,13 +459,13 @@ ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code><
 
 <section id="newdistrict">
 <h2>Converting a district</h2>
-<p>For Utopia, Swoopy or any new gray box district, the bake does the conversion once:</p>
-<pre><code>godot --path . -s res://tools/art_pass/bake_assets.gd -- hairpin_alley &lt;district&gt; [...] [--force]</code></pre>
+<p>For a new level or a new gray box district, the bake does the conversion once:</p>
+<pre><code>godot --path . -s res://tools/art_pass/bake_assets.gd -- &lt;level&gt; &lt;district&gt; [...] [--force]</code></pre>
 <ol class="steps">
-  <li>List the level and its districts in <code>tools/art_pass/art_levels.gd</code>: which districts, each one's tier, and how its nodes group into assets (<code>child</code>: every child is an asset; <code>prefix</code>: nodes sharing a name stem are one asset).</li>
+  <li>List the level and its districts in <code>tools/art_pass/art_levels.gd</code>: which districts, each one's tier, and how its nodes group into assets (<code>child</code>: every child is an asset; <code>prefix</code>: nodes sharing a name stem are one asset). Under <code>child</code>, <code>split</code> breaks a container into one asset per child, as Utopia does with its rows of buildings.</li>
   <li>The gray box district scene must still exist. Run the bake. It writes the asset scenes and adds the district to the layout.</li>
   <li>Add the district to <code>FROZEN</code> in the level's build script, so rebuilding stops generating it.</li>
-  <li>In <code>&lt;level&gt;_city.tscn</code>, swap the district's instance for the layout. (Hairpin's pilot did both steps.)</li>
+  <li>In <code>&lt;level&gt;_city.tscn</code>, swap the district's instance for the layout.</li>
   <li>Run the <a href="#clearance">clearance check</a> and an <a href="#export">export</a>.</li>
 </ol>
 <div class="note">The bake <strong>refuses to overwrite</strong> an existing asset scene. <code>--force</code> does overwrite it, and throws away your work in that scene.</div>
@@ -458,11 +477,11 @@ ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code><
 <div class="tablewrap"><table>
   <thead><tr><th>To</th><th>Run</th></tr></thead>
   <tbody>
-    <tr><td>Export a level</td><td><code>godot --path . -s res://tools/art_pass/export_level_assets.gd -- hairpin_alley [--out &lt;dir&gt;] [--no-track]</code></td></tr>
+    <tr><td>Export a level</td><td><code>godot --path . -s res://tools/art_pass/export_level_assets.gd -- &lt;level&gt; [--out &lt;dir&gt;] [--no-track]</code>, where <code>&lt;level&gt;</code> is <code>hairpin_alley</code>, <code>utopia</code> or <code>swoopy</code></td></tr>
     <tr><td>Convert to FBX</td><td><code>blender -b --factory-startup -P tools/art_pass/blender/glb_to_fbx.py -- &lt;export folder&gt; [--force] [--reverse]</code></td></tr>
     <tr><td>Build in Maya</td><td>the <strong>FTF</strong> shelf button, or <code>ftf.build(r"&lt;json&gt;")</code></td></tr>
     <tr><td>Select near a spot</td><td><code>ftf.select_near("hairpin_alley", &lt;lap metres&gt;, &lt;radius&gt;)</code></td></tr>
-    <tr><td>Check clearance</td><td><code>godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_6_live.tscn HairpinCity</code></td></tr>
+    <tr><td>Check clearance</td><td><code>godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_6_live.tscn HairpinCity</code><br>Utopia: <code>test_circuit_3_live.tscn UtopiaCity</code>; Swoopy: <code>test_circuit_5_live.tscn SwoopyCity</code></td></tr>
     <tr><td>Bake a district</td><td><code>godot --path . -s res://tools/art_pass/bake_assets.gd -- &lt;level&gt; &lt;district&gt; [...] [--force]</code></td></tr>
   </tbody>
 </table></div>
@@ -500,7 +519,6 @@ ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code><
 <section id="limits">
 <h2>Limits</h2>
 <ul>
-  <li><strong>Only Hairpin Alley is converted.</strong> Utopia and Swoopy follow the same steps. Swoopy's 11,900-block city is a candidate for a <code>PrototypeScatter</code>.</li>
   <li><strong>Placement only goes one way</strong>, from Godot to Maya. Moving an asset in Maya does nothing in the game; move it in the <a href="#layout">layout</a> and export again. A small write-back (a JSON of moves applied to the layout) can be added if it's missed.</li>
   <li><strong>Prototypes can't hold lights</strong> or per-instance shader parameters.</li>
   <li><strong>Greebles</strong> are not part of this pass; they will get their own export.</li>

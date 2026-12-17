@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/swoopy/materials/city_a.tres" id="1_vdbf3"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_v0nc8"]
+
+[node name="sw_city_A_LotTower" type="Node3D" unique_id=1017852406]
+metadata/ftf_asset_id = "sw_city_A_LotTower"
+metadata/ftf_district = "city"
+metadata/ftf_tier = "prototype"
+metadata/ftf_greybox_size = Vector3(27.5, 142, 23.5)
+metadata/ftf_instances = 155
+metadata/ftf_stretch_min = Vector3(0.7291774, 0.84678674, 0.61820817)
+metadata/ftf_stretch_max = Vector3(1.2641273, 1.6218327, 1.438179)
+metadata/ftf_note = "+X = long side, -Z/+Z = short sides, no front. Stretched per block to its footprint and height."
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1814102276]
+
+[node name="Block" type="MeshInstance3D" parent="Greybox" unique_id=547937977]
+transform = Transform3D(27.5, 0, 0, 0, 142, 0, 0, 0, 23.5, 0, 71, 0)
+material_override = ExtResource("1_vdbf3")
+cast_shadow = 0
+mesh = ExtResource("2_v0nc8")

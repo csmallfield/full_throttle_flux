@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_x2o7b"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_7o36h"]
+
+[node name="ut_base_Fabric_C027" type="Node3D" unique_id=303347064]
+metadata/ftf_asset_id = "ut_base_Fabric_C027"
+metadata/ftf_district = "base"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(141.37799, 68.2028, 252.63913)
+metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_court_455/C027/Arc0_0", "Fabric/Band_court_455/C027/Arc1_0", "Fabric/Band_court_455/C027/Arc1_1", "Fabric/Band_court_455/C027/Rad0", "Fabric/Band_court_455/C027/Rad1")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1379063385]
+
+[node name="Arc0_0" type="MeshInstance3D" parent="Greybox" unique_id=668494738]
+transform = Transform3D(1.4738207, 0, 93.94562, 0, 68.2028, 0, -17.939562, 0, 7.7180862, 18.947, 34.101, -113.491005)
+material_override = ExtResource("1_x2o7b")
+mesh = ExtResource("2_7o36h")
+
+[node name="Arc1_0" type="MeshInstance3D" parent="Greybox" unique_id=1813835257]
+transform = Transform3D(0.55962276, 0, 70.245674, 0, 68.20279, 0, -17.9913, 0, 2.185009, 35.286003, 34.101, 116.231)
+material_override = ExtResource("1_x2o7b")
+mesh = ExtResource("2_7o36h")
+
+[node name="Arc1_1" type="MeshInstance3D" parent="Greybox" unique_id=1415024528]
+transform = Transform3D(2.3842134, 0, 69.6604, 0, 68.20279, 0, -17.8414, 0, 9.308981, -34.667, 34.101, 110.48401)
+material_override = ExtResource("1_x2o7b")
+mesh = ExtResource("2_7o36h")
+
+[node name="Rad0" type="MeshInstance3D" parent="Greybox" unique_id=1970093005]
+transform = Transform3D(-18, 0, -7.6293945e-06, 0, 64.20279, 0, 0, 0, -209, 56.742004, 32.101, 3.959)
+material_override = ExtResource("1_x2o7b")
+mesh = ExtResource("2_7o36h")
+
+[node name="Rad1" type="MeshInstance3D" parent="Greybox" unique_id=1990233688]
+transform = Transform3D(-17.75865, 0, 34.110558, 0, 64.2028, 0, -2.9377518, 0, -206.19766, -37.511, 32.101, -3.7840002)
+material_override = ExtResource("1_x2o7b")
+mesh = ExtResource("2_7o36h")

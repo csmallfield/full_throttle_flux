@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_needles_needle_02.res" id="1_dgdni"]
+
+[node name="sw_needles_Needle02_Fork" type="Node3D" unique_id=1664991475]
+metadata/ftf_asset_id = "sw_needles_Needle02_Fork"
+metadata/ftf_district = "needles"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(127.24902, 915.9397, 127.24902)
+metadata/ftf_source_nodes = PackedStringArray("Needles/Needle02_Fork")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1999384199]
+
+[node name="Needle02_Fork" type="MeshInstance3D" parent="Greybox" unique_id=431376023]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1263.1981, 520, -1398.713)
+cast_shadow = 0
+mesh = ExtResource("1_dgdni")

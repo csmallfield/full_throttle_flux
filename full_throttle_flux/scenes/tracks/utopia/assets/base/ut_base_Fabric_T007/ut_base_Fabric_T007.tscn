@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_33ywh"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_vor6s"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="3_4d2uy"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="4_h711p"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="5_opyxm"]
+
+[node name="ut_base_Fabric_T007" type="Node3D" unique_id=1014923892]
+metadata/ftf_asset_id = "ut_base_Fabric_T007"
+metadata/ftf_district = "base"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(74.18524, 323.58304, 74.18524)
+metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_tower_175/T007/Podium", "Fabric/Band_tower_175/T007/Lower", "Fabric/Band_tower_175/T007/Upper", "Fabric/Band_tower_175/T007/Slot")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1811177554]
+
+[node name="Podium" type="MeshInstance3D" parent="Greybox" unique_id=900691505]
+transform = Transform3D(-5.722046e-06, 0, -74.18523, 0, 22.748396, 0, 74.18523, 0, -5.722046e-06, 0, 11.374001, 0)
+material_override = ExtResource("1_33ywh")
+mesh = ExtResource("2_vor6s")
+
+[node name="Lower" type="MeshInstance3D" parent="Greybox" unique_id=533657767]
+transform = Transform3D(-3.8146973e-06, 0, -39.286446, 0, 165.45905, 0, 49.10806, 0, 0, 0, 105.478004, 0)
+material_override = ExtResource("3_4d2uy")
+mesh = ExtResource("2_vor6s")
+
+[node name="Upper" type="MeshInstance3D" parent="Greybox" unique_id=545566101]
+transform = Transform3D(0, 0, -31.429157, 0, 135.3756, 0, 31.429157, 0, 0, 0, 255.89502, 0)
+material_override = ExtResource("4_h711p")
+mesh = ExtResource("2_vor6s")
+
+[node name="Slot" type="MeshInstance3D" parent="Greybox" unique_id=25509414]
+transform = Transform3D(0, 0, -4, 0, 145.45905, 0, 51.07238, 0, 0, 0, 105.478004, 0)
+material_override = ExtResource("5_opyxm")
+mesh = ExtResource("2_vor6s")

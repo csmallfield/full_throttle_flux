@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/swoopy/materials/city_ground.tres" id="1_mser4"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_kfmsf"]
+
+[node name="sw_city_Ground" type="Node3D" unique_id=729093618]
+metadata/ftf_asset_id = "sw_city_Ground"
+metadata/ftf_district = "city"
+metadata/ftf_tier = "env"
+metadata/ftf_greybox_size = Vector3(16000, 6, 16000)
+metadata/ftf_source_nodes = PackedStringArray("Ground")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=220253741]
+
+[node name="Ground" type="MeshInstance3D" parent="Greybox" unique_id=85965339]
+transform = Transform3D(0.00019079809, 0, 16000, 0, 6, 0, -16000, 0, 0.00019079809, 0, 3.0000002, 0)
+material_override = ExtResource("1_mser4")
+cast_shadow = 0
+mesh = ExtResource("2_kfmsf")

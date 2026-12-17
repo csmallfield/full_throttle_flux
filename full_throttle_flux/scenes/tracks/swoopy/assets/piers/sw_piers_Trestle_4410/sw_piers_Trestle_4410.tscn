@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_piers_pier_4410.res" id="1_adstn"]
+
+[node name="sw_piers_Trestle_4410" type="Node3D" unique_id=102303370]
+metadata/ftf_asset_id = "sw_piers_Trestle_4410"
+metadata/ftf_district = "piers"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(117.69922, 678.3923, 97.917175)
+metadata/ftf_source_nodes = PackedStringArray("Supports/Trestle_4410")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1690854623]
+
+[node name="Trestle_4410" type="MeshInstance3D" parent="Greybox" unique_id=126605057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 481.19202, 520.836, 388.295)
+mesh = ExtResource("1_adstn")

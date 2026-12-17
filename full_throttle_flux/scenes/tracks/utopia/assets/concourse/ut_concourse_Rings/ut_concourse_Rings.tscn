@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="1_7sokj"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_6gbpf"]
+inner_radius = 5.312
+outer_radius = 8.859
+rings = 48
+ring_segments = 20
+
+[node name="ut_concourse_Rings" type="Node3D" unique_id=34340817]
+metadata/ftf_asset_id = "ut_concourse_Rings"
+metadata/ftf_district = "concourse"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(166.30968, 141.744, 141.74402)
+metadata/ftf_source_nodes = PackedStringArray("Rings/Ring1", "Rings/Ring2", "Rings/Ring3", "Rings/Ring4")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1105751443]
+
+[node name="Ring1" type="MeshInstance3D" parent="Greybox" unique_id=973161061]
+transform = Transform3D(0, 8, 0, 8, 0, 0, 0, 0, -8, 68.967, 70.872, 0)
+material_override = ExtResource("1_7sokj")
+mesh = SubResource("TorusMesh_6gbpf")
+
+[node name="Ring2" type="MeshInstance3D" parent="Greybox" unique_id=1902838289]
+transform = Transform3D(0, 8, 0, 8, 0, 0, 0, 0, -8, 23.313002, 70.872, 0)
+material_override = ExtResource("1_7sokj")
+mesh = SubResource("TorusMesh_6gbpf")
+
+[node name="Ring3" type="MeshInstance3D" parent="Greybox" unique_id=899213276]
+transform = Transform3D(0, 8, 0, 8, 0, 0, 0, 0, -8, -27.260002, 70.872, 0)
+material_override = ExtResource("1_7sokj")
+mesh = SubResource("TorusMesh_6gbpf")
+
+[node name="Ring4" type="MeshInstance3D" parent="Greybox" unique_id=483839083]
+transform = Transform3D(0, 8, 0, 8, 0, 0, 0, 0, -8, -68.967, 70.872, 0)
+material_override = ExtResource("1_7sokj")
+mesh = SubResource("TorusMesh_6gbpf")

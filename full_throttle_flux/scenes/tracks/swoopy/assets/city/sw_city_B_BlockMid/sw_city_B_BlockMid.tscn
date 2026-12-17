@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/swoopy/materials/city_b.tres" id="1_svyny"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_bg4bo"]
+
+[node name="sw_city_B_BlockMid" type="Node3D" unique_id=1934923426]
+metadata/ftf_asset_id = "sw_city_B_BlockMid"
+metadata/ftf_district = "city"
+metadata/ftf_tier = "prototype"
+metadata/ftf_greybox_size = Vector3(54, 37.5, 54)
+metadata/ftf_instances = 211
+metadata/ftf_stretch_min = Vector3(1, 0.80366427, 1)
+metadata/ftf_stretch_max = Vector3(1, 1.529979, 1)
+metadata/ftf_note = "+X = long side, -Z/+Z = short sides, no front. Stretched per block to its footprint and height."
+
+[node name="Greybox" type="Node3D" parent="." unique_id=576269285]
+
+[node name="Block" type="MeshInstance3D" parent="Greybox" unique_id=970657736]
+transform = Transform3D(54, 0, 0, 0, 37.5, 0, 0, 0, 54, 0, 18.75, 0)
+material_override = ExtResource("1_svyny")
+cast_shadow = 0
+mesh = ExtResource("2_bg4bo")

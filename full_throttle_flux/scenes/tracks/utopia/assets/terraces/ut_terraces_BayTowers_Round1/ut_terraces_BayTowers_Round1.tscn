@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_7td0l"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="2_v5xjs"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_f48tu"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="4_puhwl"]
+
+[node name="ut_terraces_BayTowers_Round1" type="Node3D" unique_id=518794541]
+metadata/ftf_asset_id = "ut_terraces_BayTowers_Round1"
+metadata/ftf_district = "terraces"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(36, 182, 36)
+metadata/ftf_source_nodes = PackedStringArray("BayTowers/Round1/Shaft", "BayTowers/Round1/Band1", "BayTowers/Round1/Top")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1642685650]
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=2074308692]
+transform = Transform3D(30, 0, 0, 0, 160, 0, 0, 0, 30, 0, 80, 0)
+material_override = ExtResource("1_7td0l")
+mesh = ExtResource("2_v5xjs")
+
+[node name="Band1" type="MeshInstance3D" parent="Greybox" unique_id=1607884119]
+transform = Transform3D(36, 0, 0, 0, 5, 0, 0, 0, 36, 0, 101.700005, 0)
+material_override = ExtResource("3_f48tu")
+mesh = ExtResource("2_v5xjs")
+
+[node name="Top" type="MeshInstance3D" parent="Greybox" unique_id=1913917669]
+transform = Transform3D(19.2, 0, 0, 0, 22, 0, 0, 0, 19.2, 0, 171.00002, 0)
+material_override = ExtResource("4_puhwl")
+mesh = ExtResource("2_v5xjs")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_spires_spire_cantilever.res" id="1_mkd5c"]
+
+[node name="sw_spires_Spire_Cantilever" type="Node3D" unique_id=1641004029]
+metadata/ftf_asset_id = "sw_spires_Spire_Cantilever"
+metadata/ftf_district = "spires"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(294.05542, 1737.0482, 476.81348)
+metadata/ftf_source_nodes = PackedStringArray("Megastructures/Spire_Cantilever/Body")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1410032926]
+
+[node name="Body" type="MeshInstance3D" parent="Greybox" unique_id=904381293]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -804.645, 520, -2372.1372)
+cast_shadow = 0
+mesh = ExtResource("1_mkd5c")

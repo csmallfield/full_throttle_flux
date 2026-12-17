@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_platforms_start_stands.res" id="1_fak58"]
+
+[node name="sw_platforms_StartStands" type="Node3D" unique_id=1860213792]
+metadata/ftf_asset_id = "sw_platforms_StartStands"
+metadata/ftf_district = "platforms"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(373.06555, 74.43477, 263.499)
+metadata/ftf_source_nodes = PackedStringArray("StartStands/StartStands")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=911782984]
+
+[node name="StartStands" type="MeshInstance3D" parent="Greybox" unique_id=1179624599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.367, 31.584002, -85.57201)
+mesh = ExtResource("1_fak58")

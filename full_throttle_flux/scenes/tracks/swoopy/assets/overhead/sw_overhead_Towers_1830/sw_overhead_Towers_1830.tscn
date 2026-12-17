@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_overhead_oh_towers_1830.res" id="1_7ln8h"]
+
+[node name="sw_overhead_Towers_1830" type="Node3D" unique_id=799957092]
+metadata/ftf_asset_id = "sw_overhead_Towers_1830"
+metadata/ftf_district = "overhead"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(218.15868, 783.4004, 102.949615)
+metadata/ftf_source_nodes = PackedStringArray("Overhead/Towers_1830")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1233497326]
+
+[node name="Towers_1830" type="MeshInstance3D" parent="Greybox" unique_id=1578463468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261.983, 520.10504, 103.531006)
+mesh = ExtResource("1_7ln8h")

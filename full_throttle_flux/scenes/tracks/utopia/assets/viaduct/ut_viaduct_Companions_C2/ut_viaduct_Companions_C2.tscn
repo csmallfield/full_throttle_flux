@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_5836x"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_8svna"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_m44he"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="4_hou6q"]
+
+[node name="ut_viaduct_Companions_C2" type="Node3D" unique_id=2127879105]
+metadata/ftf_asset_id = "ut_viaduct_Companions_C2"
+metadata/ftf_district = "viaduct"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(22, 274, 48)
+metadata/ftf_source_nodes = PackedStringArray("Companions/C2/Shaft", "Companions/C2/Fin", "Companions/C2/Glaze")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=64084848]
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=732075367]
+transform = Transform3D(0, 0, -19.8, 0, 260, 0, 44, 0, 0, 0, 130, -2)
+material_override = ExtResource("1_5836x")
+mesh = ExtResource("2_8svna")
+
+[node name="Fin" type="MeshInstance3D" parent="Greybox" unique_id=173445505]
+transform = Transform3D(0, 0, -22, 0, 274, 0, 4, 0, 0, 0, 137, 22.000002)
+material_override = ExtResource("3_m44he")
+mesh = ExtResource("2_8svna")
+
+[node name="Glaze" type="MeshInstance3D" parent="Greybox" unique_id=703080706]
+transform = Transform3D(0, 0, -1.5, 0, 252, 0, 36.08, 0, 0, -10.120001, 126.00001, -2)
+material_override = ExtResource("4_hou6q")
+mesh = ExtResource("2_8svna")

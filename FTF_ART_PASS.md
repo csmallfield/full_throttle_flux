@@ -1,6 +1,6 @@
 # Art pass: from gray box to finished assets
 
-This is the pipeline for replacing the gray box scenery with modelled, textured and shaded assets. **Hairpin Alley is fully converted.** Utopia and Swoopy are still generated gray box.
+This is the pipeline for replacing the gray box scenery with modelled, textured and shaded assets. **Hairpin Alley, Utopia and Swoopy are fully converted.**
 
 Greebles are not part of this: they are one library shared by every level, and where they go is level editing in Godot (the Track Builder's zones), so they are handled on their own.
 
@@ -14,15 +14,15 @@ Greebles are not part of this: they are one library shared by every level, and w
 ## In the repo
 
 ```
-scenes/tracks/hairpin_alley/
-  hairpin_layout.tscn                          one group per district, one instance per placement
+scenes/tracks/<level folder>/                  hairpin_alley, utopia, swoopy
+  <level>_layout.tscn                          one group per district, one instance per placement
   assets/<district>/<id>/<id>.tscn             the asset scene
   assets/<district>/<id>/<your art>.fbx|.glb   your finished model + textures go here
 tools/art_pass/
   art_levels.gd            per-level settings (which districts, how they group, output folder)
   bake_assets.gd           one-time: district -> asset scenes + layout
   export_level_assets.gd   re-runnable: layout -> guides, track mesh, JSON
-  prototype_scatter.gd     draws a few prototype scenes many times (the background city)
+  prototype_scatter.gd     draws a few prototype scenes many times (Hairpin's background city, Swoopy's city)
   blender/glb_to_fbx.py    batch glTF -> FBX (or back) for Maya
   maya/ftf_level_import.py builds the whole level in Maya from the JSON
 ```
@@ -51,7 +51,7 @@ Assets that came with lights have a `Lights` node next to `Greybox` (tunnels hav
 
 ### IDs
 
-`<level>_<district>_<name>`, built from the gray box node names so they stay stable:
+`<level>_<district>_<name>`, built from the gray box node names so they stay stable. The level prefixes are `hp` (Hairpin Alley), `ut` (Utopia) and `sw` (Swoopy). Hairpin's:
 
 * `hp_landmarks_Pin00` .. `Pin03`: the four hairpin towers
 * `hp_frontage_L_B000`: left-side building 0 (podium, tower, ad screen, beacon)
@@ -63,7 +63,7 @@ Assets that came with lights have a `Lights` node next to `Greybox` (tunnels hav
 * `hp_lights_DeckLight`: **one** scene, placed 146 times (`hp_lights_DeckLight_L000` ..)
 * `hp_infill_CoreLow` .. `hp_infill_TowerTall`: the eight background city prototypes (below)
 
-Tiers: `hero` (one-offs, modelled individually), `family` (many similar assets that will share archetypes) and `prototype` (one model drawn many times).
+Tiers: `hero` (one-offs, modelled individually), `family` (many similar assets that will share archetypes), `prototype` (one model drawn many times) and `env` (water, ground and cloud planes, which are shaders more than models).
 
 ### Shared scenes
 
@@ -93,9 +93,9 @@ The 611 blocks behind the frontage are drawn by a `PrototypeScatter` (`Infill/Ba
 ## Outside the repo
 
 ```
-D:\03_projects\FTF_MPJ\data\level_assets\hairpin_alley\
-  hairpin_alley_assets.json                    every asset: id, tier, scene, world matrix, size, track position
-  _track\hairpin_alley_track.glb|.fbx          road, walls, start posts baked from the CSG, world space
+D:\03_projects\FTF_MPJ\data\level_assets\<level>\      hairpin_alley, utopia, swoopy
+  <level>_assets.json                          every asset: id, tier, scene, world matrix, size, track position
+  _track\<level>_track.glb|.fbx                road, walls, start posts baked from the CSG, world space
   <district>\<id>\<id>_guide.glb|.fbx          the asset's gray box, at the origin
   <district>\<id>\<id>.ma|.mb|_art.fbx         your Maya work (optional; the level importer prefers it)
 ```
@@ -134,13 +134,18 @@ Each placement in the JSON:
 Godot must run with a window (not `--headless`): the night screens' per-instance shader parameters and the CSG track bake need a real renderer.
 
 ```
-godot --path . -s res://tools/art_pass/export_level_assets.gd -- hairpin_alley [--out <dir>] [--no-track]
-godot --path . -s res://tools/art_pass/bake_assets.gd -- hairpin_alley <district> [...] [--force]
+godot --path . -s res://tools/art_pass/export_level_assets.gd -- <level> [--out <dir>] [--no-track]
+godot --path . -s res://tools/art_pass/bake_assets.gd -- <level> <district> [...] [--force]
 godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_6_live.tscn HairpinCity
+godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_3_live.tscn UtopiaCity
+godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_5_live.tscn SwoopyCity
 ```
 
+`<level>` is `hairpin_alley`, `utopia` or `swoopy`.
+
 * **Export** any time: after moving something in the layout, after adding art, or to refresh the JSON.
-* **Bake** once per district. It refuses to overwrite an existing asset scene unless you pass `--force`, which would throw away your work in that scene. To bake a district it has to be listed in `art_levels.gd` and its gray box district scene must still exist. After baking, add the district to `FROZEN` in the level's build script and swap the district instance in `<level>_city.tscn` for the layout (the pilot did both for Hairpin).
+* **Bake** once per district. It refuses to overwrite an existing asset scene unless you pass `--force`, which would throw away your work in that scene. To bake a district it has to be listed in `art_levels.gd` and its gray box district scene must still exist. After baking, add the district to `FROZEN` in the level's build script and swap the district instance in `<level>_city.tscn` for the layout (done for all three levels).
+* **Grouping:** under the `child` rule, each child of the district root is one asset. `split` breaks a named container into one asset per child (`"Flanks": {}`), per grandchild (`"Fabric/*": {}`), or per name stem (`"Pylons": {"by": "stem"}` with `rename` {`Cap` → `Pylon`}). Split assets are named `<Container>_<child>`, or just `<child>` with `"bare": true`. A `prototypes` district turns its plain mesh children (ground, river) into ordinary assets.
 * **Clearance** must still report 0 intrusions after your art goes in: nothing within ±31 m of the centreline sideways, from −2 to +19 m above the road, measured in the banked track frame.
 
 ## Bringing art back
@@ -170,9 +175,78 @@ For families: make an archetype scene (for example `assets/frontage/_archetypes/
 * **Tunnel walls fixed along the way:** the gray box kit named each swept mesh after its part (`wall_l`, `ceiling`, `neon_l`) but not its tunnel. All seven tunnels wrote the same five files, so only HomeBore had walls, a ceiling and neon lines, and the other tunnels drew HomeBore's, stacked seven times. The kit now includes the group names (`gen_tunnels_gate_tunnel_bore_wall_l`), and every tunnel has its own.
 * The **core spire** the Hairpin README describes was never built: its placement check rejects the spot and the group is empty. It isn't in the layout.
 
+## Utopia, converted
+
+Utopia's districts are set pieces, so most stay whole (`hero`): the Gate, the Atrium tunnel, the hairpin Pivot, the Halo, the megastructures. Rows of similar things are split into one asset each (`family`): flanking buildings, canyon walls, sky-bridges, portals, pylons, towers, and the radial city's buildings.
+
+| District | Scenes | Notes |
+|---|---|---|
+| concourse | 13 | Gate, Rings, Promenade, BayFront; 7 north facade blocks and 2 sky-bridges |
+| terraces | 5 | TerraceHill, WaterArches; 3 bay towers |
+| skyway | 28 | CrestFrame; 11 pylons (with their caps), 2 sky arches, 5 outer needles, 9 quay blocks |
+| canyon | 18 | Atrium (the tunnel and its mass), 2 exit towers; 10 walls, 5 sky-bridges |
+| corner | 7 | Dome, Stoa; 5 backdrop blocks |
+| arcade | 14 | Arcade (the arches), PilotisHall; 12 flanking blocks |
+| hairpin | 2 | Pivot, Circus |
+| northloop | 9 | Core, Halo; 7 outer terraces |
+| spirerun | 13 | 4 portals, 9 flanking blocks |
+| viaduct | 11 | ThroughBuilding; 7 pylons, 3 companion towers |
+| spiral | 3 | Drum, CrestBeacons, PlungePortal |
+| eastsweep | 7 | Crescent, SeaColonnade, SeaRing, Lighthouse; 3 sea towers |
+| base | 111 | the Spire, the Water (`env`), 102 city buildings (`ut_base_Fabric_T003`, `_C025`, `_R080`), 7 far islands |
+| mega | 5 | ContinuousMonument, Arcology, TwinTowers, SeaArch, Needles |
+
+246 scenes and placements: 32 hero, 213 family, 1 env. IDs look like `ut_concourse_Gate`, `ut_arcade_Flanks_N03`, `ut_skyway_Pylons_Pylon04`.
+
+## Swoopy, converted
+
+Every Swoopy district was one container of pieces, so each piece is its own asset, named after the piece (`bare`): `sw_piers_Trestle_2124`, `sw_overhead_Gallery_0295`, `sw_spires_Spire_Orb`. The number in a name is usually its distance along the lap.
+
+| District | Scenes | Placements | Notes |
+|---|---|---|---|
+| deck | 21 | 21 | girder segments under the road |
+| piers | 75 | 75 | Monolith, Split and Trestle supports |
+| webs | 81 | 81 | truss links between supports, with their hung platforms |
+| overhead | 16 | 16 | Gallery, Upperdeck, Catwalks and Towers clusters |
+| platforms | 6 | 6 | 5 service decks, the start stands |
+| needles | 11 | 11 | `hero` |
+| spires | 8 | 8 | the megastructures, `hero` |
+| clouds | 2 | 2 | the two cloud-sea planes, `env` |
+| city | 17 | 11,887 | ground and river (`env`), and 15 prototypes for 11,885 blocks |
+
+The city works like Hairpin's background city: a `PrototypeScatter` (`City/Blocks` in the layout) stretches 15 prototype scenes over the old blocks. The blocks sit on a grid of 27 m lots, so footprints barely stretch; the classes split them by footprint and height. `A_` blocks use the `city_a` material, which has the towers; `B_` blocks use `city_b`.
+
+| Prototype | Blocks | Size (long × high × short, m) | Stretch: footprint / height |
+|---|---|---|---|
+| `A_LotLow` | 2,063 | 27 × 23 × 27 | 1.00 / 0.44–1.30 |
+| `A_LotMid` | 1,998 | 27 × 39 × 27 | 1.00 / 0.78–1.56 |
+| `A_LotTall` | 392 | 28 × 87 × 24 | 0.73–1.27 / 0.70–1.39 |
+| `A_LotTower` | 155 | 28 × 142 × 24 | 0.73–1.26 / 0.85–1.62 |
+| `A_BarLow` | 575 | 54 × 23 × 27 | 1.00 / 0.50–1.30 |
+| `A_BarMid` | 559 | 54 × 38 × 27 | 1.00 / 0.79–1.57 |
+| `A_BarTall` | 82 | 38 × 97 × 32 | 0.93–1.44 / 0.63–2.23 |
+| `A_BlockLow` | 320 | 54 × 23 × 54 | 1.00 / 0.48–1.33 |
+| `A_BlockMid` | 272 | 54 × 38 × 54 | 1.00 / 0.79–1.64 |
+| `B_LotLow` | 1,746 | 27 × 23 × 27 | 1.00 / 0.44–1.30 |
+| `B_LotMid` | 1,653 | 27 × 38 × 27 | 1.00 / 0.79–1.64 |
+| `B_BarLow` | 500 | 54 × 23 × 27 | 1.00 / 0.47–1.30 |
+| `B_BarMid` | 487 | 54 × 38 × 27 | 1.00 / 0.79–1.57 |
+| `B_BlockLow` | 872 | 54 × 18 × 54 | 1.00 / 0.57–1.71 |
+| `B_BlockMid` | 211 | 54 × 38 × 54 | 1.00 / 0.80–1.53 |
+
+* Lot = one 27 m lot, Bar = two (54 × 27), Block = four (54 × 54). Low is up to 30 m tall, Mid up to 60 m, Tall up to 120 m, Tower above.
+* Chunks are 2,000 m (Hairpin's are 600 m), so the 16 km city costs about as many draw calls as the old 118 tiles: 65 to 120 more per frame (about 5%) from the spots measured.
+* Clouds are drawn by their shader, so their guides are plain planes.
+
+## Utopia and Swoopy: checks
+
+* Everything sits where it was. Utopia: all 1,234 meshes within 0.73 mm. Swoopy: all 232 meshes within 0.5 mm, and all 11,885 city blocks within 0.06 mm. Materials, screen parameters and shadow settings are unchanged, and the track dressing (5,470 and 8,418 greebles) is untouched.
+* Rendered from the same cameras, before and after differ by less than half a grey level on average (moving clouds and water).
+* Clearance: Utopia 1,234 meshes, Swoopy 232, 0 intrusions.
+* `build_utopia.gd` and `build_swoopy.gd` no longer generate any district. The `replacements/<district>.tscn` detail swaps in their READMEs no longer apply: model into the asset scenes instead.
+
 ## Next
 
-* Utopia and Swoopy, following the same steps. Swoopy's 11,900-block city is a `PrototypeScatter` candidate.
 * The greeble library, on its own: one export of every greeble preset, shared by all levels.
 
 ---

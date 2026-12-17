@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_webs_link_56_68_114.res" id="1_5eixl"]
+
+[node name="sw_webs_Link_6386_7625_114" type="Node3D" unique_id=2076066467]
+metadata/ftf_asset_id = "sw_webs_Link_6386_7625_114"
+metadata/ftf_district = "webs"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(108.5739, 53.500008, 205.39557)
+metadata/ftf_source_nodes = PackedStringArray("Links/Link_6386_7625_114")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1106989761]
+
+[node name="Link_6386_7625_114" type="MeshInstance3D" parent="Greybox" unique_id=55816707]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 77.340004, 132.384, -277.522)
+mesh = ExtResource("1_5eixl")

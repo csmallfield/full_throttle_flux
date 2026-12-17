@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_nbmo5"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_taper.tres" id="2_1ikch"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_loqxm"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="4_0nxmj"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cone.tres" id="5_n51nt"]
+
+[node name="ut_eastsweep_SeaTowers_FarA" type="Node3D" unique_id=1771099120]
+metadata/ftf_asset_id = "ut_eastsweep_SeaTowers_FarA"
+metadata/ftf_district = "eastsweep"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(101.20001, 300, 101.19995)
+metadata/ftf_source_nodes = PackedStringArray("SeaTowers/FarA/Shaft", "SeaTowers/FarA/Pod", "SeaTowers/FarA/Spike")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1122382169]
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=22302779]
+transform = Transform3D(-2.0107238e-06, 0, -46, 0, 246, 0, 46, 0, -2.0107238e-06, 0, 123.00001, 0)
+material_override = ExtResource("1_nbmo5")
+mesh = ExtResource("2_1ikch")
+
+[node name="Pod" type="MeshInstance3D" parent="Greybox" unique_id=1786405478]
+transform = Transform3D(-4.423592e-06, 0, -101.2, 0, 10, 0, 101.2, 0, -4.423592e-06, 0, 227.00002, 0)
+material_override = ExtResource("3_loqxm")
+mesh = ExtResource("4_0nxmj")
+
+[node name="Spike" type="MeshInstance3D" parent="Greybox" unique_id=145972839]
+transform = Transform3D(0, 0, -11.04, 0, 54, 0, 11.04, 0, 0, 0, 273, 0)
+material_override = ExtResource("1_nbmo5")
+mesh = ExtResource("5_n51nt")

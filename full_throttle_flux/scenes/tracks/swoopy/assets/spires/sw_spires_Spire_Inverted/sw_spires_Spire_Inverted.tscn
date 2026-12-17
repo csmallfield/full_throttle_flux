@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_spires_spire_inverted.res" id="1_d4mqu"]
+
+[node name="sw_spires_Spire_Inverted" type="Node3D" unique_id=123974480]
+metadata/ftf_asset_id = "sw_spires_Spire_Inverted"
+metadata/ftf_district = "spires"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(535.3802, 1772.5726, 535.3804)
+metadata/ftf_source_nodes = PackedStringArray("Megastructures/Spire_Inverted/Body")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=2086652397]
+
+[node name="Body" type="MeshInstance3D" parent="Greybox" unique_id=1234576295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1021.09204, 520, -1532.7721)
+cast_shadow = 0
+mesh = ExtResource("1_d4mqu")

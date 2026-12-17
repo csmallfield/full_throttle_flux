@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_piers_pier_7521.res" id="1_lgrdx"]
+
+[node name="sw_piers_Split_7521" type="Node3D" unique_id=1925874145]
+metadata/ftf_asset_id = "sw_piers_Split_7521"
+metadata/ftf_district = "piers"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(49.170837, 482.7784, 73.128815)
+metadata/ftf_source_nodes = PackedStringArray("Supports/Split_7521")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=2146002465]
+
+[node name="Split_7521" type="MeshInstance3D" parent="Greybox" unique_id=1490108985]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 207.34001, 520, -213.686)
+mesh = ExtResource("1_lgrdx")

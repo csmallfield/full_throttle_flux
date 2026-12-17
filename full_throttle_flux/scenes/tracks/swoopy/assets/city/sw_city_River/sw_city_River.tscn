@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_city_river.res" id="1_ghf1a"]
+
+[node name="sw_city_River" type="Node3D" unique_id=1348876798]
+metadata/ftf_asset_id = "sw_city_River"
+metadata/ftf_district = "city"
+metadata/ftf_tier = "env"
+metadata/ftf_greybox_size = Vector3(3742.6963, 0.5999756, 8636.32)
+metadata/ftf_source_nodes = PackedStringArray("River")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=2146026033]
+
+[node name="River" type="MeshInstance3D" parent="Greybox" unique_id=1340464359]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -585.104, 520, -700.382)
+cast_shadow = 0
+mesh = ExtResource("1_ghf1a")

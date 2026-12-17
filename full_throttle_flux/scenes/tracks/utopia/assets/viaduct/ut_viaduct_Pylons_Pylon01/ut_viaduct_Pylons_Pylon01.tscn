@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_bb8ki"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_eciqq"]
+
+[node name="ut_viaduct_Pylons_Pylon01" type="Node3D" unique_id=918198305]
+metadata/ftf_asset_id = "ut_viaduct_Pylons_Pylon01"
+metadata/ftf_district = "viaduct"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(43.48999, 111.943405, 10.050598)
+metadata/ftf_source_nodes = PackedStringArray("Pylons/Pylon01", "Pylons/Cap01")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=223033362]
+
+[node name="Pylon01" type="MeshInstance3D" parent="Greybox" unique_id=866753617]
+transform = Transform3D(-18.2, 0, 0, 0, 99.137794, 0, 0, 0, -7, 1.107, 49.569004, -0.5)
+material_override = ExtResource("1_bb8ki")
+mesh = ExtResource("2_eciqq")
+
+[node name="Cap01" type="MeshInstance3D" parent="Greybox" unique_id=73577121]
+transform = Transform3D(-42.58409, 0.9059122, 0, 10.995713, 3.4600658, -0.98602647, -1.2997093, -0.40898412, -8.341927, 0, 104.22201, 0)
+material_override = ExtResource("1_bb8ki")
+mesh = ExtResource("2_eciqq")

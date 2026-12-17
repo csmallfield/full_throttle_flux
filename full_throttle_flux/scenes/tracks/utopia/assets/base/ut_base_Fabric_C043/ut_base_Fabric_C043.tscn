@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_mm4sb"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_mthe0"]
+
+[node name="ut_base_Fabric_C043" type="Node3D" unique_id=795086214]
+metadata/ftf_asset_id = "ut_base_Fabric_C043"
+metadata/ftf_district = "base"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(85.465576, 68.41841, 18)
+metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_court_455/C043/Arc0_0")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=865803417]
+
+[node name="Arc0_0" type="MeshInstance3D" parent="Greybox" unique_id=390166514]
+transform = Transform3D(0, 0, -85.46561, 0, 68.41841, 0, 18, 0, 0, 0, 34.209003, 0)
+material_override = ExtResource("1_mm4sb")
+mesh = ExtResource("2_mthe0")

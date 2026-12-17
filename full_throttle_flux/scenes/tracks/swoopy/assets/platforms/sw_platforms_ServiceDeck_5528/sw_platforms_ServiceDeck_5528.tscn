@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_platforms_deck_5528.res" id="1_4xq2m"]
+
+[node name="sw_platforms_ServiceDeck_5528" type="Node3D" unique_id=113903940]
+metadata/ftf_asset_id = "sw_platforms_ServiceDeck_5528"
+metadata/ftf_district = "platforms"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(116.813995, 175.6575, 139.27094)
+metadata/ftf_source_nodes = PackedStringArray("ServiceDecks/ServiceDeck_5528")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1867666719]
+
+[node name="ServiceDeck_5528" type="MeshInstance3D" parent="Greybox" unique_id=345948946]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -519.76605, 99.147, -745.976)
+mesh = ExtResource("1_4xq2m")

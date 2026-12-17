@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="1_w210p"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="2_wg143"]
+
+[node name="ut_base_Fabric_C041" type="Node3D" unique_id=745087038]
+metadata/ftf_asset_id = "ut_base_Fabric_C041"
+metadata/ftf_district = "base"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(32, 180.7917, 32)
+metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_court_455/C041/Accent")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=883198031]
+
+[node name="Accent" type="MeshInstance3D" parent="Greybox" unique_id=1149896808]
+transform = Transform3D(32, 0, 0, 0, 180.7917, 0, 0, 0, 32, 0, 90.396, 0)
+material_override = ExtResource("1_w210p")
+mesh = ExtResource("2_wg143")

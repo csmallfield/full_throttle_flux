@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_needles_needle_04.res" id="1_k4rn6"]
+
+[node name="sw_needles_Needle04_Discs" type="Node3D" unique_id=1059036624]
+metadata/ftf_asset_id = "sw_needles_Needle04_Discs"
+metadata/ftf_district = "needles"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(113.86047, 628.71606, 113.86023)
+metadata/ftf_source_nodes = PackedStringArray("Needles/Needle04_Discs")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=205781905]
+
+[node name="Needle04_Discs" type="MeshInstance3D" parent="Greybox" unique_id=1653275190]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 686.89404, 520, -2017.2761)
+cast_shadow = 0
+mesh = ExtResource("1_k4rn6")

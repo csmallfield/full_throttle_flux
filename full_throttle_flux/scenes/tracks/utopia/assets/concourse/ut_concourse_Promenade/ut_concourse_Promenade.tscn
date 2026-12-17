@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_floor.tres" id="1_io0yn"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_rfd0d"]
+
+[node name="ut_concourse_Promenade" type="Node3D" unique_id=917520280]
+metadata/ftf_asset_id = "ut_concourse_Promenade"
+metadata/ftf_district = "concourse"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(560, 33, 197.00005)
+metadata/ftf_source_nodes = PackedStringArray("Promenade/DeckN", "Promenade/DeckS")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=627182589]
+
+[node name="DeckN" type="MeshInstance3D" parent="Greybox" unique_id=664696581]
+transform = Transform3D(-520, 0, 7.343513e-06, 0, 33, 0, -4.5459845e-05, 0, -84, -10, 16.5, 56.500004)
+material_override = ExtResource("1_io0yn")
+mesh = ExtResource("2_rfd0d")
+
+[node name="DeckS" type="MeshInstance3D" parent="Greybox" unique_id=1857231156]
+transform = Transform3D(-560, 0, 2.6226833e-06, 0, 31, 0, -4.8956754e-05, 0, -30, 0, 15.500001, -83.50001)
+material_override = ExtResource("1_io0yn")
+mesh = ExtResource("2_rfd0d")

@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_uvsyn"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_noogc"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_4qdx0"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="4_64hx5"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="5_k7fqs"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="6_uqwnh"]
+
+[node name="ut_skyway_CrestFrame" type="Node3D" unique_id=1614820411]
+metadata/ftf_asset_id = "ut_skyway_CrestFrame"
+metadata/ftf_district = "skyway"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(56.217407, 305.5993, 235.10876)
+metadata/ftf_source_nodes = PackedStringArray("CrestFrame/InnerTower/Shaft", "CrestFrame/InnerTower/Fin", "CrestFrame/InnerTower/Glaze", "CrestFrame/OuterTower/Shaft", "CrestFrame/OuterTower/Band1", "CrestFrame/OuterTower/Top", "CrestFrame/SkyBridge", "CrestFrame/SkyBridgeGlaze")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=932169070]
+
+[node name="InnerTower" type="Node3D" parent="Greybox" unique_id=866565015]
+transform = Transform3D(-0.7813812, 0, -0.624054, 0, 1, 0, 0.624054, 0, -0.7813812, -706.556, 40, 777.87604)
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox/InnerTower" unique_id=514614637]
+transform = Transform3D(31.202702, 0, 17.581078, 0, 291.5993, 0, -39.06906, 0, 14.041215, -982.26355, 105.79965, 97.69336)
+material_override = ExtResource("1_uvsyn")
+mesh = ExtResource("2_noogc")
+
+[node name="Fin" type="MeshInstance3D" parent="Greybox/InnerTower" unique_id=988768681]
+transform = Transform3D(2.496216, 0, 19.53453, 0, 305.5993, 0, -3.1255248, 0, 15.601351, -965.41406, 112.79965, 76.59607)
+material_override = ExtResource("3_4qdx0")
+mesh = ExtResource("2_noogc")
+
+[node name="Glaze" type="MeshInstance3D" parent="Greybox/InnerTower" unique_id=1217465575]
+transform = Transform3D(25.586214, 0, 1.1720718, 0, 283.5993, 0, -32.03663, 0, 0.93608105, -973.27765, 101.79965, 104.86998)
+material_override = ExtResource("4_64hx5")
+mesh = ExtResource("2_noogc")
+
+[node name="OuterTower" type="Node3D" parent="Greybox" unique_id=223375830]
+transform = Transform3D(-0.7813812, 0, -0.624054, 0, 1, 0, 0.624054, 0, -0.7813812, -706.556, 40, 777.87604)
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox/OuterTower" unique_id=1539926704]
+transform = Transform3D(34, 0, 0, 0, 211.5993, 0, 0, 0, 34, -1093.3452, 65.79965, 236.7792)
+material_override = ExtResource("1_uvsyn")
+mesh = ExtResource("5_k7fqs")
+
+[node name="Band1" type="MeshInstance3D" parent="Greybox/OuterTower" unique_id=964275116]
+transform = Transform3D(40, 0, 0, 0, 5, 0, 0, 0, 40, -1093.3452, 93.691574, 236.7792)
+material_override = ExtResource("3_4qdx0")
+mesh = ExtResource("5_k7fqs")
+
+[node name="Top" type="MeshInstance3D" parent="Greybox/OuterTower" unique_id=535491230]
+transform = Transform3D(21.76, 0, 0, 0, 22, 0, 0, 0, 21.76, -1093.3452, 182.5993, 236.7792)
+material_override = ExtResource("6_uqwnh")
+mesh = ExtResource("5_k7fqs")
+
+[node name="SkyBridge" type="MeshInstance3D" parent="Greybox" unique_id=2030675562]
+transform = Transform3D(0, 0, -16, 0, 11.999997, 0, 177.99998, 0, 0, 0, 137.599, -0.446)
+material_override = ExtResource("3_4qdx0")
+mesh = ExtResource("2_noogc")
+
+[node name="SkyBridgeGlaze" type="MeshInstance3D" parent="Greybox" unique_id=620317698]
+transform = Transform3D(0, 0, -17, 0, 6.9999976, 0, 174, 0, 0, 0, 137.099, -0.446)
+material_override = ExtResource("4_64hx5")
+mesh = ExtResource("2_noogc")

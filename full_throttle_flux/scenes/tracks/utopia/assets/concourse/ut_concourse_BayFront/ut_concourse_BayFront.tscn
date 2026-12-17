@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_jt60r"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_mxsxg"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_nc8re"]
+
+[node name="ut_concourse_BayFront" type="Node3D" unique_id=1865556721]
+metadata/ftf_asset_id = "ut_concourse_BayFront"
+metadata/ftf_district = "concourse"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(626, 70, 40)
+metadata/ftf_source_nodes = PackedStringArray("BayFront/Pavilion0", "BayFront/Mast0", "BayFront/Pavilion1", "BayFront/Canopy1", "BayFront/Mast1", "BayFront/Pavilion2", "BayFront/Canopy2", "BayFront/Mast2", "BayFront/Pavilion4", "BayFront/Canopy4", "BayFront/Mast4")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1398264284]
+
+[node name="Pavilion0" type="MeshInstance3D" parent="Greybox" unique_id=496917632]
+transform = Transform3D(54, 0, 0, 0, 31, 0, 0, 0, 26, 282, 15.500001, 0)
+material_override = ExtResource("1_jt60r")
+mesh = ExtResource("2_mxsxg")
+
+[node name="Mast0" type="MeshInstance3D" parent="Greybox" unique_id=1866465960]
+transform = Transform3D(2, 0, 0, 0, 36, 0, 0, 0, 2, 312, 52.000004, 14.000001)
+material_override = ExtResource("1_jt60r")
+mesh = ExtResource("2_mxsxg")
+
+[node name="Pavilion1" type="MeshInstance3D" parent="Greybox" unique_id=988646864]
+transform = Transform3D(54, 0, 0, 0, 31, 0, 0, 0, 26, 142, 15.500001, 0)
+material_override = ExtResource("1_jt60r")
+mesh = ExtResource("2_mxsxg")
+
+[node name="Canopy1" type="MeshInstance3D" parent="Greybox" unique_id=1243450784]
+transform = Transform3D(70, 0, 0, 0, 3, 0, 0, 0, 40, 142, 32.5, 0)
+material_override = ExtResource("3_nc8re")
+mesh = ExtResource("2_mxsxg")
+
+[node name="Mast1" type="MeshInstance3D" parent="Greybox" unique_id=92641058]
+transform = Transform3D(2, 0, 0, 0, 36, 0, 0, 0, 2, 172.00002, 52.000004, 14.000001)
+material_override = ExtResource("1_jt60r")
+mesh = ExtResource("2_mxsxg")
+
+[node name="Pavilion2" type="MeshInstance3D" parent="Greybox" unique_id=1751099414]
+transform = Transform3D(54, 0, 0, 0, 31, 0, 0, 0, 26, 2, 15.500001, 0)
+material_override = ExtResource("1_jt60r")
+mesh = ExtResource("2_mxsxg")
+
+[node name="Canopy2" type="MeshInstance3D" parent="Greybox" unique_id=191720831]
+transform = Transform3D(70, 0, 0, 0, 3, 0, 0, 0, 40, 2, 32.5, 0)
+material_override = ExtResource("3_nc8re")
+mesh = ExtResource("2_mxsxg")
+
+[node name="Mast2" type="MeshInstance3D" parent="Greybox" unique_id=2068853108]
+transform = Transform3D(2, 0, 0, 0, 36, 0, 0, 0, 2, 32, 52.000004, 14.000001)
+material_override = ExtResource("1_jt60r")
+mesh = ExtResource("2_mxsxg")
+
+[node name="Pavilion4" type="MeshInstance3D" parent="Greybox" unique_id=781439071]
+transform = Transform3D(54, 0, 0, 0, 31, 0, 0, 0, 26, -278, 15.500001, 0)
+material_override = ExtResource("1_jt60r")
+mesh = ExtResource("2_mxsxg")
+
+[node name="Canopy4" type="MeshInstance3D" parent="Greybox" unique_id=358454808]
+transform = Transform3D(70, 0, 0, 0, 3, 0, 0, 0, 40, -278, 32.5, 0)
+material_override = ExtResource("3_nc8re")
+mesh = ExtResource("2_mxsxg")
+
+[node name="Mast4" type="MeshInstance3D" parent="Greybox" unique_id=1802483251]
+transform = Transform3D(2, 0, 0, 0, 36, 0, 0, 0, 2, -248.00002, 52.000004, 14.000001)
+material_override = ExtResource("1_jt60r")
+mesh = ExtResource("2_mxsxg")

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/swoopy/materials/pale.tres" id="1_uxro8"]
+[ext_resource type="TorusMesh" path="res://scenes/tracks/swoopy/meshes/gen_spires_torus_100_7.tres" id="2_sik4s"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_spires_spire_cluster.res" id="3_igqlt"]
+
+[node name="sw_spires_Spire_Cluster" type="Node3D" unique_id=1975615002]
+metadata/ftf_asset_id = "sw_spires_Spire_Cluster"
+metadata/ftf_district = "spires"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(214, 1533.9431, 214)
+metadata/ftf_source_nodes = PackedStringArray("Megastructures/Spire_Cluster/Band35", "Megastructures/Spire_Cluster/Band50", "Megastructures/Spire_Cluster/Band62", "Megastructures/Spire_Cluster/Body")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=804275764]
+
+[node name="Band35" type="MeshInstance3D" parent="Greybox" unique_id=1619709056]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 534.43005, 0)
+material_override = ExtResource("1_uxro8")
+cast_shadow = 0
+mesh = ExtResource("2_sik4s")
+
+[node name="Band50" type="MeshInstance3D" parent="Greybox" unique_id=368847695]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 763.47205, 0)
+material_override = ExtResource("1_uxro8")
+cast_shadow = 0
+mesh = ExtResource("2_sik4s")
+
+[node name="Band62" type="MeshInstance3D" parent="Greybox" unique_id=1398540914]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 946.705, 0)
+material_override = ExtResource("1_uxro8")
+cast_shadow = 0
+mesh = ExtResource("2_sik4s")
+
+[node name="Body" type="MeshInstance3D" parent="Greybox" unique_id=1426361574]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1117.551, 520, -1678.1571)
+cast_shadow = 0
+mesh = ExtResource("3_igqlt")

@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_mvouh"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_b0dar"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="3_0tniv"]
+
+[node name="ut_eastsweep_SeaTowers_FarC" type="Node3D" unique_id=523892688]
+metadata/ftf_asset_id = "ut_eastsweep_SeaTowers_FarC"
+metadata/ftf_district = "eastsweep"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(60.000008, 190, 60)
+metadata/ftf_source_nodes = PackedStringArray("SeaTowers/FarC/T1", "SeaTowers/FarC/T2", "SeaTowers/FarC/T3")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1078197443]
+
+[node name="T1" type="MeshInstance3D" parent="Greybox" unique_id=512756346]
+transform = Transform3D(-5.722046e-06, 0, 60, 0, 95, 0, -60, 0, -5.722046e-06, 0, 47.500004, 0)
+material_override = ExtResource("1_mvouh")
+mesh = ExtResource("2_b0dar")
+
+[node name="T2" type="MeshInstance3D" parent="Greybox" unique_id=808908366]
+transform = Transform3D(-3.8146973e-06, 0, 43.2, 0, 57, 0, -43.2, 0, -3.8146973e-06, 0, 123.50001, 0)
+material_override = ExtResource("3_0tniv")
+mesh = ExtResource("2_b0dar")
+
+[node name="T3" type="MeshInstance3D" parent="Greybox" unique_id=1510715766]
+transform = Transform3D(-2.861023e-06, 0, 27.600002, 0, 38, 0, -27.600002, 0, -2.861023e-06, 0, 171.00002, 0)
+material_override = ExtResource("1_mvouh")
+mesh = ExtResource("2_b0dar")

@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_far.tres" id="1_i0r36"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_m1mhm"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="3_5r7wa"]
+
+[node name="ut_mega_ContinuousMonument" type="Node3D" unique_id=416830424]
+metadata/ftf_asset_id = "ut_mega_ContinuousMonument"
+metadata/ftf_district = "mega"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(2800, 780, 173)
+metadata/ftf_source_nodes = PackedStringArray("ContinuousMonument/Slab", "ContinuousMonument/Band", "ContinuousMonument/Soffit", "ContinuousMonument/Leg0", "ContinuousMonument/Leg1", "ContinuousMonument/Leg2", "ContinuousMonument/Leg3", "ContinuousMonument/Leg4", "ContinuousMonument/Leg5", "ContinuousMonument/Leg6", "ContinuousMonument/Leg7")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=975858369]
+
+[node name="Slab" type="MeshInstance3D" parent="Greybox" unique_id=1297347450]
+transform = Transform3D(2800, 0, 0, 0, 180, 0, 0, 0, 170, 0, 690.00006, 1.5000001)
+material_override = ExtResource("1_i0r36")
+mesh = ExtResource("2_m1mhm")
+
+[node name="Band" type="MeshInstance3D" parent="Greybox" unique_id=634509430]
+transform = Transform3D(2760, 0, 0, 0, 80, 0, 0, 0, 4, 0, 690.00006, -84.50001)
+material_override = ExtResource("3_5r7wa")
+mesh = ExtResource("2_m1mhm")
+
+[node name="Soffit" type="MeshInstance3D" parent="Greybox" unique_id=861940744]
+transform = Transform3D(2780, 0, 0, 0, 14, 0, 0, 0, 150, 0, 593, 1.5000001)
+material_override = ExtResource("1_i0r36")
+mesh = ExtResource("2_m1mhm")
+
+[node name="Leg0" type="MeshInstance3D" parent="Greybox" unique_id=885622823]
+transform = Transform3D(80, 0, 0, 0, 586, 0, 0, 0, 130, -1300.0001, 293, 1.5000001)
+material_override = ExtResource("1_i0r36")
+mesh = ExtResource("2_m1mhm")
+
+[node name="Leg1" type="MeshInstance3D" parent="Greybox" unique_id=1901266631]
+transform = Transform3D(80, 0, 0, 0, 586, 0, 0, 0, 130, -930.00006, 293, 1.5000001)
+material_override = ExtResource("1_i0r36")
+mesh = ExtResource("2_m1mhm")
+
+[node name="Leg2" type="MeshInstance3D" parent="Greybox" unique_id=2139757000]
+transform = Transform3D(80, 0, 0, 0, 586, 0, 0, 0, 130, -560, 293, 1.5000001)
+material_override = ExtResource("1_i0r36")
+mesh = ExtResource("2_m1mhm")
+
+[node name="Leg3" type="MeshInstance3D" parent="Greybox" unique_id=1103592941]
+transform = Transform3D(80, 0, 0, 0, 586, 0, 0, 0, 130, -190.00002, 293, 1.5000001)
+material_override = ExtResource("1_i0r36")
+mesh = ExtResource("2_m1mhm")
+
+[node name="Leg4" type="MeshInstance3D" parent="Greybox" unique_id=1619423565]
+transform = Transform3D(80, 0, 0, 0, 586, 0, 0, 0, 130, 180.00002, 293, 1.5000001)
+material_override = ExtResource("1_i0r36")
+mesh = ExtResource("2_m1mhm")
+
+[node name="Leg5" type="MeshInstance3D" parent="Greybox" unique_id=1891735695]
+transform = Transform3D(80, 0, 0, 0, 586, 0, 0, 0, 130, 550, 293, 1.5000001)
+material_override = ExtResource("1_i0r36")
+mesh = ExtResource("2_m1mhm")
+
+[node name="Leg6" type="MeshInstance3D" parent="Greybox" unique_id=1389328613]
+transform = Transform3D(80, 0, 0, 0, 586, 0, 0, 0, 130, 920.00006, 293, 1.5000001)
+material_override = ExtResource("1_i0r36")
+mesh = ExtResource("2_m1mhm")
+
+[node name="Leg7" type="MeshInstance3D" parent="Greybox" unique_id=748496718]
+transform = Transform3D(80, 0, 0, 0, 586, 0, 0, 0, 130, 1290.0001, 293, 1.5000001)
+material_override = ExtResource("1_i0r36")
+mesh = ExtResource("2_m1mhm")
