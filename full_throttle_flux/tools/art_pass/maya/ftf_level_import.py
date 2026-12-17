@@ -22,7 +22,7 @@ Usage (Script Editor, Python tab, or a shelf button):
     ftf.install_shelf_button()      # adds an "FTF" button to the current shelf
 
 Re-running rebuilds FTF_<level> and removes only what this script created
-(namespaces ftf_*, the level's layers and sets). Works in any linear working unit
+(namespaces ftf_<level>__*, the level's layers and sets). Works in any linear working unit
 (cm, m, ...): FBX units and placements are converted on the way in.
 """
 
@@ -49,8 +49,11 @@ def _file_type(path):
     return {".ma": "mayaAscii", ".mb": "mayaBinary", ".fbx": "FBX"}[ext]
 
 
-def _ns(name):
-    return "ftf_" + "".join(c if c.isalnum() else "_" for c in name)
+def _ns(level, name=""):
+    """ftf_<level>__<name>: one prefix per level, so rebuilding one level (or
+    the greeble library) leaves the others in the scene alone."""
+    clean = lambda t: "".join(c if c.isalnum() else "_" for c in t)
+    return "ftf_%s__%s" % (clean(level), clean(name))
 
 
 def _source(asset):
@@ -128,14 +131,14 @@ def _cleanup(level):
             ns = mc.file(ref, q=True, namespace=True)
         except RuntimeError:
             continue
-        if ns.startswith("ftf_"):
+        if ns.startswith(_ns(level)):
             owner = mc.ls(mc.referenceQuery(ref, nodes=True) or [], long=True)
             if any(n.startswith("|" + top + "|") for n in owner) or not owner:
                 mc.file(ref, removeReference=True)
     if mc.objExists(top):
         mc.delete(top)
     for ns in mc.namespaceInfo(":", listOnlyNamespaces=True) or []:
-        if ns.startswith("ftf_") and mc.namespace(exists=ns):
+        if ns.startswith(_ns(level)) and mc.namespace(exists=ns):
             try:
                 mc.namespace(removeNamespace=ns, deleteNamespaceContent=True)
             except RuntimeError:
@@ -181,13 +184,15 @@ def _tag(node, asset, has_art):
 def build(json_path=None, use_art=True, with_track=True):
     """Builds (or rebuilds) FTF_<level> from an assets JSON. Returns the top group."""
     if json_path is None:
-        res = mc.fileDialog2(fileMode=1, caption="FTF level assets JSON",
-                             fileFilter="FTF assets (*_assets.json)")
+        res = mc.fileDialog2(fileMode=1, caption="FTF level assets or greebles JSON",
+                             fileFilter="FTF exports (*_assets.json greebles.json)")
         if not res:
             return None
         json_path = res[0]
     with open(json_path, "r") as f:
         data = json.load(f)
+    if data.get("format") == "ftf-greebles":
+        return build_greebles(json_path)
     if data.get("format") != "ftf-level-assets":
         raise RuntimeError("%s is not an FTF level assets file" % json_path)
     base = os.path.dirname(json_path)
@@ -206,7 +211,7 @@ def build(json_path=None, use_art=True, with_track=True):
     if with_track and data.get("track", {}).get("glb"):
         tpath = os.path.join(base, os.path.splitext(data["track"]["glb"])[0] + ".fbx")
         if os.path.isfile(tpath):
-            g = _load(tpath, _ns("track_" + level), "track", reference=True)
+            g = _load(tpath, _ns(level, "track"), "track", reference=True)
             g = mc.ls(mc.parent(g, top), long=True)[0]
             for loc in mc.listRelatives(g, allDescendents=True, type="locator", fullPath=True) or []:
                 mc.setAttr(loc + ".visibility", False)  # Blender's empties, as reference edits
@@ -254,7 +259,7 @@ def build(json_path=None, use_art=True, with_track=True):
             else:
                 if src not in sources:
                     sid = _source(a)
-                    g = _load(src, _ns(("art_" if art else "guide_") + sid),
+                    g = _load(src, _ns(level, ("art_" if art else "guide_") + sid),
                               "src_" + sid, reference=bool(art))
                     sources[src] = mc.ls(mc.parent(g, lib), long=True)[0]
                     fn = om.MFnDagNode(_mobject(sources[src]))
@@ -280,6 +285,68 @@ def build(json_path=None, use_art=True, with_track=True):
         mc.warning(msg)
     else:
         print(msg)
+    return top
+
+
+GREEBLE_ROWS = ("ground", "wall_face", "wall_top", "outside", "overhead", "unused")
+
+
+def build_greebles(json_path):
+    """Builds FTF_greebles from the shared greebles.json: every greeble once, at
+    true size, in one row per rail layer (ground, wall face, wall top, outside,
+    overhead, then any no style uses). Like the levels, <name>.ma, <name>.mb or
+    <name>_art.fbx in the greeble's folder is referenced in place of its guide."""
+    with open(json_path, "r") as f:
+        data = json.load(f)
+    base = os.path.dirname(json_path)
+    k = CM_PER_M
+    _ensure_fbx()
+    _cleanup("greebles")
+    top = mc.ls(mc.group(empty=True, name="FTF_greebles"), long=True)[0]
+    mc.addAttr(top, longName=TAG, dataType="string")
+    mc.setAttr(top + "." + TAG, json_path, type="string")
+    rows = {}
+    for g in data["greebles"]:
+        layers = g.get("layers") or []
+        rows.setdefault(layers[0] if layers else "unused", []).append(g)
+    z = 0.0
+    placed = 0
+    for row in GREEBLE_ROWS:
+        items = sorted(rows.get(row, []), key=lambda g: g["id"])
+        if not items:
+            continue
+        rgrp = mc.ls(mc.group(empty=True, name=row, parent=top), long=True)[0]
+        depth = max(g["size"][2] for g in items)
+        x = 0.0
+        for g in items:
+            asset = {"id": g["id"], "district": "", "guide": g.get("guide", "")}
+            art = None
+            for pat in ART_NAMES:
+                cand = os.path.join(base, g["id"], pat.format(id=g["id"]))
+                if os.path.isfile(cand):
+                    art = cand
+                    break
+            src = art or _guide_fbx(base, asset)
+            if src is None:
+                mc.warning("%s has no FBX guide (run glb_to_fbx.py)" % g["id"])
+                continue
+            node = _load(src, _ns("greebles", ("art_" if art else "guide_") + g["id"]), g["id"], reference=bool(art))
+            node = mc.ls(mc.parent(node, rgrp), long=True)[0]
+            # side by side along X, each piece's own pivot kept (left edge at x)
+            mc.xform(node, translation=((x - g["aabb_min"][0]) * k, 0.0, z * k), worldSpace=False)
+            for attr, val in (("ftf_id", g["id"]), ("ftf_mesh", g["mesh"]),
+                              ("ftf_styles", ", ".join(g.get("styles", []))), ("ftf_layers", ", ".join(g.get("layers", [])))):
+                mc.addAttr(node, longName=attr, dataType="string")
+                mc.setAttr(node + "." + attr, val, type="string")
+            mc.addAttr(node, longName="ftf_placements", attributeType="long")
+            mc.setAttr(node + ".ftf_placements", int(g.get("placements_total", 0)))
+            mc.addAttr(node, longName="ftf_has_art", attributeType="bool")
+            mc.setAttr(node + ".ftf_has_art", bool(art))
+            x += g["size"][0] + 2.0
+            placed += 1
+        z += depth + 6.0
+    mc.select(clear=True)
+    print("FTF greebles: %d placed in %d rows" % (placed, len(rows)))
     return top
 
 

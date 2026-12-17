@@ -152,10 +152,16 @@ func _clean_copy(src: Node, dst: Node3D) -> void:
 			n.name = mi.name
 			n.mesh = mi.mesh
 			n.transform = mi.transform
-			var surf := mi.material_override
-			if surf == null and mi.mesh and mi.mesh.get_surface_count() > 0:
-				surf = mi.mesh.surface_get_material(0)
-			n.material_override = _plain_mat(surf)
+			if mi.material_override or mi.mesh == null:
+				n.material_override = _plain_mat(mi.material_override)
+			else:
+				# one plain material per surface: merged meshes (Swoopy's
+				# supports and links) carry several
+				var copy := mi.mesh.duplicate() as Mesh
+				for s in copy.get_surface_count():
+					var over := mi.get_surface_override_material(s)
+					copy.surface_set_material(s, _plain_mat(over if over else mi.mesh.surface_get_material(s)))
+				n.mesh = copy
 			dst.add_child(n)
 			_clean_copy(c, n)
 		elif c is Node3D:

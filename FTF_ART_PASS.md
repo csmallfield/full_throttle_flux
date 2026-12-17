@@ -2,7 +2,7 @@
 
 This is the pipeline for replacing the gray box scenery with modelled, textured and shaded assets. **Hairpin Alley, Utopia and Swoopy are fully converted.**
 
-Greebles are not part of this: they are one library shared by every level, and where they go is level editing in Godot (the Track Builder's zones), so they are handled on their own.
+Greebles are handled apart from the levels: they are one library shared by every level (and future ones), and where they go is level editing in Godot (the Track Builder's zones). See [Greebles](#greebles).
 
 ## The idea
 
@@ -22,6 +22,7 @@ tools/art_pass/
   art_levels.gd            per-level settings (which districts, how they group, output folder)
   bake_assets.gd           one-time: district -> asset scenes + layout
   export_level_assets.gd   re-runnable: layout -> guides, track mesh, JSON
+  export_greebles.gd       re-runnable: the shared greeble library -> guides, JSON
   prototype_scatter.gd     draws a few prototype scenes many times (Hairpin's background city, Swoopy's city)
   blender/glb_to_fbx.py    batch glTF -> FBX (or back) for Maya
   maya/ftf_level_import.py builds the whole level in Maya from the JSON
@@ -245,9 +246,28 @@ The city works like Hairpin's background city: a `PrototypeScatter` (`City/Block
 * Clearance: Utopia 1,234 meshes, Swoopy 232, 0 intrusions.
 * `build_utopia.gd` and `build_swoopy.gd` no longer generate any district. The `replacements/<district>.tscn` detail swaps in their READMEs no longer apply: model into the asset scenes instead.
 
-## Next
+## Greebles
 
-* The greeble library, on its own: one export of every greeble preset, shared by all levels.
+The track dressing (rails, ribs, lamps, gantries, studs on the road) is drawn from one library of 26 greebles, `scenes/tracks/utopia/greebles/gb_*.tres`, shared by every level through the dressing styles. So it is exported once, to the shared folder, not per level:
+
+```
+godot --path . -s res://tools/art_pass/export_greebles.gd [-- --out <dir>]
+```
+
+```
+D:\03_projects\FTF_MPJ\data\level_assets\shared\greebles\
+  greebles.json                    every greeble: size, materials, the rules that use it, placements per level
+  <name>\<name>_guide.glb|.fbx     the greeble at its pivot, one plain material per surface
+  <name>\<name>.ma|.mb|_art.fbx    your Maya work (optional; the library build prefers it)
+```
+
+* **Nothing is listed by hand.** The export finds the greebles, every dressing style (each level's, and the Track Builder presets in `resources/greeble_presets`) and every `<level>_track_dressing.tscn`, so new greebles, styles and levels are picked up when you run it again.
+* **Pivot and axes:** the origin is the attachment point on its rail, +Y the road's normal, −Z the direction of travel, +X toward the track centre. Right-hand placements are turned 180° about Y, so a directional piece needs a right-hand variant pointing +Z (`gb_chevron_sign_r`).
+* **Stretched pieces:** where a rule has `mesh_length`, the greeble is authored that long along Z and stretched to fill its slot (`gb_railing` 6 m, `gb_pipe_run` 1 m). Keep their detail tolerant of that.
+* Each entry in `greebles.json` lists its `uses`: style, layer (`ground`, `wall_face`, `wall_top`, `outside`, `overhead`), side, `mesh_length`, scale range, `upright`, shadows, and right-hand variant. `placements` counts how many times each level places it: Hairpin 8,734, Swoopy 8,418, Utopia 5,470 in all. The most used are `gb_stud`, `gb_wall_dash`, `gb_railing` and `gb_rib`.
+* `gb_chevron_floor` isn't used by any style yet.
+* **In Maya:** press **FTF** and pick `greebles.json`. It builds `FTF_greebles`, every greeble once at true size, in a row per layer, with `ftf_id`, `ftf_styles`, `ftf_layers` and `ftf_placements` attributes. It can sit in the same scene as a level: each build only replaces its own.
+* **Bringing art back:** overwrite the greeble's `.tres` with your mesh (for example, in the .glb import settings, save the mesh to that path), keeping the pivot and axes. Every level picks it up without a rebuild. To change one style only, point that rule's `mesh` at your model and press Rebuild on the TrackDresser.
 
 ---
 
@@ -291,6 +311,7 @@ FTF_hairpin_alley
 
 * **Your art replaces the guide automatically:** if the asset's (or, for shared scenes, the source's) working folder has `<id>.ma`, `<id>.mb` or `<id>_art.fbx`, that file is **referenced** instead of the guide. Edit the asset file, reload the reference, and the level scene follows.
 * Light-only placements (deck lights) appear as 1 m locators.
+* Each build has its own namespaces (`ftf_<level>__...`), so several levels and the greeble library can be in one scene, and rebuilding one leaves the others alone.
 * Every placed node has `ftf_id`, `ftf_source`, `ftf_district`, `ftf_tier`, `ftf_scene`, `track_d`, `track_lat` and `ftf_has_art` attributes.
 * Selection sets per tier (`ftf_hairpin_alley_hero`, `ftf_hairpin_alley_family`).
 * `ftf.select_near("hairpin_alley", 2400, 300)` selects everything within 300 m of track distance 2,400.
