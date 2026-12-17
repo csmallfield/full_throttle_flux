@@ -29,6 +29,7 @@ Re-running rebuilds FTF_<level> and removes only what this script created
 import json
 import os
 
+import maya.api.OpenMaya as om
 import maya.cmds as mc
 
 # xform -matrix reads translation in Maya's internal unit (cm) whatever the
@@ -143,6 +144,28 @@ def _cleanup(level):
         mc.delete(n)
 
 
+def _mobject(path):
+    sel = om.MSelectionList()
+    sel.add(path)
+    return sel.getDependNode(0)
+
+
+def _instance_under(src_kids, parent_obj, name):
+    """A new transform under parent_obj that shares the source's children.
+
+    Made in place with OpenMaya: instancing the source group with cmds and
+    then reparenting it gets slower with every instance already in the
+    scene, which made a 12,000-block city take hours."""
+    dg = om.MDagModifier()
+    xf = dg.createNode("transform", parent_obj)
+    dg.renameNode(xf, name)
+    dg.doIt()
+    fn = om.MFnDagNode(xf)
+    for k in src_kids:
+        fn.addChild(k, om.MFnDagNode.kNextPos, True)  # True: keep it under the source too (an instance)
+    return fn.fullPathName()
+
+
 def _tag(node, asset, has_art):
     for attr, val in (("ftf_id", asset["id"]), ("ftf_source", _source(asset)), ("ftf_district", asset["district"]),
                       ("ftf_tier", asset.get("tier", "")), ("ftf_scene", asset.get("scene", ""))):
@@ -199,7 +222,9 @@ def build(json_path=None, use_art=True, with_track=True):
         mc.progressWindow(title="FTF " + level, progress=0, maxValue=len(assets),
                           status="placing assets", isInterruptable=True)
     sources = {}
+    source_kids = {}
     districts = {}
+    district_obj = {}
     sets = {}
     missing = []
     placed = 0
@@ -214,14 +239,15 @@ def build(json_path=None, use_art=True, with_track=True):
             d = a["district"]
             if d not in districts:
                 districts[d] = mc.ls(mc.group(empty=True, name=d, parent=top), long=True)[0]
+                district_obj[d] = _mobject(districts[d])
                 lay = mc.createDisplayLayer(name="ftf_%s_%s" % (level, d), empty=True)
                 mc.editDisplayLayerMembers(lay, districts[d], noRecurse=True)
             if src is None and a.get("kind") == "light":
                 # light-only asset (deck lights): a 1 m locator marks it
-                node = mc.spaceLocator(name="ftf_tmp_locator")[0]
-                shape = mc.listRelatives(node, shapes=True, fullPath=True)[0]
+                node = mc.createNode("transform", name=a["id"], parent=districts[d])
+                node = mc.ls(node, long=True)[0]
+                shape = mc.createNode("locator", name=a["id"] + "Shape", parent=node)
                 mc.setAttr(shape + ".localScale", 100.0, 100.0, 100.0)
-                node = mc.ls(mc.parent(node, districts[d]), long=True)[0]
             elif src is None:
                 missing.append(a["id"])
                 continue
@@ -231,10 +257,9 @@ def build(json_path=None, use_art=True, with_track=True):
                     g = _load(src, _ns(("art_" if art else "guide_") + sid),
                               "src_" + sid, reference=bool(art))
                     sources[src] = mc.ls(mc.parent(g, lib), long=True)[0]
-                node = mc.instance(sources[src], name="ftf_tmp_instance")[0]
-                node = mc.ls(mc.parent(node, districts[d]), long=True)[0]
-            node = mc.ls(mc.rename(node, a["id"]), long=True)[0]
-            mc.setAttr(node + ".visibility", True)
+                    fn = om.MFnDagNode(_mobject(sources[src]))
+                    source_kids[src] = [fn.child(c) for c in range(fn.childCount())]
+                node = _instance_under(source_kids[src], district_obj[d], a["id"])
             m = list(a["matrix"])
             m[12], m[13], m[14] = m[12] * k, m[13] * k, m[14] * k
             mc.xform(node, matrix=m, worldSpace=False)

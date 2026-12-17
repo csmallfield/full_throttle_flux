@@ -8,6 +8,11 @@ extends SceneTree
 
 const OUT := "res://scenes/tracks/swoopy"
 const TRACK := "res://scenes/tracks/test_circuit_5_live.tscn"
+## Districts converted to per-asset scenes for the art pass. Their placement
+## now lives in swoopy_layout.tscn, so this script no longer generates them.
+const FROZEN := ["deck", "piers", "webs", "overhead", "platforms", "needles", "spires",
+	"clouds", "city"]
+const LAYOUT := OUT + "/swoopy_layout.tscn"
 
 func _initialize() -> void:
 	var track: Node3D = load(TRACK).instantiate()
@@ -20,7 +25,7 @@ func _initialize() -> void:
 	var layout := SwoopyLayout.new(kit)
 	print("corners: ", layout.corners.size())
 	var only := OS.get_cmdline_user_args()
-	var ids: Array = layout.district_ids()
+	var ids: Array = layout.district_ids().filter(func(id): return not FROZEN.has(id))
 	for id in ids:
 		if only.size() > 0 and not only.has(id):
 			continue
@@ -43,6 +48,10 @@ func _initialize() -> void:
 		var inst: Node3D = load("%s/districts/swoopy_%s.tscn" % [OUT, id]).instantiate()
 		city.add_child(inst)
 		inst.owner = city
+	if ResourceLoader.exists(LAYOUT):
+		var lay: Node3D = load(LAYOUT).instantiate()
+		city.add_child(lay)
+		lay.owner = city
 	if ResourceLoader.exists(OUT + "/swoopy_track_dressing.tscn"):
 		var dr: Node3D = load(OUT + "/swoopy_track_dressing.tscn").instantiate()
 		city.add_child(dr)

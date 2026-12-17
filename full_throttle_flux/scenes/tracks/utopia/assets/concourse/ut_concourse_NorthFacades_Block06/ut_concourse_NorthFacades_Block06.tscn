@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_nsye6"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_4l27h"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="3_luygp"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="4_cknc2"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="5_3gobt"]
+
+[node name="ut_concourse_NorthFacades_Block06" type="Node3D" unique_id=1649839633]
+metadata/ftf_asset_id = "ut_concourse_NorthFacades_Block06"
+metadata/ftf_district = "concourse"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(70, 176, 52.000015)
+metadata/ftf_source_nodes = PackedStringArray("NorthFacades/Block06/Podium", "NorthFacades/Block06/Col3", "NorthFacades/Block06/Col21", "NorthFacades/Block06/Col39", "NorthFacades/Block06/Col57", "NorthFacades/Block06/Lobby", "NorthFacades/Block06/Slab", "NorthFacades/Block06/Cornice", "NorthFacades/Block06/Crown")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1525223893]
+
+[node name="Podium" type="MeshInstance3D" parent="Greybox" unique_id=448914751]
+transform = Transform3D(-66, 0, 4.545984e-06, 0, 33, 0, -5.769903e-06, 0, -52, 0, 16.5, 0)
+material_override = ExtResource("1_nsye6")
+mesh = ExtResource("2_4l27h")
+
+[node name="Col3" type="MeshInstance3D" parent="Greybox" unique_id=1003162613]
+transform = Transform3D(-2.5, 0, 0, 0, 31, 0, 0, 0, -2.5, 27.000002, 48.500004, -20)
+material_override = ExtResource("3_luygp")
+mesh = ExtResource("2_4l27h")
+
+[node name="Col21" type="MeshInstance3D" parent="Greybox" unique_id=704723768]
+transform = Transform3D(-2.5, 0, 0, 0, 31, 0, 0, 0, -2.5, 9, 48.500004, -20)
+material_override = ExtResource("3_luygp")
+mesh = ExtResource("2_4l27h")
+
+[node name="Col39" type="MeshInstance3D" parent="Greybox" unique_id=585559593]
+transform = Transform3D(-2.5, 0, 0, 0, 31, 0, 0, 0, -2.5, -9, 48.500004, -20)
+material_override = ExtResource("3_luygp")
+mesh = ExtResource("2_4l27h")
+
+[node name="Col57" type="MeshInstance3D" parent="Greybox" unique_id=1731820755]
+transform = Transform3D(-2.5, 0, 0, 0, 31, 0, 0, 0, -2.5, -27.000002, 48.500004, -20)
+material_override = ExtResource("3_luygp")
+mesh = ExtResource("2_4l27h")
+
+[node name="Lobby" type="MeshInstance3D" parent="Greybox" unique_id=1746144571]
+transform = Transform3D(-58, 0, 2.6226833e-06, 0, 31, 0, -5.070521e-06, 0, -30, 0, 48.500004, 8)
+material_override = ExtResource("4_cknc2")
+mesh = ExtResource("2_4l27h")
+
+[node name="Slab" type="MeshInstance3D" parent="Greybox" unique_id=1170599882]
+transform = Transform3D(-66, 0, 4.0214477e-06, 0, 86, 0, -5.769903e-06, 0, -46, 0, 107.00001, 0)
+material_override = ExtResource("3_luygp")
+mesh = ExtResource("2_4l27h")
+
+[node name="Cornice" type="MeshInstance3D" parent="Greybox" unique_id=355125942]
+transform = Transform3D(-70, 0, 4.371139e-06, 0, 3, 0, -6.119594e-06, 0, -50, 0, 151.5, 0)
+material_override = ExtResource("5_3gobt")
+mesh = ExtResource("2_4l27h")
+
+[node name="Crown" type="MeshInstance3D" parent="Greybox" unique_id=1225528924]
+transform = Transform3D(-30, 0, 0, 0, 23, 0, -2.6226833e-06, 0, -22, 10, 164.50002, 10)
+material_override = ExtResource("1_nsye6")
+mesh = ExtResource("2_4l27h")

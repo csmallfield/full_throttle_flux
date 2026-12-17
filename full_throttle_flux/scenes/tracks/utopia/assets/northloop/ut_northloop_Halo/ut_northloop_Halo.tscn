@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="1_c4u1l"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="2_thkk0"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="3_3ifsa"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_13jrq"]
+inner_radius = 150.0
+outer_radius = 158.0
+rings = 128
+ring_segments = 12
+
+[node name="ut_northloop_Halo" type="Node3D" unique_id=1382585738]
+metadata/ftf_asset_id = "ut_northloop_Halo"
+metadata/ftf_district = "northloop"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(421.82813, 94.707405, 421.82813)
+metadata/ftf_source_nodes = PackedStringArray("Halo/Ring", "Halo/Stay0", "Halo/Stay1", "Halo/Stay2", "Halo/Stay3")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=608367584]
+
+[node name="Ring" type="MeshInstance3D" parent="Greybox" unique_id=242531887]
+transform = Transform3D(0.90092564, 0, 0.43397352, 0, 1, 0, -0.43397352, 0, 0.90092564, 0, 4, 0)
+material_override = ExtResource("1_c4u1l")
+mesh = SubResource("TorusMesh_13jrq")
+
+[node name="Stay0" type="MeshInstance3D" parent="Greybox" unique_id=758702300]
+transform = Transform3D(-0.23435846, 0.73911947, 168.58194, 0, 1.4148234, -90, -1.5827432, -0.10944219, -24.962109, 68.942, 49.000004, -2.868)
+material_override = ExtResource("2_thkk0")
+mesh = ExtResource("3_3ifsa")
+
+[node name="Stay1" type="MeshInstance3D" parent="Greybox" unique_id=1221023341]
+transform = Transform3D(1.5646584, 0.1747423, 30.697416, 0, 1.3642172, -89.99999, -0.33443135, 0.817543, 143.61983, 0, 49.000004, 81.423004)
+material_override = ExtResource("2_thkk0")
+mesh = ExtResource("3_3ifsa")
+
+[node name="Stay2" type="MeshInstance3D" parent="Greybox" unique_id=1398331619]
+transform = Transform3D(0.06649518, -0.8732567, -137.8845, 0, 1.3401877, -89.99999, 1.5986176, 0.036323488, 5.7353706, -84.291, 49.000004, 12.481001)
+material_override = ExtResource("2_thkk0")
+mesh = ExtResource("3_3ifsa")
+
+[node name="Stay3" type="MeshInstance3D" parent="Greybox" unique_id=1182158510]
+transform = Transform3D(-1.6, 0, 0, 0, 1.4003652, -89.99999, 0, -0.7739363, -162.84657, -15.349001, 49.000004, -71.810005)
+material_override = ExtResource("2_thkk0")
+mesh = ExtResource("3_3ifsa")

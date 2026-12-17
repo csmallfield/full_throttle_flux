@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_k5tgs"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_sgfeh"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_s4k0l"]
+
+[node name="ut_base_Fabric_C059" type="Node3D" unique_id=956657232]
+metadata/ftf_asset_id = "ut_base_Fabric_C059"
+metadata/ftf_district = "base"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(160.54626, 119.489456, 258.42834)
+metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_court_735/C059/Arc0_0", "Fabric/Band_court_735/C059/Arc1_0", "Fabric/Band_court_735/C059/Arc1_1", "Fabric/Band_court_735/C059/Rad0", "Fabric/Band_court_735/C059/Rad1", "Fabric/Band_court_735/C059/Accent")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1445147371]
+
+[node name="Arc0_0" type="MeshInstance3D" parent="Greybox" unique_id=896542634]
+transform = Transform3D(-1.2527027, 0, 121.429474, 0, 52.1313, 0, -17.956356, 0, -8.4713745, -16.459002, 26.066002, -116.00001)
+material_override = ExtResource("1_k5tgs")
+mesh = ExtResource("2_sgfeh")
+
+[node name="Arc1_0" type="MeshInstance3D" parent="Greybox" unique_id=950008413]
+transform = Transform3D(-1.9867268, 0, 79.41962, 0, 52.1313, 0, -17.890024, 0, -8.819717, 39.570004, 26.066002, 113.51501)
+material_override = ExtResource("1_k5tgs")
+mesh = ExtResource("2_sgfeh")
+
+[node name="Arc1_1" type="MeshInstance3D" parent="Greybox" unique_id=1114460099]
+transform = Transform3D(-0.5165825, 0, 79.875, 0, 52.1313, 0, -17.992586, 0, -2.2932816, -40.077003, 26.066002, 119.07101)
+material_override = ExtResource("1_k5tgs")
+mesh = ExtResource("2_sgfeh")
+
+[node name="Rad0" type="MeshInstance3D" parent="Greybox" unique_id=953679392]
+transform = Transform3D(-17.825638, 0, -29.714256, 0, 48.13131, 0, 2.4993296, 0, -211.92703, 51.348003, 24.066002, -4.039)
+material_override = ExtResource("1_k5tgs")
+mesh = ExtResource("2_sgfeh")
+
+[node name="Rad1" type="MeshInstance3D" parent="Greybox" unique_id=1017376235]
+transform = Transform3D(-18, 0, -4.5776367e-05, 0, 48.1313, 0, 3.8146973e-06, 0, -213.99994, -68.064, 24.066002, 4.2910004)
+material_override = ExtResource("1_k5tgs")
+mesh = ExtResource("2_sgfeh")
+
+[node name="Accent" type="MeshInstance3D" parent="Greybox" unique_id=523345627]
+transform = Transform3D(29.749912, 0, 3.865572, 0, 119.489456, 0, -3.865571, 0, 29.749912, 56.020004, 59.745003, 99.26301)
+material_override = ExtResource("3_s4k0l")
+mesh = ExtResource("2_sgfeh")

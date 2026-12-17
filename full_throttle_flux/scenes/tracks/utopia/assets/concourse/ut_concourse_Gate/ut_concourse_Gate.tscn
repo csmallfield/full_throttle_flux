@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_ho38j"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_185bn"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_0jpr3"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="4_nly5m"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="5_643rq"]
+
+[node name="ut_concourse_Gate" type="Node3D" unique_id=1307677894]
+metadata/ftf_asset_id = "ut_concourse_Gate"
+metadata/ftf_district = "concourse"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(58.000023, 302, 220)
+metadata/ftf_source_nodes = PackedStringArray("Gate/TowerN", "Gate/TowerNCrown", "Gate/TowerS", "Gate/TowerSCrown", "Gate/Hall", "Gate/HallGlaze", "Gate/HallSoffit", "Gate/SkyBridge")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=692452138]
+
+[node name="TowerN" type="MeshInstance3D" parent="Greybox" unique_id=1289808547]
+transform = Transform3D(-58, 0, 5.070521e-06, 0, 276, 0, -5.070521e-06, 0, -58, 0, 138, 81.00001)
+material_override = ExtResource("1_ho38j")
+mesh = ExtResource("2_185bn")
+
+[node name="TowerNCrown" type="MeshInstance3D" parent="Greybox" unique_id=823611473]
+transform = Transform3D(-40, 0, 3.4969112e-06, 0, 26, 0, -3.4969112e-06, 0, -40, 0, 289, 81.00001)
+material_override = ExtResource("3_0jpr3")
+mesh = ExtResource("2_185bn")
+
+[node name="TowerS" type="MeshInstance3D" parent="Greybox" unique_id=1272332063]
+transform = Transform3D(-58, 0, 5.070521e-06, 0, 236, 0, -5.070521e-06, 0, -58, 0, 118.00001, -81.00001)
+material_override = ExtResource("1_ho38j")
+mesh = ExtResource("2_185bn")
+
+[node name="TowerSCrown" type="MeshInstance3D" parent="Greybox" unique_id=170067004]
+transform = Transform3D(-40, 0, 3.4969112e-06, 0, 18, 0, -3.4969112e-06, 0, -40, 0, 245.00002, -81.00001)
+material_override = ExtResource("3_0jpr3")
+mesh = ExtResource("2_185bn")
+
+[node name="Hall" type="MeshInstance3D" parent="Greybox" unique_id=1087813682]
+transform = Transform3D(-46, 0, 9.791351e-06, 0, 34, 0, -4.0214477e-06, 0, -112, 0, 87.70901, -1)
+material_override = ExtResource("1_ho38j")
+mesh = ExtResource("2_185bn")
+
+[node name="HallGlaze" type="MeshInstance3D" parent="Greybox" unique_id=1915334956]
+transform = Transform3D(-48, 0, 9.091968e-06, 0, 22, 0, -4.196293e-06, 0, -104, 0, 87.70901, -1)
+material_override = ExtResource("4_nly5m")
+mesh = ExtResource("2_185bn")
+
+[node name="HallSoffit" type="MeshInstance3D" parent="Greybox" unique_id=1715908030]
+transform = Transform3D(-40, 0, 9.44166e-06, 0, 3, 0, -3.4969112e-06, 0, -108, 0, 69.209, -1)
+material_override = ExtResource("5_643rq")
+mesh = ExtResource("2_185bn")
+
+[node name="SkyBridge" type="MeshInstance3D" parent="Greybox" unique_id=1936485503]
+transform = Transform3D(-18, 0, 9.791351e-06, 0, 7, 0, 0, 0, -112, 0, 193.50002, -1)
+material_override = ExtResource("3_0jpr3")
+mesh = ExtResource("2_185bn")

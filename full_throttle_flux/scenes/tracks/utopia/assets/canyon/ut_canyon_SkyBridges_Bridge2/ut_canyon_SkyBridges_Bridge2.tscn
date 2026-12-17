@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="1_kvyya"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_2wcrp"]
+
+[node name="ut_canyon_SkyBridges_Bridge2" type="Node3D" unique_id=626607085]
+metadata/ftf_asset_id = "ut_canyon_SkyBridges_Bridge2"
+metadata/ftf_district = "canyon"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(10, 5, 132)
+metadata/ftf_source_nodes = PackedStringArray("SkyBridges/Bridge2")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1421717365]
+
+[node name="Bridge2" type="MeshInstance3D" parent="Greybox" unique_id=1869004796]
+transform = Transform3D(0, 0, -10, 0, 5, 0, 132, 0, 0, 0, 2.5, 0)
+material_override = ExtResource("1_kvyya")
+mesh = ExtResource("2_2wcrp")

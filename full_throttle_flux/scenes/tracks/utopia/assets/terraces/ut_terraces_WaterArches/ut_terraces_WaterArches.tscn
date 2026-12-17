@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="1_gyr5o"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_terraces_arch_60_76_7_12.res" id="2_rlobm"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_terraces_arch_56_81_7_12.res" id="3_2v2uw"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_terraces_arch_52_97_7_12.res" id="4_sjnck"]
+
+[node name="ut_terraces_WaterArches" type="Node3D" unique_id=1865868770]
+metadata/ftf_asset_id = "ut_terraces_WaterArches"
+metadata/ftf_district = "terraces"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(152.65723, 104.812, 134.1478)
+metadata/ftf_source_nodes = PackedStringArray("WaterArches/Arch0/Arch", "WaterArches/Arch1/Arch", "WaterArches/Arch2/Arch")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=2122032545]
+
+[node name="Arch0" type="Node3D" parent="Greybox" unique_id=2034990097]
+transform = Transform3D(-0.84528846, 0, 0.53431046, 0, 1, 0, -0.53431046, 0, -0.84528846, -471.028, 40, -188.766)
+
+[node name="Arch" type="MeshInstance3D" parent="Greybox/Arch0" unique_id=816436670]
+transform = Transform3D(-0.52301586, 0, 0.85232294, 0, 1, 0, -0.85232294, 0, -0.52301586, -440.31894, -40, 55.012215)
+material_override = ExtResource("1_gyr5o")
+mesh = ExtResource("2_rlobm")
+
+[node name="Arch1" type="Node3D" parent="Greybox" unique_id=2129538999]
+transform = Transform3D(-0.84528846, 0, 0.53431046, 0, 1, 0, -0.53431046, 0, -0.84528846, -471.028, 40, -188.766)
+
+[node name="Arch" type="MeshInstance3D" parent="Greybox/Arch1" unique_id=843463334]
+transform = Transform3D(-0.57850707, 0, 0.81567734, 0, 1, 0, -0.8156774, 0, -0.578507, -498.11847, -40, 94.280846)
+material_override = ExtResource("1_gyr5o")
+mesh = ExtResource("3_2v2uw")
+
+[node name="Arch2" type="Node3D" parent="Greybox" unique_id=764954030]
+transform = Transform3D(-0.84528846, 0, 0.53431046, 0, 1, 0, -0.53431046, 0, -0.84528846, -471.028, 40, -188.766)
+
+[node name="Arch" type="MeshInstance3D" parent="Greybox/Arch2" unique_id=1862990858]
+transform = Transform3D(-0.53431046, 0, 0.8452883, 0, 1, 0, -0.8452883, 0, -0.53431046, -555.9838, -40, 133.61082)
+material_override = ExtResource("1_gyr5o")
+mesh = ExtResource("4_sjnck")

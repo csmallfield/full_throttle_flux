@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_floor.tres" id="1_h7veu"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_bnb0m"]
+
+[node name="ut_skyway_InnerQuay_Quay05" type="Node3D" unique_id=483011089]
+metadata/ftf_asset_id = "ut_skyway_InnerQuay_Quay05"
+metadata/ftf_district = "skyway"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(50, 75.87775, 30)
+metadata/ftf_source_nodes = PackedStringArray("InnerQuay/Quay05")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=113451062]
+
+[node name="Quay05" type="MeshInstance3D" parent="Greybox" unique_id=1619609409]
+transform = Transform3D(0, 0, -49.999996, 0, 75.87775, 0, 30, 0, 0, 0, 37.939003, 0)
+material_override = ExtResource("1_h7veu")
+mesh = ExtResource("2_bnb0m")

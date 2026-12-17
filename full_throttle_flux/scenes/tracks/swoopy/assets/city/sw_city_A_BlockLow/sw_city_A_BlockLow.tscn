@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/swoopy/materials/city_a.tres" id="1_axqhl"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_esk6l"]
+
+[node name="sw_city_A_BlockLow" type="Node3D" unique_id=1996566461]
+metadata/ftf_asset_id = "sw_city_A_BlockLow"
+metadata/ftf_district = "city"
+metadata/ftf_tier = "prototype"
+metadata/ftf_greybox_size = Vector3(54, 22.5, 54)
+metadata/ftf_instances = 320
+metadata/ftf_stretch_min = Vector3(1, 0.48040158, 1)
+metadata/ftf_stretch_max = Vector3(1, 1.33127, 1)
+metadata/ftf_note = "+X = long side, -Z/+Z = short sides, no front. Stretched per block to its footprint and height."
+
+[node name="Greybox" type="Node3D" parent="." unique_id=999121730]
+
+[node name="Block" type="MeshInstance3D" parent="Greybox" unique_id=1065661488]
+transform = Transform3D(54, 0, 0, 0, 22.5, 0, 0, 0, 54, 0, 11.25, 0)
+material_override = ExtResource("1_axqhl")
+cast_shadow = 0
+mesh = ExtResource("2_esk6l")

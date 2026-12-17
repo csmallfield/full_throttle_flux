@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_j4wvm"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_tg428"]
+
+[node name="ut_corner_Backdrop_B02" type="Node3D" unique_id=383647139]
+metadata/ftf_asset_id = "ut_corner_Backdrop_B02"
+metadata/ftf_district = "corner"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(60, 217.42886, 50)
+metadata/ftf_source_nodes = PackedStringArray("Backdrop/B02")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=643937286]
+
+[node name="B02" type="MeshInstance3D" parent="Greybox" unique_id=1404496489]
+transform = Transform3D(-9.536743e-06, 0, 60.000008, 0, 217.42886, 0, -50.000008, 0, -1.1444092e-05, 0, 108.714005, 0)
+material_override = ExtResource("1_j4wvm")
+mesh = ExtResource("2_tg428")

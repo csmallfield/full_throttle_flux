@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_overhead_oh_gallery_0295.res" id="1_qiifp"]
+
+[node name="sw_overhead_Gallery_0295" type="Node3D" unique_id=877904503]
+metadata/ftf_asset_id = "sw_overhead_Gallery_0295"
+metadata/ftf_district = "overhead"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(135.90854, 606.998, 223.11331)
+metadata/ftf_source_nodes = PackedStringArray("Overhead/Gallery_0295")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=420489148]
+
+[node name="Gallery_0295" type="MeshInstance3D" parent="Greybox" unique_id=1447709244]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -215.557, 520, 229.19301)
+mesh = ExtResource("1_qiifp")

@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_0e27m"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="2_u0v6x"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="3_6v647"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="4_drrbo"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_taper.tres" id="5_imre4"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="6_05m1w"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="7_hdefs"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cone.tres" id="8_t6bt1"]
+
+[node name="ut_base_Spire" type="Node3D" unique_id=1873617696]
+metadata/ftf_asset_id = "ut_base_Spire"
+metadata/ftf_district = "base"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(240, 628, 240)
+metadata/ftf_source_nodes = PackedStringArray("Spire/Podium1", "Spire/Podium2", "Spire/Podium3", "Spire/Fin0", "Spire/Fin1", "Spire/Fin2", "Spire/Fin3", "Spire/Shaft", "Spire/Collar1", "Spire/Crown", "Spire/CrownGlass", "Spire/CrownTop", "Spire/Upper", "Spire/Needle")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1826262507]
+
+[node name="Podium1" type="MeshInstance3D" parent="Greybox" unique_id=1411872615]
+transform = Transform3D(-240, 0, 2.0981466e-05, 0, 30, 0, -2.0981466e-05, 0, -240, 0, 15.000001, 0)
+material_override = ExtResource("1_0e27m")
+mesh = ExtResource("2_u0v6x")
+
+[node name="Podium2" type="MeshInstance3D" parent="Greybox" unique_id=1137059441]
+transform = Transform3D(-184, 0, 1.608579e-05, 0, 22, 0, -1.608579e-05, 0, -184, 0, 41.000004, 0)
+material_override = ExtResource("3_6v647")
+mesh = ExtResource("2_u0v6x")
+
+[node name="Podium3" type="MeshInstance3D" parent="Greybox" unique_id=2004335632]
+transform = Transform3D(-140, 0, 1.2239188e-05, 0, 14, 0, -1.2239188e-05, 0, -140, 0, 59.000004, 0)
+material_override = ExtResource("1_0e27m")
+mesh = ExtResource("2_u0v6x")
+
+[node name="Fin0" type="MeshInstance3D" parent="Greybox" unique_id=2620910]
+transform = Transform3D(-7.0710683, 0, -49.49747, 0, 190, 0, 7.0710673, 0, -49.49748, -36.77, 147, -36.77)
+material_override = ExtResource("3_6v647")
+mesh = ExtResource("4_drrbo")
+
+[node name="Fin1" type="MeshInstance3D" parent="Greybox" unique_id=1694533050]
+transform = Transform3D(7.0710673, 0, -49.49748, 0, 190, 0, 7.0710683, 0, 49.49747, -36.77, 147, 36.77)
+material_override = ExtResource("3_6v647")
+mesh = ExtResource("4_drrbo")
+
+[node name="Fin2" type="MeshInstance3D" parent="Greybox" unique_id=2089213740]
+transform = Transform3D(7.071069, 0, 49.497467, 0, 190, 0, -7.0710664, 0, 49.497482, 36.77, 147, 36.77)
+material_override = ExtResource("3_6v647")
+mesh = ExtResource("4_drrbo")
+
+[node name="Fin3" type="MeshInstance3D" parent="Greybox" unique_id=984357447]
+transform = Transform3D(-7.071066, 0, 49.497486, 0, 190, 0, -7.0710692, 0, -49.497463, 36.77, 147, -36.77)
+material_override = ExtResource("3_6v647")
+mesh = ExtResource("4_drrbo")
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=453330661]
+transform = Transform3D(-68, 0, 5.944749e-06, 0, 300, 0, -5.944749e-06, 0, -68, 0, 216.00002, 0)
+material_override = ExtResource("3_6v647")
+mesh = ExtResource("5_imre4")
+
+[node name="Collar1" type="MeshInstance3D" parent="Greybox" unique_id=1566719666]
+transform = Transform3D(-92, 0, 8.042895e-06, 0, 8, 0, -8.042895e-06, 0, -92, 0, 174.00002, 0)
+material_override = ExtResource("6_05m1w")
+mesh = ExtResource("2_u0v6x")
+
+[node name="Crown" type="MeshInstance3D" parent="Greybox" unique_id=2083758133]
+transform = Transform3D(-116, 0, 1.0141042e-05, 0, 14, 0, -1.0141042e-05, 0, -116, 0, 337.00003, 0)
+material_override = ExtResource("6_05m1w")
+mesh = ExtResource("2_u0v6x")
+
+[node name="CrownGlass" type="MeshInstance3D" parent="Greybox" unique_id=1268768973]
+transform = Transform3D(-96, 0, 8.392586e-06, 0, 18, 0, -8.392586e-06, 0, -96, 0, 353.00003, 0)
+material_override = ExtResource("7_hdefs")
+mesh = ExtResource("2_u0v6x")
+
+[node name="CrownTop" type="MeshInstance3D" parent="Greybox" unique_id=1067111332]
+transform = Transform3D(-108, 0, 9.44166e-06, 0, 6, 0, -9.44166e-06, 0, -108, 0, 365.00003, 0)
+material_override = ExtResource("6_05m1w")
+mesh = ExtResource("2_u0v6x")
+
+[node name="Upper" type="MeshInstance3D" parent="Greybox" unique_id=1248450744]
+transform = Transform3D(-32, 0, 2.7975289e-06, 0, 120, 0, -2.7975289e-06, 0, -32, 0, 428.00003, 0)
+material_override = ExtResource("3_6v647")
+mesh = ExtResource("5_imre4")
+
+[node name="Needle" type="MeshInstance3D" parent="Greybox" unique_id=146759016]
+transform = Transform3D(-8, 0, 0, 0, 140, 0, 0, 0, -8, 0, 558, 0)
+material_override = ExtResource("3_6v647")
+mesh = ExtResource("8_t6bt1")

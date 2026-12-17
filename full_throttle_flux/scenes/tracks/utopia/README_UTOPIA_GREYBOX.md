@@ -1,5 +1,7 @@
 # Utopia: greybox city
 
+> **Art pass:** every district is now per-asset scenes placed by `utopia_layout.tscn` (the track dressing is unchanged), and `build_utopia.gd` no longer generates any of them. The district scenes, detail swaps and regeneration steps below describe the gray box as it was built. See `FTF_ART_PASS.md` at the repo root.
+
 The non-racing environment for **Utopia** (`test_circuit_3_live`). The racing parts are unchanged: MainSpline, groundGeo, the walls, the start line and the grid are byte-identical.
 
 ## Install

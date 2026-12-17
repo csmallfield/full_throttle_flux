@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_d4wp2"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_c1ie8"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="3_jlhti"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="4_pm85c"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="5_yxmsq"]
+
+[node name="ut_arcade_PilotisHall" type="Node3D" unique_id=80569205]
+metadata/ftf_asset_id = "ut_arcade_PilotisHall"
+metadata/ftf_district = "arcade"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(137.97424, 118.20207, 150)
+metadata/ftf_source_nodes = PackedStringArray("PilotisHall/Slab", "PilotisHall/Band", "PilotisHall/Roof", "PilotisHall/Pilotis0", "PilotisHall/Pilotis1", "PilotisHall/Pilotis2", "PilotisHall/Pilotis3", "PilotisHall/Pilotis4", "PilotisHall/Pilotis5", "PilotisHall/Pilotis6", "PilotisHall/Pilotis7", "PilotisHall/Pilotis8", "PilotisHall/Pilotis9")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=166087061]
+
+[node name="Slab" type="MeshInstance3D" parent="Greybox" unique_id=1365846321]
+transform = Transform3D(-3.8146973e-06, 0, -137.97421, 0, 26, 0, 150, 0, 0, 0, 97.202, 0)
+material_override = ExtResource("1_d4wp2")
+mesh = ExtResource("2_c1ie8")
+
+[node name="Band" type="MeshInstance3D" parent="Greybox" unique_id=805514926]
+transform = Transform3D(0, 0, -127.9742, 0, 4, 0, 140, 0, 0, 0, 112.202, 0)
+material_override = ExtResource("3_jlhti")
+mesh = ExtResource("2_c1ie8")
+
+[node name="Roof" type="MeshInstance3D" parent="Greybox" unique_id=1088359500]
+transform = Transform3D(-3.8146973e-06, 0, -137.97421, 0, 4, 0, 150, 0, 0, 0, 116.202, 0)
+material_override = ExtResource("4_pm85c")
+mesh = ExtResource("2_c1ie8")
+
+[node name="Pilotis0" type="MeshInstance3D" parent="Greybox" unique_id=598286918]
+transform = Transform3D(6.113982, 0, 1.8918835, 0, 84.20207, 0, -1.8918835, 0, 6.113982, 63.987003, 42.101, -66)
+material_override = ExtResource("1_d4wp2")
+mesh = ExtResource("5_yxmsq")
+
+[node name="Pilotis1" type="MeshInstance3D" parent="Greybox" unique_id=757231135]
+transform = Transform3D(6.113982, 0, 1.8918835, 0, 84.20207, 0, -1.8918835, 0, 6.113982, 63.987003, 42.101, 66)
+material_override = ExtResource("1_d4wp2")
+mesh = ExtResource("5_yxmsq")
+
+[node name="Pilotis2" type="MeshInstance3D" parent="Greybox" unique_id=1537635031]
+transform = Transform3D(6.113982, 0, 1.8918835, 0, 84.20207, 0, -1.8918835, 0, 6.113982, 31.994001, 42.101, -66)
+material_override = ExtResource("1_d4wp2")
+mesh = ExtResource("5_yxmsq")
+
+[node name="Pilotis3" type="MeshInstance3D" parent="Greybox" unique_id=1799914310]
+transform = Transform3D(6.113982, 0, 1.8918835, 0, 84.20207, 0, -1.8918835, 0, 6.113982, 31.994001, 42.101, 66)
+material_override = ExtResource("1_d4wp2")
+mesh = ExtResource("5_yxmsq")
+
+[node name="Pilotis4" type="MeshInstance3D" parent="Greybox" unique_id=2045615210]
+transform = Transform3D(6.113982, 0, 1.8918835, 0, 84.20207, 0, -1.8918835, 0, 6.113982, 0, 42.101, -66)
+material_override = ExtResource("1_d4wp2")
+mesh = ExtResource("5_yxmsq")
+
+[node name="Pilotis5" type="MeshInstance3D" parent="Greybox" unique_id=34586266]
+transform = Transform3D(6.113982, 0, 1.8918835, 0, 84.20207, 0, -1.8918835, 0, 6.113982, 0, 42.101, 66)
+material_override = ExtResource("1_d4wp2")
+mesh = ExtResource("5_yxmsq")
+
+[node name="Pilotis6" type="MeshInstance3D" parent="Greybox" unique_id=105332155]
+transform = Transform3D(6.113982, 0, 1.8918835, 0, 84.20207, 0, -1.8918835, 0, 6.113982, -31.993002, 42.101, -66)
+material_override = ExtResource("1_d4wp2")
+mesh = ExtResource("5_yxmsq")
+
+[node name="Pilotis7" type="MeshInstance3D" parent="Greybox" unique_id=424790578]
+transform = Transform3D(6.113982, 0, 1.8918835, 0, 84.20207, 0, -1.8918835, 0, 6.113982, -31.994001, 42.101, 66)
+material_override = ExtResource("1_d4wp2")
+mesh = ExtResource("5_yxmsq")
+
+[node name="Pilotis8" type="MeshInstance3D" parent="Greybox" unique_id=1922240568]
+transform = Transform3D(6.113982, 0, 1.8918835, 0, 84.20207, 0, -1.8918835, 0, 6.113982, -63.987003, 42.101, -66)
+material_override = ExtResource("1_d4wp2")
+mesh = ExtResource("5_yxmsq")
+
+[node name="Pilotis9" type="MeshInstance3D" parent="Greybox" unique_id=758840502]
+transform = Transform3D(6.113982, 0, 1.8918835, 0, 84.20207, 0, -1.8918835, 0, 6.113982, -63.987003, 42.101, 66)
+material_override = ExtResource("1_d4wp2")
+mesh = ExtResource("5_yxmsq")

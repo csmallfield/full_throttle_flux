@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="1_5ydia"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_skyway_arch_72_129_5_6.res" id="2_mrni8"]
+
+[node name="ut_skyway_SkyArches_SkyArch1" type="Node3D" unique_id=265192862]
+metadata/ftf_asset_id = "ut_skyway_SkyArches_SkyArch1"
+metadata/ftf_district = "skyway"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(6, 134.94064, 154)
+metadata/ftf_source_nodes = PackedStringArray("SkyArches/SkyArch1/Arch")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=251492452]
+
+[node name="Arch" type="MeshInstance3D" parent="Greybox" unique_id=1057949025]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+material_override = ExtResource("1_5ydia")
+mesh = ExtResource("2_mrni8")

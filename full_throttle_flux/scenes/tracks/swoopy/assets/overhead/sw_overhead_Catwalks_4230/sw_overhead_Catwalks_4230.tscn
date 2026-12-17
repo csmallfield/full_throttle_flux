@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_overhead_oh_catwalks_4230.res" id="1_cjbn2"]
+
+[node name="sw_overhead_Catwalks_4230" type="Node3D" unique_id=713618153]
+metadata/ftf_asset_id = "sw_overhead_Catwalks_4230"
+metadata/ftf_district = "overhead"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(203.65556, 765.6673, 126.34885)
+metadata/ftf_source_nodes = PackedStringArray("Overhead/Catwalks_4230")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1275130607]
+
+[node name="Catwalks_4230" type="MeshInstance3D" parent="Greybox" unique_id=500533668]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 289.60303, 520, -490.403)
+mesh = ExtResource("1_cjbn2")

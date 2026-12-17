@@ -9,6 +9,11 @@ extends SceneTree
 ## move the district out of the build list in utopia_layout.gd first.
 
 const OUT := "res://scenes/tracks/utopia"
+## Districts converted to per-asset scenes for the art pass. Their placement
+## now lives in utopia_layout.tscn, so this script no longer generates them.
+const FROZEN := ["concourse", "terraces", "skyway", "canyon", "corner", "arcade", "hairpin",
+	"northloop", "spirerun", "viaduct", "spiral", "eastsweep", "base", "mega"]
+const LAYOUT := OUT + "/utopia_layout.tscn"
 
 func _initialize() -> void:
 	var track: Node3D = load("res://scenes/tracks/test_circuit_3_live.tscn").instantiate()
@@ -20,7 +25,7 @@ func _initialize() -> void:
 	var kit := UtopiaKit.new(track)
 	var layout := UtopiaLayout.new(kit)
 	var only := OS.get_cmdline_user_args()
-	var ids: Array = layout.district_ids()
+	var ids: Array = layout.district_ids().filter(func(id): return not FROZEN.has(id))
 	for id in ids:
 		if only.size() > 0 and not only.has(id):
 			continue
@@ -44,6 +49,10 @@ func _initialize() -> void:
 		var inst: Node3D = load("%s/districts/utopia_%s.tscn" % [OUT, id]).instantiate()
 		city.add_child(inst)
 		inst.owner = city
+	if ResourceLoader.exists(LAYOUT):
+		var lay: Node3D = load(LAYOUT).instantiate()
+		city.add_child(lay)
+		lay.owner = city
 	# track dressing (greebles on the surveyed rails) -- built separately by
 	# build_dressing.gd, only instanced here
 	if ResourceLoader.exists(OUT + "/utopia_track_dressing.tscn"):

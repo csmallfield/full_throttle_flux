@@ -1,0 +1,1016 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_Rings/ut_concourse_Rings.tscn" id="1_s6f7d"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_Promenade/ut_concourse_Promenade.tscn" id="2_5tkdj"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_NorthFacades_Block00/ut_concourse_NorthFacades_Block00.tscn" id="3_252uq"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_NorthFacades_Block01/ut_concourse_NorthFacades_Block01.tscn" id="4_qjq6k"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_NorthFacades_Block02/ut_concourse_NorthFacades_Block02.tscn" id="5_2ypy8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_NorthFacades_Block03/ut_concourse_NorthFacades_Block03.tscn" id="6_pbhud"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_NorthFacades_Block04/ut_concourse_NorthFacades_Block04.tscn" id="7_urgim"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_NorthFacades_Block05/ut_concourse_NorthFacades_Block05.tscn" id="8_50oa7"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_NorthFacades_Block06/ut_concourse_NorthFacades_Block06.tscn" id="9_e4g1e"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_NorthFacades_SkyBridgeA/ut_concourse_NorthFacades_SkyBridgeA.tscn" id="10_6fto1"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_NorthFacades_SkyBridgeB/ut_concourse_NorthFacades_SkyBridgeB.tscn" id="11_8mvn3"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_BayFront/ut_concourse_BayFront.tscn" id="12_d804c"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/concourse/ut_concourse_Gate/ut_concourse_Gate.tscn" id="13_naf1b"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/terraces/ut_terraces_TerraceHill/ut_terraces_TerraceHill.tscn" id="14_ennaq"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/terraces/ut_terraces_WaterArches/ut_terraces_WaterArches.tscn" id="15_ui2fs"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/terraces/ut_terraces_BayTowers_Needle1/ut_terraces_BayTowers_Needle1.tscn" id="16_wwmy3"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/terraces/ut_terraces_BayTowers_Needle2/ut_terraces_BayTowers_Needle2.tscn" id="17_kt7aa"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/terraces/ut_terraces_BayTowers_Round1/ut_terraces_BayTowers_Round1.tscn" id="18_mo770"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_Pylons_Pylon00/ut_skyway_Pylons_Pylon00.tscn" id="19_tgog1"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_Pylons_Pylon01/ut_skyway_Pylons_Pylon01.tscn" id="20_8nqgd"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_Pylons_Pylon02/ut_skyway_Pylons_Pylon02.tscn" id="21_gr1fx"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_Pylons_Pylon03/ut_skyway_Pylons_Pylon03.tscn" id="22_4n05r"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_Pylons_Pylon04/ut_skyway_Pylons_Pylon04.tscn" id="23_5gg31"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_Pylons_Pylon05/ut_skyway_Pylons_Pylon05.tscn" id="24_pxyyp"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_Pylons_Pylon06/ut_skyway_Pylons_Pylon06.tscn" id="25_mlgqm"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_Pylons_Pylon07/ut_skyway_Pylons_Pylon07.tscn" id="26_n43g0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_Pylons_Pylon08/ut_skyway_Pylons_Pylon08.tscn" id="27_lgwrv"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_Pylons_Pylon09/ut_skyway_Pylons_Pylon09.tscn" id="28_3uccs"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_Pylons_Pylon10/ut_skyway_Pylons_Pylon10.tscn" id="29_o2rhd"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_SkyArches_SkyArch1/ut_skyway_SkyArches_SkyArch1.tscn" id="30_na65e"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_SkyArches_SkyArch2/ut_skyway_SkyArches_SkyArch2.tscn" id="31_634ys"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_CrestFrame/ut_skyway_CrestFrame.tscn" id="32_mn5oc"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_OuterNeedles_Needle0/ut_skyway_OuterNeedles_Needle0.tscn" id="33_64wur"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_OuterNeedles_Needle1/ut_skyway_OuterNeedles_Needle1.tscn" id="34_8womy"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_OuterNeedles_Needle2/ut_skyway_OuterNeedles_Needle2.tscn" id="35_gyiek"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_OuterNeedles_Needle3/ut_skyway_OuterNeedles_Needle3.tscn" id="36_u0rf6"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_OuterNeedles_Needle4/ut_skyway_OuterNeedles_Needle4.tscn" id="37_mi3mj"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_InnerQuay_Quay00/ut_skyway_InnerQuay_Quay00.tscn" id="38_x0g3u"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_InnerQuay_Quay01/ut_skyway_InnerQuay_Quay01.tscn" id="39_hruky"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_InnerQuay_Quay02/ut_skyway_InnerQuay_Quay02.tscn" id="40_8ynec"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_InnerQuay_Quay03/ut_skyway_InnerQuay_Quay03.tscn" id="41_avkd5"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_InnerQuay_Quay04/ut_skyway_InnerQuay_Quay04.tscn" id="42_qk4ug"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_InnerQuay_Quay05/ut_skyway_InnerQuay_Quay05.tscn" id="43_cisg6"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_InnerQuay_Quay06/ut_skyway_InnerQuay_Quay06.tscn" id="44_lcuyh"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_InnerQuay_Quay07/ut_skyway_InnerQuay_Quay07.tscn" id="45_ps28a"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/skyway/ut_skyway_InnerQuay_Quay08/ut_skyway_InnerQuay_Quay08.tscn" id="46_dq1ej"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_Walls_L00/ut_canyon_Walls_L00.tscn" id="47_56kw3"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_Walls_R00/ut_canyon_Walls_R00.tscn" id="48_ke651"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_Walls_L01/ut_canyon_Walls_L01.tscn" id="49_no25k"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_Walls_R01/ut_canyon_Walls_R01.tscn" id="50_ea6ji"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_Walls_L02/ut_canyon_Walls_L02.tscn" id="51_0gslf"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_Walls_R02/ut_canyon_Walls_R02.tscn" id="52_6tehg"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_Walls_L03/ut_canyon_Walls_L03.tscn" id="53_0c4kn"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_Walls_R03/ut_canyon_Walls_R03.tscn" id="54_h4yli"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_Walls_L04/ut_canyon_Walls_L04.tscn" id="55_x2w31"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_Walls_R04/ut_canyon_Walls_R04.tscn" id="56_qchv6"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_SkyBridges_Bridge0/ut_canyon_SkyBridges_Bridge0.tscn" id="57_42y46"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_SkyBridges_Bridge1/ut_canyon_SkyBridges_Bridge1.tscn" id="58_jc2xy"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_SkyBridges_Bridge2/ut_canyon_SkyBridges_Bridge2.tscn" id="59_qo822"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_SkyBridges_Bridge3/ut_canyon_SkyBridges_Bridge3.tscn" id="60_jqcfr"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_SkyBridges_Bridge4/ut_canyon_SkyBridges_Bridge4.tscn" id="61_dyyae"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_Atrium/ut_canyon_Atrium.tscn" id="62_s6rio"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_ExitTowerL/ut_canyon_ExitTowerL.tscn" id="63_my5iv"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/canyon/ut_canyon_ExitTowerR/ut_canyon_ExitTowerR.tscn" id="64_i7yh5"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/corner/ut_corner_Dome/ut_corner_Dome.tscn" id="65_bcrhj"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/corner/ut_corner_Stoa/ut_corner_Stoa.tscn" id="66_q0ydb"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/corner/ut_corner_Backdrop_B00/ut_corner_Backdrop_B00.tscn" id="67_hp7x1"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/corner/ut_corner_Backdrop_B01/ut_corner_Backdrop_B01.tscn" id="68_2h054"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/corner/ut_corner_Backdrop_B02/ut_corner_Backdrop_B02.tscn" id="69_xcgew"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/corner/ut_corner_Backdrop_B03/ut_corner_Backdrop_B03.tscn" id="70_bwvxd"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/corner/ut_corner_Backdrop_B04/ut_corner_Backdrop_B04.tscn" id="71_7u5a1"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Arcade/ut_arcade_Arcade.tscn" id="72_ixa2q"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_N00/ut_arcade_Flanks_N00.tscn" id="73_8duk8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_S00/ut_arcade_Flanks_S00.tscn" id="74_nt1o8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_N01/ut_arcade_Flanks_N01.tscn" id="75_2bmtu"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_S01/ut_arcade_Flanks_S01.tscn" id="76_m3hdh"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_N02/ut_arcade_Flanks_N02.tscn" id="77_qlq0s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_S02/ut_arcade_Flanks_S02.tscn" id="78_j5pfn"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_N03/ut_arcade_Flanks_N03.tscn" id="79_jgmj3"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_S03/ut_arcade_Flanks_S03.tscn" id="80_jn2xh"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_N04/ut_arcade_Flanks_N04.tscn" id="81_5gjcl"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_S04/ut_arcade_Flanks_S04.tscn" id="82_m50vj"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_N05/ut_arcade_Flanks_N05.tscn" id="83_serl8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_Flanks_S05/ut_arcade_Flanks_S05.tscn" id="84_xwoun"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/arcade/ut_arcade_PilotisHall/ut_arcade_PilotisHall.tscn" id="85_nwkn8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/hairpin/ut_hairpin_Pivot/ut_hairpin_Pivot.tscn" id="86_vy5fr"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/hairpin/ut_hairpin_Circus/ut_hairpin_Circus.tscn" id="87_vk64p"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/northloop/ut_northloop_Core/ut_northloop_Core.tscn" id="88_rxcrc"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/northloop/ut_northloop_Halo/ut_northloop_Halo.tscn" id="89_2u2hc"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/northloop/ut_northloop_OuterTerraces_T00/ut_northloop_OuterTerraces_T00.tscn" id="90_0ab43"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/northloop/ut_northloop_OuterTerraces_T01/ut_northloop_OuterTerraces_T01.tscn" id="91_xu138"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/northloop/ut_northloop_OuterTerraces_T02/ut_northloop_OuterTerraces_T02.tscn" id="92_qqley"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/northloop/ut_northloop_OuterTerraces_T03/ut_northloop_OuterTerraces_T03.tscn" id="93_thp7q"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/northloop/ut_northloop_OuterTerraces_T04/ut_northloop_OuterTerraces_T04.tscn" id="94_etsfe"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/northloop/ut_northloop_OuterTerraces_T05/ut_northloop_OuterTerraces_T05.tscn" id="95_12vtf"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/northloop/ut_northloop_OuterTerraces_T06/ut_northloop_OuterTerraces_T06.tscn" id="96_hpia2"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Portals_Portal0/ut_spirerun_Portals_Portal0.tscn" id="97_8uopi"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Portals_Portal1/ut_spirerun_Portals_Portal1.tscn" id="98_178gw"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Portals_Portal2/ut_spirerun_Portals_Portal2.tscn" id="99_6yyet"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Portals_Portal3/ut_spirerun_Portals_Portal3.tscn" id="100_6fn6v"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Flanks_L00/ut_spirerun_Flanks_L00.tscn" id="101_s8h0g"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Flanks_L01/ut_spirerun_Flanks_L01.tscn" id="102_6f28c"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Flanks_R01/ut_spirerun_Flanks_R01.tscn" id="103_uyo7r"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Flanks_L02/ut_spirerun_Flanks_L02.tscn" id="104_mydu4"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Flanks_R02/ut_spirerun_Flanks_R02.tscn" id="105_o756w"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Flanks_L03/ut_spirerun_Flanks_L03.tscn" id="106_jivvw"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Flanks_R03/ut_spirerun_Flanks_R03.tscn" id="107_aa16o"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Flanks_L04/ut_spirerun_Flanks_L04.tscn" id="108_1t8f7"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spirerun/ut_spirerun_Flanks_R04/ut_spirerun_Flanks_R04.tscn" id="109_0vg6s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/viaduct/ut_viaduct_Pylons_Pylon00/ut_viaduct_Pylons_Pylon00.tscn" id="110_4w6so"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/viaduct/ut_viaduct_Pylons_Pylon01/ut_viaduct_Pylons_Pylon01.tscn" id="111_3vtaw"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/viaduct/ut_viaduct_Pylons_Pylon02/ut_viaduct_Pylons_Pylon02.tscn" id="112_v1d7u"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/viaduct/ut_viaduct_Pylons_Pylon03/ut_viaduct_Pylons_Pylon03.tscn" id="113_tl6ug"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/viaduct/ut_viaduct_Pylons_Pylon04/ut_viaduct_Pylons_Pylon04.tscn" id="114_s80dy"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/viaduct/ut_viaduct_Pylons_Pylon07/ut_viaduct_Pylons_Pylon07.tscn" id="115_ja7ti"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/viaduct/ut_viaduct_Pylons_Pylon08/ut_viaduct_Pylons_Pylon08.tscn" id="116_k80u3"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/viaduct/ut_viaduct_ThroughBuilding/ut_viaduct_ThroughBuilding.tscn" id="117_gfft8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/viaduct/ut_viaduct_Companions_C1/ut_viaduct_Companions_C1.tscn" id="118_avrev"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/viaduct/ut_viaduct_Companions_C2/ut_viaduct_Companions_C2.tscn" id="119_v0v1t"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/viaduct/ut_viaduct_Companions_C3/ut_viaduct_Companions_C3.tscn" id="120_i5g5b"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spiral/ut_spiral_Drum/ut_spiral_Drum.tscn" id="121_nust0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spiral/ut_spiral_CrestBeacons/ut_spiral_CrestBeacons.tscn" id="122_ya8ma"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/spiral/ut_spiral_PlungePortal/ut_spiral_PlungePortal.tscn" id="123_sbstr"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/eastsweep/ut_eastsweep_Crescent/ut_eastsweep_Crescent.tscn" id="124_7usbc"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/eastsweep/ut_eastsweep_SeaColonnade/ut_eastsweep_SeaColonnade.tscn" id="125_xvvtg"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/eastsweep/ut_eastsweep_SeaTowers_FarA/ut_eastsweep_SeaTowers_FarA.tscn" id="126_kuj3n"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/eastsweep/ut_eastsweep_SeaTowers_FarB/ut_eastsweep_SeaTowers_FarB.tscn" id="127_8y3g4"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/eastsweep/ut_eastsweep_SeaTowers_FarC/ut_eastsweep_SeaTowers_FarC.tscn" id="128_ft4mc"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/eastsweep/ut_eastsweep_SeaRing/ut_eastsweep_SeaRing.tscn" id="129_nkif1"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/eastsweep/ut_eastsweep_Lighthouse/ut_eastsweep_Lighthouse.tscn" id="130_owhic"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Water/ut_base_Water.tscn" id="131_8rh7s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Spire/ut_base_Spire.tscn" id="132_f5jn0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_T003/ut_base_Fabric_T003.tscn" id="133_10px3"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_T005/ut_base_Fabric_T005.tscn" id="134_7vy1b"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_T006/ut_base_Fabric_T006.tscn" id="135_n4pti"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_T007/ut_base_Fabric_T007.tscn" id="136_76hln"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_T010/ut_base_Fabric_T010.tscn" id="137_p53tj"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_T019/ut_base_Fabric_T019.tscn" id="138_itppj"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_T020/ut_base_Fabric_T020.tscn" id="139_xp82l"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_T021/ut_base_Fabric_T021.tscn" id="140_x70yp"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_T022/ut_base_Fabric_T022.tscn" id="141_bs66t"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_T023/ut_base_Fabric_T023.tscn" id="142_g6n6o"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C025/ut_base_Fabric_C025.tscn" id="143_xp811"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C026/ut_base_Fabric_C026.tscn" id="144_xk75x"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C027/ut_base_Fabric_C027.tscn" id="145_ynx0l"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C028/ut_base_Fabric_C028.tscn" id="146_hj3kx"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C029/ut_base_Fabric_C029.tscn" id="147_ml8sd"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C030/ut_base_Fabric_C030.tscn" id="148_u7ith"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C031/ut_base_Fabric_C031.tscn" id="149_kwhbp"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C032/ut_base_Fabric_C032.tscn" id="150_n8ght"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C033/ut_base_Fabric_C033.tscn" id="151_hbv14"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C034/ut_base_Fabric_C034.tscn" id="152_6xltd"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C035/ut_base_Fabric_C035.tscn" id="153_l744b"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C036/ut_base_Fabric_C036.tscn" id="154_uuctj"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C037/ut_base_Fabric_C037.tscn" id="155_7c8at"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C038/ut_base_Fabric_C038.tscn" id="156_mr01w"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C039/ut_base_Fabric_C039.tscn" id="157_gtn6m"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C041/ut_base_Fabric_C041.tscn" id="158_yav2s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C042/ut_base_Fabric_C042.tscn" id="159_wxd7s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C043/ut_base_Fabric_C043.tscn" id="160_20jie"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C044/ut_base_Fabric_C044.tscn" id="161_f0n6h"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C045/ut_base_Fabric_C045.tscn" id="162_p8yld"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C046/ut_base_Fabric_C046.tscn" id="163_t31vv"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C047/ut_base_Fabric_C047.tscn" id="164_6twbd"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C048/ut_base_Fabric_C048.tscn" id="165_o3aj7"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C049/ut_base_Fabric_C049.tscn" id="166_2v0cu"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C050/ut_base_Fabric_C050.tscn" id="167_uq6ls"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C051/ut_base_Fabric_C051.tscn" id="168_jlimi"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C052/ut_base_Fabric_C052.tscn" id="169_n8ajo"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C053/ut_base_Fabric_C053.tscn" id="170_dc6a0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C054/ut_base_Fabric_C054.tscn" id="171_x7hux"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C055/ut_base_Fabric_C055.tscn" id="172_43fhd"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C056/ut_base_Fabric_C056.tscn" id="173_p68cb"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C057/ut_base_Fabric_C057.tscn" id="174_0kbk0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C058/ut_base_Fabric_C058.tscn" id="175_7awee"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C059/ut_base_Fabric_C059.tscn" id="176_7k1iv"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C060/ut_base_Fabric_C060.tscn" id="177_yuvo5"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C061/ut_base_Fabric_C061.tscn" id="178_m3w5q"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C062/ut_base_Fabric_C062.tscn" id="179_fgyqv"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C063/ut_base_Fabric_C063.tscn" id="180_dmv76"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C064/ut_base_Fabric_C064.tscn" id="181_tddcg"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C065/ut_base_Fabric_C065.tscn" id="182_aj2fv"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C066/ut_base_Fabric_C066.tscn" id="183_kkldn"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C067/ut_base_Fabric_C067.tscn" id="184_l37rt"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C068/ut_base_Fabric_C068.tscn" id="185_g46bg"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C069/ut_base_Fabric_C069.tscn" id="186_llkh2"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C070/ut_base_Fabric_C070.tscn" id="187_2xhmi"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C071/ut_base_Fabric_C071.tscn" id="188_ry6gl"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C072/ut_base_Fabric_C072.tscn" id="189_e753l"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C073/ut_base_Fabric_C073.tscn" id="190_rpdse"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C075/ut_base_Fabric_C075.tscn" id="191_agut2"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C076/ut_base_Fabric_C076.tscn" id="192_d1r3e"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C077/ut_base_Fabric_C077.tscn" id="193_x81cj"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_C079/ut_base_Fabric_C079.tscn" id="194_dv1xk"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R080/ut_base_Fabric_R080.tscn" id="195_p4sbl"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R081/ut_base_Fabric_R081.tscn" id="196_sf2q0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R082/ut_base_Fabric_R082.tscn" id="197_axo5o"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R083/ut_base_Fabric_R083.tscn" id="198_d4ffd"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R084/ut_base_Fabric_R084.tscn" id="199_tcsiy"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R085/ut_base_Fabric_R085.tscn" id="200_mw2ir"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R086/ut_base_Fabric_R086.tscn" id="201_yd40u"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R087/ut_base_Fabric_R087.tscn" id="202_xf83d"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R088/ut_base_Fabric_R088.tscn" id="203_ptgao"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R089/ut_base_Fabric_R089.tscn" id="204_icno6"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R090/ut_base_Fabric_R090.tscn" id="205_nssq7"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R091/ut_base_Fabric_R091.tscn" id="206_onhnq"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R092/ut_base_Fabric_R092.tscn" id="207_y7ydb"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R093/ut_base_Fabric_R093.tscn" id="208_5qh5w"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R094/ut_base_Fabric_R094.tscn" id="209_25ltv"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R095/ut_base_Fabric_R095.tscn" id="210_22fmk"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R096/ut_base_Fabric_R096.tscn" id="211_xbuk0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R097/ut_base_Fabric_R097.tscn" id="212_imm70"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R098/ut_base_Fabric_R098.tscn" id="213_jq61r"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R099/ut_base_Fabric_R099.tscn" id="214_fiaef"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R100/ut_base_Fabric_R100.tscn" id="215_xsfew"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R101/ut_base_Fabric_R101.tscn" id="216_sw5uo"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R102/ut_base_Fabric_R102.tscn" id="217_64crw"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R103/ut_base_Fabric_R103.tscn" id="218_w3410"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R104/ut_base_Fabric_R104.tscn" id="219_0vh7v"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R105/ut_base_Fabric_R105.tscn" id="220_kpb7k"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R106/ut_base_Fabric_R106.tscn" id="221_pm3ii"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R107/ut_base_Fabric_R107.tscn" id="222_xnkty"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R108/ut_base_Fabric_R108.tscn" id="223_8llev"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R109/ut_base_Fabric_R109.tscn" id="224_7cpp3"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R110/ut_base_Fabric_R110.tscn" id="225_75lo8"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R111/ut_base_Fabric_R111.tscn" id="226_ag8bm"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R112/ut_base_Fabric_R112.tscn" id="227_7kgfs"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R113/ut_base_Fabric_R113.tscn" id="228_7vxyd"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R114/ut_base_Fabric_R114.tscn" id="229_6l8hi"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R115/ut_base_Fabric_R115.tscn" id="230_k8m3n"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R116/ut_base_Fabric_R116.tscn" id="231_pm5fj"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R117/ut_base_Fabric_R117.tscn" id="232_dmwm0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R118/ut_base_Fabric_R118.tscn" id="233_2d68x"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_Fabric_R119/ut_base_Fabric_R119.tscn" id="234_ti2k4"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_FarSkyline_Island0/ut_base_FarSkyline_Island0.tscn" id="235_44dxp"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_FarSkyline_Island1/ut_base_FarSkyline_Island1.tscn" id="236_022q7"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_FarSkyline_Island2/ut_base_FarSkyline_Island2.tscn" id="237_7alnb"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_FarSkyline_Island3/ut_base_FarSkyline_Island3.tscn" id="238_hhdot"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_FarSkyline_Island4/ut_base_FarSkyline_Island4.tscn" id="239_xh450"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_FarSkyline_Island5/ut_base_FarSkyline_Island5.tscn" id="240_5jk4j"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/base/ut_base_FarSkyline_Island6/ut_base_FarSkyline_Island6.tscn" id="241_blr31"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/mega/ut_mega_ContinuousMonument/ut_mega_ContinuousMonument.tscn" id="242_g0dj0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/mega/ut_mega_Arcology/ut_mega_Arcology.tscn" id="243_6dukp"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/mega/ut_mega_TwinTowers/ut_mega_TwinTowers.tscn" id="244_y4mok"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/mega/ut_mega_SeaArch/ut_mega_SeaArch.tscn" id="245_gn67y"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/mega/ut_mega_Needles/ut_mega_Needles.tscn" id="246_7ij33"]
+
+[node name="Utopia_Layout" type="Node3D" unique_id=860419671]
+
+[node name="Concourse" type="Node3D" parent="." unique_id=1341675510]
+
+[node name="ut_concourse_Rings" parent="Concourse" unique_id=34340817 instance=ExtResource("1_s6f7d")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 144.63342, -59.99426, -3.7573597)
+
+[node name="ut_concourse_Promenade" parent="Concourse" unique_id=917520280 instance=ExtResource("2_5tkdj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20.000002, -40, -27.499998)
+
+[node name="ut_concourse_NorthFacades_Block00" parent="Concourse" unique_id=1067874317 instance=ExtResource("3_252uq")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 300, -40, -112)
+
+[node name="ut_concourse_NorthFacades_Block01" parent="Concourse" unique_id=1926006351 instance=ExtResource("4_qjq6k")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 225.00002, -40, -112)
+
+[node name="ut_concourse_NorthFacades_Block02" parent="Concourse" unique_id=1257323176 instance=ExtResource("5_2ypy8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 150, -40, -112)
+
+[node name="ut_concourse_NorthFacades_Block03" parent="Concourse" unique_id=705947463 instance=ExtResource("6_pbhud")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 30.000002, -40, -112)
+
+[node name="ut_concourse_NorthFacades_Block04" parent="Concourse" unique_id=350724387 instance=ExtResource("7_urgim")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -45, -40, -112)
+
+[node name="ut_concourse_NorthFacades_Block05" parent="Concourse" unique_id=584026442 instance=ExtResource("8_50oa7")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -230.00002, -40, -112)
+
+[node name="ut_concourse_NorthFacades_Block06" parent="Concourse" unique_id=1649839633 instance=ExtResource("9_e4g1e")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -305, -40, -112)
+
+[node name="ut_concourse_NorthFacades_SkyBridgeA" parent="Concourse" unique_id=1437928713 instance=ExtResource("10_6fto1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 90, 96, -104)
+
+[node name="ut_concourse_NorthFacades_SkyBridgeB" parent="Concourse" unique_id=1863601307 instance=ExtResource("11_8mvn3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -137, 70, -104)
+
+[node name="ut_concourse_BayFront" parent="Concourse" unique_id=1865556721 instance=ExtResource("12_d804c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -40, 84)
+
+[node name="ut_concourse_Gate" parent="Concourse" unique_id=1307677894 instance=ExtResource("13_naf1b")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -120, -40, -0.99999714)
+
+[node name="Terraces" type="Node3D" parent="." unique_id=2048830433]
+
+[node name="ut_terraces_TerraceHill" parent="Terraces" unique_id=902391769 instance=ExtResource("14_ennaq")]
+transform = Transform3D(-0.8156774, 0, -0.57850707, 0, 1, 0, 0.57850707, 0, -0.8156774, -539.224, -40.000004, -14.04686)
+
+[node name="ut_terraces_WaterArches" parent="Terraces" unique_id=1865868770 instance=ExtResource("15_ui2fs")]
+transform = Transform3D(-0.84528834, 0, -0.5343104, 0, 1, 0, 0.5343104, 0, -0.84528834, -499.0138, -40, 92.113495)
+
+[node name="ut_terraces_BayTowers_Needle1" parent="Terraces" unique_id=1189474252 instance=ExtResource("16_wwmy3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -336.6306, -40, 191.51678)
+
+[node name="ut_terraces_BayTowers_Needle2" parent="Terraces" unique_id=2002319557 instance=ExtResource("17_kt7aa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -401.83722, -40, 307.5269)
+
+[node name="ut_terraces_BayTowers_Round1" parent="Terraces" unique_id=518794541 instance=ExtResource("18_mo770")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -553.4906, -40, 293.02136)
+
+[node name="Skyway" type="Node3D" parent="." unique_id=1784990415]
+
+[node name="ut_skyway_Pylons_Pylon00" parent="Skyway" unique_id=472195486 instance=ExtResource("19_tgog1")]
+transform = Transform3D(0.36730924, 0, -0.9300989, 0, 1, 0, 0.9300989, 0, 0.36730924, -671.0323, -90, 193.43153)
+
+[node name="ut_skyway_Pylons_Pylon01" parent="Skyway" unique_id=1329947974 instance=ExtResource("20_8nqgd")]
+transform = Transform3D(-0.9655993, 0, -0.2600346, 0, 1, 0, 0.2600346, 0, -0.9655993, -731.1352, -90, 213.47105)
+
+[node name="ut_skyway_Pylons_Pylon02" parent="Skyway" unique_id=1770620803 instance=ExtResource("21_gr1fx")]
+transform = Transform3D(0.13499594, 0, -0.99084616, 0, 1, 0, 0.99084616, 0, 0.13499594, -793.1444, -90, 226.1635)
+
+[node name="ut_skyway_Pylons_Pylon03" parent="Skyway" unique_id=161331872 instance=ExtResource("22_4n05r")]
+transform = Transform3D(-0.0119001325, 0, -0.9999292, 0, 1, 0, 0.9999292, 0, -0.0119001325, -856.3217, -90, 230.27588)
+
+[node name="ut_skyway_Pylons_Pylon04" parent="Skyway" unique_id=2074455690 instance=ExtResource("23_5gg31")]
+transform = Transform3D(-0.98272717, 0, 0.18506037, 0, 1, 0, -0.18506037, 0, -0.98272717, -919.4673, -90, 224.25937)
+
+[node name="ut_skyway_Pylons_Pylon05" parent="Skyway" unique_id=759437902 instance=ExtResource("24_pxyyp")]
+transform = Transform3D(-0.9225109, 0, 0.385971, 0, 1, 0, -0.385971, 0, -0.9225109, -980.5316, -90, 206.27945)
+
+[node name="ut_skyway_Pylons_Pylon06" parent="Skyway" unique_id=1180490077 instance=ExtResource("25_mlgqm")]
+transform = Transform3D(-0.79712147, 0, 0.60381895, 0, 1, 0, -0.60381895, 0, -0.79712147, -1036.0591, -90, 174.69019)
+
+[node name="ut_skyway_Pylons_Pylon07" parent="Skyway" unique_id=1529340341 instance=ExtResource("26_n43g0")]
+transform = Transform3D(0.8290568, 0, 0.5591644, 0, 1, 0, -0.5591644, 0, 0.8290568, -1080.6853, -90, 129.04724)
+
+[node name="ut_skyway_Pylons_Pylon08" parent="Skyway" unique_id=706473577 instance=ExtResource("27_lgwrv")]
+transform = Transform3D(0.9965703, 0, 0.08275037, 0, 1, 0, -0.08275037, 0, 0.9965703, -1101.7344, -90.00001, 69.71007)
+
+[node name="ut_skyway_Pylons_Pylon09" parent="Skyway" unique_id=234812505 instance=ExtResource("28_3uccs")]
+transform = Transform3D(0.95803726, 0, -0.28664368, 0, 1, 0, 0.28664368, 0, 0.95803726, -1093.7036, -90, 7.5463257)
+
+[node name="ut_skyway_Pylons_Pylon10" parent="Skyway" unique_id=1705669337 instance=ExtResource("29_o2rhd")]
+transform = Transform3D(0.901656, 0, -0.43245408, 0, 1, 0, 0.43245408, 0, 0.901656, -1069.9484, -90, -50.960876)
+
+[node name="ut_skyway_SkyArches_SkyArch1" parent="Skyway" unique_id=265192862 instance=ExtResource("30_na65e")]
+transform = Transform3D(-0.9730516, 0, -0.23058745, 0, 1, 0, 0.23058745, 0, -0.9730516, -746.0546, -40, 216.26608)
+
+[node name="ut_skyway_SkyArches_SkyArch2" parent="Skyway" unique_id=252447609 instance=ExtResource("31_634ys")]
+transform = Transform3D(-0.9999856, 0, -0.0053740162, 0, 1, 0, 0.0053740162, 0, -0.9999856, -848.7579, -40, 229.0192)
+
+[node name="ut_skyway_CrestFrame" parent="Skyway" unique_id=1614820411 instance=ExtResource("32_mn5oc")]
+transform = Transform3D(-0.7813812, 0, 0.624054, 0, 1, 0, -0.624054, 0, -0.7813812, -1037.5264, -40, 166.88803)
+
+[node name="ut_skyway_OuterNeedles_Needle0" parent="Skyway" unique_id=1926205083 instance=ExtResource("33_64wur")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -711.4665, -40, 362.22382)
+
+[node name="ut_skyway_OuterNeedles_Needle1" parent="Skyway" unique_id=1773973037 instance=ExtResource("34_8womy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -870.3135, -40, 438.71625)
+
+[node name="ut_skyway_OuterNeedles_Needle2" parent="Skyway" unique_id=2073986989 instance=ExtResource("35_gyiek")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -988.99036, -40, 339.40076)
+
+[node name="ut_skyway_OuterNeedles_Needle3" parent="Skyway" unique_id=734131721 instance=ExtResource("36_u0rf6")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -1261.04, -40, 134.15536)
+
+[node name="ut_skyway_OuterNeedles_Needle4" parent="Skyway" unique_id=267793997 instance=ExtResource("37_mi3mj")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -1192.1382, -40, -70.5181)
+
+[node name="ut_skyway_InnerQuay_Quay00" parent="Skyway" unique_id=1250493596 instance=ExtResource("38_x0g3u")]
+transform = Transform3D(-0.95325935, 0, -0.30215323, 0, 1, 0, 0.30215323, 0, -0.95325935, -726.1112, -40, 148.52124)
+
+[node name="ut_skyway_InnerQuay_Quay01" parent="Skyway" unique_id=1541875708 instance=ExtResource("39_hruky")]
+transform = Transform3D(-0.9813699, 0, -0.19212781, 0, 1, 0, 0.19212781, 0, -0.9813699, -776.88525, -40, 161.562)
+
+[node name="ut_skyway_InnerQuay_Quay02" parent="Skyway" unique_id=104872735 instance=ExtResource("40_8ynec")]
+transform = Transform3D(-0.9979134, 0, -0.0645661, 0, 1, 0, 0.0645661, 0, -0.9979134, -827.9448, -40.000004, 168.27174)
+
+[node name="ut_skyway_InnerQuay_Quay03" parent="Skyway" unique_id=1680819194 instance=ExtResource("41_avkd5")]
+transform = Transform3D(-0.9964486, 0, 0.084203705, 0, 1, 0, -0.084203705, 0, -0.9964486, -878.2906, -40, 167.8922)
+
+[node name="ut_skyway_InnerQuay_Quay04" parent="Skyway" unique_id=1983868018 instance=ExtResource("42_qk4ug")]
+transform = Transform3D(-0.9663277, 0, 0.25731453, 0, 1, 0, -0.25731453, 0, -0.9663277, -926.4746, -40, 159.66351)
+
+[node name="ut_skyway_InnerQuay_Quay05" parent="Skyway" unique_id=483011089 instance=ExtResource("43_cisg6")]
+transform = Transform3D(-0.89134264, 0, 0.45333022, 0, 1, 0, -0.45333022, 0, -0.89134264, -970.4877, -40, 143.02362)
+
+[node name="ut_skyway_InnerQuay_Quay06" parent="Skyway" unique_id=1389767193 instance=ExtResource("44_lcuyh")]
+transform = Transform3D(-0.7535996, 0, 0.6573338, 0, 1, 0, -0.6573338, 0, -0.7535996, -1007.9131, -40.000004, 117.95758)
+
+[node name="ut_skyway_InnerQuay_Quay07" parent="Skyway" unique_id=273180392 instance=ExtResource("45_ps28a")]
+transform = Transform3D(-0.48439807, 0, 0.8748477, 0, 1, 0, -0.8748477, 0, -0.48439807, -1033.191, -40, 88.525635)
+
+[node name="ut_skyway_InnerQuay_Quay08" parent="Skyway" unique_id=1138251979 instance=ExtResource("46_dq1ej")]
+transform = Transform3D(-0.02230404, 0, 0.9997512, 0, 1, 0, -0.9997512, 0, -0.02230404, -1040.9453, -40.000004, 59.640205)
+
+[node name="Canyon" type="Node3D" parent="." unique_id=859551464]
+
+[node name="ut_canyon_Walls_L00" parent="Canyon" unique_id=1587174728 instance=ExtResource("47_56kw3")]
+transform = Transform3D(-0.36090967, 0, -0.9326008, 0, 1, 0, 0.9326008, 0, -0.36090967, -1142.8342, -40, -37.677124)
+
+[node name="ut_canyon_Walls_R00" parent="Canyon" unique_id=893895615 instance=ExtResource("48_ke651")]
+transform = Transform3D(0.41352692, 0, 0.9104919, 0, 1, 0, -0.9104919, 0, 0.41352692, -1016.77563, -40, -12.394409)
+
+[node name="ut_canyon_Walls_L01" parent="Canyon" unique_id=899915277 instance=ExtResource("49_no25k")]
+transform = Transform3D(-0.448717, 0, -0.8936739, 0, 1, 0, 0.8936739, 0, -0.448717, -1116.7493, -40, -95.155304)
+
+[node name="ut_canyon_Walls_R01" parent="Canyon" unique_id=1656830127 instance=ExtResource("50_ea6ji")]
+transform = Transform3D(0.45818207, 0, 0.8888584, 0, 1, 0, -0.8888584, 0, 0.45818207, -992.72876, -40, -60.966034)
+
+[node name="ut_canyon_Walls_L02" parent="Canyon" unique_id=1714560140 instance=ExtResource("51_0gslf")]
+transform = Transform3D(-0.44864923, 0, -0.89370793, 0, 1, 0, 0.89370793, 0, -0.44864923, -1090.5217, -40.000008, -146.45328)
+
+[node name="ut_canyon_Walls_R02" parent="Canyon" unique_id=1012381073 instance=ExtResource("52_6tehg")]
+transform = Transform3D(0.4224645, 0, 0.90637946, 0, 1, 0, -0.90637946, 0, 0.4224645, -965.7524, -40, -114.93628)
+
+[node name="ut_canyon_Walls_L03" parent="Canyon" unique_id=1100230347 instance=ExtResource("53_0c4kn")]
+transform = Transform3D(-0.28711987, 0, -0.9578947, 0, 1, 0, 0.9578947, 0, -0.28711987, -1071.505, -40.000015, -189.52188)
+
+[node name="ut_canyon_Walls_R03" parent="Canyon" unique_id=1790692815 instance=ExtResource("54_h4yli")]
+transform = Transform3D(0.12397906, 0, 0.99228483, 0, 1, 0, -0.99228483, 0, 0.12397906, -943.18225, -40, -189.14539)
+
+[node name="ut_canyon_Walls_L04" parent="Canyon" unique_id=559424861 instance=ExtResource("55_x2w31")]
+transform = Transform3D(0.095404275, 0, -0.99543864, 0, 1, 0, 0.99543864, 0, 0.095404275, -1068.0288, -40, -223.02779)
+
+[node name="ut_canyon_Walls_R04" parent="Canyon" unique_id=762414015 instance=ExtResource("56_qchv6")]
+transform = Transform3D(-0.1994929, 0, 0.9798993, 0, 1, 0, -0.9798993, 0, -0.1994929, -947.7092, -40, -267.3059)
+
+[node name="ut_canyon_SkyBridges_Bridge0" parent="Canyon" unique_id=140858879 instance=ExtResource("57_42y46")]
+transform = Transform3D(-0.8326951, 0, 0.55373174, 0, 1, 0, -0.55373174, 0, -0.8326951, -1069.1963, 55, -51.369507)
+
+[node name="ut_canyon_SkyBridges_Bridge1" parent="Canyon" unique_id=53653759 instance=ExtResource("58_jc2xy")]
+transform = Transform3D(-0.88981634, 0, 0.4563188, 0, 1, 0, -0.4563188, 0, -0.88981634, -1042.3333, 91, -104.43024)
+
+[node name="ut_canyon_SkyBridges_Bridge2" parent="Canyon" unique_id=626607085 instance=ExtResource("59_qo822")]
+transform = Transform3D(0.26931718, 0, 0.96305156, 0, 1, 0, -0.96305156, 0, 0.26931718, -1020.44415, 39, -149.24869)
+
+[node name="ut_canyon_SkyBridges_Bridge3" parent="Canyon" unique_id=1920883633 instance=ExtResource("60_jqcfr")]
+transform = Transform3D(0.19190085, 0, 0.9814143, 0, 1, 0, -0.9814143, 0, 0.19190085, -1005.80054, 123, -207.0194)
+
+[node name="ut_canyon_SkyBridges_Bridge4" parent="Canyon" unique_id=811719708 instance=ExtResource("61_dyyae")]
+transform = Transform3D(-0.13956912, 0, 0.9902123, 0, 1, 0, -0.9902123, 0, -0.13956912, -1007.26086, 65, -236.86548)
+
+[node name="ut_canyon_Atrium" parent="Canyon" unique_id=2091393714 instance=ExtResource("62_s6rio")]
+transform = Transform3D(-0.17107229, 0, -0.98525846, 0, 1, 0, 0.98525846, 0, -0.17107229, -1012.68567, -40, -382.58813)
+
+[node name="ut_canyon_ExitTowerL" parent="Canyon" unique_id=1189274792 instance=ExtResource("63_my5iv")]
+transform = Transform3D(-0.36941317, 0, -0.92926526, 0, 1, 0, 0.92926526, 0, -0.36941317, -1033.1993, -40, -545.17224)
+
+[node name="ut_canyon_ExitTowerR" parent="Canyon" unique_id=1335879337 instance=ExtResource("64_i7yh5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -878.7129, -40, -529.1647)
+
+[node name="Corner" type="Node3D" parent="." unique_id=1284485282]
+
+[node name="ut_corner_Dome" parent="Corner" unique_id=743476156 instance=ExtResource("65_bcrhj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -826, -40, -700)
+
+[node name="ut_corner_Stoa" parent="Corner" unique_id=1705665428 instance=ExtResource("66_q0ydb")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1059.9417, -40.000008, -774.571)
+
+[node name="ut_corner_Backdrop_B00" parent="Corner" unique_id=453797575 instance=ExtResource("67_hp7x1")]
+transform = Transform3D(0.5259941, 0, -0.8504882, 0, 1, 0, 0.8504882, 0, 0.5259941, -1079.7009, -40, -593.60913)
+
+[node name="ut_corner_Backdrop_B01" parent="Corner" unique_id=1167538222 instance=ExtResource("68_2h054")]
+transform = Transform3D(0.5509394, 0, -0.83454525, 0, 1, 0, 0.83454525, 0, 0.5509394, -1130.8279, -40.000008, -635.25806)
+
+[node name="ut_corner_Backdrop_B02" parent="Corner" unique_id=383647139 instance=ExtResource("69_xcgew")]
+transform = Transform3D(0.4430015, 0, -0.89652085, 0, 1, 0, 0.89652085, 0, 0.4430015, -1154.0586, -40, -712.8424)
+
+[node name="ut_corner_Backdrop_B03" parent="Corner" unique_id=486101421 instance=ExtResource("70_bwvxd")]
+transform = Transform3D(-0.06826189, 0, -0.99766743, 0, 1, 0, 0.99766743, 0, -0.06826189, -1199.7113, -40.000008, -827.50616)
+
+[node name="ut_corner_Backdrop_B04" parent="Corner" unique_id=1132213410 instance=ExtResource("71_7u5a1")]
+transform = Transform3D(-0.77497065, 0, -0.6319972, 0, 1, 0, 0.6319972, 0, -0.77497065, -1112.7239, -40, -952.91724)
+
+[node name="Arcade" type="Node3D" parent="." unique_id=1503913581]
+
+[node name="ut_arcade_Arcade" parent="Arcade" unique_id=1734873403 instance=ExtResource("72_ixa2q")]
+transform = Transform3D(-0.9752542, 0, 0.22108653, 0, 1, 0, -0.22108653, 0, -0.9752542, -834.9047, -40.000004, -872.49066)
+
+[node name="ut_arcade_Flanks_N00" parent="Arcade" unique_id=242798427 instance=ExtResource("73_8duk8")]
+transform = Transform3D(-0.9883209, 0, 0.15238707, 0, 1, 0, -0.15238707, 0, -0.9883209, -962.59766, -40.000008, -982.57776)
+
+[node name="ut_arcade_Flanks_S00" parent="Arcade" unique_id=1712250156 instance=ExtResource("74_nt1o8")]
+transform = Transform3D(0.20327781, 0, 0.9791211, 0, 1, 0, -0.9791211, 0, 0.20327781, -978.0414, -40.000008, -786.1783)
+
+[node name="ut_arcade_Flanks_N01" parent="Arcade" unique_id=1331111544 instance=ExtResource("75_2bmtu")]
+transform = Transform3D(-0.9754243, 0, 0.22033498, 0, 1, 0, -0.22033498, 0, -0.9754243, -905.56555, -40.000008, -970.828)
+
+[node name="ut_arcade_Flanks_S01" parent="Arcade" unique_id=306589813 instance=ExtResource("76_m3hdh")]
+transform = Transform3D(0.97896814, 0, -0.20401305, 0, 1, 0, 0.20401305, 0, 0.97896814, -927.7189, -40.000008, -775.0429)
+
+[node name="ut_arcade_Flanks_N02" parent="Arcade" unique_id=767028135 instance=ExtResource("77_qlq0s")]
+transform = Transform3D(-0.9893585, 0, 0.14549844, 0, 1, 0, -0.14549844, 0, -0.9893585, -862.05524, -40, -962.256)
+
+[node name="ut_arcade_Flanks_S02" parent="Arcade" unique_id=1396149274 instance=ExtResource("78_j5pfn")]
+transform = Transform3D(0.9958119, 0, -0.091425665, 0, 1, 0, 0.091425665, 0, 0.9958119, -865.4044, -40, -765.31396)
+
+[node name="ut_arcade_Flanks_N03" parent="Arcade" unique_id=930995939 instance=ExtResource("79_jgmj3")]
+transform = Transform3D(-0.9998271, 0, -0.018596856, 0, 1, 0, 0.018596856, 0, -0.9998271, -826.1904, -40.000008, -959.6432)
+
+[node name="ut_arcade_Flanks_S03" parent="Arcade" unique_id=1557925294 instance=ExtResource("80_jn2xh")]
+transform = Transform3D(0.9951244, 0, 0.09862795, 0, 1, 0, -0.09862795, 0, 0.9951244, -794.61816, -40, -765.30444)
+
+[node name="ut_arcade_Flanks_N04" parent="Arcade" unique_id=332659661 instance=ExtResource("81_5gjcl")]
+transform = Transform3D(-0.971941, 0, -0.23522468, 0, 1, 0, 0.23522468, 0, -0.971941, -795.5614, -40, -963.4467)
+
+[node name="ut_arcade_Flanks_S04" parent="Arcade" unique_id=1650045619 instance=ExtResource("82_m50vj")]
+transform = Transform3D(0.94742054, 0, 0.31999123, 0, 1, 0, -0.31999123, 0, 0.94742054, -721.7783, -40, -780.95496)
+
+[node name="ut_arcade_Flanks_N05" parent="Arcade" unique_id=2028287622 instance=ExtResource("83_serl8")]
+transform = Transform3D(-0.9449684, 0, -0.32716158, 0, 1, 0, 0.32716158, 0, -0.9449684, -755.286, -40, -977.79944)
+
+[node name="ut_arcade_Flanks_S05" parent="Arcade" unique_id=1560967240 instance=ExtResource("84_xwoun")]
+transform = Transform3D(0.9712006, 0, 0.23826338, 0, 1, 0, -0.23826338, 0, 0.9712006, -680.8821, -40, -795.6407)
+
+[node name="ut_arcade_PilotisHall" parent="Arcade" unique_id=80569205 instance=ExtResource("85_nwkn8")]
+transform = Transform3D(0.9553097, 0, -0.2956068, 0, 1, 0, 0.2956068, 0, 0.9553097, -613.58685, -40, -882.2182)
+
+[node name="Hairpin" type="Node3D" parent="." unique_id=310559799]
+
+[node name="ut_hairpin_Pivot" parent="Hairpin" unique_id=2075388316 instance=ExtResource("86_vy5fr")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -423, -40, -688)
+
+[node name="ut_hairpin_Circus" parent="Hairpin" unique_id=401273449 instance=ExtResource("87_vk64p")]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -462.50006, -40.000004, -727.50006)
+
+[node name="Northloop" type="Node3D" parent="." unique_id=931646799]
+
+[node name="ut_northloop_Core" parent="Northloop" unique_id=1383892631 instance=ExtResource("88_rxcrc")]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -294.40387, -40, -872.02905)
+
+[node name="ut_northloop_Halo" parent="Northloop" unique_id=1382585738 instance=ExtResource("89_2u2hc")]
+transform = Transform3D(0.90092564, 0, -0.43397352, 0, 1, 0, 0.43397352, 0, 0.90092564, -282, 107.496284, -842)
+
+[node name="ut_northloop_OuterTerraces_T00" parent="Northloop" unique_id=317170142 instance=ExtResource("90_0ab43")]
+transform = Transform3D(-0.18869786, 0, -0.9820352, 0, 1, 0, 0.9820352, 0, -0.18869786, -474.82117, -40, -893.7415)
+
+[node name="ut_northloop_OuterTerraces_T01" parent="Northloop" unique_id=1343621513 instance=ExtResource("91_xu138")]
+transform = Transform3D(-0.67329675, 0, -0.7393724, 0, 1, 0, 0.7393724, 0, -0.67329675, -436.8762, -40, -970.36)
+
+[node name="ut_northloop_OuterTerraces_T02" parent="Northloop" unique_id=1440903250 instance=ExtResource("92_qqley")]
+transform = Transform3D(-0.9520407, 0, -0.3059715, 0, 1, 0, 0.3059715, 0, -0.9520407, -366.62805, -40, -1015.72266)
+
+[node name="ut_northloop_OuterTerraces_T03" parent="Northloop" unique_id=840827644 instance=ExtResource("93_thp7q")]
+transform = Transform3D(-0.9918421, 0, 0.1274724, 0, 1, 0, -0.1274724, 0, -0.9918421, -289.05557, -40.000004, -1022.1207)
+
+[node name="ut_northloop_OuterTerraces_T04" parent="Northloop" unique_id=133455036 instance=ExtResource("94_etsfe")]
+transform = Transform3D(-0.912219, 0, 0.4097029, 0, 1, 0, -0.4097029, 0, -0.912219, -224.15656, -40, -1003.4437)
+
+[node name="ut_northloop_OuterTerraces_T05" parent="Northloop" unique_id=699958923 instance=ExtResource("95_12vtf")]
+transform = Transform3D(-0.7584166, 0, 0.6517701, 0, 1, 0, -0.6517701, 0, -0.7584166, -167.33011, -40.000004, -967.81995)
+
+[node name="ut_northloop_OuterTerraces_T06" parent="Northloop" unique_id=1806783857 instance=ExtResource("96_hpia2")]
+transform = Transform3D(-0.25728735, 0, 0.96633494, 0, 1, 0, -0.96633494, 0, -0.25728735, -118.5354, -40, -893.3509)
+
+[node name="Spirerun" type="Node3D" parent="." unique_id=1284412634]
+
+[node name="ut_spirerun_Portals_Portal0" parent="Spirerun" unique_id=530406750 instance=ExtResource("97_8uopi")]
+transform = Transform3D(-0.627257, 0, -0.77881235, 0, 1, 0, 0.77881235, 0, -0.627257, -145.71332, -40, -622.089)
+
+[node name="ut_spirerun_Portals_Portal1" parent="Spirerun" unique_id=1984047020 instance=ExtResource("98_178gw")]
+transform = Transform3D(-0.62702525, 0, -0.7789989, 0, 1, 0, 0.7789989, 0, -0.62702525, -183.73413, -40, -575.6797)
+
+[node name="ut_spirerun_Portals_Portal2" parent="Spirerun" unique_id=1949802813 instance=ExtResource("99_6yyet")]
+transform = Transform3D(-0.53983814, 0, -0.84176886, 0, 1, 0, 0.84176886, 0, -0.53983814, -219.32529, -40, -527.42065)
+
+[node name="ut_spirerun_Portals_Portal3" parent="Spirerun" unique_id=384005818 instance=ExtResource("100_6fn6v")]
+transform = Transform3D(-0.18473336, 0, -0.9827887, 0, 1, 0, 0.9827887, 0, -0.18473336, -243.7127, -40, -472.99554)
+
+[node name="ut_spirerun_Flanks_L00" parent="Spirerun" unique_id=286881533 instance=ExtResource("101_s8h0g")]
+transform = Transform3D(0.38465646, 0, 0.9230598, 0, 1, 0, -0.9230598, 0, 0.38465646, -42.171875, -40, -653.0872)
+
+[node name="ut_spirerun_Flanks_L01" parent="Spirerun" unique_id=1146604280 instance=ExtResource("102_6f28c")]
+transform = Transform3D(0.61401, 0, 0.78929824, 0, 1, 0, -0.78929824, 0, 0.61401, -81.7626, -40, -590.0763)
+
+[node name="ut_spirerun_Flanks_R01" parent="Spirerun" unique_id=515819728 instance=ExtResource("103_uyo7r")]
+transform = Transform3D(-0.6140102, 0, -0.78929806, 0, 1, 0, 0.78929806, 0, -0.6140102, -192.26433, -40, -676.03766)
+
+[node name="ut_spirerun_Flanks_L02" parent="Spirerun" unique_id=556986041 instance=ExtResource("104_mydu4")]
+transform = Transform3D(0.63500696, 0, 0.7725064, 0, 1, 0, -0.7725064, 0, 0.63500696, -118.28949, -40, -545.18207)
+
+[node name="ut_spirerun_Flanks_R02" parent="Spirerun" unique_id=1905422765 instance=ExtResource("105_o756w")]
+transform = Transform3D(-0.63500684, 0, -0.77250654, 0, 1, 0, 0.77250654, 0, -0.63500684, -226.44043, -40, -634.0831)
+
+[node name="ut_spirerun_Flanks_L03" parent="Spirerun" unique_id=694777313 instance=ExtResource("106_jivvw")]
+transform = Transform3D(0.5857739, 0, 0.8104745, 0, 1, 0, -0.8104745, 0, 0.5857739, -150.16676, -40, -504.5646)
+
+[node name="ut_spirerun_Flanks_R03" parent="Spirerun" unique_id=1518394612 instance=ExtResource("107_aa16o")]
+transform = Transform3D(-0.58577377, 0, -0.8104746, 0, 1, 0, 0.8104746, 0, -0.58577377, -263.63318, -40, -586.5729)
+
+[node name="ut_spirerun_Flanks_L04" parent="Spirerun" unique_id=958367512 instance=ExtResource("108_1t8f7")]
+transform = Transform3D(0.4042863, 0, 0.9146325, 0, 1, 0, -0.9146325, 0, 0.4042863, -171.67331, -40, -469.36404)
+
+[node name="ut_spirerun_Flanks_R04" parent="Spirerun" unique_id=33170183 instance=ExtResource("109_0vg6s")]
+transform = Transform3D(-0.40428618, 0, -0.91463256, 0, 1, 0, 0.91463256, 0, -0.40428618, -299.7219, -40, -525.9641)
+
+[node name="Viaduct" type="Node3D" parent="." unique_id=1695170163]
+
+[node name="ut_viaduct_Pylons_Pylon00" parent="Viaduct" unique_id=1707534877 instance=ExtResource("110_4w6so")]
+transform = Transform3D(0.65237576, 0, -0.7578957, 0, 1, 0, 0.7578957, 0, 0.65237576, -216.1065, -90, -389.75552)
+
+[node name="ut_viaduct_Pylons_Pylon01" parent="Viaduct" unique_id=918198305 instance=ExtResource("111_3vtaw")]
+transform = Transform3D(0.53439116, 0, 0.84523726, 0, 1, 0, -0.84523726, 0, 0.53439116, -170.37798, -90, -351.27536)
+
+[node name="ut_viaduct_Pylons_Pylon02" parent="Viaduct" unique_id=1559192419 instance=ExtResource("112_v1d7u")]
+transform = Transform3D(0.9334271, 0, -0.35876715, 0, 1, 0, 0.35876715, 0, 0.9334271, -116.929276, -90, -324.74054)
+
+[node name="ut_viaduct_Pylons_Pylon03" parent="Viaduct" unique_id=2042381740 instance=ExtResource("113_tl6ug")]
+transform = Transform3D(0.98021775, 0, -0.19792219, 0, 1, 0, 0.19792219, 0, 0.98021775, -59.561237, -90.00001, -308.0585)
+
+[node name="ut_viaduct_Pylons_Pylon04" parent="Viaduct" unique_id=1663349578 instance=ExtResource("114_s80dy")]
+transform = Transform3D(0.98508817, 0, 0.17205028, 0, 1, 0, -0.17205028, 0, 0.98508817, 0.45357895, -90, -305.23364)
+
+[node name="ut_viaduct_Pylons_Pylon07" parent="Viaduct" unique_id=501135249 instance=ExtResource("115_ja7ti")]
+transform = Transform3D(0.5260269, 0, 0.8504679, 0, 1, 0, -0.8504679, 0, 0.5260269, 143.77156, -90.00001, -407.7003)
+
+[node name="ut_viaduct_Pylons_Pylon08" parent="Viaduct" unique_id=1249414082 instance=ExtResource("116_k80u3")]
+transform = Transform3D(-0.13046132, 0, 0.9914534, 0, 1, 0, -0.9914534, 0, -0.13046132, 160.68219, -90.00001, -464.81207)
+
+[node name="ut_viaduct_ThroughBuilding" parent="Viaduct" unique_id=479407455 instance=ExtResource("117_gfft8")]
+transform = Transform3D(0.9824866, 0, -0.18633333, 0, 1, 0, 0.18633333, 0, 0.9824866, -66.7807, -40, -303.7964)
+
+[node name="ut_viaduct_Companions_C1" parent="Viaduct" unique_id=527298865 instance=ExtResource("118_avrev")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -143.2242, -40, -431.45663)
+
+[node name="ut_viaduct_Companions_C2" parent="Viaduct" unique_id=2127879105 instance=ExtResource("119_v0v1t")]
+transform = Transform3D(0.8279719, 0, 0.5607696, 0, 1, 0, -0.5607696, 0, 0.8279719, 121.11506, -40, -266.49762)
+
+[node name="ut_viaduct_Companions_C3" parent="Viaduct" unique_id=909269123 instance=ExtResource("120_i5g5b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 59.504913, -40, -446.7871)
+
+[node name="Spiral" type="Node3D" parent="." unique_id=2006395175]
+
+[node name="ut_spiral_Drum" parent="Spiral" unique_id=1788322778 instance=ExtResource("121_nust0")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 79.99999, -40, -452)
+
+[node name="ut_spiral_CrestBeacons" parent="Spiral" unique_id=1637104053 instance=ExtResource("122_ya8ma")]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 139.88042, -40, -764.5455)
+
+[node name="ut_spiral_PlungePortal" parent="Spiral" unique_id=429075414 instance=ExtResource("123_sbstr")]
+transform = Transform3D(-0.970888, 0, -0.2395339, 0, 1, 0, 0.2395339, 0, -0.970888, 62.999184, -40.000008, -524.47406)
+
+[node name="Eastsweep" type="Node3D" parent="." unique_id=2074033928]
+
+[node name="ut_eastsweep_Crescent" parent="Eastsweep" unique_id=1630883667 instance=ExtResource("124_7usbc")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 233.72159, -40, -159.54832)
+
+[node name="ut_eastsweep_SeaColonnade" parent="Eastsweep" unique_id=893310854 instance=ExtResource("125_xvvtg")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 316.81848, -41.035698, -202.61154)
+
+[node name="ut_eastsweep_SeaTowers_FarA" parent="Eastsweep" unique_id=1771099120 instance=ExtResource("126_kuj3n")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 680.27124, -40, -336.9732)
+
+[node name="ut_eastsweep_SeaTowers_FarB" parent="Eastsweep" unique_id=1454650530 instance=ExtResource("127_8y3g4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 828.5134, -40, -2.8898258)
+
+[node name="ut_eastsweep_SeaTowers_FarC" parent="Eastsweep" unique_id=523892688 instance=ExtResource("128_ft4mc")]
+transform = Transform3D(-0.7279363, 0, 0.68564475, 0, 1, 0, -0.68564475, 0, -0.7279363, 597.9314, -40, -605.2982)
+
+[node name="ut_eastsweep_SeaRing" parent="Eastsweep" unique_id=1132432961 instance=ExtResource("129_nkif1")]
+transform = Transform3D(0.50620055, 0, 0.8624158, 0, 1, 0, -0.8624158, 0, 0.50620055, 720, -49, -29.99997)
+
+[node name="ut_eastsweep_Lighthouse" parent="Eastsweep" unique_id=418016428 instance=ExtResource("130_owhic")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 315, -40, -78)
+
+[node name="Base" type="Node3D" parent="." unique_id=169885704]
+
+[node name="ut_base_Water" parent="Base" unique_id=1657120425 instance=ExtResource("131_8rh7s")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -350, -42, -350)
+
+[node name="ut_base_Spire" parent="Base" unique_id=1873617696 instance=ExtResource("132_f5jn0")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -720, -40, -69.99999)
+
+[node name="ut_base_Fabric_T003" parent="Base" unique_id=533600426 instance=ExtResource("133_10px3")]
+transform = Transform3D(0.9238795, 0, 0.38268346, 0, 1, 0, -0.38268346, 0, 0.9238795, -934.80194, -40, 18.973938)
+
+[node name="ut_base_Fabric_T005" parent="Base" unique_id=401765362 instance=ExtResource("134_7vy1b")]
+transform = Transform3D(0.92387956, 0, 0.38268334, 0, 1, 0, -0.38268334, 0, 0.92387956, -808.9738, -40, -284.802)
+
+[node name="ut_base_Fabric_T006" parent="Base" unique_id=1121323364 instance=ExtResource("135_n4pti")]
+transform = Transform3D(0.38268328, 0, 0.9238796, 0, 1, 0, -0.9238796, 0, 0.38268328, -631.0261, -40, -284.802)
+
+[node name="ut_base_Fabric_T007" parent="Base" unique_id=1014923892 instance=ExtResource("136_76hln")]
+transform = Transform3D(-0.9238795, 0, -0.38268343, 0, 1, 0, 0.38268343, 0, -0.9238795, -505.19803, -40, -158.97389)
+
+[node name="ut_base_Fabric_T010" parent="Base" unique_id=474758290 instance=ExtResource("137_p53tj")]
+transform = Transform3D(0.8485583, 0, 0.5291019, 0, 1, 0, -0.5291019, 0, 0.8485583, -526.8778, -40, 239.72379)
+
+[node name="ut_base_Fabric_T019" parent="Base" unique_id=1945541708 instance=ExtResource("138_itppj")]
+transform = Transform3D(-0.22588977, 0, 0.97415286, 0, 1, 0, -0.97415286, 0, -0.22588977, -802.4499, -40, -425.56586)
+
+[node name="ut_base_Fabric_T020" parent="Base" unique_id=1767837288 instance=ExtResource("139_xp82l")]
+transform = Transform3D(0.97415286, 0, -0.2258899, 0, 1, 0, 0.2258899, 0, 0.97415286, -637.5503, -40, -425.56583)
+
+[node name="ut_base_Fabric_T021" parent="Base" unique_id=769572732 instance=ExtResource("140_x70yp")]
+transform = Transform3D(0.84855837, 0, -0.5291018, 0, 1, 0, 0.5291018, 0, 0.84855837, -526.87787, -40, -379.72382)
+
+[node name="ut_base_Fabric_T022" parent="Base" unique_id=471310327 instance=ExtResource("141_bs66t")]
+transform = Transform3D(0.5291019, 0, -0.8485583, 0, 1, 0, 0.8485583, 0, 0.5291019, -410.27618, -40, -263.1222)
+
+[node name="ut_base_Fabric_T023" parent="Base" unique_id=1772460841 instance=ExtResource("142_g6n6o")]
+transform = Transform3D(-0.9741528, 0, -0.22588994, 0, 1, 0, 0.22588994, 0, -0.9741528, -364.4342, -40, -152.44983)
+
+[node name="ut_base_Fabric_C025" parent="Base" unique_id=1824000532 instance=ExtResource("143_xp811")]
+transform = Transform3D(0.89375603, 0, -0.4485534, 0, 1, 0, 0.4485534, 0, 0.89375603, -184.38138, -40.000004, 143.08835)
+
+[node name="ut_base_Fabric_C026" parent="Base" unique_id=1569213905 instance=ExtResource("144_xk75x")]
+transform = Transform3D(0.7604805, 0, -0.6493607, 0, 1, 0, 0.6493607, 0, 0.7604805, -246.98726, -40.000004, 259.28375)
+
+[node name="ut_base_Fabric_C027" parent="Base" unique_id=303347064 instance=ExtResource("145_ynx0l")]
+transform = Transform3D(0.7604805, 0, 0.6493607, 0, 1, 0, -0.6493607, 0, 0.7604805, -390.71625, -40.000004, 403.01273)
+
+[node name="ut_base_Fabric_C028" parent="Base" unique_id=2069360101 instance=ExtResource("146_hj3kx")]
+transform = Transform3D(0.89375603, 0, 0.44855335, 0, 1, 0, -0.44855335, 0, 0.89375603, -506.91162, -40.000004, 465.61862)
+
+[node name="ut_base_Fabric_C029" parent="Base" unique_id=1028263106 instance=ExtResource("147_ml8sd")]
+transform = Transform3D(0.9707175, 0, 0.24022385, 0, 1, 0, -0.24022385, 0, 0.9707175, -637.30225, -40.000004, 500.377)
+
+[node name="ut_base_Fabric_C030" parent="Base" unique_id=1199572970 instance=ExtResource("148_u7ith")]
+transform = Transform3D(0.9707175, 0, -0.24022385, 0, 1, 0, 0.24022385, 0, 0.9707175, -802.69775, -40.000004, 500.377)
+
+[node name="ut_base_Fabric_C031" parent="Base" unique_id=1276732501 instance=ExtResource("149_kwhbp")]
+transform = Transform3D(0.8937559, 0, -0.44855362, 0, 1, 0, 0.44855362, 0, 0.8937559, -933.08826, -40.000004, 465.61862)
+
+[node name="ut_base_Fabric_C032" parent="Base" unique_id=1347516734 instance=ExtResource("150_n8ght")]
+transform = Transform3D(0.7604805, 0, -0.6493607, 0, 1, 0, 0.6493607, 0, 0.7604805, -1049.2838, -40.000004, 403.01276)
+
+[node name="ut_base_Fabric_C033" parent="Base" unique_id=988976867 instance=ExtResource("151_hbv14")]
+transform = Transform3D(0.6493609, 0, -0.7604804, 0, 1, 0, 0.7604804, 0, 0.6493609, -1193.0288, -40.000004, 259.76624)
+
+[node name="ut_base_Fabric_C034" parent="Base" unique_id=451939867 instance=ExtResource("152_6xltd")]
+transform = Transform3D(0.44855335, 0, -0.89375603, 0, 1, 0, 0.89375603, 0, 0.44855335, -1263.6611, -40, 147.12476)
+
+[node name="ut_base_Fabric_C035" parent="Base" unique_id=319987314 instance=ExtResource("153_l744b")]
+transform = Transform3D(0.24022357, 0, -0.9707176, 0, 1, 0, 0.9707176, 0, 0.24022357, -1290.3772, -40.000004, 12.697815)
+
+[node name="ut_base_Fabric_C036" parent="Base" unique_id=946088592 instance=ExtResource("154_uuctj")]
+transform = Transform3D(-0.24022356, 0, -0.9707176, 0, 1, 0, 0.9707176, 0, -0.24022356, -1290.3772, -40.000004, -152.6978)
+
+[node name="ut_base_Fabric_C037" parent="Base" unique_id=1028539468 instance=ExtResource("155_7c8at")]
+transform = Transform3D(-0.44855335, 0, -0.8937561, 0, 1, 0, 0.8937561, 0, -0.44855335, -1255.6187, -40.000004, -283.0884)
+
+[node name="ut_base_Fabric_C038" parent="Base" unique_id=335527473 instance=ExtResource("156_mr01w")]
+transform = Transform3D(-0.51653713, 0, -0.85626477, 0, 1, 0, 0.85626477, 0, -0.51653713, -1181.7936, -40.000008, -414.84125)
+
+[node name="ut_base_Fabric_C039" parent="Base" unique_id=2017731606 instance=ExtResource("157_gtn6m")]
+transform = Transform3D(0.6254031, 0, -0.7803018, 0, 1, 0, 0.7803018, 0, 0.6254031, -1121.7422, -40, -627.87256)
+
+[node name="ut_base_Fabric_C041" parent="Base" unique_id=745087038 instance=ExtResource("158_yav2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -875.1945, -40, -729.99896)
+
+[node name="ut_base_Fabric_C042" parent="Base" unique_id=1149991193 instance=ExtResource("159_wxd7s")]
+transform = Transform3D(-0.15993546, 0, -0.9871275, 0, 1, 0, 0.9871275, 0, -0.15993546, -627.82996, -40.000004, -638.87585)
+
+[node name="ut_base_Fabric_C043" parent="Base" unique_id=795086214 instance=ExtResource("160_20jie")]
+transform = Transform3D(0.92387956, 0, -0.38268337, 0, 1, 0, 0.38268337, 0, 0.92387956, -543.1896, -40.000004, -496.85822)
+
+[node name="ut_base_Fabric_C044" parent="Base" unique_id=1327053804 instance=ExtResource("161_f0n6h")]
+transform = Transform3D(0.811096, 0, -0.584913, 0, 1, 0, 0.584913, 0, 0.811096, -450.0041, -40.000004, -444.40204)
+
+[node name="ut_base_Fabric_C045" parent="Base" unique_id=1267658401 instance=ExtResource("162_p8yld")]
+transform = Transform3D(0.584913, 0, -0.811096, 0, 1, 0, 0.811096, 0, 0.584913, -245.69275, -40.000004, -397.54532)
+
+[node name="ut_base_Fabric_C046" parent="Base" unique_id=170639317 instance=ExtResource("163_t31vv")]
+transform = Transform3D(0.38268375, 0, -0.9238794, 0, 1, 0, 0.9238794, 0, 0.38268375, -293.14175, -40, -246.81044)
+
+[node name="ut_base_Fabric_C047" parent="Base" unique_id=681100171 instance=ExtResource("164_6twbd")]
+transform = Transform3D(0.97071755, 0, 0.24022378, 0, 1, 0, -0.24022378, 0, 0.97071755, -149.623, -40.000004, -152.69774)
+
+[node name="ut_base_Fabric_C048" parent="Base" unique_id=2066089604 instance=ExtResource("165_o3aj7")]
+transform = Transform3D(0.9817994, 0, -0.18992071, 0, 1, 0, 0.18992071, 0, 0.9817994, 138.46121, -40, 67.55641)
+
+[node name="ut_base_Fabric_C049" parent="Base" unique_id=1313639387 instance=ExtResource("166_2v0cu")]
+transform = Transform3D(0.9331697, 0, -0.3594361, 0, 1, 0, 0.3594361, 0, 0.9331697, 101.39695, -40.000004, 180.09415)
+
+[node name="ut_base_Fabric_C050" parent="Base" unique_id=2092589177 instance=ExtResource("167_uq6ls")]
+transform = Transform3D(0.85551816, 0, -0.5177728, 0, 1, 0, 0.5177728, 0, 0.85551816, 44.69107, -40.000004, 320.49652)
+
+[node name="ut_base_Fabric_C051" parent="Base" unique_id=217663789 instance=ExtResource("168_jlimi")]
+transform = Transform3D(0.7427565, 0, -0.6695617, 0, 1, 0, 0.6695617, 0, 0.7427565, -38.843506, -40.000004, 452.39478)
+
+[node name="ut_base_Fabric_C052" parent="Base" unique_id=1223245570 instance=ExtResource("169_n8ajo")]
+transform = Transform3D(0.7427564, 0, 0.66956174, 0, 1, 0, -0.66956174, 0, 0.7427564, -197.14673, -40.000004, 611.1638)
+
+[node name="ut_base_Fabric_C053" parent="Base" unique_id=1641324126 instance=ExtResource("170_dc6a0")]
+transform = Transform3D(0.8555182, 0, 0.51777273, 0, 1, 0, -0.51777273, 0, 0.8555182, -329.50342, -40.000004, 694.69104)
+
+[node name="ut_base_Fabric_C054" parent="Base" unique_id=968704713 instance=ExtResource("171_x7hux")]
+transform = Transform3D(0.93316966, 0, 0.35943618, 0, 1, 0, -0.35943618, 0, 0.93316966, -469.90582, -40.000004, 751.397)
+
+[node name="ut_base_Fabric_C055" parent="Base" unique_id=1680718731 instance=ExtResource("172_43fhd")]
+transform = Transform3D(0.9817994, 0, 0.18992062, 0, 1, 0, -0.18992062, 0, 0.9817994, -624.3084, -40.000004, 783.0613)
+
+[node name="ut_base_Fabric_C056" parent="Base" unique_id=761203033 instance=ExtResource("173_p68cb")]
+transform = Transform3D(0.9817994, 0, -0.18992068, 0, 1, 0, 0.18992068, 0, 0.9817994, -815.6915, -40.000004, 783.0613)
+
+[node name="ut_base_Fabric_C057" parent="Base" unique_id=1318890515 instance=ExtResource("174_0kbk0")]
+transform = Transform3D(0.93316966, 0, -0.35943624, 0, 1, 0, 0.35943624, 0, 0.93316966, -970.0942, -40.000004, 751.3971)
+
+[node name="ut_base_Fabric_C058" parent="Base" unique_id=1220772307 instance=ExtResource("175_7awee")]
+transform = Transform3D(0.85551816, 0, -0.5177728, 0, 1, 0, 0.5177728, 0, 0.85551816, -1110.4965, -40.000004, 694.69104)
+
+[node name="ut_base_Fabric_C059" parent="Base" unique_id=956657232 instance=ExtResource("176_7k1iv")]
+transform = Transform3D(0.7427564, 0, -0.66956174, 0, 1, 0, 0.66956174, 0, 0.7427564, -1242.3947, -40.000004, 611.1565)
+
+[node name="ut_base_Fabric_C060" parent="Base" unique_id=1790888698 instance=ExtResource("177_yuvo5")]
+transform = Transform3D(0.6695615, 0, -0.7427566, 0, 1, 0, 0.7427566, 0, 0.6695615, -1401.1564, -40.000004, 452.3947)
+
+[node name="ut_base_Fabric_C061" parent="Base" unique_id=1071535 instance=ExtResource("178_m3w5q")]
+transform = Transform3D(0.517773, 0, -0.8555181, 0, 1, 0, 0.8555181, 0, 0.517773, -1484.6714, -40.000004, 320.52893)
+
+[node name="ut_base_Fabric_C062" parent="Base" unique_id=2060336106 instance=ExtResource("179_fgyqv")]
+transform = Transform3D(0.35943598, 0, -0.9331697, 0, 1, 0, 0.9331697, 0, 0.35943598, -1541.397, -40, 180.09421)
+
+[node name="ut_base_Fabric_C063" parent="Base" unique_id=1931057385 instance=ExtResource("180_dmv76")]
+transform = Transform3D(0.18992086, 0, -0.9817994, 0, 1, 0, 0.9817994, 0, 0.18992086, -1573.0612, -40.000004, 25.691498)
+
+[node name="ut_base_Fabric_C064" parent="Base" unique_id=2010776047 instance=ExtResource("181_tddcg")]
+transform = Transform3D(-0.18992083, 0, -0.9817994, 0, 1, 0, 0.9817994, 0, -0.18992083, -1573.0614, -40.000004, -165.69151)
+
+[node name="ut_base_Fabric_C065" parent="Base" unique_id=291631961 instance=ExtResource("182_aj2fv")]
+transform = Transform3D(-0.35943595, 0, -0.9331698, 0, 1, 0, 0.9331698, 0, -0.35943595, -1541.397, -40.000004, -320.09415)
+
+[node name="ut_base_Fabric_C066" parent="Base" unique_id=1242029911 instance=ExtResource("183_kkldn")]
+transform = Transform3D(-0.5177729, 0, -0.8555181, 0, 1, 0, 0.8555181, 0, -0.5177729, -1484.691, -40.000004, -460.4966)
+
+[node name="ut_base_Fabric_C067" parent="Base" unique_id=105034339 instance=ExtResource("184_l37rt")]
+transform = Transform3D(0.7427567, 0, -0.6695614, 0, 1, 0, 0.6695614, 0, 0.7427567, -1401.1565, -40.000004, -592.3948)
+
+[node name="ut_base_Fabric_C068" parent="Base" unique_id=1717583352 instance=ExtResource("185_g46bg")]
+transform = Transform3D(0.6695615, 0, -0.7427566, 0, 1, 0, 0.7427566, 0, 0.6695615, -1242.3948, -40.000004, -751.1565)
+
+[node name="ut_base_Fabric_C069" parent="Base" unique_id=814553460 instance=ExtResource("186_llkh2")]
+transform = Transform3D(0.51777256, 0, -0.85551834, 0, 1, 0, 0.85551834, 0, 0.51777256, -1117.0029, -40.000004, -845.44165)
+
+[node name="ut_base_Fabric_C070" parent="Base" unique_id=661028018 instance=ExtResource("187_2xhmi")]
+transform = Transform3D(-0.9420328, 0, -0.3355207, 0, 1, 0, 0.3355207, 0, -0.9420328, -1011.3861, -40, -998.6012)
+
+[node name="ut_base_Fabric_C071" parent="Base" unique_id=1283621405 instance=ExtResource("188_ry6gl")]
+transform = Transform3D(-0.9868456, 0, -0.16166554, 0, 1, 0, 0.16166554, 0, -0.9868456, -837.46814, -40.000004, -1035.6405)
+
+[node name="ut_base_Fabric_C072" parent="Base" unique_id=631035210 instance=ExtResource("189_e753l")]
+transform = Transform3D(-0.9926363, 0, 0.12113258, 0, 1, 0, -0.12113258, 0, -0.9926363, -615.9776, -40.000004, -922.4259)
+
+[node name="ut_base_Fabric_C073" parent="Base" unique_id=1305316235 instance=ExtResource("190_rpdse")]
+transform = Transform3D(-0.26350936, 0, -0.96465683, 0, 1, 0, 0.96465683, 0, -0.26350936, -462.99854, -40, -1010.8344)
+
+[node name="ut_base_Fabric_C075" parent="Base" unique_id=1251955630 instance=ExtResource("191_agut2")]
+transform = Transform3D(-0.7616662, 0, 0.6479696, 0, 1, 0, -0.6479696, 0, -0.7616662, -88.11194, -40, -812.7633)
+
+[node name="ut_base_Fabric_C076" parent="Base" unique_id=2047031227 instance=ExtResource("192_d1r3e")]
+transform = Transform3D(-0.7616662, 0, -0.6479696, 0, 1, 0, 0.6479696, 0, -0.7616662, 46.32596, -40, -669.17004)
+
+[node name="ut_base_Fabric_C077" parent="Base" unique_id=1659771119 instance=ExtResource("193_x81cj")]
+transform = Transform3D(0.4626571, 0, -0.8865373, 0, 1, 0, 0.8865373, 0, 0.4626571, -62.295288, -40, -413.23633)
+
+[node name="ut_base_Fabric_C079" parent="Base" unique_id=1272835583 instance=ExtResource("194_dv1xk")]
+transform = Transform3D(-0.99865973, 0, -0.0517567, 0, 1, 0, 0.0517567, 0, -0.99865973, 122.94158, -40, -165.36041)
+
+[node name="ut_base_Fabric_R080" parent="Base" unique_id=1958783142 instance=ExtResource("195_p4sbl")]
+transform = Transform3D(0.13072462, 0, 0.9914187, 0, 1, 0, -0.9914187, 0, 0.13072462, 538.3794, -40, 50.955227)
+
+[node name="ut_base_Fabric_R081" parent="Base" unique_id=1736999698 instance=ExtResource("196_sf2q0")]
+transform = Transform3D(0.9613572, 0, -0.27530426, 0, 1, 0, 0.27530426, 0, 0.9613572, 410.7615, -40, 210.63101)
+
+[node name="ut_base_Fabric_R082" parent="Base" unique_id=228898351 instance=ExtResource("197_axo5o")]
+transform = Transform3D(0.9113016, 0, -0.41173947, 0, 1, 0, 0.41173947, 0, 0.9113016, 358.145, -40, 371.56384)
+
+[node name="ut_base_Fabric_R083" parent="Base" unique_id=693099791 instance=ExtResource("198_d4ffd")]
+transform = Transform3D(0.84199953, 0, -0.5394783, 0, 1, 0, 0.5394783, 0, 0.84199953, 282.758, -40, 523.1709)
+
+[node name="ut_base_Fabric_R084" parent="Base" unique_id=1517029482 instance=ExtResource("199_tcsiy")]
+transform = Transform3D(0.75027084, 0, -0.6611306, 0, 1, 0, 0.6611306, 0, 0.75027084, 182.72594, -40, 666.0481)
+
+[node name="ut_base_Fabric_R085" parent="Base" unique_id=696132169 instance=ExtResource("200_mw2ir")]
+transform = Transform3D(0.7502706, 0, 0.66113085, 0, 1, 0, -0.66113085, 0, 0.7502706, 16.048035, -40, 832.726)
+
+[node name="ut_base_Fabric_R086" parent="Base" unique_id=912168076 instance=ExtResource("201_yd40u")]
+transform = Transform3D(0.84199935, 0, 0.5394786, 0, 1, 0, -0.5394786, 0, 0.84199935, -126.82916, -40, 932.7579)
+
+[node name="ut_base_Fabric_R087" parent="Base" unique_id=1632042371 instance=ExtResource("202_xf83d")]
+transform = Transform3D(0.91130126, 0, 0.4117402, 0, 1, 0, -0.4117402, 0, 0.91130126, -278.43622, -40, 1008.145)
+
+[node name="ut_base_Fabric_R088" parent="Base" unique_id=1229801320 instance=ExtResource("203_ptgao")]
+transform = Transform3D(0.96135706, 0, 0.2753046, 0, 1, 0, -0.2753046, 0, 0.96135706, -439.36902, -40, 1060.7615)
+
+[node name="ut_base_Fabric_R089" parent="Base" unique_id=537398172 instance=ExtResource("204_icno6")]
+transform = Transform3D(0.9914186, 0, 0.1307256, 0, 1, 0, -0.1307256, 0, 0.9914186, -612.0494, -40, 1089.7533)
+
+[node name="ut_base_Fabric_R090" parent="Base" unique_id=1883124710 instance=ExtResource("205_nssq7")]
+transform = Transform3D(0.9914186, 0, -0.13072573, 0, 1, 0, 0.13072573, 0, 0.9914186, -827.9506, -40, 1089.7533)
+
+[node name="ut_base_Fabric_R091" parent="Base" unique_id=1798718671 instance=ExtResource("206_onhnq")]
+transform = Transform3D(0.961357, 0, -0.2753047, 0, 1, 0, 0.2753047, 0, 0.961357, -1000.6311, -40, 1060.7615)
+
+[node name="ut_base_Fabric_R092" parent="Base" unique_id=1493492710 instance=ExtResource("207_y7ydb")]
+transform = Transform3D(0.9113012, 0, -0.41174033, 0, 1, 0, 0.41174033, 0, 0.9113012, -1161.564, -40, 1008.14514)
+
+[node name="ut_base_Fabric_R093" parent="Base" unique_id=1326870319 instance=ExtResource("208_5qh5w")]
+transform = Transform3D(0.84199953, 0, -0.5394783, 0, 1, 0, 0.5394783, 0, 0.84199953, -1313.1709, -40, 932.75806)
+
+[node name="ut_base_Fabric_R094" parent="Base" unique_id=380576723 instance=ExtResource("209_25ltv")]
+transform = Transform3D(0.75027055, 0, -0.66113096, 0, 1, 0, 0.66113096, 0, 0.75027055, -1456.0481, -40, 832.72595)
+
+[node name="ut_base_Fabric_R095" parent="Base" unique_id=656514574 instance=ExtResource("210_22fmk")]
+transform = Transform3D(0.66113037, 0, -0.750271, 0, 1, 0, 0.750271, 0, 0.66113037, -1622.7261, -40, 666.04816)
+
+[node name="ut_base_Fabric_R096" parent="Base" unique_id=939096264 instance=ExtResource("211_xbuk0")]
+transform = Transform3D(0.5394797, 0, -0.84199864, 0, 1, 0, 0.84199864, 0, 0.5394797, -1722.7582, -40, 523.1709)
+
+[node name="ut_base_Fabric_R097" parent="Base" unique_id=664594800 instance=ExtResource("212_imm70")]
+transform = Transform3D(0.4117392, 0, -0.91130173, 0, 1, 0, 0.91130173, 0, 0.4117392, -1798.1449, -40, 371.56387)
+
+[node name="ut_base_Fabric_R098" parent="Base" unique_id=863263817 instance=ExtResource("213_jq61r")]
+transform = Transform3D(0.27530536, 0, -0.9613568, 0, 1, 0, 0.9613568, 0, 0.27530536, -1850.7616, -40, 210.63092)
+
+[node name="ut_base_Fabric_R099" parent="Base" unique_id=1344417493 instance=ExtResource("214_fiaef")]
+transform = Transform3D(0.13072497, 0, -0.99141866, 0, 1, 0, 0.99141866, 0, 0.13072497, -1879.7534, -40, 37.95073)
+
+[node name="ut_base_Fabric_R100" parent="Base" unique_id=740713617 instance=ExtResource("215_xsfew")]
+transform = Transform3D(-0.13072495, 0, -0.99141866, 0, 1, 0, 0.99141866, 0, -0.13072495, -1879.7534, -40, -177.95074)
+
+[node name="ut_base_Fabric_R101" parent="Base" unique_id=854702598 instance=ExtResource("216_sw5uo")]
+transform = Transform3D(-0.27530533, 0, -0.9613568, 0, 1, 0, 0.9613568, 0, -0.27530533, -1850.7616, -40, -350.63092)
+
+[node name="ut_base_Fabric_R102" parent="Base" unique_id=355965026 instance=ExtResource("217_64crw")]
+transform = Transform3D(-0.41173917, 0, -0.91130173, 0, 1, 0, 0.91130173, 0, -0.41173917, -1798.1449, -40, -511.5639)
+
+[node name="ut_base_Fabric_R103" parent="Base" unique_id=1876635851 instance=ExtResource("218_w3410")]
+transform = Transform3D(-0.5394796, 0, -0.84199864, 0, 1, 0, 0.84199864, 0, -0.5394796, -1722.758, -40, -663.1707)
+
+[node name="ut_base_Fabric_R104" parent="Base" unique_id=1601421824 instance=ExtResource("219_0vh7v")]
+transform = Transform3D(-0.66113055, 0, -0.7502709, 0, 1, 0, 0.7502709, 0, -0.66113055, -1622.7262, -40, -806.0482)
+
+[node name="ut_base_Fabric_R105" parent="Base" unique_id=291045239 instance=ExtResource("220_kpb7k")]
+transform = Transform3D(-0.7502705, 0, -0.66113096, 0, 1, 0, 0.66113096, 0, -0.7502705, -1456.0482, -40, -972.726)
+
+[node name="ut_base_Fabric_R106" parent="Base" unique_id=324743882 instance=ExtResource("221_pm3ii")]
+transform = Transform3D(-0.84199935, 0, -0.5394785, 0, 1, 0, 0.5394785, 0, -0.84199935, -1313.171, -40, -1072.7579)
+
+[node name="ut_base_Fabric_R107" parent="Base" unique_id=892189497 instance=ExtResource("222_xnkty")]
+transform = Transform3D(-0.9113016, 0, -0.4117395, 0, 1, 0, 0.4117395, 0, -0.9113016, -1161.564, -40, -1148.1451)
+
+[node name="ut_base_Fabric_R108" parent="Base" unique_id=1319766791 instance=ExtResource("223_8llev")]
+transform = Transform3D(-0.9613568, 0, -0.27530542, 0, 1, 0, 0.27530542, 0, -0.9613568, -1000.63086, -40, -1200.7615)
+
+[node name="ut_base_Fabric_R109" parent="Base" unique_id=2068281171 instance=ExtResource("224_7cpp3")]
+transform = Transform3D(-0.99141866, 0, -0.13072504, 0, 1, 0, 0.13072504, 0, -0.99141866, -827.9508, -40, -1229.7534)
+
+[node name="ut_base_Fabric_R110" parent="Base" unique_id=338721929 instance=ExtResource("225_75lo8")]
+transform = Transform3D(-0.99141866, 0, 0.13072488, 0, 1, 0, -0.13072488, 0, -0.99141866, -612.0493, -40, -1229.7534)
+
+[node name="ut_base_Fabric_R111" parent="Base" unique_id=1430810769 instance=ExtResource("226_ag8bm")]
+transform = Transform3D(-0.9613569, 0, 0.27530524, 0, 1, 0, -0.27530524, 0, -0.9613569, -439.36908, -40, -1200.7616)
+
+[node name="ut_base_Fabric_R112" parent="Base" unique_id=1737363992 instance=ExtResource("227_7kgfs")]
+transform = Transform3D(-0.93553114, 0, 0.35324427, 0, 1, 0, -0.35324427, 0, -0.93553114, -269.13077, -40, -1146.5522)
+
+[node name="ut_base_Fabric_R113" parent="Base" unique_id=1811065973 instance=ExtResource("228_7vxyd")]
+transform = Transform3D(-0.8419998, 0, 0.53947777, 0, 1, 0, -0.53947777, 0, -0.8419998, -99.976776, -40, -1114.6682)
+
+[node name="ut_base_Fabric_R114" parent="Base" unique_id=284428781 instance=ExtResource("229_6l8hi")]
+transform = Transform3D(-0.7502705, 0, 0.661131, 0, 1, 0, -0.661131, 0, -0.7502705, 16.048065, -40, -972.726)
+
+[node name="ut_base_Fabric_R115" parent="Base" unique_id=1814993466 instance=ExtResource("230_k8m3n")]
+transform = Transform3D(-0.66113085, 0, 0.7502706, 0, 1, 0, -0.7502706, 0, -0.66113085, 257.36282, -40, -871.81726)
+
+[node name="ut_base_Fabric_R116" parent="Base" unique_id=2000392943 instance=ExtResource("231_pm5fj")]
+transform = Transform3D(-0.4851123, 0, 0.8744519, 0, 1, 0, -0.8744519, 0, -0.4851123, 279.83325, -40, -672.1472)
+
+[node name="ut_base_Fabric_R117" parent="Base" unique_id=2088757610 instance=ExtResource("232_dmwm0")]
+transform = Transform3D(-0.41173923, 0, 0.91130173, 0, 1, 0, -0.91130173, 0, -0.41173923, 358.14496, -40, -511.5639)
+
+[node name="ut_base_Fabric_R118" parent="Base" unique_id=588128897 instance=ExtResource("233_2d68x")]
+transform = Transform3D(-0.27530447, 0, 0.9613571, 0, 1, 0, -0.9613571, 0, -0.27530447, 458.6126, -40, -364.33414)
+
+[node name="ut_base_Fabric_R119" parent="Base" unique_id=274976953 instance=ExtResource("234_ti2k4")]
+transform = Transform3D(-0.13072465, 0, 0.9914187, 0, 1, 0, -0.9914187, 0, -0.13072465, 538.37946, -40, -190.95523)
+
+[node name="ut_base_FarSkyline_Island0" parent="Base" unique_id=824365184 instance=ExtResource("235_44dxp")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -2511.293, -40, -1136.6464)
+
+[node name="ut_base_FarSkyline_Island1" parent="Base" unique_id=885393019 instance=ExtResource("236_022q7")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1034.0403, -40, -2229.3853)
+
+[node name="ut_base_FarSkyline_Island2" parent="Base" unique_id=60629707 instance=ExtResource("237_7alnb")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 950, -40, -2601.666)
+
+[node name="ut_base_FarSkyline_Island3" parent="Base" unique_id=2063323445 instance=ExtResource("238_hhdot")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1717.3237, -40, 402.44427)
+
+[node name="ut_base_FarSkyline_Island4" parent="Base" unique_id=1440698796 instance=ExtResource("239_xh450")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -784.12036, -40, 2112.0193)
+
+[node name="ut_base_FarSkyline_Island5" parent="Base" unique_id=994835232 instance=ExtResource("240_5jk4j")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -1995.4482, -40, 600)
+
+[node name="ut_base_FarSkyline_Island6" parent="Base" unique_id=1099666022 instance=ExtResource("241_blr31")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1623.3545, -40, -1068.2423)
+
+[node name="Mega" type="Node3D" parent="." unique_id=1135027790]
+
+[node name="ut_mega_ContinuousMonument" parent="Mega" unique_id=416830424 instance=ExtResource("242_g0dj0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -900, -40, 1948.5)
+
+[node name="ut_mega_Arcology" parent="Mega" unique_id=2036745357 instance=ExtResource("243_6dukp")]
+transform = Transform3D(0.30901712, 0, -0.9510565, 0, 1, 0, 0.9510565, 0, 0.30901712, -2750, -40, 220.00006)
+
+[node name="ut_mega_TwinTowers" parent="Mega" unique_id=74536528 instance=ExtResource("244_y4mok")]
+transform = Transform3D(-0.9659258, 0, -0.25881907, 0, 1, 0, 0.25881907, 0, -0.9659258, 80.656006, -40, -2810.5486)
+
+[node name="ut_mega_SeaArch" parent="Mega" unique_id=721321049 instance=ExtResource("245_gn67y")]
+transform = Transform3D(-0.24253567, 0, 0.9701425, 0, 1, 0, -0.9701425, 0, -0.24253567, 2650.0002, -40, -700)
+
+[node name="ut_mega_Needles" parent="Mega" unique_id=1062204478 instance=ExtResource("246_7ij33")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1480, -40, -2200)

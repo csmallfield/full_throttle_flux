@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_needles_needle_07.res" id="1_6fi6g"]
+
+[node name="sw_needles_Needle07_Blade" type="Node3D" unique_id=1699161908]
+metadata/ftf_asset_id = "sw_needles_Needle07_Blade"
+metadata/ftf_district = "needles"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(117.84866, 967.2533, 117.84863)
+metadata/ftf_source_nodes = PackedStringArray("Needles/Needle07_Blade")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1707699356]
+
+[node name="Needle07_Blade" type="MeshInstance3D" parent="Greybox" unique_id=609860523]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 490.50403, 520, -928.3981)
+cast_shadow = 0
+mesh = ExtResource("1_6fi6g")

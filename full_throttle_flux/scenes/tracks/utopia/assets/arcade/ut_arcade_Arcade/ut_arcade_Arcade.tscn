@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_e0i7n"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_vamnh"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="3_algqu"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_arcade_arch_48_52_6_9.res" id="4_akpn4"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_arcade_arch_48_48_6_9.res" id="5_xw4mu"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_arcade_arch_48_45_6_9.res" id="6_a2pcu"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_arcade_arch_48_42_6_9.res" id="7_erpa8"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_arcade_arch_48_38_6_9.res" id="8_lh5bq"]
+
+[node name="ut_arcade_Arcade" type="Node3D" unique_id=1734873403]
+metadata/ftf_asset_id = "ut_arcade_Arcade"
+metadata/ftf_district = "arcade"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(234.98016, 132.62802, 165.4798)
+metadata/ftf_source_nodes = PackedStringArray("Arcade/PodL0", "Arcade/PodR0", "Arcade/Arch0/Arch", "Arcade/PodL1", "Arcade/PodR1", "Arcade/Arch1/Arch", "Arcade/PodL2", "Arcade/PodR2", "Arcade/Arch2/Arch", "Arcade/PodL3", "Arcade/PodR3", "Arcade/Arch3/Arch", "Arcade/PodL4", "Arcade/PodR4", "Arcade/Arch4/Arch")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1896395626]
+
+[node name="PodL0" type="MeshInstance3D" parent="Greybox" unique_id=222309875]
+transform = Transform3D(0, 0, 30, 0, 74.39958, 0, -26, 0, 0, 102.490005, 37.2, 38.288002)
+material_override = ExtResource("1_e0i7n")
+mesh = ExtResource("2_vamnh")
+
+[node name="PodR0" type="MeshInstance3D" parent="Greybox" unique_id=1603278356]
+transform = Transform3D(0, 0, 30, 0, 74.39958, 0, -26, 0, 0, 102.490005, 37.2, -69.711006)
+material_override = ExtResource("1_e0i7n")
+mesh = ExtResource("2_vamnh")
+
+[node name="Arch0" type="Node3D" parent="Greybox" unique_id=242625461]
+transform = Transform3D(-0.9752542, 0, -0.22108653, 0, 1, 0, 0.22108653, 0, -0.9752542, -1007.1401, 40, -666.314)
+
+[node name="Arch" type="MeshInstance3D" parent="Greybox/Arch0" unique_id=1939117491]
+transform = Transform3D(-0.22108658, 0, -0.9752542, 0, 1, 0, 0.9752542, 0, -0.22108658, -938.3323, 34.399582, -879.82715)
+material_override = ExtResource("3_algqu")
+mesh = ExtResource("4_akpn4")
+
+[node name="PodL1" type="MeshInstance3D" parent="Greybox" unique_id=1196546053]
+transform = Transform3D(-0.96657753, 0, 29.979261, 0, 69.101, 0, -25.982027, 0, -1.1152816, 59.817, 34.551003, 38.734)
+material_override = ExtResource("1_e0i7n")
+mesh = ExtResource("2_vamnh")
+
+[node name="PodR1" type="MeshInstance3D" parent="Greybox" unique_id=533429225]
+transform = Transform3D(-0.96657753, 0, 29.979261, 0, 69.101, 0, -25.982027, 0, -1.1152816, 55.802002, 34.551003, -69.191)
+material_override = ExtResource("1_e0i7n")
+mesh = ExtResource("2_vamnh")
+
+[node name="Arch1" type="Node3D" parent="Greybox" unique_id=764942266]
+transform = Transform3D(-0.9752542, 0, -0.22108653, 0, 1, 0, 0.22108653, 0, -0.9752542, -1007.1401, 40, -666.314)
+
+[node name="Arch" type="MeshInstance3D" parent="Greybox/Arch1" unique_id=776758650]
+transform = Transform3D(-0.1846776, 0, -0.9827992, 0, 1, 0, 0.9827992, 0, -0.1846776, -894.65027, 29.100994, -870.41974)
+material_override = ExtResource("3_algqu")
+mesh = ExtResource("5_xw4mu")
+
+[node name="PodL2" type="MeshInstance3D" parent="Greybox" unique_id=1580972709]
+transform = Transform3D(-3.885447, 0, 29.663122, 0, 64.61906, 0, -25.70804, 0, -4.483208, 21.302002, 32.31, 42.101)
+material_override = ExtResource("1_e0i7n")
+mesh = ExtResource("2_vamnh")
+
+[node name="PodR2" type="MeshInstance3D" parent="Greybox" unique_id=61646271]
+transform = Transform3D(-3.885447, 0, 29.663122, 0, 64.61906, 0, -25.70804, 0, -4.483208, 5.162, 32.31, -64.686005)
+material_override = ExtResource("1_e0i7n")
+mesh = ExtResource("2_vamnh")
+
+[node name="Arch2" type="Node3D" parent="Greybox" unique_id=324012117]
+transform = Transform3D(-0.9752542, 0, -0.22108653, 0, 1, 0, 0.22108653, 0, -0.9752542, -1007.1401, 40, -666.314)
+
+[node name="Arch" type="MeshInstance3D" parent="Greybox/Arch2" unique_id=475204454]
+transform = Transform3D(-0.072861664, 0, -0.9973421, 0, 1.0000001, 0, 0.9973421, 0, -0.072861664, -850.30585, 24.61905, -864.4027)
+material_override = ExtResource("3_algqu")
+mesh = ExtResource("6_a2pcu")
+
+[node name="PodL3" type="MeshInstance3D" parent="Greybox" unique_id=680746542]
+transform = Transform3D(-8.118113, 0, 28.500145, 0, 61.420097, 0, -24.700125, 0, -9.367054, -13.559001, 30.710001, 50.229004)
+material_override = ExtResource("1_e0i7n")
+mesh = ExtResource("2_vamnh")
+
+[node name="PodR3" type="MeshInstance3D" parent="Greybox" unique_id=2044971712]
+transform = Transform3D(-8.118113, 0, 28.500145, 0, 61.420097, 0, -24.700125, 0, -9.367054, -47.280003, 30.710001, -52.372)
+material_override = ExtResource("1_e0i7n")
+mesh = ExtResource("2_vamnh")
+
+[node name="Arch3" type="Node3D" parent="Greybox" unique_id=1655026587]
+transform = Transform3D(-0.9752542, 0, -0.22108653, 0, 1, 0, 0.22108653, 0, -0.9752542, -1007.1401, 40, -666.314)
+
+[node name="Arch" type="MeshInstance3D" parent="Greybox/Arch3" unique_id=1784207963]
+transform = Transform3D(0.09447533, 0, -0.9955272, 0, 1, 0, 0.9955272, 0, 0.09447533, -805.47473, 21.420097, -864.7205)
+material_override = ExtResource("3_algqu")
+mesh = ExtResource("7_erpa8")
+
+[node name="PodL4" type="MeshInstance3D" parent="Greybox" unique_id=856912370]
+transform = Transform3D(-12.771238, 0, 26.13138, 0, 59.878876, 0, -22.647196, 0, -14.736046, -44.989002, 29.939001, 64.048004)
+material_override = ExtResource("1_e0i7n")
+mesh = ExtResource("2_vamnh")
+
+[node name="PodR4" type="MeshInstance3D" parent="Greybox" unique_id=653516192]
+transform = Transform3D(-12.771238, 0, 26.13138, 0, 59.878876, 0, -22.647196, 0, -14.736046, -98.039, 29.939001, -30.025002)
+material_override = ExtResource("1_e0i7n")
+mesh = ExtResource("2_vamnh")
+
+[node name="Arch4" type="Node3D" parent="Greybox" unique_id=1219673605]
+transform = Transform3D(-0.9752542, 0, -0.22108653, 0, 1, 0, 0.22108653, 0, -0.9752542, -1007.1401, 40, -666.314)
+
+[node name="Arch" type="MeshInstance3D" parent="Greybox/Arch4" unique_id=1951504331]
+transform = Transform3D(0.2864698, 0, -0.9580893, 0, 1, 0, 0.9580893, 0, 0.2864698, -761.3995, 19.878876, -873.2707)
+material_override = ExtResource("3_algqu")
+mesh = ExtResource("8_lh5bq")

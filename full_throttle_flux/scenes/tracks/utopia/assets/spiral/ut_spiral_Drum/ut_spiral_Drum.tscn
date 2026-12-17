@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_cjyje"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="2_nw4vb"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="3_j5xp2"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="4_2yavk"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="5_3egtg"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cone.tres" id="6_apcbr"]
+
+[node name="ut_spiral_Drum" type="Node3D" unique_id=1788322778]
+metadata/ftf_asset_id = "ut_spiral_Drum"
+metadata/ftf_district = "spiral"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(144, 272.46844, 144)
+metadata/ftf_source_nodes = PackedStringArray("Drum/Core", "Drum/Shaft", "Drum/Ring0", "Drum/Ring1", "Drum/Ring2", "Drum/Ring3", "Drum/Crown", "Drum/CrownGlaze", "Drum/CrownRoof", "Drum/Mast")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=721925435]
+
+[node name="Core" type="MeshInstance3D" parent="Greybox" unique_id=2063333552]
+transform = Transform3D(0, 0, 60, 0, 20, 0, -60, 0, 0, 0, 10, 0)
+material_override = ExtResource("1_cjyje")
+mesh = ExtResource("2_nw4vb")
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=1165176990]
+transform = Transform3D(0, 0, 52, 0, 122.46845, 0, -52, 0, 0, 0, 81.234, 0)
+material_override = ExtResource("3_j5xp2")
+mesh = ExtResource("2_nw4vb")
+
+[node name="Ring0" type="MeshInstance3D" parent="Greybox" unique_id=1328457684]
+transform = Transform3D(0, 0, 56, 0, 3, 0, -56, 0, 0, 0, 31.500002, 0)
+material_override = ExtResource("4_2yavk")
+mesh = ExtResource("2_nw4vb")
+
+[node name="Ring1" type="MeshInstance3D" parent="Greybox" unique_id=254242070]
+transform = Transform3D(0, 0, 56, 0, 3, 0, -56, 0, 0, 0, 47.500004, 0)
+material_override = ExtResource("4_2yavk")
+mesh = ExtResource("2_nw4vb")
+
+[node name="Ring2" type="MeshInstance3D" parent="Greybox" unique_id=428937531]
+transform = Transform3D(0, 0, 56, 0, 3, 0, -56, 0, 0, 0, 63.500004, 0)
+material_override = ExtResource("4_2yavk")
+mesh = ExtResource("2_nw4vb")
+
+[node name="Ring3" type="MeshInstance3D" parent="Greybox" unique_id=1133171022]
+transform = Transform3D(0, 0, 56, 0, 3, 0, -56, 0, 0, 0, 79.5, 0)
+material_override = ExtResource("4_2yavk")
+mesh = ExtResource("2_nw4vb")
+
+[node name="Crown" type="MeshInstance3D" parent="Greybox" unique_id=161347628]
+transform = Transform3D(0, 0, 140, 0, 22, 0, -140, 0, 0, 0, 153.468, 0)
+material_override = ExtResource("3_j5xp2")
+mesh = ExtResource("2_nw4vb")
+
+[node name="CrownGlaze" type="MeshInstance3D" parent="Greybox" unique_id=1128451258]
+transform = Transform3D(0, 0, 124, 0, 14, 0, -124, 0, 0, 0, 171.468, 0)
+material_override = ExtResource("5_3egtg")
+mesh = ExtResource("2_nw4vb")
+
+[node name="CrownRoof" type="MeshInstance3D" parent="Greybox" unique_id=168915303]
+transform = Transform3D(0, 0, 144, 0, 4, 0, -144, 0, 0, 0, 180.468, 0)
+material_override = ExtResource("4_2yavk")
+mesh = ExtResource("2_nw4vb")
+
+[node name="Mast" type="MeshInstance3D" parent="Greybox" unique_id=1851020315]
+transform = Transform3D(0, 0, 8, 0, 90, 0, -8, 0, 0, 0, 227.46802, 0)
+material_override = ExtResource("3_j5xp2")
+mesh = ExtResource("6_apcbr")

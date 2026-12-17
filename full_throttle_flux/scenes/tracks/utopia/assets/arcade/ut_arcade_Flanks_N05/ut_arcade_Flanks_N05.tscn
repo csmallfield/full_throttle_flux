@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_svmj4"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_wtkcw"]
+
+[node name="ut_arcade_Flanks_N05" type="Node3D" unique_id=2028287622]
+metadata/ftf_asset_id = "ut_arcade_Flanks_N05"
+metadata/ftf_district = "arcade"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(44, 144, 40)
+metadata/ftf_source_nodes = PackedStringArray("Flanks/N05")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1948012857]
+
+[node name="N05" type="MeshInstance3D" parent="Greybox" unique_id=1893375856]
+transform = Transform3D(-3.8146973e-06, 0, 44.000008, 0, 144, 0, -40.000008, 0, -4.7683716e-06, 0, 72, 0)
+material_override = ExtResource("1_svmj4")
+mesh = ExtResource("2_wtkcw")

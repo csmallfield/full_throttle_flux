@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="1_vtm3w"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="2_qxtm5"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="3_g51hm"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_veu0o"]
+inner_radius = 196.0
+outer_radius = 214.0
+rings = 128
+ring_segments = 20
+
+[node name="ut_eastsweep_SeaRing" type="Node3D" unique_id=1132432961]
+metadata/ftf_asset_id = "ut_eastsweep_SeaRing"
+metadata/ftf_district = "eastsweep"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(428, 428, 34)
+metadata/ftf_source_nodes = PackedStringArray("SeaRing/Ring", "SeaRing/Plinth")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1368019504]
+
+[node name="Ring" type="MeshInstance3D" parent="Greybox" unique_id=574300425]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 214.00002, 0)
+material_override = ExtResource("1_vtm3w")
+mesh = SubResource("TorusMesh_veu0o")
+
+[node name="Plinth" type="MeshInstance3D" parent="Greybox" unique_id=195117303]
+transform = Transform3D(70, 0, -2.861023e-06, 0, 12, 0, 5.722046e-06, 0, 34, 0, 15.000001, 0)
+material_override = ExtResource("2_qxtm5")
+mesh = ExtResource("3_g51hm")

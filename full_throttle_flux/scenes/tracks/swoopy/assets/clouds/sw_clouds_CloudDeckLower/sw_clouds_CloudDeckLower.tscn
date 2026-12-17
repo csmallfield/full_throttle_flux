@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/swoopy/materials/cloud_sea_low.tres" id="1_eirha"]
+[ext_resource type="PlaneMesh" path="res://scenes/tracks/swoopy/meshes/gen_clouds_plane.tres" id="2_dkvqx"]
+
+[node name="sw_clouds_CloudDeckLower" type="Node3D" unique_id=723484756]
+metadata/ftf_asset_id = "sw_clouds_CloudDeckLower"
+metadata/ftf_district = "clouds"
+metadata/ftf_tier = "env"
+metadata/ftf_greybox_size = Vector3(13000, 0, 13000)
+metadata/ftf_source_nodes = PackedStringArray("CloudDeckLower")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=581875305]
+
+[node name="CloudDeckLower" type="MeshInstance3D" parent="Greybox" unique_id=1703722966]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+material_override = ExtResource("1_eirha")
+cast_shadow = 0
+mesh = ExtResource("2_dkvqx")

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_2lhoi"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_g7wcc"]
+
+[node name="ut_canyon_Walls_R04" type="Node3D" unique_id=762414015]
+metadata/ftf_asset_id = "ut_canyon_Walls_R04"
+metadata/ftf_district = "canyon"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(50, 190, 44)
+metadata/ftf_source_nodes = PackedStringArray("Walls/R04")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1692244615]
+
+[node name="R04" type="MeshInstance3D" parent="Greybox" unique_id=2035756037]
+transform = Transform3D(0, 0, -50.000004, 0, 190, 0, 44.000004, 0, 0, 0, 95.00001, 0)
+material_override = ExtResource("1_2lhoi")
+mesh = ExtResource("2_g7wcc")

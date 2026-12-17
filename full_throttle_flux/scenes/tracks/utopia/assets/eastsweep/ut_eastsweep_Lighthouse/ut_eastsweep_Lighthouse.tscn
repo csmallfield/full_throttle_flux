@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_wpomv"]
+[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="2_2cjrr"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_glow.tres" id="3_ufuis"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="4_i18ys"]
+
+[node name="ut_eastsweep_Lighthouse" type="Node3D" unique_id=418016428]
+metadata/ftf_asset_id = "ut_eastsweep_Lighthouse"
+metadata/ftf_district = "eastsweep"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(40, 208, 40)
+metadata/ftf_source_nodes = PackedStringArray("Lighthouse/Shaft", "Lighthouse/Lamp", "Lighthouse/Cap", "Lighthouse/Gallery", "Lighthouse/Neck")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=217408601]
+
+[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=572827650]
+transform = Transform3D(0, 0, 22, 0, 190, 0, -22, 0, 0, 0, 95.00001, 0)
+material_override = ExtResource("1_wpomv")
+mesh = ExtResource("2_2cjrr")
+
+[node name="Lamp" type="MeshInstance3D" parent="Greybox" unique_id=980644190]
+transform = Transform3D(0, 0, 32, 0, 14, 0, -32, 0, 0, 0, 197.00002, 0)
+material_override = ExtResource("3_ufuis")
+mesh = ExtResource("2_2cjrr")
+
+[node name="Cap" type="MeshInstance3D" parent="Greybox" unique_id=285908657]
+transform = Transform3D(0, 0, 40, 0, 4, 0, -40, 0, 0, 0, 206.00002, 0)
+material_override = ExtResource("4_i18ys")
+mesh = ExtResource("2_2cjrr")
+
+[node name="Gallery" type="MeshInstance3D" parent="Greybox" unique_id=1176267160]
+transform = Transform3D(0, 0, 40, 0, 4, 0, -40, 0, 0, 0, 188.00002, 0)
+material_override = ExtResource("4_i18ys")
+mesh = ExtResource("2_2cjrr")
+
+[node name="Neck" type="MeshInstance3D" parent="Greybox" unique_id=1257172412]
+transform = Transform3D(0, 0, 16, 0, 36, 0, -16, 0, 0, 0, 168.00002, 0)
+material_override = ExtResource("1_wpomv")
+mesh = ExtResource("2_2cjrr")

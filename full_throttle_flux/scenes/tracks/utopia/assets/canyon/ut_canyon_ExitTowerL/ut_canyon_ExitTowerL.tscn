@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_5yi8m"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_mncvm"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="3_jlo5m"]
+
+[node name="ut_canyon_ExitTowerL" type="Node3D" unique_id=1189274792]
+metadata/ftf_asset_id = "ut_canyon_ExitTowerL"
+metadata/ftf_district = "canyon"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(40, 210, 40)
+metadata/ftf_source_nodes = PackedStringArray("ExitTowerL/T1", "ExitTowerL/T2", "ExitTowerL/T3")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1747930198]
+
+[node name="T1" type="MeshInstance3D" parent="Greybox" unique_id=1926674881]
+transform = Transform3D(0, 0, 40, 0, 105, 0, -40, 0, 0, 0, 52.500004, 0)
+material_override = ExtResource("1_5yi8m")
+mesh = ExtResource("2_mncvm")
+
+[node name="T2" type="MeshInstance3D" parent="Greybox" unique_id=1357272039]
+transform = Transform3D(0, 0, 28.8, 0, 63, 0, -28.8, 0, 0, 0, 136.5, 0)
+material_override = ExtResource("3_jlo5m")
+mesh = ExtResource("2_mncvm")
+
+[node name="T3" type="MeshInstance3D" parent="Greybox" unique_id=909517916]
+transform = Transform3D(0, 0, 18.4, 0, 42, 0, -18.4, 0, 0, 0, 189.00002, 0)
+material_override = ExtResource("1_5yi8m")
+mesh = ExtResource("2_mncvm")

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_deck_girder_18.res" id="1_xjrqf"]
+
+[node name="sw_deck_Girder18" type="Node3D" unique_id=1788132929]
+metadata/ftf_asset_id = "sw_deck_Girder18"
+metadata/ftf_district = "deck"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(339.22223, 73.26841, 239.6765)
+metadata/ftf_source_nodes = PackedStringArray("Girder/Girder18")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=688168998]
+
+[node name="Girder18" type="MeshInstance3D" parent="Greybox" unique_id=2111847926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -287.401, 41.836002, 121.756004)
+mesh = ExtResource("1_xjrqf")

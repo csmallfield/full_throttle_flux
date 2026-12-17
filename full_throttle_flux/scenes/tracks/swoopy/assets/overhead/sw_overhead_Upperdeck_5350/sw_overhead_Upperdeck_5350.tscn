@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_overhead_oh_upperdeck_5350.res" id="1_8ffwv"]
+
+[node name="sw_overhead_Upperdeck_5350" type="Node3D" unique_id=1647108480]
+metadata/ftf_asset_id = "sw_overhead_Upperdeck_5350"
+metadata/ftf_district = "overhead"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(165.8468, 699.98987, 197.66425)
+metadata/ftf_source_nodes = PackedStringArray("Overhead/Upperdeck_5350")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1996133434]
+
+[node name="Upperdeck_5350" type="MeshInstance3D" parent="Greybox" unique_id=1290538792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 673.958, 520, 655.67004)
+mesh = ExtResource("1_8ffwv")

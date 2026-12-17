@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/swoopy/materials/glass.tres" id="1_esdn7"]
+[ext_resource type="SphereMesh" path="res://scenes/tracks/utopia/meshes/unit_sphere.tres" id="2_lromu"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_spires_spire_orb.res" id="3_2eufm"]
+
+[node name="sw_spires_Spire_Orb" type="Node3D" unique_id=962310776]
+metadata/ftf_asset_id = "sw_spires_Spire_Orb"
+metadata/ftf_district = "spires"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(445.8427, 1825.9307, 445.84277)
+metadata/ftf_source_nodes = PackedStringArray("Megastructures/Spire_Orb/Orb", "Megastructures/Spire_Orb/Body")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1204710177]
+
+[node name="Orb" type="MeshInstance3D" parent="Greybox" unique_id=1491577841]
+transform = Transform3D(420, 0, 0, 0, 420, 0, 0, 0, 420, 0, 1091.358, 0)
+material_override = ExtResource("1_esdn7")
+cast_shadow = 0
+mesh = ExtResource("2_lromu")
+
+[node name="Body" type="MeshInstance3D" parent="Greybox" unique_id=767729031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -337.002, 520, -2088.8062)
+cast_shadow = 0
+mesh = ExtResource("3_2eufm")

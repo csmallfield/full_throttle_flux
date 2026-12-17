@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_piers_pier_8232.res" id="1_iasfo"]
+
+[node name="sw_piers_Monolith_8232" type="Node3D" unique_id=1186043245]
+metadata/ftf_asset_id = "sw_piers_Monolith_8232"
+metadata/ftf_district = "piers"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(74.33577, 507.55365, 86.77662)
+metadata/ftf_source_nodes = PackedStringArray("Supports/Monolith_8232")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=932102746]
+
+[node name="Monolith_8232" type="MeshInstance3D" parent="Greybox" unique_id=724306765]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 42.968002, 520, 11.977)
+mesh = ExtResource("1_iasfo")

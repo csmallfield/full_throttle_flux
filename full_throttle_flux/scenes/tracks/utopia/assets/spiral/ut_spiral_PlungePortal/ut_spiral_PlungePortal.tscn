@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_w0o1r"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_mtomy"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_wnd5v"]
+
+[node name="ut_spiral_PlungePortal" type="Node3D" unique_id=429075414]
+metadata/ftf_asset_id = "ut_spiral_PlungePortal"
+metadata/ftf_district = "spiral"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(12.000015, 149.33704, 104)
+metadata/ftf_source_nodes = PackedStringArray("PlungePortal/PierL", "PlungePortal/PierR", "PlungePortal/Head")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1026344086]
+
+[node name="PierL" type="MeshInstance3D" parent="Greybox" unique_id=352485487]
+transform = Transform3D(0, 0, -12, 0, 149.33704, 0, 12, 0, 0, 0, 74.66901, -46.000004)
+material_override = ExtResource("1_w0o1r")
+mesh = ExtResource("2_mtomy")
+
+[node name="PierR" type="MeshInstance3D" parent="Greybox" unique_id=1947614663]
+transform = Transform3D(0, 0, -12, 0, 149.33704, 0, 12, 0, 0, 0, 74.66901, 46.000004)
+material_override = ExtResource("1_w0o1r")
+mesh = ExtResource("2_mtomy")
+
+[node name="Head" type="MeshInstance3D" parent="Greybox" unique_id=239462940]
+transform = Transform3D(7.6293945e-06, 0, -12, 0, 12.000003, 0, 104, 0, 0, 0, 95.337006, 0)
+material_override = ExtResource("3_wnd5v")
+mesh = ExtResource("2_mtomy")

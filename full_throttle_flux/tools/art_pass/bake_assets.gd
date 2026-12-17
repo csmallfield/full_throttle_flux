@@ -17,7 +17,10 @@ extends SceneTree
 ##
 ## District rules (art_levels.gd):
 ##   child      -- each direct child of the district root is one asset, with its
-##                 hierarchy kept (tunnels, corner signs, landmarks)
+##                 hierarchy kept (tunnels, corner signs, landmarks). "split"
+##                 names children whose own children are the assets instead
+##                 ("Flanks": each child; "Fabric/*": each grandchild; "by":
+##                 "stem" groups them by name stem, like the prefix rule)
 ##   prefix     -- side containers whose children share a name stem
 ##                 (frontage: Left/B000 + Left/B000_Tower; ground: Pylon00 + Cap00)
 ##   lights     -- lights go into the asset they belong to (attach), or become
@@ -25,6 +28,7 @@ extends SceneTree
 ##                 run as the districts it attaches to.
 ##   prototypes -- a MultiMesh city becomes a few prototype scenes plus one
 ##                 PrototypeScatter that stretches them over the old blocks.
+##                 Plain mesh children (ground, river) become assets too.
 ##
 ## An existing asset scene is never overwritten (your art lives there) unless
 ## --force is given; its layout transform is still refreshed.
@@ -138,13 +142,21 @@ func _place_groups(district: String, dcfg: Dictionary, groups: Array, gnode: Nod
 		var id := "%s_%s_%s" % [cfg.prefix, district, g.key]
 		var frame := _frame(g.meshes)
 		var path := _scene_path(district, id)
-		var tier: String = "hero" if dcfg.get("hero", []).has(g.key) else dcfg.tier
+		var tier := _tier(dcfg, g)
 		if force or not ResourceLoader.exists(path):
 			_write_asset(path, id, district, tier, g, frame)
 			written += 1
 		lights += g.lights.size()
 		_place(gnode, path, id, frame.xf)
 	print("district %s: %d assets, %d lights attached (%d scenes written)" % [district, groups.size(), lights, written])
+
+func _tier(dcfg: Dictionary, g: Dictionary) -> String:
+	if dcfg.get("hero", []).has(g.key):
+		return "hero"
+	var tiers: Dictionary = dcfg.get("tiers", {})
+	if tiers.has(g.key):
+		return tiers[g.key]
+	return dcfg.get("split_tier", "family") if g.get("split", false) else dcfg.get("tier", "family")
 
 # ---------------------------------------------------------------------------
 # grouping
@@ -156,11 +168,18 @@ func _group(src: Node3D, dcfg: Dictionary) -> Array:
 	var by_key := {}
 	var rename: Dictionary = dcfg.get("rename", {})
 	var side_letters: bool = dcfg.get("side", true)
+	var split: Dictionary = dcfg.get("split", {})
 	for c in src.get_children():
+		var cname := String(c.name)
+		if dcfg.group == "child" and split.has(cname):
+			_split(c, src, cname, split[cname], dcfg, out)
+			continue
+		if dcfg.group == "child" and split.has(cname + "/*"):
+			for sub in c.get_children():
+				_split(sub, src, cname, split[cname + "/*"], dcfg, out)
+			continue
 		if dcfg.group == "child" or c is MeshInstance3D:
-			var g := {"key": String(c.name), "src": src, "top": c if dcfg.group == "child" else null, "meshes": [], "lights": []}
-			_collect(c, src, g.meshes)
-			out.append(g)
+			out.append(_whole(c, src, cname, false))
 			continue
 		var side := String(c.name).substr(0, 1)  # Left -> L, Right -> R, Oversail -> O
 		for m in c.get_children():
@@ -172,7 +191,43 @@ func _group(src: Node3D, dcfg: Dictionary) -> Array:
 				by_key[key] = {"key": key, "src": src, "top": null, "meshes": [], "lights": []}
 				out.append(by_key[key])
 			_collect(m, src, by_key[key].meshes)
-	return out.filter(func(g): return not g.meshes.is_empty())
+	out = out.filter(func(g): return not g.meshes.is_empty())
+	var seen := {}
+	for g in out:
+		if seen.has(g.key):
+			push_error("two assets would be named %s: rename one in art_levels.gd" % g.key)
+		seen[g.key] = true
+	return out
+
+## One asset from a node and everything under it. A group node keeps its
+## hierarchy; a mesh (with whatever hangs off it) is flattened.
+func _whole(n: Node, src: Node3D, key: String, is_split: bool) -> Dictionary:
+	var g := {"key": key, "src": src, "top": null if n is MeshInstance3D else n, "meshes": [], "lights": [], "split": is_split}
+	_collect(n, src, g.meshes)
+	return g
+
+## The children of `cont` become assets: each on its own, or grouped by name
+## stem (Pylon00 + Cap00 -> Pylon00 with rename {"Cap": "Pylon"}). Keys are
+## <Container>_<name>, or just <name> when the spec or district says "bare".
+func _split(cont: Node, src: Node3D, cname: String, spec: Dictionary, dcfg: Dictionary, out: Array) -> void:
+	var by: String = spec.get("by", "each")
+	var bare: bool = spec.get("bare", dcfg.get("bare", false))
+	var rename: Dictionary = dcfg.get("rename", {})
+	var by_key := {}
+	for m in cont.get_children():
+		var leaf := String(m.name)
+		if by == "stem":
+			leaf = leaf.split("_")[0]
+			for k in rename:
+				leaf = leaf.replace(k, rename[k])
+		var key := leaf if bare else "%s_%s" % [cname, leaf]
+		if by == "each":
+			out.append(_whole(m, src, key, true))
+			continue
+		if not by_key.has(key):
+			by_key[key] = {"key": key, "src": src, "top": null, "meshes": [], "lights": [], "split": true}
+			out.append(by_key[key])
+		_collect(m, src, by_key[key].meshes)
 
 func _collect(n: Node, src: Node3D, acc: Array) -> void:
 	if n is MeshInstance3D:
@@ -429,9 +484,11 @@ func _bake_prototypes(src: Node3D, district: String, dcfg: Dictionary, gnode: No
 		members.append([])
 		mats.append(null)
 	var total := 0
+	var plain := []
 	for t in src.get_children():
 		var mmi := t as MultiMeshInstance3D
 		if mmi == null:
+			plain.append(_whole(t, src, String(t.name), false))
 			continue
 		var mat := mmi.material_override
 		var mname := mat.resource_path.get_file().get_basename() if mat else ""
@@ -448,11 +505,15 @@ func _bake_prototypes(src: Node3D, district: String, dcfg: Dictionary, gnode: No
 				"dir": along.normalized(), "bottom": x.origin - Vector3.UP * sy * 0.5}
 			for ci in classes.size():
 				var cl: Dictionary = classes[ci]
-				if cl.mat == mname and row.long <= cl.get("long_max", INF) and row.h <= cl.get("h_max", INF):
+				if cl.mat == mname and row.long <= cl.get("long_max", INF) and row.short <= cl.get("short_max", INF) \
+						and row.h <= cl.get("h_max", INF):
 					members[ci].append(row)
 					mats[ci] = mat
 					break
 			total += 1
+	plain = plain.filter(func(g): return not g.meshes.is_empty())
+	if not plain.is_empty():
+		_place_groups(district, dcfg, plain, gnode)
 
 	var scenes: Array[PackedScene] = []
 	var protos := PackedInt32Array()
@@ -488,6 +549,7 @@ func _bake_prototypes(src: Node3D, district: String, dcfg: Dictionary, gnode: No
 	sc.instance_proto = protos
 	sc.instance_xforms = xforms
 	sc.cast_shadows = false
+	sc.chunk_size = dcfg.get("chunk_size", 600.0)
 	gnode.add_child(sc)
 	sc.owner = layout
 	print("district %s: %d of %d blocks on %d prototypes" % [district, xforms.size(), total, scenes.size()])

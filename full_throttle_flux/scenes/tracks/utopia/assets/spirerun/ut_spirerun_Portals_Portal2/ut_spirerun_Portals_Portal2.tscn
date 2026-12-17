@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_co15a"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_gasny"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_glow.tres" id="3_jdybl"]
+
+[node name="ut_spirerun_Portals_Portal2" type="Node3D" unique_id=1949802813]
+metadata/ftf_asset_id = "ut_spirerun_Portals_Portal2"
+metadata/ftf_district = "spirerun"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(8.0000305, 100.01305, 96)
+metadata/ftf_source_nodes = PackedStringArray("Portals/Portal2/PierL", "Portals/Portal2/PierR", "Portals/Portal2/Lintel", "Portals/Portal2/LintelGlow")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1069743394]
+
+[node name="PierL" type="MeshInstance3D" parent="Greybox" unique_id=18406660]
+transform = Transform3D(0, 0, -8, 0, 100.01304, 0, 8, 0, 0, 0, 50.007004, -44.000004)
+material_override = ExtResource("1_co15a")
+mesh = ExtResource("2_gasny")
+
+[node name="PierR" type="MeshInstance3D" parent="Greybox" unique_id=1298764713]
+transform = Transform3D(0, 0, -8, 0, 100.01304, 0, 8, 0, 0, 0, 50.007004, 44.000004)
+material_override = ExtResource("1_co15a")
+mesh = ExtResource("2_gasny")
+
+[node name="Lintel" type="MeshInstance3D" parent="Greybox" unique_id=2100288682]
+transform = Transform3D(1.9073486e-05, 0, -8, 0, 10, 0, 96, 0, 0, 0, 95.01301, 0)
+material_override = ExtResource("1_co15a")
+mesh = ExtResource("2_gasny")
+
+[node name="LintelGlow" type="MeshInstance3D" parent="Greybox" unique_id=274387393]
+transform = Transform3D(2.2888184e-05, 0, -1, 0, 0.6, 0, 80.00001, 0, 0, 0, 89.713005, 0)
+material_override = ExtResource("3_jdybl")
+mesh = ExtResource("2_gasny")

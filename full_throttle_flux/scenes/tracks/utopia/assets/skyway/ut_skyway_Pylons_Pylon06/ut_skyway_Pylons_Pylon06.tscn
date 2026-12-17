@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_l6wnl"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_shi0i"]
+
+[node name="ut_skyway_Pylons_Pylon06" type="Node3D" unique_id=1180490077]
+metadata/ftf_asset_id = "ut_skyway_Pylons_Pylon06"
+metadata/ftf_district = "skyway"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(9.761841, 146.1804, 41.57727)
+metadata/ftf_source_nodes = PackedStringArray("Pylons/Pylon06", "Pylons/Cap06")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=681749771]
+
+[node name="Pylon06" type="MeshInstance3D" parent="Greybox" unique_id=1756984625]
+transform = Transform3D(0, 0, -8, 0, 128.50896, 0, 20.8, 0, 0, -0.031000001, 64.254005, 1.812)
+material_override = ExtResource("1_l6wnl")
+mesh = ExtResource("2_shi0i")
+
+[node name="Cap06" type="MeshInstance3D" parent="Greybox" unique_id=942298288]
+transform = Transform3D(0.13726997, -0.02484864, -9.599727, -18.122057, 3.2803686, -0.07271728, 40.09455, 1.4827565, 0, 0, 135.44301, 0)
+material_override = ExtResource("1_l6wnl")
+mesh = ExtResource("2_shi0i")

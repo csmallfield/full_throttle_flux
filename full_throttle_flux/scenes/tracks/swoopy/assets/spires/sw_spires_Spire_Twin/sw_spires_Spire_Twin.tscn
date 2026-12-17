@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_spires_spire_twin.res" id="1_wt3vb"]
+
+[node name="sw_spires_Spire_Twin" type="Node3D" unique_id=285782805]
+metadata/ftf_asset_id = "sw_spires_Spire_Twin"
+metadata/ftf_district = "spires"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(371.61804, 1617.5396, 417.45544)
+metadata/ftf_source_nodes = PackedStringArray("Megastructures/Spire_Twin/Body")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1957985146]
+
+[node name="Body" type="MeshInstance3D" parent="Greybox" unique_id=1574737980]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1010.53705, 520, -2092.3452)
+cast_shadow = 0
+mesh = ExtResource("1_wt3vb")

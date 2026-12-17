@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/swoopy/materials/pale.tres" id="1_hou2n"]
+[ext_resource type="SphereMesh" path="res://scenes/tracks/utopia/meshes/unit_sphere.tres" id="2_ica82"]
+[ext_resource type="Material" path="res://scenes/tracks/swoopy/materials/glass.tres" id="3_auqec"]
+[ext_resource type="Material" path="res://scenes/tracks/swoopy/materials/halo.tres" id="4_7bj63"]
+[ext_resource type="TorusMesh" path="res://scenes/tracks/swoopy/meshes/gen_spires_torus_210_6.tres" id="5_7r25i"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_spires_spire_levitate.res" id="6_6qkcd"]
+
+[node name="sw_spires_Spire_Levitate" type="Node3D" unique_id=1017899797]
+metadata/ftf_asset_id = "sw_spires_Spire_Levitate"
+metadata/ftf_district = "spires"
+metadata/ftf_tier = "hero"
+metadata/ftf_greybox_size = Vector3(525.86975, 1669.5061, 422.0708)
+metadata/ftf_source_nodes = PackedStringArray("Megastructures/Spire_Levitate/Ovoid", "Megastructures/Spire_Levitate/MoonA", "Megastructures/Spire_Levitate/MoonB", "Megastructures/Spire_Levitate/Belt", "Megastructures/Spire_Levitate/Body")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=292645539]
+
+[node name="Ovoid" type="MeshInstance3D" parent="Greybox" unique_id=1011362518]
+transform = Transform3D(-300, 0, 2.6226833e-05, 0, 390, 0, -2.6226833e-05, 0, -300, 36.986, 1290.754, 0)
+material_override = ExtResource("1_hou2n")
+cast_shadow = 0
+mesh = ExtResource("2_ica82")
+
+[node name="MoonA" type="MeshInstance3D" parent="Greybox" unique_id=1597427595]
+transform = Transform3D(-80, 0, 6.9938224e-06, 0, 80, 0, -6.9938224e-06, 0, -80, -223.014, 1350.754, -40)
+material_override = ExtResource("3_auqec")
+cast_shadow = 0
+mesh = ExtResource("2_ica82")
+
+[node name="MoonB" type="MeshInstance3D" parent="Greybox" unique_id=55699130]
+transform = Transform3D(-52, 0, 4.545984e-06, 0, 52, 0, -4.545984e-06, 0, -52, 236.98601, 1170.754, -150)
+material_override = ExtResource("3_auqec")
+cast_shadow = 0
+mesh = ExtResource("2_ica82")
+
+[node name="Belt" type="MeshInstance3D" parent="Greybox" unique_id=1364452552]
+transform = Transform3D(-1, 0, 0, 0, 0.9702957, -0.2419219, 0, -0.2419219, -0.9702957, 36.986, 1290.754, 0)
+material_override = ExtResource("4_7bj63")
+cast_shadow = 0
+mesh = ExtResource("5_7r25i")
+
+[node name="Body" type="MeshInstance3D" parent="Greybox" unique_id=1245457318]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 773.39606, 520, -2179.032)
+cast_shadow = 0
+mesh = ExtResource("6_6qkcd")

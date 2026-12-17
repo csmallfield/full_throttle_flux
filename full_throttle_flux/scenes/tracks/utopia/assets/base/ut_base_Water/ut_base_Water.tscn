@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_water.tres" id="1_jc8s5"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_dngm7"]
+
+[node name="ut_base_Water" type="Node3D" unique_id=1657120425]
+metadata/ftf_asset_id = "ut_base_Water"
+metadata/ftf_district = "base"
+metadata/ftf_tier = "env"
+metadata/ftf_greybox_size = Vector3(9000, 2, 9000)
+metadata/ftf_source_nodes = PackedStringArray("Water")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=227596915]
+
+[node name="Water" type="MeshInstance3D" parent="Greybox" unique_id=1422504549]
+transform = Transform3D(0.000107323925, 0, 9000, 0, 2, 0, -9000, 0, 0.000107323925, 0, 1, 0)
+material_override = ExtResource("1_jc8s5")
+mesh = ExtResource("2_dngm7")

@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_p1mh7"]
+[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_2r011"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="3_17pcq"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="4_n5323"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="5_24hlp"]
+
+[node name="ut_base_Fabric_T003" type="Node3D" unique_id=533600426]
+metadata/ftf_asset_id = "ut_base_Fabric_T003"
+metadata/ftf_district = "base"
+metadata/ftf_tier = "family"
+metadata/ftf_greybox_size = Vector3(74.18518, 147.25592, 74.18524)
+metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_tower_175/T003/Podium", "Fabric/Band_tower_175/T003/Lower", "Fabric/Band_tower_175/T003/Upper", "Fabric/Band_tower_175/T003/Slot")
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1569492102]
+
+[node name="Podium" type="MeshInstance3D" parent="Greybox" unique_id=1958852316]
+transform = Transform3D(0, 0, -74.18522, 0, 27.255928, 0, 74.18522, 0, 0, 0, 13.628, 0)
+material_override = ExtResource("1_p1mh7")
+mesh = ExtResource("2_2r011")
+
+[node name="Lower" type="MeshInstance3D" parent="Greybox" unique_id=80079679]
+transform = Transform3D(0, 0, -39.591557, 0, 66.00001, 0, 49.48944, 0, 0, 0, 60.256004, 0)
+material_override = ExtResource("3_17pcq")
+mesh = ExtResource("2_2r011")
+
+[node name="Upper" type="MeshInstance3D" parent="Greybox" unique_id=1013946738]
+transform = Transform3D(0, 0, -31.673244, 0, 54.000008, 0, 31.673244, 0, 0, 0, 120.256004, 0)
+material_override = ExtResource("4_n5323")
+mesh = ExtResource("2_2r011")
+
+[node name="Slot" type="MeshInstance3D" parent="Greybox" unique_id=732546588]
+transform = Transform3D(0, 0, -4, 0, 46.000004, 0, 51.469025, 0, 0, 0, 60.256004, 0)
+material_override = ExtResource("5_24hlp")
+mesh = ExtResource("2_2r011")
