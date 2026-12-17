@@ -295,7 +295,7 @@ FTF_hairpin_alley
 * Selection sets per tier (`ftf_hairpin_alley_hero`, `ftf_hairpin_alley_family`).
 * `ftf.select_near("hairpin_alley", 2400, 300)` selects everything within 300 m of track distance 2,400.
 * Press the button again to rebuild. It removes only what it made (the `FTF_<level>` group, `ftf_*` namespaces and references, the level's layers and sets).
-* Works in a cm or m scene. Building the whole of Hairpin (1,040 placements from 291 sources) takes about 50 seconds.
+* Works in a cm or m scene. Building a whole level takes about 30 seconds for Hairpin (1,040 placements from 291 sources), 25 seconds for Utopia (246) and a minute and a half for Swoopy (12,107, most of them city blocks).
 * Tested in Maya 2027 and 2025: positions match Godot to the centimetre.
 
 Placements are instances of the library source, so once families share archetypes (an `archetype` field in the JSON), many placements will point at one file. That's where Bifrost or MASH setups can take over.
