@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art pass tutorial</title>
+<meta name="description" content="How to take a Full Throttle Flux level from gray box to finished assets: asset scenes, the layout, the export, Maya and back.">
+<style>
+:root {
+  --bg: #f4f5f7; --panel: #ffffff; --panel-2: #eceef2; --text: #1b1e24; --muted: #5a6270;
+  --line: #d9dde4; --accent: #0a6fb8; --warn-bg: #fff4dc; --warn-text: #7a5200;
+  --tip-bg: #e3f3f7; --tip-text: #0b5468; --code-bg: #eceef2; --shadow: 0 1px 3px rgba(20, 24, 32, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1216; --panel: #171b21; --panel-2: #1f242c; --text: #e7eaef; --muted: #9aa3b0;
+    --line: #2b313a; --accent: #5cc0f5; --warn-bg: #33280f; --warn-text: #f2c66d;
+    --tip-bg: #0f2a31; --tip-text: #8fd9ea; --code-bg: #232932; --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
+nav.toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 28px 12px 28px 20px; font-size: 14.5px; }
+nav.toc .brand { font-weight: 650; font-size: 16px; margin-bottom: 14px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc li { margin: 0; }
+nav.toc a { display: block; padding: 4px 10px; border-radius: 6px; color: var(--muted); text-decoration: none; border-left: 2px solid transparent; }
+nav.toc a:hover { color: var(--text); background: var(--panel-2); }
+nav.toc a.on { color: var(--text); border-left-color: var(--accent); background: var(--panel-2); }
+nav.toc .group { margin: 14px 0 4px 10px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+main { padding: 28px 32px 90px; min-width: 0; }
+header.hero h1 { font-size: 40px; line-height: 1.15; margin: 8px 0 12px; letter-spacing: -.01em; }
+header.hero p { font-size: 19px; color: var(--muted); margin: 0 0 22px; max-width: 46em; }
+section { margin-top: 58px; }
+h2 { font-size: 28px; line-height: 1.25; margin: 0 0 12px; letter-spacing: -.005em; }
+h3 { font-size: 20px; margin: 30px 0 8px; }
+p, ul, ol { max-width: 46em; }
+li { margin: 4px 0; }
+code { font: .88em ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--code-bg); padding: .12em .36em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto; max-width: 100%; }
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+kbd { font: .85em ui-monospace, Consolas, monospace; background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: .05em .4em; white-space: nowrap; }
+figure { margin: 18px 0 24px; }
+figcaption { color: var(--muted); font-size: 14.5px; margin-top: 7px; max-width: 46em; }
+.shot { box-shadow: var(--shadow); }
+.note, .tip { padding: 11px 15px; border-radius: 8px; margin: 16px 0; max-width: 46em; font-size: 16px; }
+.note { background: var(--warn-bg); color: var(--warn-text); }
+.tip { background: var(--tip-bg); color: var(--tip-text); }
+.note a, .tip a { color: inherit; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin: 16px 0 24px; }
+.grid figure { margin: 0; }
+.tabshot { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 26px; align-items: start; margin-top: 14px; }
+.tabshot > figure { margin: 0; }
+.tabshot > div > :first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; margin: 14px 0 22px; }
+th, td { text-align: left; padding: 8px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+.tablewrap { overflow-x: auto; }
+.callouts { position: relative; }
+.pin { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #ff7a2f; color: #111; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; text-decoration: none; }
+.legend { columns: 2; column-gap: 28px; padding-left: 22px; max-width: none; }
+.legend li { break-inside: avoid; }
+.ba { position: relative; overflow: hidden; border-radius: 6px; box-shadow: var(--shadow); line-height: 0; --at: 50%; touch-action: pan-y; }
+.ba img { border-radius: 0; width: 100%; }
+.ba .after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--at)); }
+.ba .after img { height: 100%; object-fit: cover; }
+.ba .bar { position: absolute; top: 0; bottom: 0; left: var(--at); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+.ba .bar::after { content: "\2194"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #111; font-size: 18px; line-height: 34px; text-align: center; }
+.ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.ba input:focus-visible ~ .bar { background: #ff7a2f; }
+.ba .label { position: absolute; top: 9px; font-size: 13px; line-height: 1.4; padding: 2px 8px; border-radius: 4px; background: rgba(0, 0, 0, .68); color: #fff; pointer-events: none; }
+.ba .label.l { left: 9px; } .ba .label.r { right: 9px; }
+ol.steps { padding-left: 24px; }
+ol.steps li { margin: 8px 0; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav.toc { position: static; max-height: none; padding: 16px 16px 0; }
+  nav.toc ul { display: flex; flex-wrap: wrap; gap: 2px; }
+  nav.toc .group { flex-basis: 100%; }
+  nav.toc a { border-left: 0; padding: 3px 9px; }
+  main { padding: 18px 16px 70px; }
+  header.hero h1 { font-size: 32px; }
+  .tabshot { grid-template-columns: minmax(0, 1fr); }
+  .tabshot > figure { max-width: 320px; }
+  .legend { columns: 1; }
+  .pin { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 12px; }
+}
+td code { overflow-wrap: normal; white-space: nowrap; }
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 16px 0 24px; }
+.strip figure { margin: 0; }
+@media (max-width: 900px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.widgets { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; align-items: start; margin: 16px 0 24px; }
+.widgets figure { margin: 0; }
+.widgets img { width: auto; max-width: 100%; }
+.muted { color: var(--muted); font-size: 14.5px; }
+img.shot { cursor: zoom-in; }
+.ba img { cursor: auto; }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 2vh 2vw; background: rgba(8, 10, 14, .92); cursor: zoom-out; }
+.lightbox.on { display: flex; }
+.lightbox img { max-width: 96vw; max-height: 88vh; width: auto; height: auto; border-radius: 4px; box-shadow: 0 4px 30px rgba(0, 0, 0, .6); }
+.lightbox p { margin: 0; max-width: 60em; color: #c9d0da; font-size: 14.5px; text-align: center; }
+.lightbox button { position: absolute; top: 12px; right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; font-size: 24px; line-height: 40px; cursor: pointer; }
+.lightbox button:focus-visible { outline: 2px solid #ff7a2f; }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Art pass</div>
+  <ul>
+    <li><a href="#what">What it is</a></li>
+    <li><a href="#loop">The loop</a></li>
+    <li><a href="#hairpin">Hairpin Alley</a></li>
+    <li class="group">In Godot</li>
+    <li><a href="#assets">Asset scenes</a></li>
+    <li><a href="#conventions">Pivot and facing</a></li>
+    <li><a href="#ids">IDs and tiers</a></li>
+    <li><a href="#layout">The layout</a></li>
+    <li><a href="#shared">Shared scenes</a></li>
+    <li><a href="#city">The background city</a></li>
+    <li class="group">Out and back</li>
+    <li><a href="#export">Exporting</a></li>
+    <li><a href="#fbx">glTF to FBX</a></li>
+    <li><a href="#maya">The level in Maya</a></li>
+    <li><a href="#back">Bringing art back</a></li>
+    <li><a href="#families">Families</a></li>
+    <li><a href="#clearance">Clearance</a></li>
+    <li class="group">Reference</li>
+    <li><a href="#newdistrict">Converting a district</a></li>
+    <li><a href="#commands">Commands</a></li>
+    <li><a href="#json">The JSON</a></li>
+    <li><a href="#limits">Limits</a></li>
+  </ul>
+</nav>
+<main>
+<header class="hero">
+  <h1>Art pass tutorial</h1>
+  <p>Replace the gray box scenery with modelled, textured and shaded assets, one at a time, without moving anything or breaking the track.</p>
+</header>
+
+<figure><img class="shot" src="img/level_road.jpg" alt="Hairpin Alley at night from the road: lit tower windows, a gantry over the track and a chevron sign at the next corner." width="1280" height="720"></figure>
+
+<section id="what" style="margin-top:34px">
+<h2>What it is</h2>
+<p>The levels were built as gray box: scripts that generate every building, tower, tunnel and sign from the track. That is quick to iterate on, but there is nowhere to put a finished model. The art pass turns a level's gray box into:</p>
+<ul>
+  <li><strong>One scene per asset</strong>, with its pivot at the origin and at true size, so it can be modelled on its own.</li>
+  <li><strong>A layout scene</strong> per level that places those scenes. It holds every transform and is now where placement lives.</li>
+  <li><strong>An export</strong> of everything Maya needs: a guide model per asset, the track as a mesh, and a JSON of every placement.</li>
+  <li><strong>A Maya importer</strong> that builds the whole level from that JSON, so you can model in context.</li>
+</ul>
+<p>When an asset's scene gets real art, every place it is used in the level updates. Placement never leaves Godot.</p>
+<div class="note"><strong>Greebles are separate.</strong> They are one library shared by every level, and where they go is level editing (the <a href="../track-builder/">Track Builder</a>'s zones), so they are not part of this.</div>
+</section>
+
+<section id="loop">
+<h2>The loop</h2>
+<ol class="steps">
+  <li><strong>Export</strong> the level from Godot: guides, track and placement JSON go to <code>D:\03_projects\FTF_MPJ\data\level_assets\&lt;level&gt;\</code>. <a href="#export">How</a></li>
+  <li><strong>Convert</strong> the glTF files to FBX with Blender, in one batch, because Maya has no glTF import. <a href="#fbx">How</a></li>
+  <li><strong>Build the level in Maya</strong> with one button, and model an asset against its guide, in place or on its own. <a href="#maya">How</a></li>
+  <li><strong>Bring the model back</strong> into the asset's own scene in Godot and hide its gray box. <a href="#back">How</a></li>
+  <li><strong>Check clearance</strong>, so nothing new pokes into the space the ships fly through. <a href="#clearance">How</a></li>
+</ol>
+<p>Steps 1 and 2 are safe to repeat at any time. Steps 3 and 4 happen once per asset, or once per family of similar assets.</p>
+</section>
+
+<section id="hairpin">
+<h2>Hairpin Alley, converted</h2>
+<p>Hairpin Alley is the first level through the pipeline, and it is fully converted. Utopia and Swoopy are still generated gray box. Drag across the picture to see the level by district.</p>
+<div class="ba" data-before="As it renders" data-after="By district">
+  <img src="img/level_aerial.jpg" alt="Hairpin Alley from high above at night: the track winding between lit towers, with the background city to the edges." width="1280" height="720">
+  <div class="after"><img src="img/districts.jpg" alt="The same view with each district in its own colour." width="1280" height="720"></div>
+</div>
+<div class="tablewrap"><table>
+  <thead><tr><th>District</th><th>Colour</th><th>Scenes</th><th>Placements</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td><code>landmarks</code></td><td>orange</td><td>4</td><td>4</td><td>the four hairpin towers</td></tr>
+    <tr><td><code>frontage</code></td><td>blue</td><td>117</td><td>117</td><td>102 buildings along the road, 8 sky-bridges, 7 cantilevers</td></tr>
+    <tr><td><code>tunnels</code></td><td>pink</td><td>7</td><td>7</td><td>each tunnel with the megablock it cuts through and its 9–11 lights</td></tr>
+    <tr><td><code>signs</code></td><td>yellow</td><td>14</td><td>14</td><td>a corner's arrow billboard, approach gantry and spill light</td></tr>
+    <tr><td><code>ground</code></td><td>gray</td><td>141</td><td>141</td><td>the street plane and 140 deck pylons</td></tr>
+    <tr><td><code>lights</code></td><td>(not drawn)</td><td>1</td><td>146</td><td>one deck light scene, placed 146 times</td></tr>
+    <tr><td><code>infill</code></td><td>green</td><td>8</td><td>611</td><td>the background city, from eight prototypes</td></tr>
+  </tbody>
+</table></div>
+<p>Everything sits exactly where the gray box put it: all 1,370 meshes and 228 lights within 1 mm, with the same materials and light settings. The clearance check reports 0 intrusions.</p>
+</section>
+
+<section id="assets">
+<h2>Asset scenes</h2>
+<p>Every asset lives in its own folder under the level, named by its <a href="#ids">ID</a>:</p>
+<pre><code>scenes/tracks/hairpin_alley/
+  hairpin_layout.tscn                          one group per district, one instance per placement
+  assets/&lt;district&gt;/&lt;id&gt;/&lt;id&gt;.tscn             the asset scene
+  assets/&lt;district&gt;/&lt;id&gt;/&lt;your art&gt;.fbx|.glb   your finished model and textures go here</code></pre>
+<p>Open one from the FileSystem dock and it looks like this:</p>
+<figure><img class="shot" src="img/ed_asset.jpg" alt="The Godot editor with hp_frontage_L_B009.tscn open: the scene tree shows the root and a Greybox node with three meshes, the viewport shows the building at the origin, and the Inspector shows the root's metadata." width="1920" height="1080"></figure>
+<div class="tabshot">
+  <figure><img class="shot" src="img/ed_asset_tree.jpg" alt="The scene tree: hp_frontage_L_B009, then Greybox with B009, B009_Tower and B009_Ad." width="408" height="150"></figure>
+  <div>
+    <p>The root is a plain <code>Node3D</code> at the pivot. Under it, <code>Greybox</code> holds the original gray box meshes, placed relative to the pivot.</p>
+    <p>Inside the scene you are free to add anything: meshes, lights, decals, sub-scenes. When your art is in, <strong>hide <code>Greybox</code></strong> (or delete it). The exporter treats a hidden <code>Greybox</code>, or a missing one with other meshes in its place, as "has art".</p>
+    <p>Assets that came with lights have a <code>Lights</code> node next to <code>Greybox</code>: tunnels have their ceiling lights, and corner signs their coloured spill light. Lights are not hidden with the gray box; keep, move or replace them.</p>
+  </div>
+</div>
+<div class="tabshot">
+  <figure><img class="shot" src="img/ed_asset_inspector.jpg" alt="The Inspector on the asset root, with Metadata open: Ftf Asset ID, Ftf District, Ftf Tier, Ftf Greybox Size and Ftf Source Nodes." width="339" height="590"></figure>
+  <div>
+    <p>The root's <strong>Metadata</strong> records where the asset came from:</p>
+    <div class="tablewrap"><table>
+      <tbody>
+        <tr><td><code>ftf_asset_id</code></td><td>its ID, the same as the scene's name</td></tr>
+        <tr><td><code>ftf_district</code></td><td>the district it belongs to</td></tr>
+        <tr><td><code>ftf_tier</code></td><td><code>hero</code>, <code>family</code> or <code>prototype</code> (see <a href="#ids">tiers</a>)</td></tr>
+        <tr><td><code>ftf_greybox_size</code></td><td>the gray box's size in metres: your target</td></tr>
+        <tr><td><code>ftf_source_nodes</code></td><td>the gray box nodes it was made from</td></tr>
+      </tbody>
+    </table></div>
+    <p>Background city prototypes also carry <code>ftf_instances</code> and their <a href="#city">stretch range</a>.</p>
+  </div>
+</div>
+</section>
+
+<section id="conventions">
+<h2>Pivot and facing</h2>
+<p>Every asset follows the same conventions, so its guide arrives in Maya square to the grid and sized correctly.</p>
+<div class="tablewrap"><table>
+  <tbody>
+    <tr><th>Units</th><td>metres. The FBX guides carry their units, so they arrive at true size in a cm or m Maya scene.</td></tr>
+    <tr><th>Up</th><td>+Y</td></tr>
+    <tr><th>Front</th><td>−Z faces the road. Over-the-road assets (sky-bridges) have +X along the direction of travel.</td></tr>
+    <tr><th>Pivot</th><td>the centre of the footprint, at the lowest point</td></tr>
+    <tr><th>Rotation</th><td>yaw only, snapped to the asset's main box, so the guide is axis-aligned</td></tr>
+    <tr><th>Scale</th><td>always 1 in the layout. Size lives in the geometry. (The background city is the one exception.)</td></tr>
+  </tbody>
+</table></div>
+<div class="grid">
+  <figure><img class="shot" src="img/asset_building.jpg" alt="A frontage building alone at the origin, with red, green and blue axes at its pivot and an orange bar marking the road side at minus Z." width="1280" height="720" loading="lazy"><figcaption><code>hp_frontage_L_B009</code>: a podium, a tower and an ad screen. The orange bar marks the road side.</figcaption></figure>
+  <figure><img class="shot" src="img/asset_skybridge.jpg" alt="A sky-bridge alone at the origin, long along Z, with the road marked along X." width="1280" height="720" loading="lazy"><figcaption><code>hp_frontage_O_SkyBridge04</code>: it spans the road, so +X runs along the road.</figcaption></figure>
+  <figure><img class="shot" src="img/asset_pin.jpg" alt="A hairpin tower alone: a tall dark cylinder with neon rings, a crown and a mast, its pivot at the base." width="1280" height="720" loading="lazy"><figcaption><code>hp_landmarks_Pin00</code>: a hero, 275 m tall, pivot at its foot.</figcaption></figure>
+  <figure><img class="shot" src="img/asset_tunnel.jpg" alt="A tunnel asset alone: a stepped megablock of lit windows with the bore through its base." width="1280" height="720" loading="lazy"><figcaption><code>hp_tunnels_HomeBore</code>: the bore, ribs, neon and portals, with the megablock it is cut through.</figcaption></figure>
+</div>
+<p class="muted">Pictures from the tutorial's render tour; the axes and markers are drawn for the picture and are not in the scene. Red is +X, green +Y, blue +Z.</p>
+</section>
+
+<section id="ids">
+<h2>IDs and tiers</h2>
+<p>IDs are <code>&lt;level&gt;_&lt;district&gt;_&lt;name&gt;</code>, built from the gray box node names so they stay stable between exports:</p>
+<ul>
+  <li><code>hp_landmarks_Pin00</code> .. <code>Pin03</code>: the four hairpin towers</li>
+  <li><code>hp_frontage_L_B000</code>: left-side building 0; <code>hp_frontage_R_B012</code>: right side</li>
+  <li><code>hp_frontage_O_SkyBridge04</code>, <code>hp_frontage_O_Cantilever02</code>: floors and bridges that oversail the road</li>
+  <li><code>hp_tunnels_GateTunnel</code> .. <code>hp_tunnels_HomeBore</code>: a whole tunnel</li>
+  <li><code>hp_signs_Corner03_L140</code>: corner 3, a 140° left</li>
+  <li><code>hp_ground_Street</code>, <code>hp_ground_Pylon00</code> ..: the street plane and the deck pylons</li>
+  <li><code>hp_lights_DeckLight</code>: one scene, placed as <code>hp_lights_DeckLight_L000</code> ..</li>
+  <li><code>hp_infill_CoreLow</code> .. <code>hp_infill_TowerTall</code>: the eight background city prototypes</li>
+</ul>
+<p>The <strong>tier</strong> says how much modelling an asset is likely to get:</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Tier</th><th>Means</th><th>Hairpin</th></tr></thead>
+  <tbody>
+    <tr><td><code>hero</code></td><td>a one-off, modelled individually</td><td>12: the towers, the tunnels, the street</td></tr>
+    <tr><td><code>family</code></td><td>many similar assets that will share archetypes (see <a href="#families">Families</a>)</td><td>417 placements</td></tr>
+    <tr><td><code>prototype</code></td><td>one model drawn many times</td><td>611 city blocks from 8 scenes</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section id="layout">
+<h2>The layout</h2>
+<p><code>hairpin_layout.tscn</code> places every asset. It has one group per district and one instance of an asset scene per placement. The level's city scene instances the layout, so this is what the game loads.</p>
+<figure><img class="shot" src="img/ed_layout.jpg" alt="The Godot editor with hairpin_layout.tscn open: the scene tree lists Landmarks and Frontage groups of asset instances, the viewport shows the lit city with one building selected, and the Inspector shows its position and yaw." width="1920" height="1080"></figure>
+<div class="tabshot">
+  <figure><img class="shot" src="img/ed_layout_tree.jpg" alt="The layout's scene tree: Hairpin_Layout, Landmarks with four tower instances, Frontage with building instances, each marked as an instanced scene." width="408" height="470" loading="lazy"></figure>
+  <div>
+    <p>Each child is an instanced scene (the clapperboard icon). Click it to open that asset's own scene.</p>
+    <p><strong>To move an asset</strong>, select it here and move it. Keep the scale at 1 and the rotation to yaw only. Then <a href="#export">export</a> again so Maya sees the change.</p>
+    <p><strong>The layout is the source of truth.</strong> The gray box build script no longer generates the converted districts: <code>build_hairpin.gd</code> lists them as <code>FROZEN</code> and instances the layout instead. Rebuilding Hairpin won't undo your moves or your art.</p>
+  </div>
+</div>
+<div class="tabshot">
+  <figure><img class="shot" src="img/ed_layout_inspector.jpg" alt="The Inspector on a placed building: position -95.726, -24, -290.07; rotation 0, 159.5, 0; scale 1, 1, 1." width="339" height="400" loading="lazy"></figure>
+  <div>
+    <p>A placement is only a transform. Everything else (meshes, materials, lights) comes from the asset's scene.</p>
+    <p>That is the point: change the scene once and every placement of it follows. Below, a sky-bridge and a hairpin tower, each in its own scene and placed in the level.</p>
+  </div>
+</div>
+<div class="grid">
+  <figure><img class="shot" src="img/asset_skybridge.jpg" alt="The sky-bridge alone in its scene." width="1280" height="720" loading="lazy"><figcaption>In <code>hp_frontage_O_SkyBridge04.tscn</code></figcaption></figure>
+  <figure><img class="shot" src="img/inplace_skybridge.jpg" alt="The road at night with the same sky-bridge, tinted orange, crossing between two towers." width="1280" height="720" loading="lazy"><figcaption>Placed by the layout (tinted orange for the picture)</figcaption></figure>
+  <figure><img class="shot" src="img/asset_pin.jpg" alt="The hairpin tower alone in its scene." width="1280" height="720" loading="lazy"><figcaption>In <code>hp_landmarks_Pin00.tscn</code></figcaption></figure>
+  <figure><img class="shot" src="img/inplace_pin.jpg" alt="The same hairpin tower rising from the middle of the lit city, with the track curling around its base." width="1280" height="720" loading="lazy"><figcaption>Placed by the layout, at its hairpin</figcaption></figure>
+</div>
+</section>
+
+<section id="shared">
+<h2>Shared scenes</h2>
+<p>Some scenes are placed many times. The deck light is one scene, <code>hp_lights_DeckLight</code>, placed 146 times along the track; the background city draws eight scenes 611 times. Each placement still has its own ID in the layout and the JSON (<code>hp_lights_DeckLight_L012</code>, <code>hp_infill_CoreMid_0143</code>), and its <code>source</code> is the scene's ID. Change the scene once and every placement follows.</p>
+</section>
+
+<section id="city">
+<h2>The background city</h2>
+<p>The 611 blocks behind the frontage would be far too many nodes, so they are drawn by a <code>PrototypeScatter</code> (<code>Infill/BackgroundCity</code> in the layout). It draws eight prototype scenes as MultiMeshes, in 600 m chunks so they cull.</p>
+<figure><img class="shot" src="img/scatter.jpg" alt="Hairpin Alley from high above with only the background city shown, in green: a grid of blocks around the track, denser near the middle." width="1280" height="720" loading="lazy"><figcaption>Only what the scatter draws, in green. Core blocks are the dense middle; Skyline blocks the outer ring.</figcaption></figure>
+<figure><img class="shot" src="img/prototypes.jpg" alt="The eight prototypes in a row at true size, labelled CoreLow, CoreMid, CoreHigh, SkylineLow, SkylineMid, SkylineHigh, TowerShort and TowerTall." width="1280" height="720" loading="lazy"><figcaption>The eight prototypes at true size.</figcaption></figure>
+<div class="tablewrap"><table>
+  <thead><tr><th>Prototype</th><th>Blocks</th><th>Size (long × high × short, m)</th><th>Stretch: footprint / height</th></tr></thead>
+  <tbody>
+    <tr><td><code>CoreLow</code></td><td>37</td><td>72 × 28 × 64</td><td>0.51–1.11 / 0.68–1.16</td></tr>
+    <tr><td><code>CoreMid</code></td><td>72</td><td>73 × 40 × 64</td><td>0.52–1.10 / 0.82–1.26</td></tr>
+    <tr><td><code>CoreHigh</code></td><td>101</td><td>73 × 74 × 65</td><td>0.50–1.09 / 0.68–1.59</td></tr>
+    <tr><td><code>SkylineLow</code></td><td>201</td><td>128 × 27 × 114</td><td>0.84–1.09 / 0.93–1.18</td></tr>
+    <tr><td><code>SkylineMid</code></td><td>152</td><td>132 × 38 × 115</td><td>0.84–1.06 / 0.86–1.31</td></tr>
+    <tr><td><code>SkylineHigh</code></td><td>8</td><td>124 × 58 × 118</td><td>0.90–1.08 / 0.86–1.11</td></tr>
+    <tr><td><code>TowerShort</code></td><td>14</td><td>45 × 36 × 43</td><td>0.88–1.06 / 0.57–1.60</td></tr>
+    <tr><td><code>TowerTall</code></td><td>26</td><td>75 × 136 × 66</td><td>0.45–1.07 / 0.89–1.28</td></tr>
+  </tbody>
+</table></div>
+<h3>Stretching</h3>
+<p>Each block <strong>stretches</strong> its prototype to the block's own footprint and height, so the skyline and the clearance from the track stay exactly as they were. Model prototypes to survive that:</p>
+<figure><img class="shot" src="img/stretch.jpg" alt="CoreHigh three times: squeezed to its smallest stretch, as modelled, and stretched to its largest. The window grid stays the same size on all three." width="1280" height="720" loading="lazy"><figcaption><code>CoreHigh</code> at the small end of its stretch, as modelled, and at the large end. The windows don't stretch, because the gray box draws them with a world-space shader.</figcaption></figure>
+<ul>
+  <li>Draw windows and floors with a world-space or tiling shader, as the gray box does, and keep details that tolerate ±30%.</li>
+  <li>The low end of the footprint stretch (about 0.5) comes from blocks the gray box shrank to fit between passes of the track.</li>
+  <li>Every mesh inside a prototype becomes one MultiMesh per chunk. Lights inside prototypes are ignored, and per-instance shader parameters aren't available.</li>
+</ul>
+<div class="tabshot">
+  <figure><img class="shot" src="img/ed_scatter_inspector.jpg" alt="The PrototypeScatter in the Inspector: Prototypes, Instance Proto, Instance Xforms, Chunk Size 600, Cast Shadows off and a Rebuild checkbox." width="339" height="310" loading="lazy"></figure>
+  <div>
+    <p><strong>After editing a prototype scene</strong>, tick <strong>Rebuild</strong> on the scatter to see the change in the editor. The game rebuilds it on load.</p>
+    <p>A prototype with its <code>Greybox</code> hidden draws only your art, the same as any other asset.</p>
+    <p>To change the classes (more prototypes, different breaks), edit the <code>infill</code> classes in <code>art_levels.gd</code>. The district is already baked, so re-baking needs the old gray box scene from git history.</p>
+  </div>
+</div>
+</section>
+
+<section id="export">
+<h2>Exporting</h2>
+<p>From the project folder (<code>full_throttle_flux/</code>), run:</p>
+<pre><code>godot --path . -s res://tools/art_pass/export_level_assets.gd -- hairpin_alley</code></pre>
+<p>Run it with a window, not <code>--headless</code>: the night screens' per-instance shader parameters and the CSG track bake need a real renderer. It only reads the project, so re-run it any time: after moving something in the layout, after adding art, or to refresh the JSON. <code>--out &lt;dir&gt;</code> writes somewhere else; <code>--no-track</code> skips the track mesh.</p>
+<pre><code>D:\03_projects\FTF_MPJ\data\level_assets\hairpin_alley\
+  hairpin_alley_assets.json                    every placement: id, tier, scene, world matrix, size, track position
+  _track\hairpin_alley_track.glb               road, walls and start posts baked from the CSG, world space
+  &lt;district&gt;\&lt;id&gt;\&lt;id&gt;_guide.glb               the asset's gray box at the origin
+  &lt;district&gt;\&lt;id&gt;\&lt;id&gt;.ma|.mb|_art.fbx         your Maya work (optional; the level importer prefers it)</code></pre>
+<p>Guides carry one plain material per gray box material, named after it (<code>night_windows</code>, <code>night_windows_tower</code>, <code>night_screen</code>, <code>beacon_red</code>, <code>neon_cyan</code> ..), so you can see which parts were glass, screens or neon. Guides are stored per source, so the 611 city blocks share eight guides.</p>
+</section>
+
+<section id="fbx">
+<h2>glTF to FBX</h2>
+<p>Maya has no glTF import, so convert after every export with Blender, in one batch:</p>
+<pre><code>&amp; "C:\Program Files\Blender Foundation\Blender 5.0\blender.exe" -b --factory-startup -P tools/art_pass/blender/glb_to_fbx.py -- D:\03_projects\FTF_MPJ\data\level_assets\hairpin_alley</code></pre>
+<ul>
+  <li>It writes an <code>.fbx</code> next to every <code>.glb</code> that is newer than its FBX (<code>--force</code> redoes all). The whole of Hairpin takes about 10 seconds.</li>
+  <li><code>--reverse</code> converts <code>.fbx</code> to <code>.glb</code> instead, if glTF imports into Godot better for some asset.</li>
+  <li>Each piece's rotation and scale are frozen into its geometry, so the stretched unit cubes of the gray box arrive as clean meshes.</li>
+</ul>
+<div class="tip"><strong>Importing a guide by hand?</strong> Maya puts a 100× scale on the root of any Blender FBX, with the geometry correctly sized under it. Run Freeze Transformations on the root and delete the locator shapes (Blender's empties). The level importer does both for you.</div>
+</section>
+
+<section id="maya">
+<h2>The level in Maya</h2>
+<p><code>ftf_level_import.py</code> builds the whole level from the JSON, so you can model an asset with its neighbours and the track around it. Install it once, in the Script Editor's Python tab:</p>
+<pre><code>import sys
+sys.path.append(r"D:/06_GitHub/Godot/full_throttle_flux/full_throttle_flux/tools/art_pass/maya")
+import ftf_level_import as ftf
+ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code></pre>
+<p>Then press <strong>FTF</strong> and pick <code>hairpin_alley_assets.json</code>. Building all of Hairpin (1,040 placements from 291 sources) takes about 50 seconds.</p>
+<figure><img class="shot" src="img/maya_level.jpg" alt="Maya's viewport: Hairpin Alley built from guides, gray buildings and towers around the dark blue track, with a few pink, cyan and yellow screen and neon parts." width="1280" height="720" loading="lazy"><figcaption>Hairpin Alley in Maya 2027, from the same side as the <a href="#hairpin">district picture</a>. Positions match Godot to the centimetre.</figcaption></figure>
+<pre><code>FTF_hairpin_alley
+  _library     hidden: one copy of each source
+  track        the track FBX, referenced, on a
+               reference layer (visible, not selectable)
+  landmarks    one group per district, each on
+               its own display layer
+    hp_landmarks_Pin00   an instance of its source
+  frontage
+    ...</code></pre>
+<div class="tabshot">
+  <figure><img class="shot" src="img/maya_outliner.jpg" alt="Maya's Outliner: FTF_hairpin_alley with _library, track, landmarks holding hp_landmarks_Pin00 to Pin03, and frontage holding the buildings." width="335" height="496" loading="lazy"></figure>
+  <div>
+    <p>It builds one group per district under <code>FTF_hairpin_alley</code>, each on its own display layer. The track is referenced on a reference layer, so you can see it but not select it. A hidden <code>_library</code> holds one copy of each source, and every placement is an instance of it.</p>
+    <ul>
+      <li>Every placed node has <code>ftf_id</code>, <code>ftf_source</code>, <code>ftf_district</code>, <code>ftf_tier</code>, <code>ftf_scene</code>, <code>track_d</code>, <code>track_lat</code> and <code>ftf_has_art</code> attributes.</li>
+      <li>Selection sets per tier: <code>ftf_hairpin_alley_hero</code>, <code>_family</code>, <code>_prototype</code>.</li>
+      <li>Light-only placements (deck lights) appear as 1 m locators.</li>
+      <li>Works in a cm or m scene.</li>
+    </ul>
+  </div>
+</div>
+<h3>Finding an asset you saw while driving</h3>
+<p>Every placement records <code>track_d</code>, its distance along the lap in metres, and <code>track_lat</code>, its sideways offset (+ is right of travel). To select everything around a spot on the lap:</p>
+<pre><code>ftf.select_near("hairpin_alley", 2400, 300)   # within 300 m of lap distance 2,400</code></pre>
+<figure><img class="shot" src="img/maya_select_near.jpg" alt="Maya's viewport close to the track: the hairpin tower, nearby buildings and a sign gantry drawn highlighted in white and green wireframe." width="1280" height="720" loading="lazy"><figcaption>The selection from <code>select_near</code>: the hairpin tower, the buildings and the corner sign within 300 m of that spot (41 placements).</figcaption></figure>
+<h3>Rebuilding</h3>
+<p>Press the button again to rebuild. It removes only what it made: the <code>FTF_&lt;level&gt;</code> group, the <code>ftf_*</code> namespaces and references, and the level's layers and sets. Your own nodes in the scene are left alone.</p>
+</section>
+
+<section id="back">
+<h2>Bringing art back</h2>
+<ol class="steps">
+  <li><strong>Model</strong> against <code>&lt;id&gt;_guide.fbx</code>, on its own or in the level. Save your work as <code>&lt;id&gt;.ma</code> in the asset's working folder next to the guide. The next time the level is built in Maya, it shows your file in place of the guide.</li>
+  <li><strong>Export</strong> FBX or glTF with textures into the asset's folder in the repo: <code>scenes/tracks/&lt;level&gt;/assets/&lt;district&gt;/&lt;id&gt;/</code>.</li>
+  <li><strong>Open</strong> <code>&lt;id&gt;.tscn</code>, instance your model under the root, and hide <code>Greybox</code>. Add lights or anything else you want.</li>
+  <li><strong>Done:</strong> every placement of that asset in the layout updates. <a href="#export">Export</a> again to mark it <code>has_art</code> in the JSON.</li>
+</ol>
+<div class="tabshot">
+  <figure><img class="shot" src="img/ed_filesystem.jpg" alt="The FileSystem dock opened at scenes/tracks/hairpin_alley/assets/frontage, with a folder per building and hp_frontage_L_B009.tscn selected inside its folder." width="408" height="471" loading="lazy"></figure>
+  <div>
+    <p>Each asset already has its own folder in the repo, with only its scene in it. Your model, textures and materials go next to the scene.</p>
+    <div class="tip"><strong>Your Maya file replaces the guide automatically.</strong> In the export folder, if the asset's working folder (or, for shared scenes, the source's) holds <code>&lt;id&gt;.ma</code>, <code>&lt;id&gt;.mb</code> or <code>&lt;id&gt;_art.fbx</code>, the level importer <em>references</em> it instead of the guide. Edit the asset file, reload the reference, and the level scene follows.</div>
+  </div>
+</div>
+</section>
+
+<section id="families">
+<h2>Families</h2>
+<p>A <code>family</code> is a set of similar assets, such as the 102 frontage buildings. You don't have to model each one:</p>
+<ol class="steps">
+  <li>Make an archetype scene, for example <code>assets/frontage/_archetypes/podium_tower_a.tscn</code>.</li>
+  <li>Replace the contents of each member's scene with an instance of it, or make the member an inherited scene of it.</li>
+</ol>
+<p>Each placement keeps its own ID and scene, so any single one can still become special later. Placements are instances of their source in Maya too, so once families share archetypes, many placements will point at one file; that's where Bifrost or MASH setups can take over.</p>
+</section>
+
+<section id="clearance">
+<h2>Clearance</h2>
+<p>New art must stay out of the space the ships fly through: nothing within ±31 m of the centreline sideways, from −2 to +19 m above the road, measured in the banked track frame. Check after your art goes in:</p>
+<pre><code>godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_6_live.tscn HairpinCity</code></pre>
+<p>It must still report 0 intrusions. Hairpin's gray box checks 1,370 meshes with none.</p>
+</section>
+
+<section id="newdistrict">
+<h2>Converting a district</h2>
+<p>For Utopia, Swoopy or any new gray box district, the bake does the conversion once:</p>
+<pre><code>godot --path . -s res://tools/art_pass/bake_assets.gd -- hairpin_alley &lt;district&gt; [...] [--force]</code></pre>
+<ol class="steps">
+  <li>List the level and its districts in <code>tools/art_pass/art_levels.gd</code>: which districts, each one's tier, and how its nodes group into assets (<code>child</code>: every child is an asset; <code>prefix</code>: nodes sharing a name stem are one asset).</li>
+  <li>The gray box district scene must still exist. Run the bake. It writes the asset scenes and adds the district to the layout.</li>
+  <li>Add the district to <code>FROZEN</code> in the level's build script, so rebuilding stops generating it.</li>
+  <li>In <code>&lt;level&gt;_city.tscn</code>, swap the district's instance for the layout. (Hairpin's pilot did both steps.)</li>
+  <li>Run the <a href="#clearance">clearance check</a> and an <a href="#export">export</a>.</li>
+</ol>
+<div class="note">The bake <strong>refuses to overwrite</strong> an existing asset scene. <code>--force</code> does overwrite it, and throws away your work in that scene.</div>
+</section>
+
+<section id="commands">
+<h2>Commands</h2>
+<p>From the project folder, <code>full_throttle_flux/</code>:</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>To</th><th>Run</th></tr></thead>
+  <tbody>
+    <tr><td>Export a level</td><td><code>godot --path . -s res://tools/art_pass/export_level_assets.gd -- hairpin_alley [--out &lt;dir&gt;] [--no-track]</code></td></tr>
+    <tr><td>Convert to FBX</td><td><code>blender -b --factory-startup -P tools/art_pass/blender/glb_to_fbx.py -- &lt;export folder&gt; [--force] [--reverse]</code></td></tr>
+    <tr><td>Build in Maya</td><td>the <strong>FTF</strong> shelf button, or <code>ftf.build(r"&lt;json&gt;")</code></td></tr>
+    <tr><td>Select near a spot</td><td><code>ftf.select_near("hairpin_alley", &lt;lap metres&gt;, &lt;radius&gt;)</code></td></tr>
+    <tr><td>Check clearance</td><td><code>godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_6_live.tscn HairpinCity</code></td></tr>
+    <tr><td>Bake a district</td><td><code>godot --path . -s res://tools/art_pass/bake_assets.gd -- &lt;level&gt; &lt;district&gt; [...] [--force]</code></td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section id="json">
+<h2>The JSON</h2>
+<p>Each placement in <code>&lt;level&gt;_assets.json</code>:</p>
+<pre><code>{
+  "id": "hp_frontage_L_B009",
+  "source": "hp_frontage_L_B009",
+  "district": "frontage",
+  "tier": "family",
+  "kind": "mesh",
+  "scene": "res://scenes/tracks/hairpin_alley/assets/frontage/hp_frontage_L_B009/hp_frontage_L_B009.tscn",
+  "matrix": [16 floats],
+  "translate": [-95.73, -24.0, -290.08],
+  "rotate_y_deg": 159.54,
+  "scale": [1.0, 1.0, 1.0],
+  "greybox_size": [67.96, 105.38, 60.0],
+  "lights": 0,
+  "track_d": 2244.8,
+  "track_lat": -71.9,
+  "has_art": false,
+  "guide": "frontage/hp_frontage_L_B009/hp_frontage_L_B009_guide.glb"
+}</code></pre>
+<ul>
+  <li><code>matrix</code> is the X axis, Y axis, Z axis and translation, four floats each, in metres: the order Maya's <code>xform -matrix</code> takes. That command reads translation in Maya's internal unit (cm) whatever the working unit, so multiply the last row by 100. The level importer does.</li>
+  <li><code>source</code> is the scene's ID; it differs from <code>id</code> for <a href="#shared">shared scenes</a>.</li>
+  <li><code>kind</code> is <code>mesh</code>, or <code>light</code> for a light-only placement with no guide.</li>
+  <li><code>scale</code> is 1 except for stretched city blocks.</li>
+</ul>
+</section>
+
+<section id="limits">
+<h2>Limits</h2>
+<ul>
+  <li><strong>Only Hairpin Alley is converted.</strong> Utopia and Swoopy follow the same steps. Swoopy's 11,900-block city is a candidate for a <code>PrototypeScatter</code>.</li>
+  <li><strong>Placement only goes one way</strong>, from Godot to Maya. Moving an asset in Maya does nothing in the game; move it in the <a href="#layout">layout</a> and export again. A small write-back (a JSON of moves applied to the layout) can be added if it's missed.</li>
+  <li><strong>Prototypes can't hold lights</strong> or per-instance shader parameters.</li>
+  <li><strong>Greebles</strong> are not part of this pass; they will get their own export.</li>
+</ul>
+<p>Fuller technical notes are in <a href="https://github.com/csmallfield/full_throttle_flux/blob/main/FTF_ART_PASS.md"><code>FTF_ART_PASS.md</code></a>. To retake the pictures on this page: the in-game ones with <code>tools/art_pass/art_pass_tour.gd</code>, the editor ones by opening <code>tools/art_pass/art_pass_tour.tscn</code> in the editor, both with <code>ART_TOUR</code> set to a folder; and the Maya ones with <code>tools/art_pass/maya/ftf_tour_shots.py</code>. Each script says how at its top.</p>
+</section>
+</main>
+</div>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var input = document.createElement('input');
+  input.type = 'range'; input.min = 0; input.max = 100; input.value = 50;
+  input.setAttribute('aria-label', 'Compare ' + ba.dataset.before + ' with ' + ba.dataset.after);
+  input.addEventListener('input', function () { ba.style.setProperty('--at', input.value + '%'); });
+  var bar = document.createElement('div'); bar.className = 'bar';
+  var l = document.createElement('span'); l.className = 'label l'; l.textContent = ba.dataset.before;
+  var r = document.createElement('span'); r.className = 'label r'; r.textContent = ba.dataset.after;
+  ba.append(input, bar, l, r);
+});
+var links = {};
+document.querySelectorAll('nav.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+if ('IntersectionObserver' in window) {
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && links[e.target.id]) {
+        Object.values(links).forEach(function (a) { a.classList.remove('on'); });
+        links[e.target.id].classList.add('on');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('section[id]').forEach(function (s) { spy.observe(s); });
+}
+</script>
+<script>
+// Click (or Enter on) any screenshot to see it full size; click, Esc or the close button to go back.
+(function () {
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Full-size picture');
+  var big = document.createElement('img');
+  var cap = document.createElement('p');
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close');
+  close.textContent = '\u00d7';
+  box.append(close, big, cap);
+  document.body.appendChild(box);
+  var opener = null;
+  function show(img) {
+    opener = img;
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    var fc = img.closest('figure') && img.closest('figure').querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent : '';
+    cap.hidden = !fc;
+    box.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    close.focus();
+  }
+  function hide() {
+    if (!box.classList.contains('on')) return;
+    box.classList.remove('on');
+    big.removeAttribute('src');
+    document.documentElement.style.overflow = '';
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('img.shot').forEach(function (img) {
+    if (img.closest('.ba')) return;
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function (e) { e.preventDefault(); show(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(img); }
+    });
+  });
+  box.addEventListener('click', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+})();
+</script>
+</body>
+</html>
