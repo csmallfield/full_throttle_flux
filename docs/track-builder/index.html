@@ -94,6 +94,14 @@ td code { overflow-wrap: normal; white-space: nowrap; }
 pre.report { font-size: 13.5px; line-height: 1.5; max-height: 420px; overflow: auto; }
 .legend3 { columns: 3; column-gap: 26px; padding-left: 22px; max-width: none; }
 @media (max-width: 900px) { .legend3 { columns: 1; } }
+img.shot { cursor: zoom-in; }
+.ba img { cursor: auto; }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 2vh 2vw; background: rgba(8, 10, 14, .92); cursor: zoom-out; }
+.lightbox.on { display: flex; }
+.lightbox img { max-width: 96vw; max-height: 88vh; width: auto; height: auto; border-radius: 4px; box-shadow: 0 4px 30px rgba(0, 0, 0, .6); }
+.lightbox p { margin: 0; max-width: 60em; color: #c9d0da; font-size: 14.5px; text-align: center; }
+.lightbox button { position: absolute; top: 12px; right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; font-size: 24px; line-height: 40px; cursor: pointer; }
+.lightbox button:focus-visible { outline: 2px solid #ff7a2f; }
 </style>
 </head>
 <body>
@@ -161,7 +169,7 @@ pre.report { font-size: 13.5px; line-height: 1.5; max-height: 420px; overflow: a
 <h2>The editor</h2>
 <figure>
   <div class="callouts">
-    <a href="img/overview.jpg"><img class="shot" src="img/overview.jpg" alt="The Godot editor with Builder Lab open: the scene tree on the left, the whole track from above in the middle, and the TrackBuilder's settings on the right." width="1920" height="1080"></a>
+    <img class="shot" src="img/overview.jpg" alt="The Godot editor with Builder Lab open: the scene tree on the left, the whole track from above in the middle, and the TrackBuilder's settings on the right." width="1920" height="1080">
     <a class="pin" style="left:8%;top:24%" href="#first">1</a>
     <a class="pin" style="left:50%;top:50%" href="#overlays">2</a>
     <a class="pin" style="left:92%;top:30%" href="#build">3</a>
@@ -199,7 +207,7 @@ pre.report { font-size: 13.5px; line-height: 1.5; max-height: 420px; overflow: a
 <section id="curve">
 <h2>The base curve</h2>
 <div class="tabshot">
-  <figure><a href="img/insp_builder.jpg"><img class="shot" src="img/insp_builder.jpg" alt="The TrackBuilder in the Inspector: Base Spline, then Curve, Build, Preview, Greebles and Surface groups." width="280" height="942" loading="lazy"></a></figure>
+  <figure><img class="shot" src="img/insp_builder.jpg" alt="The TrackBuilder in the Inspector: Base Spline, then Curve, Build, Preview, Greebles and Surface groups." width="280" height="942" loading="lazy"></figure>
   <div>
     <p>BaseSpline is the shape of the lap as you drew it. The ribbon follows it within a fraction of a second while you drag a point. Draw the shape, not the details: banks, widths and features all come from keys.</p>
     <div class="tablewrap"><table>
@@ -634,6 +642,54 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-20% 0px -70% 0px' });
   document.querySelectorAll('section[id]').forEach(function (s) { spy.observe(s); });
 }
+</script>
+<script>
+// Click (or Enter on) any screenshot to see it full size; click, Esc or the close button to go back.
+(function () {
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Full-size picture');
+  var big = document.createElement('img');
+  var cap = document.createElement('p');
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close');
+  close.textContent = '\u00d7';
+  box.append(close, big, cap);
+  document.body.appendChild(box);
+  var opener = null;
+  function show(img) {
+    opener = img;
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    var fc = img.closest('figure') && img.closest('figure').querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent : '';
+    cap.hidden = !fc;
+    box.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    close.focus();
+  }
+  function hide() {
+    if (!box.classList.contains('on')) return;
+    box.classList.remove('on');
+    big.removeAttribute('src');
+    document.documentElement.style.overflow = '';
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('img.shot').forEach(function (img) {
+    if (img.closest('.ba')) return;
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function (e) { e.preventDefault(); show(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(img); }
+    });
+  });
+  box.addEventListener('click', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+})();
 </script>
 </body>
 </html>
