@@ -98,6 +98,14 @@ td code { overflow-wrap: normal; white-space: nowrap; }
 .widgets figure { margin: 0; }
 .widgets img { width: auto; max-width: 100%; }
 .muted { color: var(--muted); font-size: 14.5px; }
+img.shot { cursor: zoom-in; }
+.ba img { cursor: auto; }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 2vh 2vw; background: rgba(8, 10, 14, .92); cursor: zoom-out; }
+.lightbox.on { display: flex; }
+.lightbox img { max-width: 96vw; max-height: 88vh; width: auto; height: auto; border-radius: 4px; box-shadow: 0 4px 30px rgba(0, 0, 0, .6); }
+.lightbox p { margin: 0; max-width: 60em; color: #c9d0da; font-size: 14.5px; text-align: center; }
+.lightbox button { position: absolute; top: 12px; right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; font-size: 24px; line-height: 40px; cursor: pointer; }
+.lightbox button:focus-visible { outline: 2px solid #ff7a2f; }
 </style>
 </head>
 <body>
@@ -192,7 +200,7 @@ td code { overflow-wrap: normal; white-space: nowrap; }
   assets/&lt;district&gt;/&lt;id&gt;/&lt;id&gt;.tscn             the asset scene
   assets/&lt;district&gt;/&lt;id&gt;/&lt;your art&gt;.fbx|.glb   your finished model and textures go here</code></pre>
 <p>Open one from the FileSystem dock and it looks like this:</p>
-<figure><a href="img/ed_asset.jpg"><img class="shot" src="img/ed_asset.jpg" alt="The Godot editor with hp_frontage_L_B009.tscn open: the scene tree shows the root and a Greybox node with three meshes, the viewport shows the building at the origin, and the Inspector shows the root's metadata." width="1920" height="1080"></a></figure>
+<figure><img class="shot" src="img/ed_asset.jpg" alt="The Godot editor with hp_frontage_L_B009.tscn open: the scene tree shows the root and a Greybox node with three meshes, the viewport shows the building at the origin, and the Inspector shows the root's metadata." width="1920" height="1080"></figure>
 <div class="tabshot">
   <figure><img class="shot" src="img/ed_asset_tree.jpg" alt="The scene tree: hp_frontage_L_B009, then Greybox with B009, B009_Tower and B009_Ad." width="408" height="150"></figure>
   <div>
@@ -268,7 +276,7 @@ td code { overflow-wrap: normal; white-space: nowrap; }
 <section id="layout">
 <h2>The layout</h2>
 <p><code>hairpin_layout.tscn</code> places every asset. It has one group per district and one instance of an asset scene per placement. The level's city scene instances the layout, so this is what the game loads.</p>
-<figure><a href="img/ed_layout.jpg"><img class="shot" src="img/ed_layout.jpg" alt="The Godot editor with hairpin_layout.tscn open: the scene tree lists Landmarks and Frontage groups of asset instances, the viewport shows the lit city with one building selected, and the Inspector shows its position and yaw." width="1920" height="1080"></a></figure>
+<figure><img class="shot" src="img/ed_layout.jpg" alt="The Godot editor with hairpin_layout.tscn open: the scene tree lists Landmarks and Frontage groups of asset instances, the viewport shows the lit city with one building selected, and the Inspector shows its position and yaw." width="1920" height="1080"></figure>
 <div class="tabshot">
   <figure><img class="shot" src="img/ed_layout_tree.jpg" alt="The layout's scene tree: Hairpin_Layout, Landmarks with four tower instances, Frontage with building instances, each marked as an instanced scene." width="408" height="470" loading="lazy"></figure>
   <div>
@@ -525,6 +533,54 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-20% 0px -70% 0px' });
   document.querySelectorAll('section[id]').forEach(function (s) { spy.observe(s); });
 }
+</script>
+<script>
+// Click (or Enter on) any screenshot to see it full size; click, Esc or the close button to go back.
+(function () {
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Full-size picture');
+  var big = document.createElement('img');
+  var cap = document.createElement('p');
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close');
+  close.textContent = '\u00d7';
+  box.append(close, big, cap);
+  document.body.appendChild(box);
+  var opener = null;
+  function show(img) {
+    opener = img;
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    var fc = img.closest('figure') && img.closest('figure').querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent : '';
+    cap.hidden = !fc;
+    box.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    close.focus();
+  }
+  function hide() {
+    if (!box.classList.contains('on')) return;
+    box.classList.remove('on');
+    big.removeAttribute('src');
+    document.documentElement.style.overflow = '';
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('img.shot').forEach(function (img) {
+    if (img.closest('.ba')) return;
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function (e) { e.preventDefault(); show(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(img); }
+    });
+  });
+  box.addEventListener('click', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+})();
 </script>
 </body>
 </html>
