@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="1_ygny3"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_kit_tower_slim.res" id="2_3t3d0"]
+
+[node name="hp_kit_TowerSlim" type="Node3D" unique_id=1369563299]
+script = ExtResource("1_ygny3")
+metadata/ftf_asset_id = "hp_kit_TowerSlim"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(20.6, 140.8, 50.6)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1025053138]
+
+[node name="TowerSlim" type="MeshInstance3D" parent="Greybox" unique_id=946287756]
+mesh = ExtResource("2_3t3d0")

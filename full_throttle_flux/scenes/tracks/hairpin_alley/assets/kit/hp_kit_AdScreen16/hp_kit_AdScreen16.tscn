@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="1_x85m6"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_kit_ad_screen_16.res" id="2_1cwp0"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="3_xt8xs"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_x85m6"]
+size = Vector2(16, 8)
+
+[node name="hp_kit_AdScreen16" type="Node3D" unique_id=1573203570]
+script = ExtResource("1_x85m6")
+metadata/ftf_asset_id = "hp_kit_AdScreen16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(17.2, 9.2, 0.55)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1279423352]
+
+[node name="AdScreen16" type="MeshInstance3D" parent="Greybox" unique_id=549634159]
+mesh = ExtResource("2_1cwp0")
+
+[node name="Screen" type="MeshInstance3D" parent="Greybox" unique_id=1833689539]
+material_override = ExtResource("3_xt8xs")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_x85m6")

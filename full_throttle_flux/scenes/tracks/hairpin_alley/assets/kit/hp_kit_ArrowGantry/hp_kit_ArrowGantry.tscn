@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="1_l8mbw"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_kit_arrow_gantry.res" id="2_w60u4"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="3_55vip"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_l8mbw"]
+size = Vector2(30, 5)
+
+[node name="hp_kit_ArrowGantry" type="Node3D" unique_id=1700895153]
+script = ExtResource("1_l8mbw")
+metadata/ftf_asset_id = "hp_kit_ArrowGantry"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(82, 110, 2.6999998)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1675798633]
+
+[node name="ArrowGantry" type="MeshInstance3D" parent="Greybox" unique_id=809202181]
+mesh = ExtResource("2_w60u4")
+
+[node name="Screen" type="MeshInstance3D" parent="Greybox" unique_id=929543204]
+material_override = ExtResource("3_55vip")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_l8mbw")

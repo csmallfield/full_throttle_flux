@@ -1,18 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_2k55j"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_ilw3j"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_Podium120Shallow/hp_kit_Podium120Shallow.tscn" id="1_pa0sp"]
 
 [node name="hp_frontage_L_B015" type="Node3D" unique_id=1507973739]
 metadata/ftf_asset_id = "hp_frontage_L_B015"
 metadata/ftf_district = "frontage"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(112.21884, 64.39377, 40)
+metadata/ftf_greybox_size = Vector3(120, 120, 30)
 metadata/ftf_source_nodes = PackedStringArray("Left/B015")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=328831556]
 
-[node name="B015" type="MeshInstance3D" parent="Greybox" unique_id=808346635]
-transform = Transform3D(0, 0, 112.218796, 0, 64.3938, 0, -40, 0, 0, 0, 32.197002, 0)
-material_override = ExtResource("1_2k55j")
-mesh = ExtResource("2_ilw3j")
+[node name="Podium120Shallow_01" type="Node3D" parent="Greybox" unique_id=927267938 instance=ExtResource("1_pa0sp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 64.3939, -5)
+metadata/ftf_asset_id = "hp_kit_Podium120Shallow"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(120, 120, 30)

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_kit_pylon.res" id="1_j6qp5"]
+
+[node name="hp_kit_Pylon" type="Node3D" unique_id=1135308525]
+metadata/ftf_asset_id = "hp_kit_Pylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44, 132.3, 7.2)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1696915963]
+
+[node name="Pylon" type="MeshInstance3D" parent="Greybox" unique_id=2018672265]
+mesh = ExtResource("1_j6qp5")

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="1_47bgy"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_kit_billboard_small.res" id="2_evppk"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="3_i1pcp"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_47bgy"]
+size = Vector2(46, 16)
+
+[node name="hp_kit_BillboardSmall" type="Node3D" unique_id=1035320946]
+script = ExtResource("1_47bgy")
+metadata/ftf_asset_id = "hp_kit_BillboardSmall"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(48, 127.6, 2.4)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=919237425]
+
+[node name="BillboardSmall" type="MeshInstance3D" parent="Greybox" unique_id=511374613]
+mesh = ExtResource("2_evppk")
+
+[node name="Screen" type="MeshInstance3D" parent="Greybox" unique_id=1194768633]
+material_override = ExtResource("3_i1pcp")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_47bgy")

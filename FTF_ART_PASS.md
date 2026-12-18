@@ -130,7 +130,7 @@ Each placement in the JSON:
 
 `source` is the scene's id (it differs from `id` for shared scenes). `kind` is `mesh`, `light` for a light-only asset with no guide, or `assembly` (below). `scale` is 1 except for stretched city blocks. Guides are stored per source, so the 611 city blocks share eight guides.
 
-An assembly has no guide. It lists its components as `parts`, each with its matrix in the assembly's own space, and the file ends with a `components` summary (id, guide, size, placements):
+An assembly has a guide only for what isn't a component (Hairpin's tunnel walls). It lists its components as `parts`, each with its matrix in the assembly's own space, and the file ends with a `components` summary (id, guide, size, placements). `params` holds a placement's colour, arrow direction and ad pattern where the component has them:
 
 ```json
 {
@@ -140,7 +140,7 @@ An assembly has no guide. It lists its components as `parts`, each with its matr
 	"parts": [
 		{"id": "PierHead_01", "source": "sw_kit_PierHead", "district": "kit", "tier": "component",
 		 "scene": "res://scenes/tracks/swoopy/assets/kit/sw_kit_PierHead/sw_kit_PierHead.tscn",
-		 "matrix": [16 floats], "has_art": false, "guide": "kit/sw_kit_PierHead/sw_kit_PierHead_guide.glb"}
+		 "matrix": [16 floats], "params": {}, "has_art": false, "guide": "kit/sw_kit_PierHead/sw_kit_PierHead_guide.glb"}
 	]
 }
 ```
@@ -190,6 +190,37 @@ For families: make an archetype scene (for example `assets/frontage/_archetypes/
 * `build_hairpin.gd` no longer generates any district. It still rebuilds the city scene (layout + track dressing) and the lighting.
 * **Tunnel walls fixed along the way:** the gray box kit named each swept mesh after its part (`wall_l`, `ceiling`, `neon_l`) but not its tunnel. All seven tunnels wrote the same five files, so only HomeBore had walls, a ceiling and neon lines, and the other tunnels drew HomeBore's, stacked seven times. The kit now includes the group names (`gen_tunnels_gate_tunnel_bore_wall_l`), and every tunnel has its own.
 * The **core spire** the Hairpin README describes was never built: its placement check rejects the spot and the group is empty. It isn't in the layout.
+
+### The component kit
+
+The frontage, pylons, corner signs and tunnels were 278 one-off assets made of over 1,200 stretched cubes. They are now **assemblies** of 28 components, `scenes/tracks/hairpin_alley/assets/kit/hp_kit_<Name>/`, placed 641 times at scale 1. It works like [Swoopy's kit](#the-component-kit-1): an assembly's `Greybox` holds kit instances, and a component is an ordinary asset scene (tier `component`).
+
+* **Sizes are fixed; height is taken up by sinking.** A building keeps its roof where it was and its foot goes into the street. A tower sinks into its podium, and legs and pylons into the street. So model from the top down, and put nothing that matters at the bottom or at "road level": the deck is 16–55 m above the street and every placement sinks by a different amount.
+* **Buildings face the road.** Their components have +X along the street, −Z toward the road and the origin on the roof centre. Lot lengths snap to six sizes, so alleys are up to 10 m wider or narrower than before, and lots are 60 m deep (30 m where the old lot was under 45 m).
+* **Megablocks are cut into even 34 m slices** (they were 26–42 m). What stands on a tunnel roof can't sink, so the roof slice comes in three heights.
+* **Colour is per placement.** Components with neon or a screen carry `tools/art_pass/kit_params.gd`: `color`, `arrow` (−1 left, +1 right, 0 an ad) and `pattern_seed`, passed to the shaders as instance parameters. Neon inside a component uses `materials/neon_instance.tres`; black switches it off, which is how a tower goes without its roof line.
+* **Kept as they were:** the tunnel walls, ceilings and neon lines (swept along the track, still meshes in each tunnel's `Greybox` next to the components), every `Lights` node, the street, and the four landmark towers.
+
+| Component | Placed | Size (m) | What it is |
+|---|---|---|---|
+| `CornerBlock`, `CornerBlockTall` | 35, 14 | 22 × 24, 170 tall | the small blocks inside tight corners |
+| `Podium30` / `45` / `60` / `75` / `100` / `120` | 8 / 9 / 5 / 15 / 5 / 4 | that long, 60 deep, 120 tall | lot podiums |
+| `Podium60Shallow`, `Podium120Shallow` | 4, 3 | 30 deep | lots squeezed by another pass of the track |
+| `TowerSlim`, `TowerSquare`, `TowerSlab` | 1, 14, 4 | 20 × 50, 45 × 45, 85 × 45; 140 tall | towers on the podiums, with a neon roof line |
+| `BladeSign` | 10 | 1 × 20 × 4 | vertical neon sign on a facade |
+| `AdScreen16`, `AdScreen28` | 4, 6 | 16 × 8, 28 × 14 | ad screens on a facade |
+| `SkyBridge`, `Cantilever` | 8, 7 | 112 × 7 × 12; 24 × 28 × 30 | what oversails the road |
+| `Pylon` | 140 | 44 m cap, 130 m shaft | deck pylon |
+| `BillboardLarge`, `BillboardSmall` | 7, 6 | 60 × 20, 46 × 16 screens | corner arrow boards on 110 m legs |
+| `ArrowGantry` | 7 | 82 wide | arrow gantry before the big corners |
+| `TunnelRib` | 133 | 80 wide, 46 m columns | rib with its light strip |
+| `TunnelPortal` | 14 | 110 × 20 × 5 | portal frame, neon line and sign |
+| `MegaSide` | 108 | 32 × 130 × 34 | megablock slice beside a tunnel |
+| `MegaRoof40` / `80` / `130` | 17 / 21 / 32 | 96 wide, 34 long | megablock slice on a tunnel roof |
+
+`tools/hairpin/build_hairpin_kit.gd` generated all of it from `tools/hairpin/hairpin_greybox.json`, a snapshot of every gray box cube before the change. **It overwrites the kit scenes and the assembly scenes**; `--no-kit` leaves the components (your art) alone and only re-assembles.
+
+Checks: clearance 745 meshes, 0 intrusions. From 24 points round the lap on an RTX 3080: 2,233 draw calls on average (2,035 before), the same 0.88 M triangles, 3.5 ms a frame (3.4 before).
 
 ## Utopia, converted
 
@@ -366,7 +397,7 @@ FTF_hairpin_alley
 ```
 
 * **Your art replaces the guide automatically:** if the asset's (or, for shared scenes, the source's) working folder has `<id>.ma`, `<id>.mb` or `<id>_art.fbx`, that file is **referenced** instead of the guide. Edit the asset file, reload the reference, and the level scene follows.
-* **Assemblies** come in as a group at the asset's placement holding one instance per component, so the 2,940 component placements in Swoopy share 41 sources. A component's art goes in `kit/<component id>/<component id>.ma`; a model for one whole assembly goes in that assembly's own folder and replaces its components.
+* **Assemblies** come in as a group at the asset's placement holding one instance per component, so the 2,940 component placements in Swoopy share 41 sources (Hairpin: 641 from 28). Anything an assembly has besides components, such as a tunnel's swept walls, is its own guide, instanced as `<id>_own`. A component's art goes in `kit/<component id>/<component id>.ma`; a model for one whole assembly goes in that assembly's own folder and replaces its components.
 * Light-only placements (deck lights) appear as 1 m locators.
 * Each build has its own namespaces (`ftf_<level>__...`), so several levels and the greeble library can be in one scene, and rebuilding one leaves the others alone.
 * Every placed node has `ftf_id`, `ftf_source`, `ftf_district`, `ftf_tier`, `ftf_scene`, `track_d`, `track_lat` and `ftf_has_art` attributes.

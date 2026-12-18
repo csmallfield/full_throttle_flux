@@ -1,24 +1,30 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_pskgg"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_4u0uc"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/neon_cyan.tres" id="3_ys3rf"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_Podium60/hp_kit_Podium60.tscn" id="1_pskgg"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_BladeSign/hp_kit_BladeSign.tscn" id="2_4u0uc"]
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="3_ys3rf"]
 
 [node name="hp_frontage_R_B053" type="Node3D" unique_id=434837010]
 metadata/ftf_asset_id = "hp_frontage_R_B053"
 metadata/ftf_district = "frontage"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(53.235336, 61.845135, 62.436493)
+metadata/ftf_greybox_size = Vector3(60, 120, 61.34975)
 metadata/ftf_source_nodes = PackedStringArray("Right/B053", "Right/B053_Blade")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=809719768]
 
-[node name="B053" type="MeshInstance3D" parent="Greybox" unique_id=1210313311]
-transform = Transform3D(0, 0, -53.2353, 0, 61.845097, 0, 61.0865, 0, 0, 0, 30.923002, 0.675)
-material_override = ExtResource("1_pskgg")
-mesh = ExtResource("2_4u0uc")
+[node name="Podium60_01" type="Node3D" parent="Greybox" unique_id=1435711799 instance=ExtResource("1_pskgg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 61.84555, 0.1317501)
+metadata/ftf_asset_id = "hp_kit_Podium60"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(60, 120, 60)
 
-[node name="B053_Blade" type="MeshInstance3D" parent="Greybox" unique_id=37351813]
-transform = Transform3D(0, 0, -4, 0, 17.235899, 0, 1, 0, 0, 0.63000005, 50.341003, -30.718002)
-material_override = ExtResource("3_ys3rf")
-mesh = ExtResource("2_4u0uc")
+[node name="BladeSign_01" type="Node3D" parent="Greybox" unique_id=175575959 instance=ExtResource("2_4u0uc")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.63, 50.341, -30.718)
+script = ExtResource("3_ys3rf")
+metadata/ftf_asset_id = "hp_kit_BladeSign"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(1, 20, 4)

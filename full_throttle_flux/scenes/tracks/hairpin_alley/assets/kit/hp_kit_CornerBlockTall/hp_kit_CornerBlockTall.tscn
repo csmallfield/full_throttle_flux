@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="1_mqxcd"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_kit_corner_block_tall.res" id="2_jic6w"]
+
+[node name="hp_kit_CornerBlockTall" type="Node3D" unique_id=755774613]
+script = ExtResource("1_mqxcd")
+metadata/ftf_asset_id = "hp_kit_CornerBlockTall"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(22.6, 172.5, 24.6)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=210662681]
+
+[node name="CornerBlockTall" type="MeshInstance3D" parent="Greybox" unique_id=1629832361]
+mesh = ExtResource("2_jic6w")

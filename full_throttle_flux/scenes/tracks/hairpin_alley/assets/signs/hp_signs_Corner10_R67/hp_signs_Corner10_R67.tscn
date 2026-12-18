@@ -1,49 +1,26 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_dark.tres" id="1_knntu"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_u3pf8"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_concrete.tres" id="3_n2a0b"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="4_o70y1"]
-[ext_resource type="QuadMesh" path="res://scenes/tracks/hairpin_alley/meshes/unit_quad.tres" id="5_uljl0"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/neon_white.tres" id="6_sqd8v"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_BillboardSmall/hp_kit_BillboardSmall.tscn" id="1_g4nry"]
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="2_4b3yx"]
 
 [node name="hp_signs_Corner10_R67" type="Node3D" unique_id=1667088214]
 metadata/ftf_asset_id = "hp_signs_Corner10_R67"
 metadata/ftf_district = "signs"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(2.399994, 43.932804, 48)
+metadata/ftf_greybox_size = Vector3(2.4, 127.6, 48)
 metadata/ftf_source_nodes = PackedStringArray("Corner10_R67/Frame", "Corner10_R67/Leg-3", "Corner10_R67/Leg3", "Corner10_R67/Screen", "Corner10_R67/TopNeon", "lights/SignSpill/Spill09")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=499089874]
 
-[node name="Frame" type="MeshInstance3D" parent="Greybox" unique_id=1716540794]
-transform = Transform3D(-6.67572e-06, 0, 2, 0, 18, 0, -47.999996, 0, 0, -0.2, 34.333, 0)
-material_override = ExtResource("1_knntu")
-mesh = ExtResource("2_u3pf8")
-
-[node name="Leg-3" type="MeshInstance3D" parent="Greybox" unique_id=1851942290]
-transform = Transform3D(0, 0, 2, 0, 26.332806, 0, -2, 0, 0, -0.2, 13.166, 16.1)
-material_override = ExtResource("3_n2a0b")
-mesh = ExtResource("2_u3pf8")
-
-[node name="Leg3" type="MeshInstance3D" parent="Greybox" unique_id=2002066341]
-transform = Transform3D(0, 0, 2, 0, 26.332806, 0, -2, 0, 0, -0.2, 13.166, -16.1)
-material_override = ExtResource("3_n2a0b")
-mesh = ExtResource("2_u3pf8")
-
-[node name="Screen" type="MeshInstance3D" parent="Greybox" unique_id=1579011263]
-transform = Transform3D(-5.722046e-06, 0, 1, 0, 16, 0, -46, 0, 0, 1.2, 34.333, 0)
-material_override = ExtResource("4_o70y1")
-cast_shadow = 0
-instance_shader_parameters/arrow_dir = 1.0
-instance_shader_parameters/pattern_seed = 0.0
-instance_shader_parameters/screen_color = Color(0.2, 0.9, 1, 1)
-mesh = ExtResource("5_uljl0")
-
-[node name="TopNeon" type="MeshInstance3D" parent="Greybox" unique_id=107848520]
-transform = Transform3D(-6.67572e-06, 0, 0.6, 0, 0.6, 0, -47.999996, 0, 0, 0.6, 43.633003, 0)
-material_override = ExtResource("6_sqd8v")
-mesh = ExtResource("2_u3pf8")
+[node name="BillboardSmall_01" type="Node3D" parent="Greybox" unique_id=1035320946 instance=ExtResource("1_g4nry")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.2, 34.333, 0)
+script = ExtResource("2_4b3yx")
+arrow = 1.0
+metadata/ftf_asset_id = "hp_kit_BillboardSmall"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(48, 127.6, 2.4)
 
 [node name="Lights" type="Node3D" parent="." unique_id=160846776]
 

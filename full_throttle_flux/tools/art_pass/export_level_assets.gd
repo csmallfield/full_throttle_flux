@@ -105,11 +105,18 @@ func _entry(src: Node3D, id: String, xf: Transform3D, group: String, scene: Stri
 	var lights := src.find_children("*", "Light3D", true, false).size()
 	var greybox_mesh := gb != null and not gb.find_children("*", "MeshInstance3D", true, false).is_empty()
 	var any_mesh := not src.find_children("*", "MeshInstance3D", true, false).is_empty()
-	# an assembly is placed as its components; it has no guide of its own
+	# an assembly is placed as its components
 	var parts := _parts(src, guides, base) if src.get_meta("ftf_assembly", false) and gb and gb.visible else []
 	if not guides.has(scene):
 		var rel := "%s/%s/%s_guide.glb" % [district, source, source]
-		guides[scene] = rel if parts.is_empty() and greybox_mesh and _export_guide(src, base.path_join(rel)) else ""
+		# an assembly's guide holds only what isn't a component (Hairpin's swept tunnel walls)
+		var own_mesh := false
+		if gb:
+			for mi in gb.find_children("*", "MeshInstance3D", true, false):
+				if mi.owner == src:
+					own_mesh = true
+		var wanted := greybox_mesh if parts.is_empty() else own_mesh
+		guides[scene] = rel if wanted and _export_guide(src, base.path_join(rel)) else ""
 	var e := _entry_dict(src, id, xf, source, district, size, tc, scene, lights, any_mesh, gb, guides)
 	if not parts.is_empty():
 		e["kind"] = "assembly"
@@ -139,7 +146,13 @@ func _parts(src: Node3D, guides: Dictionary, base: String) -> Array:
 		components[source].placements += 1
 		var b := part.transform.basis
 		var o := part.transform.origin
+		# per-placement settings of a component (kit_params.gd): neon / screen colour, arrow, ad pattern
+		var params := {}
+		if part.get("color") is Color:
+			var col: Color = part.get("color")
+			params = {"color": [col.r, col.g, col.b], "arrow": part.get("arrow"), "pattern_seed": part.get("pattern_seed")}
 		out.append({
+			"params": params,
 			"id": String(part.name),
 			"source": source,
 			"district": district,
@@ -197,6 +210,8 @@ func _plain_mat(src: Material) -> StandardMaterial3D:
 ## Copies the meshes under `src` into a fresh tree with plain materials.
 func _clean_copy(src: Node, dst: Node3D) -> void:
 	for c in src.get_children():
+		if c.scene_file_path != "" and String(c.get_meta("ftf_tier", "")) == "component":
+			continue   # a kit component: exported once, under kit/
 		if c is MeshInstance3D:
 			var mi := c as MeshInstance3D
 			var n := MeshInstance3D.new()

@@ -273,6 +273,10 @@ def build(json_path=None, use_art=True, with_track=True):
                 node = mc.ls(node, long=True)[0]
                 node_obj = _mobject(node)
                 all_art = True
+                if src is not None:
+                    # what the assembly has besides components (swept tunnel walls)
+                    own = _instance_under(_source_kids(src, a, level, lib, False, sources, source_kids),
+                                          node_obj, a["id"] + "_own")
                 for p in parts:
                     part_art = _find_art(base, p) if use_art else None
                     psrc = part_art or _guide_fbx(base, p)
