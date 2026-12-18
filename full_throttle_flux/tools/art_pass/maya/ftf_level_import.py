@@ -627,8 +627,19 @@ def select_same(node=None):
             if mc.attributeQuery("ftf_source", node=n, exists=True) and mc.getAttr(n + ".ftf_source") == sid:
                 same.append(n)
     mc.select(same, replace=True)
-    print("FTF: %d placement(s) share %s" % (len(same), sid))
+    if len(same) == 1:
+        msg = "FTF Same: %s is unique, the only placement of its model" % sid
+    else:
+        msg = "FTF Same: %d placements share the model %s" % (len(same), sid)
+    _tell(msg)
     return same
+
+
+def _tell(msg):
+    """Prints, and shows it in the viewport too, where it's seen."""
+    print(msg)
+    if _interactive():
+        mc.inViewMessage(assistMessage=msg, position="topCenter", fade=True, fadeStayTime=3000)
 
 
 def install_shelf_button():
