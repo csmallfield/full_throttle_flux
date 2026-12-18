@@ -1,70 +1,93 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_floor.tres" id="1_32sy7"]
-[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl16.tres" id="2_qmqgl"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="3_j8pne"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="4_jxpls"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_IslandBase/ut_kit_IslandBase.tscn" id="1_32sy7"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_FarTowerSlab/ut_kit_FarTowerSlab.tscn" id="2_qmqgl"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_FarTowerRound/ut_kit_FarTowerRound.tscn" id="3_j8pne"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_FarTowerSquare/ut_kit_FarTowerSquare.tscn" id="4_jxpls"]
 
 [node name="ut_base_FarSkyline_Island6" type="Node3D" unique_id=1099666022]
 metadata/ftf_asset_id = "ut_base_FarSkyline_Island6"
 metadata/ftf_district = "base"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(520, 205.9515, 520)
+metadata/ftf_greybox_size = Vector3(510.00833, 394.47806, 510.00833)
 metadata/ftf_source_nodes = PackedStringArray("FarSkyline/Island6/Base", "FarSkyline/Island6/T00", "FarSkyline/Island6/T01", "FarSkyline/Island6/T02", "FarSkyline/Island6/T03", "FarSkyline/Island6/T04", "FarSkyline/Island6/T05", "FarSkyline/Island6/T06", "FarSkyline/Island6/T07", "FarSkyline/Island6/T08", "FarSkyline/Island6/T09")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=1575985848]
 
-[node name="Base" type="MeshInstance3D" parent="Greybox" unique_id=794258418]
-transform = Transform3D(-2.2729922e-05, 0, -520, 0, 12, 0, 520, 0, -2.2729922e-05, 0, 6.0000005, 0)
-material_override = ExtResource("1_32sy7")
-mesh = ExtResource("2_qmqgl")
+[node name="IslandBase_01" type="Node3D" parent="Greybox" unique_id=2037586245 instance=ExtResource("1_32sy7")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 12, 0)
+metadata/ftf_asset_id = "ut_kit_IslandBase"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(510.00833, 12, 510.00833)
 
-[node name="T00" type="MeshInstance3D" parent="Greybox" unique_id=1507083905]
-transform = Transform3D(-19.630793, 0, -37.558018, 0, 141.61589, 0, 53.935112, 0, -13.670012, 80.72401, 82.80801, 152.73901)
-material_override = ExtResource("3_j8pne")
-mesh = ExtResource("4_jxpls")
+[node name="FarTowerSlab_01" type="Node3D" parent="Greybox" unique_id=1990956245 instance=ExtResource("2_qmqgl")]
+transform = Transform3D(-0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, -0.342, 80.724, 153.61595, 152.739)
+metadata/ftf_asset_id = "ut_kit_FarTowerSlab"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(64, 260, 40)
 
-[node name="T01" type="MeshInstance3D" parent="Greybox" unique_id=1150180490]
-transform = Transform3D(-2.5703732e-06, 0, -58.803288, 0, 80.842026, 0, 58.803288, 0, -2.5703732e-06, 8.6970005, 52.421, 127.507)
-material_override = ExtResource("3_j8pne")
-mesh = ExtResource("2_qmqgl")
+[node name="FarTowerRound_01" type="Node3D" parent="Greybox" unique_id=170438759 instance=ExtResource("3_j8pne")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.697, 92.842, 127.507)
+metadata/ftf_asset_id = "ut_kit_FarTowerRound"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(43.154552, 260, 43.154552)
 
-[node name="T02" type="MeshInstance3D" parent="Greybox" unique_id=178616832]
-transform = Transform3D(-2.1395288e-06, 0, -48.946712, 0, 187.59442, 0, 48.946712, 0, -2.1395288e-06, 28.716002, 105.797005, 126.66501)
-material_override = ExtResource("3_j8pne")
-mesh = ExtResource("2_qmqgl")
+[node name="FarTowerRound_02" type="Node3D" parent="Greybox" unique_id=1815623040 instance=ExtResource("3_j8pne")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28.716, 199.5942, 126.665)
+metadata/ftf_asset_id = "ut_kit_FarTowerRound"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(43.154552, 260, 43.154552)
 
-[node name="T03" type="MeshInstance3D" parent="Greybox" unique_id=1098176604]
-transform = Transform3D(0, 0, -40.826035, 0, 193.9515, 0, 40.826035, 0, 0, -61.212, 108.976006, 35.534)
-material_override = ExtResource("3_j8pne")
-mesh = ExtResource("2_qmqgl")
+[node name="FarTowerRound_03" type="Node3D" parent="Greybox" unique_id=800681021 instance=ExtResource("3_j8pne")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -61.212, 205.95175, 35.534)
+metadata/ftf_asset_id = "ut_kit_FarTowerRound"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(43.154552, 260, 43.154552)
 
-[node name="T04" type="MeshInstance3D" parent="Greybox" unique_id=894555626]
-transform = Transform3D(-2.6174175e-06, 0, -59.87953, 0, 117.931885, 0, 59.87953, 0, -2.6174175e-06, -74.82101, 70.966, 179.003)
-material_override = ExtResource("3_j8pne")
-mesh = ExtResource("2_qmqgl")
+[node name="FarTowerRound_04" type="Node3D" parent="Greybox" unique_id=147427056 instance=ExtResource("3_j8pne")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -74.821, 129.93195, 179.003)
+metadata/ftf_asset_id = "ut_kit_FarTowerRound"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(43.154552, 260, 43.154552)
 
-[node name="T05" type="MeshInstance3D" parent="Greybox" unique_id=843180036]
-transform = Transform3D(-2.1575747e-06, 0, -49.359554, 0, 123.68723, 0, 49.359554, 0, -2.1575747e-06, 151.96101, 73.844, 107.767006)
-material_override = ExtResource("3_j8pne")
-mesh = ExtResource("2_qmqgl")
+[node name="FarTowerRound_05" type="Node3D" parent="Greybox" unique_id=1011943748 instance=ExtResource("3_j8pne")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 151.961, 135.6876, 107.767)
+metadata/ftf_asset_id = "ut_kit_FarTowerRound"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(43.154552, 260, 43.154552)
 
-[node name="T06" type="MeshInstance3D" parent="Greybox" unique_id=11913774]
-transform = Transform3D(-12.559452, 0, -50.353806, 0, 156.45906, 0, 34.506783, 0, -18.3273, -105.725006, 90.23, -133.92001)
-material_override = ExtResource("3_j8pne")
-mesh = ExtResource("4_jxpls")
+[node name="FarTowerSquare_01" type="Node3D" parent="Greybox" unique_id=888686713 instance=ExtResource("4_jxpls")]
+transform = Transform3D(-0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, -0.342, -105.725, 168.45955, -133.92)
+metadata/ftf_asset_id = "ut_kit_FarTowerSquare"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(48, 260, 48)
 
-[node name="T07" type="MeshInstance3D" parent="Greybox" unique_id=181287128]
-transform = Transform3D(-15.5085945, 0, -60.768547, 0, 128.9835, 0, 42.609478, 0, -22.11796, -160.091, 76.492004, -78.346)
-material_override = ExtResource("3_j8pne")
-mesh = ExtResource("4_jxpls")
+[node name="FarTowerSlab_02" type="Node3D" parent="Greybox" unique_id=1889714772 instance=ExtResource("2_qmqgl")]
+transform = Transform3D(0.9397, 0, -0.34199998, 0, 1, 0, 0.34199998, 0, 0.9397, -160.091, 140.98375, -78.346)
+metadata/ftf_asset_id = "ut_kit_FarTowerSlab"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(64, 260, 40)
 
-[node name="T08" type="MeshInstance3D" parent="Greybox" unique_id=712486328]
-transform = Transform3D(0, 0, -38.02186, 0, 59.473442, 0, 38.02186, 0, 0, 114.533005, 41.737003, -75.535)
-material_override = ExtResource("3_j8pne")
-mesh = ExtResource("2_qmqgl")
+[node name="FarTowerRound_06" type="Node3D" parent="Greybox" unique_id=989883939 instance=ExtResource("3_j8pne")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 114.533, 71.4737, -75.535)
+metadata/ftf_asset_id = "ut_kit_FarTowerRound"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(43.154552, 260, 43.154552)
 
-[node name="T09" type="MeshInstance3D" parent="Greybox" unique_id=1929456917]
-transform = Transform3D(-13.575083, 0, -51.538544, 0, 71.00553, 0, 37.297203, 0, -18.75851, -73.962006, 47.503002, 108.927)
-material_override = ExtResource("3_j8pne")
-mesh = ExtResource("4_jxpls")
+[node name="FarTowerSquare_02" type="Node3D" parent="Greybox" unique_id=1237905803 instance=ExtResource("4_jxpls")]
+transform = Transform3D(-0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, -0.342, -73.962, 83.00575, 108.927)
+metadata/ftf_asset_id = "ut_kit_FarTowerSquare"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(48, 260, 48)

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_pylon_shaft.res" id="1_5yu88"]
+
+[node name="ut_kit_PylonShaft" type="Node3D" unique_id=1704853451]
+metadata/ftf_asset_id = "ut_kit_PylonShaft"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(20, 135, 8)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=9201063]
+
+[node name="PylonShaft" type="MeshInstance3D" parent="Greybox" unique_id=728887938]
+mesh = ExtResource("1_5yu88")

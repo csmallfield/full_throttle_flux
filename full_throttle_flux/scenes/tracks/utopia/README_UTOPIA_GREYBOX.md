@@ -2,6 +2,8 @@
 
 > **Art pass:** every district is now per-asset scenes placed by `utopia_layout.tscn` (the track dressing is unchanged), and `build_utopia.gd` no longer generates any of them. The district scenes, detail swaps and regeneration steps below describe the gray box as it was built. See `FTF_ART_PASS.md` at the repo root.
 
+> **Component kit:** the family assets (towers, blocks, pylons, the radial city, the far islands) and ten set pieces are assembled from 47 reusable components in `assets/kit/` by `tools/utopia/build_utopia_kit.gd`, so sizes differ from the descriptions below (fixed widths and lengths, fixed heights sunk into the water). See "The component kit" in `FTF_ART_PASS.md`.
+
 The non-racing environment for **Utopia** (`test_circuit_3_live`). The racing parts are unchanged: MainSpline, groundGeo, the walls, the start line and the grid are byte-identical.
 
 ## Install

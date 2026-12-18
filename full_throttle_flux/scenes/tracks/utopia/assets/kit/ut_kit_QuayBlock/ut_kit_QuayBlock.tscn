@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_quay_block.res" id="1_e8th5"]
+
+[node name="ut_kit_QuayBlock" type="Node3D" unique_id=835099751]
+metadata/ftf_asset_id = "ut_kit_QuayBlock"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(30, 80, 50)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1075382327]
+
+[node name="QuayBlock" type="MeshInstance3D" parent="Greybox" unique_id=1523430653]
+mesh = ExtResource("1_e8th5")

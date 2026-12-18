@@ -1,29 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_aa2is"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_ol5mu"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="3_rvuyx"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_TerraceBlock/ut_kit_TerraceBlock.tscn" id="1_nqgfa"]
 
 [node name="ut_northloop_OuterTerraces_T04" type="Node3D" unique_id=133455036]
 metadata/ftf_asset_id = "ut_northloop_OuterTerraces_T04"
 metadata/ftf_district = "northloop"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(44, 70.7751, 70)
+metadata/ftf_greybox_size = Vector3(92, 80, 22)
 metadata/ftf_source_nodes = PackedStringArray("OuterTerraces/T04_0", "OuterTerraces/T04_1", "OuterTerraces/T04_2")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=846684258]
 
-[node name="T04_0" type="MeshInstance3D" parent="Greybox" unique_id=1889050795]
-transform = Transform3D(0, 0, 44.000004, 0, 46.775105, 0, -22, 0, 3.8146973e-06, 0, 23.388, -24.000002)
-material_override = ExtResource("1_aa2is")
-mesh = ExtResource("2_ol5mu")
-
-[node name="T04_1" type="MeshInstance3D" parent="Greybox" unique_id=2053040059]
-transform = Transform3D(0, 0, 44.000004, 0, 58.775105, 0, -22, 0, 3.8146973e-06, 0, 29.388, 0)
-material_override = ExtResource("3_rvuyx")
-mesh = ExtResource("2_ol5mu")
-
-[node name="T04_2" type="MeshInstance3D" parent="Greybox" unique_id=1843093254]
-transform = Transform3D(0, 0, 44.000004, 0, 70.7751, 0, -22, 0, 3.8146973e-06, 0, 35.388, 24.000002)
-material_override = ExtResource("1_aa2is")
-mesh = ExtResource("2_ol5mu")
+[node name="TerraceBlock_01" type="Node3D" parent="Greybox" unique_id=1337159534 instance=ExtResource("1_nqgfa")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 70.77555, 0)
+metadata/ftf_asset_id = "ut_kit_TerraceBlock"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(22, 80, 92)

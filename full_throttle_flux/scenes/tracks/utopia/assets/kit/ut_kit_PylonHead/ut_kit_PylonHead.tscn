@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_pylon_head.res" id="1_brsfl"]
+
+[node name="ut_kit_PylonHead" type="Node3D" unique_id=303726889]
+metadata/ftf_asset_id = "ut_kit_PylonHead"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44, 4, 10)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1046813060]
+
+[node name="PylonHead" type="MeshInstance3D" parent="Greybox" unique_id=282055094]
+mesh = ExtResource("1_brsfl")

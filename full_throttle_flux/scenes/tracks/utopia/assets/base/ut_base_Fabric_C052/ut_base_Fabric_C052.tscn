@@ -1,45 +1,58 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_do1v0"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_r47pr"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_sg2bc"]
-[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="4_lxma1"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_CourtBar122/ut_kit_CourtBar122.tscn" id="1_do1v0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_CourtBar80/ut_kit_CourtBar80.tscn" id="2_r47pr"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_CourtBar209/ut_kit_CourtBar209.tscn" id="3_sg2bc"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_AccentRound/ut_kit_AccentRound.tscn" id="4_lxma1"]
 
 [node name="ut_base_Fabric_C052" type="Node3D" unique_id=1223245570]
 metadata/ftf_asset_id = "ut_base_Fabric_C052"
 metadata/ftf_district = "base"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(161.21771, 128.00931, 259.0534)
+metadata/ftf_greybox_size = Vector3(161.15536, 200, 258.95496)
 metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_court_735/C052/Arc0_0", "Fabric/Band_court_735/C052/Arc1_0", "Fabric/Band_court_735/C052/Arc1_1", "Fabric/Band_court_735/C052/Rad0", "Fabric/Band_court_735/C052/Rad1", "Fabric/Band_court_735/C052/Accent")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=1472351416]
 
-[node name="Arc0_0" type="MeshInstance3D" parent="Greybox" unique_id=465050576]
-transform = Transform3D(1.2527046, 0, 121.429504, 0, 50.073395, 0, -17.956358, 0, 8.47139, 16.124, 25.037, -116.313)
-material_override = ExtResource("1_do1v0")
-mesh = ExtResource("2_r47pr")
+[node name="CourtBar122_01" type="Node3D" parent="Greybox" unique_id=826437572 instance=ExtResource("1_do1v0")]
+transform = Transform3D(0.069598265, 0, 0.99757516, 0, 1, 0, -0.99757516, 0, 0.069598265, 16.124, 50.0737, -116.313)
+metadata/ftf_asset_id = "ut_kit_CourtBar122"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(18, 80, 122)
 
-[node name="Arc1_0" type="MeshInstance3D" parent="Greybox" unique_id=752084898]
-transform = Transform3D(0.5165796, 0, 79.874985, 0, 50.073395, 0, -17.992588, 0, 2.2932663, 39.742, 25.037, 118.759)
-material_override = ExtResource("1_do1v0")
-mesh = ExtResource("2_r47pr")
+[node name="CourtBar80_01" type="Node3D" parent="Greybox" unique_id=1517383205 instance=ExtResource("2_r47pr")]
+transform = Transform3D(0.028699657, 0, 0.9995881, 0, 1, 0, -0.9995881, 0, 0.028699657, 39.742, 50.0737, 118.759)
+metadata/ftf_asset_id = "ut_kit_CourtBar80"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(18, 80, 80)
 
-[node name="Arc1_1" type="MeshInstance3D" parent="Greybox" unique_id=1786162146]
-transform = Transform3D(1.9867277, 0, 79.41962, 0, 50.073387, 0, -17.890022, 0, 8.819725, -39.906002, 25.037, 113.202)
-material_override = ExtResource("1_do1v0")
-mesh = ExtResource("2_r47pr")
+[node name="CourtBar80_02" type="Node3D" parent="Greybox" unique_id=1812198202 instance=ExtResource("2_r47pr")]
+transform = Transform3D(0.110398605, 0, 0.9938874, 0, 1, 0, -0.9938874, 0, 0.110398605, -39.906, 50.0737, 113.202)
+metadata/ftf_asset_id = "ut_kit_CourtBar80"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(18, 80, 80)
 
-[node name="Rad0" type="MeshInstance3D" parent="Greybox" unique_id=1052978673]
-transform = Transform3D(-18, 0, 0, 0, 46.073387, 0, 0, 0, -213.99998, 67.728004, 23.037, 3.979)
-material_override = ExtResource("1_do1v0")
-mesh = ExtResource("2_r47pr")
+[node name="CourtBar209_01" type="Node3D" parent="Greybox" unique_id=1926349917 instance=ExtResource("3_sg2bc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 67.728, 46.0737, 3.979)
+metadata/ftf_asset_id = "ut_kit_CourtBar209"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(18, 80, 209)
 
-[node name="Rad1" type="MeshInstance3D" parent="Greybox" unique_id=772032148]
-transform = Transform3D(-17.825638, 0, 29.714241, 0, 46.073387, 0, -2.4993296, 0, -211.927, -51.684002, 23.037, -4.352)
-material_override = ExtResource("1_do1v0")
-mesh = ExtResource("2_r47pr")
+[node name="CourtBar209_02" type="Node3D" parent="Greybox" unique_id=2135608757 instance=ExtResource("3_sg2bc")]
+transform = Transform3D(-0.9903063, 0, 0.13890088, 0, 1, 0, -0.13890088, 0, -0.9903063, -51.684, 46.0737, -4.352)
+metadata/ftf_asset_id = "ut_kit_CourtBar209"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(18, 80, 209)
 
-[node name="Accent" type="MeshInstance3D" parent="Greybox" unique_id=133845090]
-transform = Transform3D(23.768206, 0, -21.425976, 0, 128.00931, 0, 21.425976, 0, 23.768206, 58.012, 64.005005, 106.93001)
-material_override = ExtResource("3_sg2bc")
-mesh = ExtResource("4_lxma1")
+[node name="AccentRound_01" type="Node3D" parent="Greybox" unique_id=648324303 instance=ExtResource("4_lxma1")]
+transform = Transform3D(0.74275696, 0, -0.6695612, 0, 1, 0, 0.6695612, 0, 0.74275696, 58.012, 128.00964, 106.93)
+metadata/ftf_asset_id = "ut_kit_AccentRound"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(31.845911, 200, 31.845911)

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="1_rnnm5"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_water_arch_1.res" id="2_hoaoj"]
+
+[node name="ut_kit_WaterArch" type="Node3D" unique_id=440737326]
+metadata/ftf_asset_id = "ut_kit_WaterArch"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(134, 104, 12)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1318538498]
+
+[node name="WaterArch" type="MeshInstance3D" parent="Greybox" unique_id=1627355773]
+material_override = ExtResource("1_rnnm5")
+mesh = ExtResource("2_hoaoj")

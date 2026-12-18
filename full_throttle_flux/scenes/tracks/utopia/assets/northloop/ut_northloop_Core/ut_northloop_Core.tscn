@@ -1,99 +1,56 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_2surq"]
 [ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_maxax"]
 [ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_u5bnv"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="4_ecoak"]
-[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="5_7y0co"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_SlabTower/ut_kit_SlabTower.tscn" id="4_2surq"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_RoundTower/ut_kit_RoundTower.tscn" id="5_maxax"]
 [ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="6_hokd7"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_TieredTowerWide/ut_kit_TieredTowerWide.tscn" id="6_u5bnv"]
 
 [node name="ut_northloop_Core" type="Node3D" unique_id=1383892631]
 metadata/ftf_asset_id = "ut_northloop_Core"
 metadata/ftf_district = "northloop"
 metadata/ftf_tier = "hero"
-metadata/ftf_greybox_size = Vector3(153.39926, 354, 406.68317)
+metadata/ftf_greybox_size = Vector3(152.09848, 462.5037, 409.22763)
 metadata/ftf_source_nodes = PackedStringArray("Core/CoreSlab/Shaft", "Core/CoreSlab/Fin", "Core/CoreSlab/Glaze", "Core/CoreRound/Shaft", "Core/CoreRound/Band1", "Core/CoreRound/Top", "Core/CoreStep/T1", "Core/CoreStep/T2", "Core/CoreStep/T3", "Core/CorePodium", "Core/OuterTower/Shaft", "Core/OuterTower/Band1", "Core/OuterTower/Top", "Core/LoopBridge")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=485415100]
-
-[node name="CoreSlab" type="Node3D" parent="Greybox" unique_id=649934178]
-transform = Transform3D(0.9781475, 0, -0.20791167, 0, 1, 0, 0.20791167, 0, 0.9781475, 106.66501, 40, 914.18304)
-
-[node name="Shaft" type="MeshInstance3D" parent="Greybox/CoreSlab" unique_id=865755674]
-transform = Transform3D(50.863678, 0, 4.865134, 0, 340, 0, -10.811408, 0, 22.888655, -300, 130, -840)
-material_override = ExtResource("1_2surq")
-mesh = ExtResource("2_maxax")
-
-[node name="Fin" type="MeshInstance3D" parent="Greybox/CoreSlab" unique_id=397762529]
-transform = Transform3D(3.9125905, 0, 5.405704, 0, 354, 0, -0.8316468, 0, 25.431839, -272.61188, 137, -845.82153)
-material_override = ExtResource("3_u5bnv")
-mesh = ExtResource("2_maxax")
-
-[node name="Glaze" type="MeshInstance3D" parent="Greybox/CoreSlab" unique_id=1149391732]
-transform = Transform3D(41.708214, 0, 0.31186754, 0, 332, 0, -8.865355, 0, 1.4672215, -297.51337, 126, -828.30133)
-material_override = ExtResource("4_ecoak")
-mesh = ExtResource("2_maxax")
-
-[node name="CoreRound" type="Node3D" parent="Greybox" unique_id=1742229633]
-transform = Transform3D(0.9781475, 0, -0.20791167, 0, 1, 0, 0.20791167, 0, 0.9781475, 106.66501, 40, 914.18304)
-
-[node name="Shaft" type="MeshInstance3D" parent="Greybox/CoreRound" unique_id=33575535]
-transform = Transform3D(40, 0, 0, 0, 260, 0, 0, 0, 40, -250, 90, -760)
-material_override = ExtResource("1_2surq")
-mesh = ExtResource("5_7y0co")
-
-[node name="Band1" type="MeshInstance3D" parent="Greybox/CoreRound" unique_id=557559371]
-transform = Transform3D(46, 0, 0, 0, 5, 0, 0, 0, 46, -250, 123.7, -760)
-material_override = ExtResource("3_u5bnv")
-mesh = ExtResource("5_7y0co")
-
-[node name="Top" type="MeshInstance3D" parent="Greybox/CoreRound" unique_id=106789169]
-transform = Transform3D(25.6, 0, 0, 0, 22, 0, 0, 0, 25.6, -250, 231, -760)
-material_override = ExtResource("6_hokd7")
-mesh = ExtResource("5_7y0co")
-
-[node name="CoreStep" type="Node3D" parent="Greybox" unique_id=434053712]
-transform = Transform3D(0.9781475, 0, -0.20791167, 0, 1, 0, 0.20791167, 0, 0.9781475, 106.66501, 40, 914.18304)
-
-[node name="T1" type="MeshInstance3D" parent="Greybox/CoreStep" unique_id=840716800]
-transform = Transform3D(51.49394, 0, -7.2370014, 0, 95, 0, 7.2370014, 0, 51.49394, -286, 7.5, -700)
-material_override = ExtResource("1_2surq")
-mesh = ExtResource("2_maxax")
-
-[node name="T2" type="MeshInstance3D" parent="Greybox/CoreStep" unique_id=837612215]
-transform = Transform3D(37.075634, 0, -5.210641, 0, 57, 0, 5.210641, 0, 37.075634, -286, 83.5, -700)
-material_override = ExtResource("6_hokd7")
-mesh = ExtResource("2_maxax")
-
-[node name="T3" type="MeshInstance3D" parent="Greybox/CoreStep" unique_id=907621956]
-transform = Transform3D(23.687212, 0, -3.3290207, 0, 38, 0, 3.3290207, 0, 23.687212, -286, 131, -700)
-material_override = ExtResource("1_2surq")
-mesh = ExtResource("2_maxax")
 
 [node name="CorePodium" type="MeshInstance3D" parent="Greybox" unique_id=681335489]
 transform = Transform3D(97.81475, 0, -41.582333, 0, 28, 0, 20.791166, 0, 195.6295, -7.0010004, 14.000001, 92.59701)
 material_override = ExtResource("6_hokd7")
 mesh = ExtResource("2_maxax")
 
-[node name="OuterTower" type="Node3D" parent="Greybox" unique_id=151345550]
-transform = Transform3D(0.9781475, 0, -0.20791167, 0, 1, 0, 0.20791167, 0, 0.9781475, 106.66501, 40, 914.18304)
-
-[node name="Shaft" type="MeshInstance3D" parent="Greybox/OuterTower" unique_id=20257082]
-transform = Transform3D(36, 0, 0, 0, 171.49632, 0, 0, 0, 36, -280.84186, 45.74816, -1057.3325)
-material_override = ExtResource("1_2surq")
-mesh = ExtResource("5_7y0co")
-
-[node name="Band1" type="MeshInstance3D" parent="Greybox/OuterTower" unique_id=1332521437]
-transform = Transform3D(42, 0, 0, 0, 5, 0, 0, 0, 42, -280.84186, 68.82772, -1057.3325)
-material_override = ExtResource("3_u5bnv")
-mesh = ExtResource("5_7y0co")
-
-[node name="Top" type="MeshInstance3D" parent="Greybox/OuterTower" unique_id=1767059333]
-transform = Transform3D(23.04, 0, 0, 0, 22, 0, 0, 0, 23.04, -280.84186, 142.49632, -1057.3325)
-material_override = ExtResource("6_hokd7")
-mesh = ExtResource("5_7y0co")
-
 [node name="LoopBridge" type="MeshInstance3D" parent="Greybox" unique_id=763830258]
 transform = Transform3D(13.3855715, 0, -63.925453, 0, 8, 0, 4.102006, 0, 208.60007, 19.830002, 115.496, -74.134)
 material_override = ExtResource("3_u5bnv")
 mesh = ExtResource("2_maxax")
+
+[node name="SlabTower_01" type="Node3D" parent="Greybox" unique_id=1873563540 instance=ExtResource("4_2surq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1334, 354, 30.1656)
+metadata/ftf_asset_id = "ut_kit_SlabTower"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(52, 364, 24)
+
+[node name="RoundTower_01" type="Node3D" parent="Greybox" unique_id=1521724203 instance=ExtResource("5_maxax")]
+transform = Transform3D(0.9781479, 0, -0.2079102, 0, 1, 0, 0.2079102, 0, 0.9781479, 20.141, 282, 118.813)
+metadata/ftf_asset_id = "ut_kit_RoundTower"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39.80739, 302, 39.80739)
+
+[node name="TieredTowerWide_01" type="Node3D" parent="Greybox" unique_id=1476594454 instance=ExtResource("6_u5bnv")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, -27.547, 190, 170.017)
+metadata/ftf_asset_id = "ut_kit_TieredTowerWide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(58, 240, 58)
+
+[node name="RoundTower_02" type="Node3D" parent="Greybox" unique_id=513144801 instance=ExtResource("5_maxax")]
+transform = Transform3D(0.9781479, 0, -0.2079102, 0, 1, 0, 0.2079102, 0, 0.9781479, 51.792, 193.4963, -178.4344)
+metadata/ftf_asset_id = "ut_kit_RoundTower"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39.80739, 302, 39.80739)

@@ -1,18 +1,27 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="1_wek6y"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_0lcr7"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_SkyBridgeSpan/ut_kit_SkyBridgeSpan.tscn" id="1_li0vo"]
 
 [node name="ut_concourse_NorthFacades_SkyBridgeB" type="Node3D" unique_id=1863601307]
 metadata/ftf_asset_id = "ut_concourse_NorthFacades_SkyBridgeB"
 metadata/ftf_district = "concourse"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(120, 8, 12.000015)
+metadata/ftf_greybox_size = Vector3(132, 8, 12)
 metadata/ftf_source_nodes = PackedStringArray("NorthFacades/SkyBridgeB")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=666993496]
 
-[node name="SkyBridgeB" type="MeshInstance3D" parent="Greybox" unique_id=1118254420]
-transform = Transform3D(-120, 0, 0, 0, 8, 0, -1.0490733e-05, 0, -12, 0, 4, 0)
-material_override = ExtResource("1_wek6y")
-mesh = ExtResource("2_0lcr7")
+[node name="SkyBridgeSpan_01" type="Node3D" parent="Greybox" unique_id=1576721566 instance=ExtResource("1_li0vo")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 33, 8, 0)
+metadata/ftf_asset_id = "ut_kit_SkyBridgeSpan"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(66, 8, 12)
+
+[node name="SkyBridgeSpan_02" type="Node3D" parent="Greybox" unique_id=390370556 instance=ExtResource("1_li0vo")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -33, 8, 0)
+metadata/ftf_asset_id = "ut_kit_SkyBridgeSpan"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(66, 8, 12)

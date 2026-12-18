@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_terrace_block.res" id="1_ff5cn"]
+
+[node name="ut_kit_TerraceBlock" type="Node3D" unique_id=1337159534]
+metadata/ftf_asset_id = "ut_kit_TerraceBlock"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(22, 80, 92)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1138826300]
+
+[node name="TerraceBlock" type="MeshInstance3D" parent="Greybox" unique_id=896775874]
+mesh = ExtResource("1_ff5cn")

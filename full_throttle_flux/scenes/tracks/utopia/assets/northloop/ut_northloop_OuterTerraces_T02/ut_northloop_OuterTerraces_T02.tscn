@@ -1,29 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_wqg8x"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_c5u2r"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="3_rscal"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_TerraceBlock/ut_kit_TerraceBlock.tscn" id="1_xevwj"]
 
 [node name="ut_northloop_OuterTerraces_T02" type="Node3D" unique_id=1440903250]
 metadata/ftf_asset_id = "ut_northloop_OuterTerraces_T02"
 metadata/ftf_district = "northloop"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(44, 70.94419, 69.99988)
+metadata/ftf_greybox_size = Vector3(92, 80, 22)
 metadata/ftf_source_nodes = PackedStringArray("OuterTerraces/T02_0", "OuterTerraces/T02_1", "OuterTerraces/T02_2")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=726361685]
 
-[node name="T02_0" type="MeshInstance3D" parent="Greybox" unique_id=1033942088]
-transform = Transform3D(0, 0, 44, 0, 46.94419, 0, -22, 0, 0, 0, 23.472002, -24.000002)
-material_override = ExtResource("1_wqg8x")
-mesh = ExtResource("2_c5u2r")
-
-[node name="T02_1" type="MeshInstance3D" parent="Greybox" unique_id=1062288203]
-transform = Transform3D(0, 0, 44, 0, 58.94419, 0, -22, 0, 0, 0, 29.472002, 0)
-material_override = ExtResource("3_rscal")
-mesh = ExtResource("2_c5u2r")
-
-[node name="T02_2" type="MeshInstance3D" parent="Greybox" unique_id=1487430291]
-transform = Transform3D(0, 0, 44, 0, 70.94419, 0, -22, 0, 0, 0, 35.472, 24.000002)
-material_override = ExtResource("1_wqg8x")
-mesh = ExtResource("2_c5u2r")
+[node name="TerraceBlock_01" type="Node3D" parent="Greybox" unique_id=1337159534 instance=ExtResource("1_xevwj")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 70.9441, 0)
+metadata/ftf_asset_id = "ut_kit_TerraceBlock"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(22, 80, 92)

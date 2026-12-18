@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_facade_block_high.res" id="1_x8qs6"]
+
+[node name="ut_kit_FacadeBlockHigh" type="Node3D" unique_id=335782137]
+metadata/ftf_asset_id = "ut_kit_FacadeBlockHigh"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(70, 232.5, 52)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1659166961]
+
+[node name="FacadeBlockHigh" type="MeshInstance3D" parent="Greybox" unique_id=1090943834]
+mesh = ExtResource("1_x8qs6")

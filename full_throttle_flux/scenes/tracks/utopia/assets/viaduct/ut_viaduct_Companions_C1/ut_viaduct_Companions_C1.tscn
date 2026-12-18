@@ -1,30 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_atxiy"]
-[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="2_j7c5t"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_5x20p"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="4_vhax0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_RoundTower/ut_kit_RoundTower.tscn" id="1_v7hry"]
 
 [node name="ut_viaduct_Companions_C1" type="Node3D" unique_id=527298865]
 metadata/ftf_asset_id = "ut_viaduct_Companions_C1"
 metadata/ftf_district = "viaduct"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(42, 222, 42)
+metadata/ftf_greybox_size = Vector3(39.80739, 302, 39.80739)
 metadata/ftf_source_nodes = PackedStringArray("Companions/C1/Shaft", "Companions/C1/Band1", "Companions/C1/Top")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=832163625]
 
-[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=347351388]
-transform = Transform3D(-36, 0, 3.14722e-06, 0, 200, 0, -3.14722e-06, 0, -36, 0, 100.00001, 0)
-material_override = ExtResource("1_atxiy")
-mesh = ExtResource("2_j7c5t")
-
-[node name="Band1" type="MeshInstance3D" parent="Greybox" unique_id=1235984308]
-transform = Transform3D(-42, 0, 3.6717565e-06, 0, 5, 0, -3.6717565e-06, 0, -42, 0, 126.50001, 0)
-material_override = ExtResource("3_5x20p")
-mesh = ExtResource("2_j7c5t")
-
-[node name="Top" type="MeshInstance3D" parent="Greybox" unique_id=892542760]
-transform = Transform3D(-23.04, 0, 2.0142209e-06, 0, 22, 0, -2.0142209e-06, 0, -23.04, 0, 211.00002, 0)
-material_override = ExtResource("4_vhax0")
-mesh = ExtResource("2_j7c5t")
+[node name="RoundTower_01" type="Node3D" parent="Greybox" unique_id=1521724203 instance=ExtResource("1_v7hry")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 222, 0)
+metadata/ftf_asset_id = "ut_kit_RoundTower"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39.80739, 302, 39.80739)

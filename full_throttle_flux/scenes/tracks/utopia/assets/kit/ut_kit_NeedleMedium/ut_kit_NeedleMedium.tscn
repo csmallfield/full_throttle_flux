@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_needle_medium.res" id="1_v8nta"]
+
+[node name="ut_kit_NeedleMedium" type="Node3D" unique_id=184720243]
+metadata/ftf_asset_id = "ut_kit_NeedleMedium"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(47.768867, 245, 47.768867)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1828453845]
+
+[node name="NeedleMedium" type="MeshInstance3D" parent="Greybox" unique_id=212904490]
+mesh = ExtResource("1_v8nta")

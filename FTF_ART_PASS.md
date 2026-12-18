@@ -243,7 +243,45 @@ Utopia's districts are set pieces, so most stay whole (`hero`): the Gate, the At
 | base | 111 | the Spire, the Water (`env`), 102 city buildings (`ut_base_Fabric_T003`, `_C025`, `_R080`), 7 far islands |
 | mega | 5 | ContinuousMonument, Arcology, TwinTowers, SeaArch, Needles |
 
-246 scenes and placements: 32 hero, 213 family, 1 env. IDs look like `ut_concourse_Gate`, `ut_arcade_Flanks_N03`, `ut_skyway_Pylons_Pylon04`.
+246 scenes and placements: 32 hero, 213 family, 1 env. A further 47 `kit` scenes hold the components that 223 of them are assembled from. IDs look like `ut_concourse_Gate`, `ut_arcade_Flanks_N03`, `ut_skyway_Pylons_Pylon04`.
+
+### The component kit
+
+Utopia's 213 family assets and 10 of its set pieces used to be stretched unit cubes and cylinders, each scene its own thing to model. They are now **assemblies** of 47 components, `scenes/tracks/utopia/assets/kit/ut_kit_<Name>/`, placed 727 times, every placement at scale 1. Assemblies and components work as in Swoopy's kit, below.
+
+* **Origin at the top, foot sinks.** A component has one fixed height. Its top sits where the old piece's top was and the rest goes into the water, the ground or the podium under it. Don't model anything important at the bottom of a tower, block, bar or pylon shaft.
+* **Three stand on their base instead:** the facade blocks and `BayPavilion` (origin at the foot), and the arches (origin at the centre of the springing line, on the water). `PylonHead` has its origin at its centre and tilts with the banked road; the shaft under it is vertical.
+* **Some pieces stay the asset's own.** `ut_northloop_Core` keeps its podium and loop bridge, `ut_spiral_CrestBeacons` its diagonal link, `ut_terraces_TerraceHill` its crown tower. They export as that asset's guide and come into Maya as `<id>_own`, next to the components.
+* **Left whole (22 set pieces and the water):** Gate, Rings, Promenade, Atrium, Dome, Stoa, PilotisHall, Pivot, Halo, ThroughBuilding, Drum, PlungePortal, Crescent, SeaColonnade, SeaRing, Lighthouse, Spire and the five megastructures. Their rows of thin columns, fins and ribs are for arraying in Maya.
+
+| Component | Placed | Size (m) | What it is |
+|---|---|---|---|
+| `NeedleSmall` / `Medium` / `Large` | 4 / 3 / 3 | pod 35, 48, 66 wide; 186, 245, 360 tall | tapered shaft, pod and spike |
+| `RoundTower`, `RoundTowerWide` | 6, 1 | 34 and 50 across | round shaft with a band 70 m below the roof and a cap |
+| `SlabTower` | 4 | 48 × 22, 364 tall | thin slab with a fin up one end and a glazing strip |
+| `TieredTower`, `TieredTowerWide` | 1, 2 | 44 and 58 square | three stacked tiers; the lowest sinks |
+| `CityPodium` | 10 | 74 × 40 × 74 | base of a city tower |
+| `CityTowerShaft`, `Disc`, `Stepped` | 3, 3, 4 | 340, 180, 290 tall | the three towers that stand in a podium |
+| `FlankBlockTall`, `FlankBlock`, `FlankBlockLow` | 6, 16, 9 | 42 × 48, and 290, 190, 90 tall | canyon walls, arcade and spire-run flanks |
+| `BackdropBlock`, `QuayBlock` | 5, 9 | 50 × 220 × 60, 30 × 80 × 50 | the corner's backdrop, the skyway's inner quay |
+| `TerraceBlock` | 7 | 22 × 80 × 92 | three steps, 12 m apart |
+| `FacadeBlockLow` / `Mid` / `High` | 2 / 3 / 2 | 70 × 52, slab 80, 105, 135 | podium, columns, lobby, slab, cornice and crown |
+| `SkyBridgeSpan` | 16 | 66 × 8 × 12 | one span; a bridge is one to three, ends inside what it joins |
+| `PylonShaft`, `PylonHead` | 18, 18 | 20 × 135 × 8, 44 × 4 × 10 | skyway and viaduct pylons |
+| `Portal` | 4 | 96 wide, 110 tall | two piers, lintel and glow strip |
+| `SkyArch`, `WaterArch` | 2, 3 | 154 × 180, 134 × 104 | arches over the track |
+| `ArcadeBay` | 5 | 134 wide | an arch on two piers; the piers sink |
+| `TerraceStepHigh` / `Mid` / `Low` | 68 / 73 / 80 | 94 deep; 68, 74, 80 long | the stepped cells of the radial city |
+| `CourtBar70` to `CourtBar209` | 198 in all | 18 × 80, six lengths | the bars round a courtyard cell |
+| `AccentSquare`, `AccentRound` | 6, 8 | 30 square, 32 across, 200 tall | corner tower of a courtyard cell |
+| `IslandBase`, `FarTowerSquare`, `Slab`, `Wide`, `Round` | 7, 14, 13, 9, 24 | base 520 across; towers 260 tall | the seven far islands |
+| `BayPavilion` | 4 | 70 × 70 × 40 | pavilion, canopy and mast |
+| `CircusBay` | 9 | 30 × 80 × 26 | the ring of bays round the hairpin |
+| `HillTier` | 45 | 26 × 100 × 42 | one bay of TerraceHill, with its lip |
+
+What changed in the look: towers come in the kit's widths; a round tower's band sits a fixed distance below its roof; flank blocks are all 42 × 48 m; city steps and court bars come in fixed lengths, which leaves joints of up to 6 m between some; all court cells are the light tone; north facades have three slab heights; both sky arches, the three water arches and the five arcade arches each share one size (the largest, so nothing comes closer to the road); every bay pavilion has a canopy.
+
+`tools/utopia/build_utopia_kit.gd` generated the kit and the assemblies from `tools/utopia/utopia_greybox.json`, a snapshot of the gray box as it was. **It overwrites the kit scenes and the assembly scenes**; once art is in, run it with `-- --no-kit` to leave the components alone.
 
 ## Swoopy, converted
 
@@ -327,10 +365,11 @@ What changed in the look: the supports step in three sizes where they used to ta
 
 ## Utopia and Swoopy: checks
 
-* Everything sits where it was. Utopia: all 1,234 meshes within 0.73 mm. Swoopy: all 232 meshes within 0.5 mm, and all 11,885 city blocks within 0.06 mm (before the component kit, which changes Swoopy's structures on purpose). Materials, screen parameters and shadow settings are unchanged, and the track dressing (5,470 and 8,418 greebles) is untouched.
+* Everything sits where it was. Utopia: all 1,234 meshes within 0.73 mm. Swoopy: all 232 meshes within 0.5 mm, and all 11,885 city blocks within 0.06 mm (both before their component kits, which change the structures on purpose). Materials, screen parameters and shadow settings are unchanged, and the track dressing (5,470 and 8,418 greebles) is untouched.
 * Rendered from the same cameras, before and after differ by less than half a grey level on average (moving clouds and water).
-* Clearance: Utopia 1,234 meshes, Swoopy 2,983 (with the kit), 0 intrusions.
+* Clearance: Utopia 1,037 meshes, Swoopy 2,983 (both with their kits), 0 intrusions.
 * Swoopy with the kit, from 24 points round the lap on an RTX 3080: 2,697 draw calls on average (2,877 before), the same 1.12 M triangles, and 4.1 ms a frame (3.9 before).
+* Utopia with the kit, same 24 points: 1,346 draw calls on average (1,116 before), the same 0.66 M triangles, and 3.3 ms a frame (3.3 before).
 * `build_utopia.gd` and `build_swoopy.gd` no longer generate any district. The `replacements/<district>.tscn` detail swaps in their READMEs no longer apply: model into the asset scenes instead.
 
 ## Greebles

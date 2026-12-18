@@ -1,44 +1,57 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_w38fo"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_poxpe"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_floor.tres" id="3_qsyej"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_TerraceStepHigh/ut_kit_TerraceStepHigh.tscn" id="1_w38fo"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_TerraceStepMid/ut_kit_TerraceStepMid.tscn" id="2_poxpe"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_TerraceStepLow/ut_kit_TerraceStepLow.tscn" id="3_qsyej"]
 
 [node name="ut_base_Fabric_R082" type="Node3D" unique_id=228898351]
 metadata/ftf_asset_id = "ut_base_Fabric_R082"
 metadata/ftf_district = "base"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(298.0808, 36, 163.25517)
+metadata/ftf_greybox_size = Vector3(298.09494, 40, 163.03487)
 metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_terrace_1020/R082/Step0_0", "Fabric/Band_terrace_1020/R082/Step0_1", "Fabric/Band_terrace_1020/R082/Step1_0", "Fabric/Band_terrace_1020/R082/Step1_1", "Fabric/Band_terrace_1020/R082/Step2_0", "Fabric/Band_terrace_1020/R082/Step2_1")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=1616279588]
 
-[node name="Step0_0" type="MeshInstance3D" parent="Greybox" unique_id=1188409559]
-transform = Transform3D(-93.81159, 0, -4.2752724, 0, 36.000004, 0, 5.9486275, 0, -67.42229, -99.997, 18, -25.973001)
-material_override = ExtResource("1_w38fo")
-mesh = ExtResource("2_poxpe")
+[node name="TerraceStepHigh_01" type="Node3D" parent="Greybox" unique_id=1128682940 instance=ExtResource("1_w38fo")]
+transform = Transform3D(-0.9979946, 0, -0.06329966, 0, 1, 0, 0.063299656, 0, -0.9979946, -99.997, 36, -25.973)
+metadata/ftf_asset_id = "ut_kit_TerraceStepHigh"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(94, 40, 68)
 
-[node name="Step0_1" type="MeshInstance3D" parent="Greybox" unique_id=1137226344]
-transform = Transform3D(-94, 0, -1.7166138e-05, 0, 36.000004, 0, 2.2888184e-05, 0, -67.55772, -97.859, 18, 41.517002)
-material_override = ExtResource("1_w38fo")
-mesh = ExtResource("2_poxpe")
+[node name="TerraceStepHigh_02" type="Node3D" parent="Greybox" unique_id=119645004 instance=ExtResource("1_w38fo")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -97.859, 36, 41.517)
+metadata/ftf_asset_id = "ut_kit_TerraceStepHigh"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(94, 40, 68)
 
-[node name="Step1_0" type="MeshInstance3D" parent="Greybox" unique_id=1217290831]
-transform = Transform3D(-93.811584, 0, -4.675997, 0, 27, 0, 5.948683, 0, -73.74113, -0.24700001, 13.500001, -32.298)
-material_override = ExtResource("1_w38fo")
-mesh = ExtResource("2_poxpe")
+[node name="TerraceStepMid_01" type="Node3D" parent="Greybox" unique_id=1887934868 instance=ExtResource("2_poxpe")]
+transform = Transform3D(-0.9979946, 0, -0.06329966, 0, 1, 0, 0.063299656, 0, -0.9979946, -0.247, 27, -32.298)
+metadata/ftf_asset_id = "ut_kit_TerraceStepMid"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(94, 30, 74)
 
-[node name="Step1_1" type="MeshInstance3D" parent="Greybox" unique_id=1172330533]
-transform = Transform3D(-94, 0, -5.722046e-06, 0, 27.000004, 0, 7.6293945e-06, 0, -73.88928, 2.091, 13.500001, 41.517002)
-material_override = ExtResource("1_w38fo")
-mesh = ExtResource("2_poxpe")
+[node name="TerraceStepMid_02" type="Node3D" parent="Greybox" unique_id=1802913751 instance=ExtResource("2_poxpe")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.091, 27, 41.517)
+metadata/ftf_asset_id = "ut_kit_TerraceStepMid"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(94, 30, 74)
 
-[node name="Step2_0" type="MeshInstance3D" parent="Greybox" unique_id=1543770211]
-transform = Transform3D(-93.811584, 0, -5.076662, 0, 18, 0, 5.948656, 0, -80.060005, 99.50201, 9, -38.623)
-material_override = ExtResource("3_qsyej")
-mesh = ExtResource("2_poxpe")
+[node name="TerraceStepLow_01" type="Node3D" parent="Greybox" unique_id=1016696806 instance=ExtResource("3_qsyej")]
+transform = Transform3D(-0.9979946, 0, -0.06329966, 0, 1, 0, 0.063299656, 0, -0.9979946, 99.502, 18, -38.623)
+metadata/ftf_asset_id = "ut_kit_TerraceStepLow"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(94, 20, 80)
 
-[node name="Step2_1" type="MeshInstance3D" parent="Greybox" unique_id=1962758166]
-transform = Transform3D(-94.00001, 0, 5.722046e-06, 0, 18, 0, -3.8146973e-06, 0, -80.22085, 102.04001, 9, 41.517002)
-material_override = ExtResource("3_qsyej")
-mesh = ExtResource("2_poxpe")
+[node name="TerraceStepLow_02" type="Node3D" parent="Greybox" unique_id=976145728 instance=ExtResource("3_qsyej")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 102.04, 18, 41.517)
+metadata/ftf_asset_id = "ut_kit_TerraceStepLow"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(94, 20, 80)

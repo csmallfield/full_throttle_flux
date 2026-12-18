@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_tiered_tower.res" id="1_2winr"]
+
+[node name="ut_kit_TieredTower" type="Node3D" unique_id=1405219161]
+metadata/ftf_asset_id = "ut_kit_TieredTower"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44, 240, 44)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=887702479]
+
+[node name="TieredTower" type="MeshInstance3D" parent="Greybox" unique_id=1777960034]
+mesh = ExtResource("1_2winr")

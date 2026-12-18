@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_city_tower_disc.res" id="1_lbni2"]
+
+[node name="ut_kit_CityTowerDisc" type="Node3D" unique_id=735988356]
+metadata/ftf_asset_id = "ut_kit_CityTowerDisc"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(42.792942, 180, 42.792942)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=562690010]
+
+[node name="CityTowerDisc" type="MeshInstance3D" parent="Greybox" unique_id=1726165288]
+mesh = ExtResource("1_lbni2")

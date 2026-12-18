@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="1_7ulbm"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_sky_arch_1.res" id="2_pstcs"]
+
+[node name="ut_kit_SkyArch" type="Node3D" unique_id=1691218364]
+metadata/ftf_asset_id = "ut_kit_SkyArch"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(154, 180, 6)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1101371189]
+
+[node name="SkyArch" type="MeshInstance3D" parent="Greybox" unique_id=1187996489]
+material_override = ExtResource("1_7ulbm")
+mesh = ExtResource("2_pstcs")

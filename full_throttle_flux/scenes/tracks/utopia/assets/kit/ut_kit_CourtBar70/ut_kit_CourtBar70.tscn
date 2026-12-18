@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_court_bar_70.res" id="1_0mlxr"]
+
+[node name="ut_kit_CourtBar70" type="Node3D" unique_id=380260679]
+metadata/ftf_asset_id = "ut_kit_CourtBar70"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(18, 80, 70)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1015764403]
+
+[node name="CourtBar70" type="MeshInstance3D" parent="Greybox" unique_id=957566119]
+mesh = ExtResource("1_0mlxr")

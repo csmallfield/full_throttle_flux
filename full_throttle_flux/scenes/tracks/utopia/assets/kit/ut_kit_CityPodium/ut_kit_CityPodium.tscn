@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_city_podium.res" id="1_i2d2c"]
+
+[node name="ut_kit_CityPodium" type="Node3D" unique_id=206215388]
+metadata/ftf_asset_id = "ut_kit_CityPodium"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(74, 40, 74)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=912714723]
+
+[node name="CityPodium" type="MeshInstance3D" parent="Greybox" unique_id=113471902]
+mesh = ExtResource("1_i2d2c")

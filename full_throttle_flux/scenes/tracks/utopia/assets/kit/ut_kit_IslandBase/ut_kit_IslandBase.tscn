@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_island_base.res" id="1_1lh4x"]
+
+[node name="ut_kit_IslandBase" type="Node3D" unique_id=2037586245]
+metadata/ftf_asset_id = "ut_kit_IslandBase"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(510.00833, 12, 510.00833)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=116964922]
+
+[node name="IslandBase" type="MeshInstance3D" parent="Greybox" unique_id=1437611082]
+mesh = ExtResource("1_1lh4x")

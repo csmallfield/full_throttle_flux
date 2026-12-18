@@ -1,18 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="1_kctcp"]
-[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_skyway_arch_72_175_5_6.res" id="2_ue60p"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_SkyArch/ut_kit_SkyArch.tscn" id="1_xspyx"]
 
 [node name="ut_skyway_SkyArches_SkyArch2" type="Node3D" unique_id=252447609]
 metadata/ftf_asset_id = "ut_skyway_SkyArches_SkyArch2"
 metadata/ftf_district = "skyway"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(6, 180.8156, 154.00002)
+metadata/ftf_greybox_size = Vector3(6, 180, 154)
 metadata/ftf_source_nodes = PackedStringArray("SkyArches/SkyArch2/Arch")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=97989335]
 
-[node name="Arch" type="MeshInstance3D" parent="Greybox" unique_id=2069370845]
+[node name="SkyArch_01" type="Node3D" parent="Greybox" unique_id=1691218364 instance=ExtResource("1_xspyx")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
-material_override = ExtResource("1_kctcp")
-mesh = ExtResource("2_ue60p")
+metadata/ftf_asset_id = "ut_kit_SkyArch"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(154, 180, 6)
