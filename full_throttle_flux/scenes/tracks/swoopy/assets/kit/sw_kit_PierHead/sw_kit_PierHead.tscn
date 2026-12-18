@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_pier_head.res" id="1_xcgmd"]
+
+[node name="sw_kit_PierHead" type="Node3D" unique_id=1670252264]
+metadata/ftf_asset_id = "sw_kit_PierHead"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(28, 15.703927, 16)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=2112242261]
+
+[node name="PierHead" type="MeshInstance3D" parent="Greybox" unique_id=265841757]
+mesh = ExtResource("1_xcgmd")

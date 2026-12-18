@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_web_platform_pad.res" id="1_1rafo"]
+
+[node name="sw_kit_WebPlatformPad" type="Node3D" unique_id=1418534719]
+metadata/ftf_asset_id = "sw_kit_WebPlatformPad"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(54, 53.5, 78)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=316624701]
+
+[node name="WebPlatformPad" type="MeshInstance3D" parent="Greybox" unique_id=1603801756]
+mesh = ExtResource("1_1rafo")

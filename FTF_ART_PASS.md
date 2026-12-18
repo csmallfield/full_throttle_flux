@@ -128,7 +128,22 @@ Each placement in the JSON:
 
 `matrix` is X axis, Y axis, Z axis, translation (four floats each), in metres. That is the order Maya's `xform -matrix` takes. Note that `xform -matrix` reads translation in Maya's internal unit (cm) whatever the scene's working unit, so multiply the last row by 100 (the level importer does). `track_d` is the distance along the lap and `track_lat` the sideways offset (+ = right of travel), so you can find the asset while driving.
 
-`source` is the scene's id (it differs from `id` for shared scenes). `kind` is `mesh`, or `light` for a light-only asset with no guide. `scale` is 1 except for stretched city blocks. Guides are stored per source, so the 611 city blocks share eight guides.
+`source` is the scene's id (it differs from `id` for shared scenes). `kind` is `mesh`, `light` for a light-only asset with no guide, or `assembly` (below). `scale` is 1 except for stretched city blocks. Guides are stored per source, so the 611 city blocks share eight guides.
+
+An assembly has no guide. It lists its components as `parts`, each with its matrix in the assembly's own space, and the file ends with a `components` summary (id, guide, size, placements):
+
+```json
+{
+	"id": "sw_piers_Monolith_0040",
+	"kind": "assembly",
+	"matrix": [16 floats],
+	"parts": [
+		{"id": "PierHead_01", "source": "sw_kit_PierHead", "district": "kit", "tier": "component",
+		 "scene": "res://scenes/tracks/swoopy/assets/kit/sw_kit_PierHead/sw_kit_PierHead.tscn",
+		 "matrix": [16 floats], "has_art": false, "guide": "kit/sw_kit_PierHead/sw_kit_PierHead_guide.glb"}
+	]
+}
+```
 
 ## Commands
 
@@ -206,11 +221,12 @@ Every Swoopy district was one container of pieces, so each piece is its own asse
 | District | Scenes | Placements | Notes |
 |---|---|---|---|
 | deck | 21 | 21 | girder segments under the road |
-| piers | 75 | 75 | Monolith, Split and Trestle supports |
-| webs | 81 | 81 | truss links between supports, with their hung platforms |
-| overhead | 16 | 16 | Gallery, Upperdeck, Catwalks and Towers clusters |
-| platforms | 6 | 6 | 5 service decks, the start stands |
-| needles | 11 | 11 | `hero` |
+| piers | 75 | 75 | Monolith, Split and Trestle supports; assemblies |
+| webs | 81 | 81 | truss links between supports, with their hung platforms; assemblies |
+| overhead | 16 | 16 | Gallery, Upperdeck, Catwalks and Towers clusters; assemblies |
+| platforms | 6 | 6 | 5 service decks, the start stands; assemblies |
+| needles | 11 | 11 | `hero`; assemblies |
+| kit | 41 | 2,940 | the components those 189 assemblies are built from |
 | spires | 8 | 8 | the megastructures, `hero` |
 | clouds | 2 | 2 | the two cloud-sea planes, `env` |
 | city | 17 | 11,887 | ground and river (`env`), and 15 prototypes for 11,885 blocks |
@@ -239,11 +255,51 @@ The city works like Hairpin's background city: a `PrototypeScatter` (`City/Block
 * Chunks are 2,000 m (Hairpin's are 600 m), so the 16 km city costs about as many draw calls as the old 118 tiles: 65 to 120 more per frame (about 5%) from the spots measured.
 * Clouds are drawn by their shader, so their guides are plain planes.
 
+### The component kit
+
+The supports, webs, overhead clusters, platforms and needles used to be 189 one-off meshes. They are now **assemblies** of 41 components, `scenes/tracks/swoopy/assets/kit/sw_kit_<Name>/`, every placement at scale 1. Model a component once and every assembly that uses it follows.
+
+* **An assembly's scene** (`sw_piers_Monolith_0040.tscn`) keeps its id, tier and placement in the layout. Its `Greybox` holds instances of kit scenes instead of a mesh, and it carries `ftf_assembly` metadata. To make one assembly special, hide its `Greybox` and add your own model, as for any asset.
+* **A component's scene** is an ordinary asset scene (tier `component`): `Greybox` with one mesh, pivot at the point it attaches by. Bring art back the same way: instance your model, hide `Greybox`.
+* **Built from the deck down.** Sections have fixed heights and hang from the road; the lowest one sinks into the street, a base or a footing, which takes up the difference in height. Don't model anything important at the bottom of a section that can be the lowest (`PierShaftC`, `LatticeSection`, `LatticeBase`, `OverheadLeg`, the needles).
+* **Heads tilt, shafts don't.** `PierHead` and `TrestleHead` sit in the banked track frame and roll on a barrel 10.5 m below the girder; everything under them is vertical. The bank (up to 40°) shows only at that joint.
+* **Links end inside a `WebNode`.** Spans are whole 48 m sections, so each end stops up to 12 m short of, or past, the support's axis, inside the 30 m clamp.
+
+| Component | Placed | Size (m) | What it is |
+|---|---|---|---|
+| `PierHead` | 54 | 28 × 15 | bearing cap, pads and barrel for Monolith and Split supports |
+| `PierShaftA` / `B` / `C` | 72 / 144 / 183 | 18 × 12, 26 × 16, 34 × 21, each 64 tall | shaft sections, slimmest at the top, with a band at the foot |
+| `PierBase` | 54 | 74 × 46 × 30 | stepped plinth with a sleeve for the lowest shaft section |
+| `PierFork` | 18 | 32 × 200 | two raking legs under a crosshead (Split supports) |
+| `TrestleHead` | 21 | 40 × 28 | the wider head for trestles |
+| `LatticeSection`, `LatticeSectionFloor` | 126, 66 | 39 × 29 × 72 | four-leg lattice level; the floor variant has a slab on top. Trestles and scaffold towers |
+| `LatticeBase` | 21 | 95 × 67 × 288 | splayed foot of a trestle, four levels |
+| `Footing` | 254 | 14 × 14 × 12 | pedestal wherever a leg meets the street |
+| `WebTruss`, `WebGirder` | 259, 84 | 48 long | one section of a link |
+| `WebNode` | 162 | 20 × 18 × 30 | clamp where a link lands on a support |
+| `WebPlatformHangar`, `Yard`, `Pad` | 10 each | 54 × 78 | hung work platforms, with mast and hanger rods |
+| `OverheadLeg` | 700 | 6 × 6 × 128 | outboard leg section |
+| `LegTie` | 130 | 40 long | strut from a leg into the girder, under the road |
+| `ScaffoldPanel16`, `28`, `40`, `52` | 15, 157, 162, 40 | 120 tall | side bracing between two legs, in four lengths |
+| `GalleryPortal`, `GalleryBay` | 35, 30 | 92 wide, 36 long | cross truss over the road, and the lattice from one to the next |
+| `CatwalkSpan` | 12 | 92 wide | light truss, walkway, pipes, beacons |
+| `OverheadBeam` | 18 | 98 × 5 × 6 | tower gates and the upper decks' transfer girders |
+| `TowerCrown`, `SkyBridge` | 10, 10 | 216 tall, 126 long | top of a scaffold tower with its floors and mast, and the bridge between two |
+| `UpperDeckSlab`, `UpperDeckWorks` | 6, 2 | 122 × 43 | one bay of the upper deck, and the hangar, tanks and crane on it |
+| `ServiceDeckHangar`, `Pads`, `Tanks` | 2, 2, 1 | 98 × 84 deck | service decks with their struts back to the support |
+| `StandBay`, `SignalPylon` | 19, 19 | 20 m bay | the start stands, one bay at a time |
+| `NeedlePodium`, `NeedleDiscs`, `Stack`, `Fork`, `Blade` | 11, 3, 3, 3, 2 | 1,000 tall | one needle per design, sunk into its podium to its own height |
+
+What changed in the look: the supports step in three sizes where they used to taper, trestles splay only in their bottom 288 m, every support top is a tilting head, and the needles of one design are now the same shape at different heights. The girder under the road (21 segments, swept along the track) and the eight spires are as they were.
+
+`tools/swoopy/build_swoopy_kit.gd` generated the kit and the assemblies from the gray box plan. **It overwrites the kit scenes and the assembly scenes**, so once art is in, run it only for districts you want rebuilt (`-- piers webs`), with `--no-kit` to leave the components alone.
+
 ## Utopia and Swoopy: checks
 
-* Everything sits where it was. Utopia: all 1,234 meshes within 0.73 mm. Swoopy: all 232 meshes within 0.5 mm, and all 11,885 city blocks within 0.06 mm. Materials, screen parameters and shadow settings are unchanged, and the track dressing (5,470 and 8,418 greebles) is untouched.
+* Everything sits where it was. Utopia: all 1,234 meshes within 0.73 mm. Swoopy: all 232 meshes within 0.5 mm, and all 11,885 city blocks within 0.06 mm (before the component kit, which changes Swoopy's structures on purpose). Materials, screen parameters and shadow settings are unchanged, and the track dressing (5,470 and 8,418 greebles) is untouched.
 * Rendered from the same cameras, before and after differ by less than half a grey level on average (moving clouds and water).
-* Clearance: Utopia 1,234 meshes, Swoopy 232, 0 intrusions.
+* Clearance: Utopia 1,234 meshes, Swoopy 2,983 (with the kit), 0 intrusions.
+* Swoopy with the kit, from 24 points round the lap on an RTX 3080: 2,697 draw calls on average (2,877 before), the same 1.12 M triangles, and 4.1 ms a frame (3.9 before).
 * `build_utopia.gd` and `build_swoopy.gd` no longer generate any district. The `replacements/<district>.tscn` detail swaps in their READMEs no longer apply: model into the asset scenes instead.
 
 ## Greebles
@@ -310,6 +366,7 @@ FTF_hairpin_alley
 ```
 
 * **Your art replaces the guide automatically:** if the asset's (or, for shared scenes, the source's) working folder has `<id>.ma`, `<id>.mb` or `<id>_art.fbx`, that file is **referenced** instead of the guide. Edit the asset file, reload the reference, and the level scene follows.
+* **Assemblies** come in as a group at the asset's placement holding one instance per component, so the 2,940 component placements in Swoopy share 41 sources. A component's art goes in `kit/<component id>/<component id>.ma`; a model for one whole assembly goes in that assembly's own folder and replaces its components.
 * Light-only placements (deck lights) appear as 1 m locators.
 * Each build has its own namespaces (`ftf_<level>__...`), so several levels and the greeble library can be in one scene, and rebuilding one leaves the others alone.
 * Every placed node has `ftf_id`, `ftf_source`, `ftf_district`, `ftf_tier`, `ftf_scene`, `track_d`, `track_lat` and `ftf_has_art` attributes.

@@ -8,6 +8,12 @@ Reads <level>_assets.json written by tools/art_pass/export_level_assets.gd
       _library         hidden: one copy of every source (guide or your art)
       <district>       one group per district
         <asset id>     an instance of its source, placed from the JSON
+        <asset id>     or, for an assembly, a group of instances of its components
+
+An assembly (Swoopy's supports, webs, overhead clusters ...) is built from a
+small kit of components, so one model in kit/<component id>/ shows up in
+every assembly that uses it. Put <asset id>.ma in the assembly's own folder
+to replace that one assembly with a model of its own.
 
 Your art replaces the guide automatically: if <district>/<id>/ next to the
 guide holds <id>.ma, <id>.mb or <id>_art.fbx, that file is referenced instead.
@@ -169,6 +175,18 @@ def _instance_under(src_kids, parent_obj, name):
     return fn.fullPathName()
 
 
+def _source_kids(src, asset, level, lib, is_art, sources, source_kids):
+    """Loads a source file into _library once and returns its children, which
+    every placement of it instances."""
+    if src not in sources:
+        sid = _source(asset)
+        g = _load(src, _ns(level, ("art_" if is_art else "guide_") + sid), "src_" + sid, reference=is_art)
+        sources[src] = mc.ls(mc.parent(g, lib), long=True)[0]
+        fn = om.MFnDagNode(_mobject(sources[src]))
+        source_kids[src] = [fn.child(c) for c in range(fn.childCount())]
+    return source_kids[src]
+
+
 def _tag(node, asset, has_art):
     for attr, val in (("ftf_id", asset["id"]), ("ftf_source", _source(asset)), ("ftf_district", asset["district"]),
                       ("ftf_tier", asset.get("tier", "")), ("ftf_scene", asset.get("scene", ""))):
@@ -233,6 +251,7 @@ def build(json_path=None, use_art=True, with_track=True):
     sets = {}
     missing = []
     placed = 0
+    placed_parts = 0
     try:
         for i, a in enumerate(assets):
             if interactive:
@@ -247,7 +266,31 @@ def build(json_path=None, use_art=True, with_track=True):
                 district_obj[d] = _mobject(districts[d])
                 lay = mc.createDisplayLayer(name="ftf_%s_%s" % (level, d), empty=True)
                 mc.editDisplayLayerMembers(lay, districts[d], noRecurse=True)
-            if src is None and a.get("kind") == "light":
+            parts = a.get("parts") or []
+            if art is None and parts:
+                # an assembly: a group at the asset's placement, one instance per component
+                node = mc.createNode("transform", name=a["id"], parent=districts[d])
+                node = mc.ls(node, long=True)[0]
+                node_obj = _mobject(node)
+                all_art = True
+                for p in parts:
+                    part_art = _find_art(base, p) if use_art else None
+                    psrc = part_art or _guide_fbx(base, p)
+                    if psrc is None:
+                        missing.append("%s/%s" % (a["id"], p["id"]))
+                        continue
+                    all_art = all_art and bool(part_art)
+                    kids = _source_kids(psrc, p, level, lib, bool(part_art), sources, source_kids)
+                    child = _instance_under(kids, node_obj, p["id"])
+                    pm = list(p["matrix"])
+                    pm[12], pm[13], pm[14] = pm[12] * k, pm[13] * k, pm[14] * k
+                    mc.xform(child, matrix=pm, worldSpace=False)
+                    for attr, val in (("ftf_id", p["id"]), ("ftf_source", _source(p))):
+                        mc.addAttr(child, longName=attr, dataType="string")
+                        mc.setAttr(child + "." + attr, val, type="string")
+                    placed_parts += 1
+                art = all_art  # for the ftf_has_art tag
+            elif src is None and a.get("kind") == "light":
                 # light-only asset (deck lights): a 1 m locator marks it
                 node = mc.createNode("transform", name=a["id"], parent=districts[d])
                 node = mc.ls(node, long=True)[0]
@@ -257,14 +300,8 @@ def build(json_path=None, use_art=True, with_track=True):
                 missing.append(a["id"])
                 continue
             else:
-                if src not in sources:
-                    sid = _source(a)
-                    g = _load(src, _ns(level, ("art_" if art else "guide_") + sid),
-                              "src_" + sid, reference=bool(art))
-                    sources[src] = mc.ls(mc.parent(g, lib), long=True)[0]
-                    fn = om.MFnDagNode(_mobject(sources[src]))
-                    source_kids[src] = [fn.child(c) for c in range(fn.childCount())]
-                node = _instance_under(source_kids[src], district_obj[d], a["id"])
+                kids = _source_kids(src, a, level, lib, bool(art), sources, source_kids)
+                node = _instance_under(kids, district_obj[d], a["id"])
             m = list(a["matrix"])
             m[12], m[13], m[14] = m[12] * k, m[13] * k, m[14] * k
             mc.xform(node, matrix=m, worldSpace=False)
@@ -279,6 +316,8 @@ def build(json_path=None, use_art=True, with_track=True):
             mc.progressWindow(endProgress=True)
     mc.select(clear=True)
     msg = "FTF %s: %d assets placed from %d sources (%s units)" % (level, placed, len(sources), unit)
+    if placed_parts:
+        msg += ", %d component placements" % placed_parts
     if missing:
         msg += "; %d without an FBX guide (run glb_to_fbx.py): %s" % (
             len(missing), ", ".join(missing[:5]) + (" ..." if len(missing) > 5 else ""))

@@ -1,16 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_platforms_deck_2877.res" id="1_5xe6h"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_ServiceDeckTanks/sw_kit_ServiceDeckTanks.tscn" id="1_5xe6h"]
 
-[node name="sw_platforms_ServiceDeck_2877" type="Node3D" unique_id=417089482]
+[node name="sw_platforms_ServiceDeck_2877" type="Node3D" unique_id=571176572]
 metadata/ftf_asset_id = "sw_platforms_ServiceDeck_2877"
 metadata/ftf_district = "platforms"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(90.812256, 175.6575, 133.45215)
 metadata/ftf_source_nodes = PackedStringArray("ServiceDecks/ServiceDeck_2877")
+metadata/ftf_assembly = true
+metadata/ftf_greybox_size = Vector3(93.121414, 171.0575, 135.88672)
 
-[node name="Greybox" type="Node3D" parent="." unique_id=203016280]
+[node name="Greybox" type="Node3D" parent="." unique_id=715021986]
 
-[node name="ServiceDeck_2877" type="MeshInstance3D" parent="Greybox" unique_id=2080337501]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 653.156, 55.782, -164.26701)
-mesh = ExtResource("1_5xe6h")
+[node name="ServiceDeckTanks_01" type="Node3D" parent="Greybox" unique_id=404919960 instance=ExtResource("1_5xe6h")]
+transform = Transform3D(-0.071719676, 0, -0.99742484, 0, 1, 0, 0.99742484, 0, -0.071719676, 5.6658325, 121.8575, -63.956535)
+metadata/ftf_asset_id = "sw_kit_ServiceDeckTanks"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(130.19754, 171.0575, 84)

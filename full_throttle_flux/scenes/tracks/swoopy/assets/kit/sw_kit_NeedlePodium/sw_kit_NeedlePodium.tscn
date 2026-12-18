@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_needle_podium.res" id="1_kf3fu"]
+
+[node name="sw_kit_NeedlePodium" type="Node3D" unique_id=1575243094]
+metadata/ftf_asset_id = "sw_kit_NeedlePodium"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 34, 90)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1135501203]
+
+[node name="NeedlePodium" type="MeshInstance3D" parent="Greybox" unique_id=898630649]
+cast_shadow = 0
+mesh = ExtResource("1_kf3fu")

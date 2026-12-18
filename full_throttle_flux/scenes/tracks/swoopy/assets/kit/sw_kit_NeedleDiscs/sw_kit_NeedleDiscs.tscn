@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_needle_discs.res" id="1_6npmy"]
+
+[node name="sw_kit_NeedleDiscs" type="Node3D" unique_id=1921496068]
+metadata/ftf_asset_id = "sw_kit_NeedleDiscs"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(82.289925, 1003.25, 82.289925)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=442716131]
+
+[node name="NeedleDiscs" type="MeshInstance3D" parent="Greybox" unique_id=1253963141]
+cast_shadow = 0
+mesh = ExtResource("1_6npmy")

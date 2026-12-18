@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_service_deck_pads.res" id="1_i077f"]
+
+[node name="sw_kit_ServiceDeckPads" type="Node3D" unique_id=1889815307]
+metadata/ftf_asset_id = "sw_kit_ServiceDeckPads"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(130.19754, 128.85748, 84)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1566981623]
+
+[node name="ServiceDeckPads" type="MeshInstance3D" parent="Greybox" unique_id=1758721664]
+mesh = ExtResource("1_i077f")

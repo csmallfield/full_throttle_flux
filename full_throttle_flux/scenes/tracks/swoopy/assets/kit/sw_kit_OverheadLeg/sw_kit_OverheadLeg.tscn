@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_overhead_leg.res" id="1_k0xcu"]
+
+[node name="sw_kit_OverheadLeg" type="Node3D" unique_id=545764674]
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1508103311]
+
+[node name="OverheadLeg" type="MeshInstance3D" parent="Greybox" unique_id=1174007310]
+mesh = ExtResource("1_k0xcu")

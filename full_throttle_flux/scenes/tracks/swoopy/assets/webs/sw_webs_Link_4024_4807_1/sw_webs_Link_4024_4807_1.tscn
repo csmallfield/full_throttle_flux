@@ -1,16 +1,49 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_webs_link_35_41_1.res" id="1_dm3rp"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_WebTruss/sw_kit_WebTruss.tscn" id="1_80kw3"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_WebNode/sw_kit_WebNode.tscn" id="2_m7eb7"]
 
-[node name="sw_webs_Link_4024_4807_1" type="Node3D" unique_id=1071568738]
+[node name="sw_webs_Link_4024_4807_1" type="Node3D" unique_id=1625379122]
 metadata/ftf_asset_id = "sw_webs_Link_4024_4807_1"
 metadata/ftf_district = "webs"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(54.572083, 16, 163.07065)
 metadata/ftf_source_nodes = PackedStringArray("Links/Link_4024_4807_1")
+metadata/ftf_assembly = true
+metadata/ftf_greybox_size = Vector3(62.382996, 18, 177.93692)
 
-[node name="Greybox" type="Node3D" parent="." unique_id=878457714]
+[node name="Greybox" type="Node3D" parent="." unique_id=1428280715]
 
-[node name="Link_4024_4807_1" type="MeshInstance3D" parent="Greybox" unique_id=519526164]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 679.71204, 15.745001, 164.74501)
-mesh = ExtResource("1_dm3rp")
+[node name="WebTruss_01" type="Node3D" parent="Greybox" unique_id=872135054 instance=ExtResource("1_80kw3")]
+transform = Transform3D(-0.97054696, 0, -0.24091214, 0, 1, 0, 0.24091214, 0, -0.97054696, 14.774719, 0.3000021, 55.436256)
+metadata/ftf_asset_id = "sw_kit_WebTruss"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(3.4, 15.4, 49.624855)
+
+[node name="WebTruss_02" type="Node3D" parent="Greybox" unique_id=242849580 instance=ExtResource("1_80kw3")]
+transform = Transform3D(-0.97054696, 0, -0.24091214, 0, 1, 0, 0.24091214, 0, -0.97054696, 3.2109375, 0.3000021, 8.850006)
+metadata/ftf_asset_id = "sw_kit_WebTruss"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(3.4, 15.4, 49.624855)
+
+[node name="WebTruss_03" type="Node3D" parent="Greybox" unique_id=97484791 instance=ExtResource("1_80kw3")]
+transform = Transform3D(-0.97054696, 0, -0.24091214, 0, 1, 0, 0.24091214, 0, -0.97054696, -8.352844, 0.3000021, -37.73625)
+metadata/ftf_asset_id = "sw_kit_WebTruss"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(3.4, 15.4, 49.624855)
+
+[node name="WebNode_01" type="Node3D" parent="Greybox" unique_id=609988044 instance=ExtResource("2_m7eb7")]
+transform = Transform3D(-0.97054696, 0, -0.24091214, 0, 1, 0, 0.24091214, 0, -0.97054696, 21.083252, -0.9999981, 80.85114)
+metadata/ftf_asset_id = "sw_kit_WebNode"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(20, 18, 30)
+
+[node name="WebNode_02" type="Node3D" parent="Greybox" unique_id=625247643 instance=ExtResource("2_m7eb7")]
+transform = Transform3D(-0.97054696, 0, -0.24091214, 0, 1, 0, 0.24091214, 0, -0.97054696, -14.661438, -0.9999981, -63.15114)
+metadata/ftf_asset_id = "sw_kit_WebNode"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(20, 18, 30)

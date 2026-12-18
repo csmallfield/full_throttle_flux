@@ -1,6 +1,8 @@
 # Swoopy: sky-high greybox
 
 > **Art pass:** every district is now per-asset scenes placed by `swoopy_layout.tscn` (the track dressing is unchanged), and `build_swoopy.gd` no longer generates any of them. The district scenes, detail swaps and regeneration steps below describe the gray box as it was built. See `FTF_ART_PASS.md` at the repo root.
+>
+> **Component kit:** the supports, webs, overhead clusters, platforms and needles are no longer one mesh each. They are assembled from 41 reusable components in `assets/kit/` by `tools/swoopy/build_swoopy_kit.gd`, so their shapes differ from the descriptions below (stepped shafts, tilting heads, fixed sections). See "The component kit" in `FTF_ART_PASS.md`.
 
 The environment for **Swoopy** (`test_circuit_5_live`). It's built with the Utopia toolkit, so `scenes/tracks/utopia/README_UTOPIA_GREYBOX.md` covers the shared systems: track space, clearance guards, zone dressing, the sky controller and detail swaps.
 

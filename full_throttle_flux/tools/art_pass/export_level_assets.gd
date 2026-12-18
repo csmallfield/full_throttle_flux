@@ -6,6 +6,7 @@ extends SceneTree
 ## Safe to re-run any time; it only reads the project. Writes under
 ## <out>/<level>/ (default out: ArtLevels.DEFAULT_OUT):
 ##   <district>/<id>/<id>_guide.glb   the asset's Greybox at the origin, true size
+##   kit/<id>/<id>_guide.glb          a component that assemblies are built from
 ##   _track/<level>_track.glb         road + walls baked from the CSG, world space
 ##   <level>_assets.json              every asset with its world transform
 ##
@@ -15,6 +16,7 @@ extends SceneTree
 
 var kit: UtopiaKit
 var _mat_cache := {}
+var components := {}    # kit scene id -> summary, for the manifest
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -45,6 +47,7 @@ func _initialize() -> void:
 		"units": "meters",
 		"up_axis": "+Y",
 		"asset_front": "-Z",
+		"parts": "an asset of kind 'assembly' lists its components; each part's matrix is in the asset's own space",
 		"matrix_layout": "16 floats: X axis, Y axis, Z axis, translation (4 each, last of each 0/0/0/1); Maya xform -matrix order",
 		"track": {"length": kit.length},
 		"assets": [],
@@ -70,6 +73,8 @@ func _initialize() -> void:
 				continue
 			manifest.assets.append(_entry(inst, String(inst.name), (inst as Node3D).global_transform,
 					String(gnode.name), inst.scene_file_path, guides, base))
+	if not components.is_empty():
+		manifest["components"] = components.values()
 	var f := FileAccess.open(base.path_join("%s_assets.json" % level), FileAccess.WRITE)
 	f.store_string(JSON.stringify(manifest, "\t", false))
 	f.close()
@@ -92,8 +97,6 @@ func _proto(scene: String, cache: Dictionary) -> Node3D:
 ## guide); `id` names the placement, which differs from the scene's id when one
 ## scene is placed many times (deck lights, city prototypes).
 func _entry(src: Node3D, id: String, xf: Transform3D, group: String, scene: String, guides: Dictionary, base: String) -> Dictionary:
-	var b := xf.basis
-	var o := xf.origin
 	var source := String(src.get_meta("ftf_asset_id", id))
 	var district := String(src.get_meta("ftf_district", group.to_snake_case()))
 	var size: Vector3 = src.get_meta("ftf_greybox_size", Vector3.ZERO)
@@ -102,9 +105,57 @@ func _entry(src: Node3D, id: String, xf: Transform3D, group: String, scene: Stri
 	var lights := src.find_children("*", "Light3D", true, false).size()
 	var greybox_mesh := gb != null and not gb.find_children("*", "MeshInstance3D", true, false).is_empty()
 	var any_mesh := not src.find_children("*", "MeshInstance3D", true, false).is_empty()
+	# an assembly is placed as its components; it has no guide of its own
+	var parts := _parts(src, guides, base) if src.get_meta("ftf_assembly", false) and gb and gb.visible else []
 	if not guides.has(scene):
 		var rel := "%s/%s/%s_guide.glb" % [district, source, source]
-		guides[scene] = rel if greybox_mesh and _export_guide(src, base.path_join(rel)) else ""
+		guides[scene] = rel if parts.is_empty() and greybox_mesh and _export_guide(src, base.path_join(rel)) else ""
+	var e := _entry_dict(src, id, xf, source, district, size, tc, scene, lights, any_mesh, gb, guides)
+	if not parts.is_empty():
+		e["kind"] = "assembly"
+		e["parts"] = parts
+		e["has_art"] = parts.all(func(p): return p.has_art)
+	return e
+
+## The components of an assembly: kit scenes instanced under its Greybox,
+## each with its matrix in the assembly's own space.
+func _parts(src: Node3D, guides: Dictionary, base: String) -> Array:
+	var out := []
+	for c in src.get_node("Greybox").get_children():
+		if not c is Node3D or c.scene_file_path == "":
+			continue
+		var part := c as Node3D
+		var scene := part.scene_file_path
+		var source := String(part.get_meta("ftf_asset_id", scene.get_file().get_basename()))
+		var district := String(part.get_meta("ftf_district", "kit"))
+		var pgb := part.get_node_or_null("Greybox") as Node3D
+		if not guides.has(scene):
+			var rel := "%s/%s/%s_guide.glb" % [district, source, source]
+			guides[scene] = rel if pgb and _export_guide(part, base.path_join(rel)) else ""
+		if not components.has(source):
+			var size: Vector3 = part.get_meta("ftf_greybox_size", Vector3.ZERO)
+			components[source] = {"id": source, "district": district, "scene": scene, "guide": guides[scene],
+				"greybox_size": [size.x, size.y, size.z], "placements": 0}
+		components[source].placements += 1
+		var b := part.transform.basis
+		var o := part.transform.origin
+		out.append({
+			"id": String(part.name),
+			"source": source,
+			"district": district,
+			"tier": String(part.get_meta("ftf_tier", "component")),
+			"scene": scene,
+			"matrix": [b.x.x, b.x.y, b.x.z, 0.0, b.y.x, b.y.y, b.y.z, 0.0,
+					b.z.x, b.z.y, b.z.z, 0.0, o.x, o.y, o.z, 1.0],
+			"has_art": (not pgb.visible) if pgb else true,
+			"guide": guides[scene],
+		})
+	return out
+
+func _entry_dict(src: Node3D, id: String, xf: Transform3D, source: String, district: String, size: Vector3,
+		tc: Vector2, scene: String, lights: int, any_mesh: bool, gb: Node3D, guides: Dictionary) -> Dictionary:
+	var b := xf.basis
+	var o := xf.origin
 	return {
 		"id": id,
 		"source": source,

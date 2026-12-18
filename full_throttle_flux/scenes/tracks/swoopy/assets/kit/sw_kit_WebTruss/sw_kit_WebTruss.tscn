@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_web_truss.res" id="1_rwa52"]
+
+[node name="sw_kit_WebTruss" type="Node3D" unique_id=872135054]
+metadata/ftf_asset_id = "sw_kit_WebTruss"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(3.4, 15.4, 49.624855)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1435026213]
+
+[node name="WebTruss" type="MeshInstance3D" parent="Greybox" unique_id=1112380912]
+mesh = ExtResource("1_rwa52")

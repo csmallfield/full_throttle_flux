@@ -1,16 +1,64 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_webs_link_31_43_210.res" id="1_cots6"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_WebGirder/sw_kit_WebGirder.tscn" id="1_iompe"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_WebNode/sw_kit_WebNode.tscn" id="2_hdcrl"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_WebPlatformYard/sw_kit_WebPlatformYard.tscn" id="3_r6nx8"]
 
-[node name="sw_webs_Link_3523_5011_210" type="Node3D" unique_id=1860265215]
+[node name="sw_webs_Link_3523_5011_210" type="Node3D" unique_id=1948963535]
 metadata/ftf_asset_id = "sw_webs_Link_3523_5011_210"
 metadata/ftf_district = "webs"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(81.99927, 53.5, 207.82135)
 metadata/ftf_source_nodes = PackedStringArray("Links/Link_3523_5011_210")
+metadata/ftf_assembly = true
+metadata/ftf_greybox_size = Vector3(77.40732, 53.5, 221.14633)
 
-[node name="Greybox" type="Node3D" parent="." unique_id=1815078470]
+[node name="Greybox" type="Node3D" parent="." unique_id=1556297659]
 
-[node name="Link_3523_5011_210" type="MeshInstance3D" parent="Greybox" unique_id=1766372183]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 345.87903, 226.02402, -916.814)
-mesh = ExtResource("1_cots6")
+[node name="WebGirder_01" type="Node3D" parent="Greybox" unique_id=1437115793 instance=ExtResource("1_iompe")]
+transform = Transform3D(-0.9670905, 0, -0.25443292, 0, 1, 0, 0.25443292, 0, -0.9670905, 20.461456, 6, 76.30286)
+metadata/ftf_asset_id = "sw_kit_WebGirder"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(9, 10, 48)
+
+[node name="WebGirder_02" type="Node3D" parent="Greybox" unique_id=989110805 instance=ExtResource("1_iompe")]
+transform = Transform3D(-0.9670905, 0, -0.25443292, 0, 1, 0, 0.25443292, 0, -0.9670905, 8.248688, 6, 29.882507)
+metadata/ftf_asset_id = "sw_kit_WebGirder"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(9, 10, 48)
+
+[node name="WebGirder_03" type="Node3D" parent="Greybox" unique_id=1484945308 instance=ExtResource("1_iompe")]
+transform = Transform3D(-0.9670905, 0, -0.25443292, 0, 1, 0, 0.25443292, 0, -0.9670905, -3.9640808, 6, -16.53778)
+metadata/ftf_asset_id = "sw_kit_WebGirder"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(9, 10, 48)
+
+[node name="WebGirder_04" type="Node3D" parent="Greybox" unique_id=1508339322 instance=ExtResource("1_iompe")]
+transform = Transform3D(-0.9670905, 0, -0.25443292, 0, 1, 0, 0.25443292, 0, -0.9670905, -16.17685, 6, -62.95813)
+metadata/ftf_asset_id = "sw_kit_WebGirder"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(9, 10, 48)
+
+[node name="WebNode_01" type="Node3D" parent="Greybox" unique_id=609988044 instance=ExtResource("2_hdcrl")]
+transform = Transform3D(-0.9670905, 0, -0.25443292, 0, 1, 0, 0.25443292, 0, -0.9670905, 26.747223, 1, 100.194824)
+metadata/ftf_asset_id = "sw_kit_WebNode"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(20, 18, 30)
+
+[node name="WebNode_02" type="Node3D" parent="Greybox" unique_id=1432147392 instance=ExtResource("2_hdcrl")]
+transform = Transform3D(-0.9670905, 0, -0.25443292, 0, 1, 0, 0.25443292, 0, -0.9670905, -22.462646, 1, -86.85016)
+metadata/ftf_asset_id = "sw_kit_WebNode"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(20, 18, 30)
+
+[node name="WebPlatformYard_01" type="Node3D" parent="Greybox" unique_id=1864906301 instance=ExtResource("3_r6nx8")]
+transform = Transform3D(-0.9670905, 0, -0.25443292, 0, 1, 0, 0.25443292, 0, -0.9670905, 5.422943, 6, 19.141968)
+metadata/ftf_asset_id = "sw_kit_WebPlatformYard"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(54, 53.5, 78)

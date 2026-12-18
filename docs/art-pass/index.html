@@ -201,11 +201,12 @@ img.shot { cursor: zoom-in; }
   <thead><tr><th>Level</th><th>Prefix</th><th>Scenes</th><th>Placements</th><th>What became an asset</th></tr></thead>
   <tbody>
     <tr><td>Utopia</td><td><code>ut</code></td><td>246</td><td>246</td><td>Set pieces stay whole (<code>ut_concourse_Gate</code>, <code>ut_canyon_Atrium</code>, <code>ut_hairpin_Pivot</code>): 32 hero. Rows of buildings, walls, pylons, portals and towers are one asset each (<code>ut_arcade_Flanks_N03</code>), as are the radial city's 102 buildings (<code>ut_base_Fabric_T003</code>): 213 family. The water is <code>env</code>.</td></tr>
-    <tr><td>Swoopy</td><td><code>sw</code></td><td>237</td><td>12,107</td><td>Every girder, support, truss link, overhead cluster and service deck (199 family), the 11 needles and 8 spires (hero), the clouds, ground and river (<code>env</code>), and a city of 11,885 blocks drawn from 15 <a href="#city">prototypes</a>.</td></tr>
+    <tr><td>Swoopy</td><td><code>sw</code></td><td>278</td><td>12,107</td><td>Every girder, support, truss link, overhead cluster and service deck (199 family), the 11 needles and 8 spires (hero), the clouds, ground and river (<code>env</code>), and a city of 11,885 blocks drawn from 15 <a href="#city">prototypes</a>. The supports, links, clusters, decks and needles (189 assets) are assemblies of 41 reusable components, placed 2,940 times.</td></tr>
   </tbody>
 </table></div>
 <ul>
   <li>Everything sits where it was, to the millimetre, with the same materials, and both levels still report 0 <a href="#clearance">clearance</a> intrusions.</li>
+  <li>Swoopy's structures are built from a kit: <code>assets/kit/sw_kit_PierShaftA</code>, <code>sw_kit_WebTruss</code>, <code>sw_kit_GalleryPortal</code> and 38 more, all placed at scale 1. Model a component once and every support, link or cluster that uses it follows. In Maya an assembly is a group of component instances. The list is under "The component kit" in <code>FTF_ART_PASS.md</code>.</li>
   <li>In Swoopy's names the number is usually the distance along the lap: <code>sw_piers_Trestle_2124</code>, <code>sw_overhead_Gallery_0295</code>.</li>
   <li>Swoopy's city prototypes are split by footprint (a 27 m lot, a 54 × 27 m bar, a 54 × 54 m block) and height, and by its two materials (<code>A_</code> has the towers). Footprints hardly stretch; heights stretch 0.4–2.2 times. The full table is in <code>FTF_ART_PASS.md</code>.</li>
   <li>The <code>env</code> tier marks water, ground and cloud planes: their look comes from shaders, so they're placed like assets but not modelled like buildings.</li>

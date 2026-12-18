@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_pier_shaft_c.res" id="1_7thxi"]
+
+[node name="sw_kit_PierShaftC" type="Node3D" unique_id=769399720]
+metadata/ftf_asset_id = "sw_kit_PierShaftC"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(37, 64, 24)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1692477331]
+
+[node name="PierShaftC" type="MeshInstance3D" parent="Greybox" unique_id=644898874]
+mesh = ExtResource("1_7thxi")

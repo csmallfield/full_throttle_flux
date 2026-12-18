@@ -1,16 +1,94 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_piers_pier_2489.res" id="1_xdd2x"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_TrestleHead/sw_kit_TrestleHead.tscn" id="1_10mqq"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_LatticeSectionFloor/sw_kit_LatticeSectionFloor.tscn" id="2_hhj28"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_LatticeSection/sw_kit_LatticeSection.tscn" id="3_f1lcy"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_LatticeBase/sw_kit_LatticeBase.tscn" id="4_bcfvn"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_Footing/sw_kit_Footing.tscn" id="5_fvo21"]
 
-[node name="sw_piers_Trestle_2489" type="Node3D" unique_id=1661744241]
+[node name="sw_piers_Trestle_2489" type="Node3D" unique_id=1147573046]
 metadata/ftf_asset_id = "sw_piers_Trestle_2489"
 metadata/ftf_district = "piers"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(101.3876, 600.24493, 119.60602)
 metadata/ftf_source_nodes = PackedStringArray("Supports/Trestle_2489")
+metadata/ftf_assembly = true
+metadata/ftf_greybox_size = Vector3(92.58724, 663.8988, 110.82292)
 
-[node name="Greybox" type="Node3D" parent="." unique_id=248161237]
+[node name="Greybox" type="Node3D" parent="." unique_id=903069824]
 
-[node name="Trestle_2489" type="MeshInstance3D" parent="Greybox" unique_id=726108759]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 132.248, 520.82605, -375.713)
-mesh = ExtResource("1_xdd2x")
+[node name="TrestleHead_01" type="Node3D" parent="Greybox" unique_id=1827799709 instance=ExtResource("1_10mqq")]
+transform = Transform3D(-0.30121148, 0.032330766, -0.9530091, 0.05254422, 0.99846935, 0.017265685, 0.9521086, -0.0448745, -0.3024492, -0.40412903, 598.9523, 0.5609436)
+metadata/ftf_asset_id = "sw_kit_TrestleHead"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(40, 15.703927, 28)
+
+[node name="LatticeSectionFloor_01" type="Node3D" parent="Greybox" unique_id=699215992 instance=ExtResource("2_hhj28")]
+transform = Transform3D(-0.3024943, 0, -0.9531512, 0, 1, 0, 0.9531512, 0, -0.3024943, -0.74360657, 513.4684, 1.0321045)
+metadata/ftf_asset_id = "sw_kit_LatticeSectionFloor"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(45, 72.45625, 35)
+
+[node name="LatticeSection_01" type="Node3D" parent="Greybox" unique_id=1037851355 instance=ExtResource("3_f1lcy")]
+transform = Transform3D(-0.3024943, 0, -0.9531512, 0, 1, 0, 0.9531512, 0, -0.3024943, -0.74360657, 441.46838, 1.0321045)
+metadata/ftf_asset_id = "sw_kit_LatticeSection"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39, 72.45625, 29)
+
+[node name="LatticeSection_02" type="Node3D" parent="Greybox" unique_id=1455864256 instance=ExtResource("3_f1lcy")]
+transform = Transform3D(-0.3024943, 0, -0.9531512, 0, 1, 0, 0.9531512, 0, -0.3024943, -0.74360657, 369.46838, 1.0321045)
+metadata/ftf_asset_id = "sw_kit_LatticeSection"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39, 72.45625, 29)
+
+[node name="LatticeSectionFloor_02" type="Node3D" parent="Greybox" unique_id=783565662 instance=ExtResource("2_hhj28")]
+transform = Transform3D(-0.3024943, 0, -0.9531512, 0, 1, 0, 0.9531512, 0, -0.3024943, -0.74360657, 297.46838, 1.0321045)
+metadata/ftf_asset_id = "sw_kit_LatticeSectionFloor"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(45, 72.45625, 35)
+
+[node name="LatticeSection_03" type="Node3D" parent="Greybox" unique_id=2099924156 instance=ExtResource("3_f1lcy")]
+transform = Transform3D(-0.3024943, 0, -0.9531512, 0, 1, 0, 0.9531512, 0, -0.3024943, -0.74360657, 225.46838, 1.0321045)
+metadata/ftf_asset_id = "sw_kit_LatticeSection"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39, 72.45625, 29)
+
+[node name="LatticeBase_01" type="Node3D" parent="Greybox" unique_id=1324019784 instance=ExtResource("4_bcfvn")]
+transform = Transform3D(-0.3024943, 0, -0.9531512, 0, 1, 0, 0.9531512, 0, -0.3024943, -0.74360657, -62.531616, 1.0321045)
+metadata/ftf_asset_id = "sw_kit_LatticeBase"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(95.01153, 289.38974, 66.98496)
+
+[node name="Footing_01" type="Node3D" parent="Greybox" unique_id=88573356 instance=ExtResource("5_fvo21")]
+transform = Transform3D(-0.3024943, 0, -0.9531512, 0, 1, 0, 0.9531512, 0, -0.3024943, 35.31334, 0.82611084, -27.224884)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="Footing_02" type="Node3D" parent="Greybox" unique_id=1683450807 instance=ExtResource("5_fvo21")]
+transform = Transform3D(-0.3024943, 0, -0.9531512, 0, 1, 0, 0.9531512, 0, -0.3024943, 12.420448, 0.82611084, 44.910004)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="Footing_03" type="Node3D" parent="Greybox" unique_id=579490966 instance=ExtResource("5_fvo21")]
+transform = Transform3D(-0.3024943, 0, -0.9531512, 0, 1, 0, 0.9531512, 0, -0.3024943, -36.800552, 0.82611084, 29.289093)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="Footing_04" type="Node3D" parent="Greybox" unique_id=1770774722 instance=ExtResource("5_fvo21")]
+transform = Transform3D(-0.3024943, 0, -0.9531512, 0, 1, 0, 0.9531512, 0, -0.3024943, -13.907669, 0.82611084, -42.845795)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
