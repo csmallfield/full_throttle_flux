@@ -392,7 +392,7 @@ img.shot { cursor: zoom-in; }
 <pre><code>import sys
 sys.path.append(r"D:/06_GitHub/Godot/full_throttle_flux/full_throttle_flux/tools/art_pass/maya")
 import ftf_level_import as ftf
-ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code></pre>
+ftf.install_shelf_button()   # adds FTF, Edit, Back and Same buttons</code></pre>
 <p>Then press <strong>FTF</strong> and pick <code>hairpin_alley_assets.json</code>. Building all of Hairpin (1,040 placements from 291 sources) takes about 30 seconds; Utopia takes 25 seconds and Swoopy, with its 12,107 placements, about a minute and a half.</p>
 <figure><img class="shot" src="img/maya_level.jpg" alt="Maya's viewport: Hairpin Alley built from guides, gray buildings and towers around the dark blue track, with a few pink, cyan and yellow screen and neon parts." width="1280" height="720" loading="lazy"><figcaption>Hairpin Alley in Maya 2027, from the same side as the <a href="#hairpin">district picture</a>. Positions match Godot to the centimetre.</figcaption></figure>
 <pre><code>FTF_hairpin_alley
@@ -412,6 +412,7 @@ ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code><
       <li>Every placed node has <code>ftf_id</code>, <code>ftf_source</code>, <code>ftf_district</code>, <code>ftf_tier</code>, <code>ftf_scene</code>, <code>track_d</code>, <code>track_lat</code> and <code>ftf_has_art</code> attributes.</li>
       <li>Selection sets per tier: <code>ftf_hairpin_alley_hero</code>, <code>_family</code>, <code>_prototype</code>.</li>
       <li>Light-only placements (deck lights) appear as 1 m locators.</li>
+      <li><strong>Instances:</strong> every placement is its own transform, so the Outliner lists each one, but placements with the same <code>ftf_source</code> share one model. Select one and press <strong>Same</strong> to select them all.</li>
       <li>Works in a cm or m scene.</li>
     </ul>
   </div>
@@ -427,8 +428,8 @@ ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code><
 <section id="back">
 <h2>Bringing art back</h2>
 <ol class="steps">
-  <li><strong>Model</strong> against <code>&lt;id&gt;_guide.fbx</code>, on its own or in the level. Save your work as <code>&lt;id&gt;.ma</code> in the asset's working folder next to the guide. The next time the level is built in Maya, it shows your file in place of the guide.</li>
-  <li><strong>Export</strong> FBX or glTF with textures into the asset's folder in the repo: <code>scenes/tracks/&lt;level&gt;/assets/&lt;district&gt;/&lt;id&gt;/</code>.</li>
+  <li><strong>Model</strong> at the origin: in the level scene in Maya, select a placement and press <strong>Edit</strong>. Model, then press <strong>Back</strong> (see below).</li>
+  <li><strong>Export</strong> FBX or glTF with textures, from that asset file, into the asset's folder in the repo: <code>scenes/tracks/&lt;level&gt;/assets/&lt;district&gt;/&lt;id&gt;/</code>.</li>
   <li><strong>Open</strong> <code>&lt;id&gt;.tscn</code>, instance your model under the root, and hide <code>Greybox</code>. Add lights or anything else you want.</li>
   <li><strong>Done:</strong> every placement of that asset in the layout updates. <a href="#export">Export</a> again to mark it <code>has_art</code> in the JSON.</li>
 </ol>
@@ -439,6 +440,15 @@ ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code><
     <div class="tip"><strong>Your Maya file replaces the guide automatically.</strong> In the export folder, if the asset's working folder (or, for shared scenes, the source's) holds <code>&lt;id&gt;.ma</code>, <code>&lt;id&gt;.mb</code> or <code>&lt;id&gt;_art.fbx</code>, the level importer <em>references</em> it instead of the guide. Edit the asset file, reload the reference, and the level scene follows.</div>
   </div>
 </div>
+
+<h3>Edit and Back</h3>
+<p>You never move an asset to the origin and back. Each asset has its own file at the origin, and only the level scene places it:</p>
+<ol class="steps">
+  <li><strong>Edit:</strong> select any part of a placement and press <strong>Edit</strong>. The level scene is saved, and the asset's file opens. The first time, Edit makes <code>&lt;id&gt;.ma</code> in the asset's working folder, with the guide on a reference layer and an empty <code>&lt;id&gt;</code> group for your model.</li>
+  <li><strong>Model</strong> under the <code>&lt;id&gt;</code> group, on top of the guide. The pivot is the game's, so the shape lines up at every placement.</li>
+  <li><strong>Back:</strong> saves the asset, reopens the level scene and swaps the guide for your model on every placement of it, with no rebuild.</li>
+</ol>
+<p>The guide stays in the asset file and is hidden wherever the file is used; leave it out when you export for Godot. Shared models (city prototypes, greebles) have one file for all their placements, so one edit changes them all.</p>
 </section>
 
 <section id="families">
@@ -496,6 +506,7 @@ ftf.install_shelf_button()   # adds an "FTF" button to the current shelf</code><
     <tr><td>Build in Maya</td><td>the <strong>FTF</strong> shelf button, or <code>ftf.build(r"&lt;json&gt;")</code></td></tr>
     <tr><td>Select near a spot</td><td><code>ftf.select_near("hairpin_alley", &lt;lap metres&gt;, &lt;radius&gt;)</code></td></tr>
     <tr><td>Check clearance</td><td><code>godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_6_live.tscn HairpinCity</code><br>Utopia: <code>test_circuit_3_live.tscn UtopiaCity</code>; Swoopy: <code>test_circuit_5_live.tscn SwoopyCity</code></td></tr>
+    <tr><td>Model an asset in Maya</td><td>Select a placement, press <strong>Edit</strong>, model, press <strong>Back</strong></td></tr>
     <tr><td>Export the greebles</td><td><code>godot --path . -s res://tools/art_pass/export_greebles.gd</code></td></tr>
     <tr><td>Bake a district</td><td><code>godot --path . -s res://tools/art_pass/bake_assets.gd -- &lt;level&gt; &lt;district&gt; [...] [--force]</code></td></tr>
   </tbody>
