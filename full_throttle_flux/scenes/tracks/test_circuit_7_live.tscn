@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://resources/track_surface/profiles/profile_grate_run.tres" id="v38_gr"]
 [ext_resource type="Resource" path="res://resources/track_surface/profiles/profile_service.tres" id="v38_svc"]
 [ext_resource type="Resource" path="res://resources/track_surface/variations/variation_test_circuit_7_live.tres" id="v38_var"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/the_drop_city.tscn" id="art_drop_city"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8a1g2"]
 sky_top_color = Color(0.05, 0.05, 0.15, 1)
@@ -343,6 +344,8 @@ path_continuous_u = true
 path_u_distance = 50.0
 path_joined = true
 material = SubResource("ShaderMaterial_nrqn6")
+
+[node name="DropCity" parent="." instance=ExtResource("art_drop_city")]
 
 [node name="TrackSurface" type="Node" parent="."]
 script = ExtResource("v38_ts")

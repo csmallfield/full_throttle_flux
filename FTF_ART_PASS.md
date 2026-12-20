@@ -1,6 +1,6 @@
 # Art pass: from gray box to finished assets
 
-This is the pipeline for replacing the gray box scenery with modelled, textured and shaded assets. **Hairpin Alley, Utopia and Swoopy are fully converted.**
+This is the pipeline for replacing the gray box scenery with modelled, textured and shaded assets. **Hairpin Alley, Utopia and Swoopy are fully converted.** The Drop is set up but has only its track so far: [its gray box starts in Maya](#the-drop-gray-boxing-from-the-track).
 
 Greebles are handled apart from the levels: they are one library shared by every level (and future ones), and where they go is level editing in Godot (the Track Builder's zones). See [Greebles](#greebles).
 
@@ -26,6 +26,8 @@ tools/art_pass/
   prototype_scatter.gd     draws a few prototype scenes many times (Hairpin's background city, Swoopy's city)
   blender/glb_to_fbx.py    batch glTF -> FBX (or back) for Maya
   maya/ftf_level_import.py builds the whole level in Maya from the JSON
+  maya/ftf_greybox.py      checks and exports a gray box made in Maya
+  import_greybox.gd        re-runnable: that export -> asset scenes + layout
 ```
 
 ### Asset scenes
@@ -97,6 +99,7 @@ The 611 blocks behind the frontage are drawn by a `PrototypeScatter` (`Infill/Ba
 D:\03_projects\FTF_MPJ\data\level_assets\<level>\      hairpin_alley, utopia, swoopy
   <level>_assets.json                          every asset: id, tier, scene, world matrix, size, track position
   _track\<level>_track.glb|.fbx                road, walls, start posts baked from the CSG, world space
+  _track\<level>_guides.glb|.fbx               the clearance envelope and an arrow every 100 m of the lap
   <district>\<id>\<id>_guide.glb|.fbx          the asset's gray box, at the origin
   <district>\<id>\<id>.ma|.mb|_art.fbx         your Maya work (optional; the level importer prefers it)
 ```
@@ -157,7 +160,7 @@ godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scen
 godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_5_live.tscn SwoopyCity
 ```
 
-`<level>` is `hairpin_alley`, `utopia` or `swoopy`.
+`<level>` is `hairpin_alley`, `utopia`, `swoopy` or `the_drop`.
 
 * **Export** any time: after moving something in the layout, after adding art, or to refresh the JSON.
 * **Bake** once per district. It refuses to overwrite an existing asset scene unless you pass `--force`, which would throw away your work in that scene. To bake a district it has to be listed in `art_levels.gd` and its gray box district scene must still exist. After baking, add the district to `FROZEN` in the level's build script and swap the district instance in `<level>_city.tscn` for the layout (done for all three levels).
@@ -372,6 +375,78 @@ What changed in the look: the supports step in three sizes where they used to ta
 * Utopia with the kit, same 24 points: 1,346 draw calls on average (1,116 before), the same 0.66 M triangles, and 3.3 ms a frame (3.3 before).
 * `build_utopia.gd` and `build_swoopy.gd` no longer generate any district. The `replacements/<district>.tscn` detail swaps in their READMEs no longer apply: model into the asset scenes instead.
 
+## The Drop: gray boxing from the track
+
+The Drop (`test_circuit_7_live.tscn`, 7,100 m a lap) has no scenery yet, so it goes the other way round: the track is exported, and the gray box is made in Maya.
+
+```
+godot --path . -s res://tools/art_pass/export_level_assets.gd -- the_drop
+```
+
+That writes `the_drop\_track\the_drop_track.glb`, `the_drop_guides.glb` and a `the_drop_assets.json` with no placements. Convert with Blender and press **FTF** as for any level. In Maya you get `FTF_the_drop` with:
+
+* `track`: road, walls and start posts, on a reference layer.
+* `track_guides`, in two layers you can hide:
+  * `ftf_the_drop_clearance`, a wireframe tube round the road. **Nothing may come inside it**: ±31 m sideways of the centreline, from 2 m below it to 19 m above, in the banked frame of the road. It's what `check_clearance.gd` sweeps.
+  * `ftf_the_drop_markers`, a yellow arrow on the road every 100 m, pointing along the lap and named for its distance (`d0000` at the start line, `d0100`, ... `d7000`).
+
+In the repo the level has its folder, `scenes/tracks/the_drop/`, with an empty `the_drop_layout.tscn` (root `TheDrop_Layout`) inside `the_drop_city.tscn`, which the track scene instances as `DropCity`. Its prefix is `td`, so assets are `td_<district>_<name>` in `assets/<district>/<id>/`, instanced in the layout under one `Node3D` per district. From then on the export, the Maya build and the clearance check (`... test_circuit_7_live.tscn DropCity`) work as for the other levels.
+
+### Grouping and naming in Maya
+
+Build the gray box in a group of its own at the top of the scene. Not inside `FTF_the_drop`: the level build deletes and remakes that.
+
+```
+the_drop_greybox            <level>_greybox
+  summit                    a district: lowercase letters, digits and _
+    StartTower              an asset: a group, or a single mesh. Letters, digits and _
+      Shaft, Cap, ...       anything below is that asset's gray box
+    Pylon01
+    Pylon02
+```
+
+| | |
+|---|---|
+| ID | `td_<district>_<Asset>`: `td_summit_StartTower` |
+| Placement | the asset node's rotation and scale. Turn assets about Y only and leave scale at 1. |
+| Pivot | worked out for you: the centre of the footprint at the lowest point, in the asset node's own axes. A group made with Ctrl+G needs nothing done to it. |
+| Shared scenes | assets with the same geometry share one scene, whether they are instances or plain duplicates. It is named after what their names have in common: `Pylon01`, `Pylon02` → `td_summit_Pylon`, placed as `td_summit_Pylon01` and `td_summit_Pylon02`. A stretched copy shares it too, with its scale in the placement. |
+| Materials | one Godot material per Maya material name, in `scenes/tracks/the_drop/materials/`. It is made plain, with the Maya colour, the first time and never overwritten. Faces on Maya's default material come in as `greybox`. |
+| Tier | `family`, unless the asset or its district has an `ftf_tier` attribute (`hero`, `family` or `env`). `gb.set_tier("hero")` sets it on the selection. |
+| Left out | hidden nodes, and anything that isn't a mesh (curves, lights, cameras). |
+
+### Flight check and export: `ftf_greybox.py`
+
+Once, in the Script Editor (the module sits next to `ftf_level_import.py`):
+
+```python
+import ftf_greybox as gb
+gb.install_shelf_buttons()   # adds "chk" and "exp" to the current shelf
+```
+
+* **chk** (`gb.check()`) opens a list of what it found. Click a line to select what it is about.
+  * **Errors** stop the export: a district or asset name that breaks the rules, a mesh outside a district, a sheared or mirrored asset node, an unknown tier, and anything **inside the clearance envelope** (with the nearest distance marker). The envelope test is exact against the envelope mesh, so it needs the level built in the scene.
+  * **Warnings** don't: Maya default names (`pCube9`), scale other than 1, an asset tilted off vertical, hidden or empty assets, ignored node types, very heavy or suspiciously tiny assets.
+  * The last line counts placements, assets, districts and triangles.
+* **exp** (`gb.export()`) runs the check and, if there are no errors, writes `the_drop\_greybox\` next to `the_drop_assets.json`: `the_drop_greybox.json` (sources and placements) and one `<district>__<asset>.mesh.json` per source. `gb.export(force=True)` exports anyway and leaves out the assets with errors.
+
+### Into Godot: `import_greybox.gd`
+
+```
+godot --path . -s res://tools/art_pass/import_greybox.gd -- the_drop [--in <dir>] [--dry-run] [--prune]
+```
+
+It writes what a bake wrote for the other levels: `assets/<district>/<id>/<id>.tscn` (the `ftf_*` metadata and `Greybox/Mesh`, one surface per material), the mesh in `meshes/gb_<district>_<asset>.res`, and the placements in `the_drop_layout.tscn` under one node per district. Then run the clearance check and the level export as usual; the gray box comes back into `FTF_the_drop` as guides, so hide `the_drop_greybox` or the level's district layers to avoid seeing double.
+
+Maya stays the source while you gray box, and the import is safe to repeat after every export:
+
+* An asset scene that already exists keeps everything except `Greybox/Mesh`, so art, lights and a hidden `Greybox` survive. Unchanged assets aren't rewritten.
+* Placements follow Maya: moved, added, and removed if they came from Maya. Anything you add to the layout in Godot is left alone.
+* Asset scenes Maya no longer has are listed, and deleted only with `--prune`.
+* Renaming an asset in Maya makes a new asset and leaves the old scene as stale, so settle names before putting art into a scene.
+
+The guides file is written for every level, so the other three have the envelope and markers in Maya too after their next export.
+
 ## Greebles
 
 The track dressing (rails, ribs, lamps, gantries, studs on the road) is drawn from one library of 26 greebles, `scenes/tracks/utopia/greebles/gb_*.tres`, shared by every level through the dressing styles. So it is exported once, to the shared folder, not per level:
@@ -428,6 +503,7 @@ Then press **FTF** and pick `hairpin_alley_assets.json`. It builds:
 ```
 FTF_hairpin_alley
   track             the track FBX, referenced, on a reference layer (visible, not selectable)
+  track_guides      the clearance envelope (wireframe) and the 100 m distance arrows, each on its own layer
   _library          hidden: one copy of each source (guide, or your art)
   landmarks         one group per district, each on its own display layer
     hp_landmarks_Pin00    an instance of its source, placed from the JSON

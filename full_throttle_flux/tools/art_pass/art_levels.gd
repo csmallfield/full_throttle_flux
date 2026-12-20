@@ -81,6 +81,20 @@ const LEVELS := {
 			"mega": {"tier": "hero", "group": "child"},
 		},
 	},
+	# track only so far: the gray box is being made in Maya against the
+	# exported track, clearance envelope and distance markers. Asset scenes
+	# go in scenes/tracks/the_drop/assets/<district>/<id>/ and are instanced
+	# in the layout under one Node3D per district.
+	"the_drop": {
+		"prefix": "td",
+		"dir": "res://scenes/tracks/the_drop",
+		"track": "res://scenes/tracks/test_circuit_7_live.tscn",
+		"strip": ["DropCity", "DropLighting"],
+		"district_scene": "res://scenes/tracks/the_drop/districts/drop_%s.tscn",
+		"layout": "res://scenes/tracks/the_drop/the_drop_layout.tscn",
+		"layout_root": "TheDrop_Layout",
+		"districts": {},
+	},
 	"swoopy": {
 		"prefix": "sw",
 		"dir": "res://scenes/tracks/swoopy",

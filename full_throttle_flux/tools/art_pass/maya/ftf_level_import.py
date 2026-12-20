@@ -239,6 +239,25 @@ def build(json_path=None, use_art=True, with_track=True):
         else:
             mc.warning("track FBX missing (%s): run glb_to_fbx.py" % tpath)
 
+    if with_track and data.get("track", {}).get("guides"):
+        gpath = os.path.join(base, os.path.splitext(data["track"]["guides"])[0] + ".fbx")
+        if os.path.isfile(gpath):
+            # the space to keep empty (wireframe) and an arrow every 100 m of the lap
+            g = _load(gpath, _ns(level, "guides"), "track_guides", reference=True)
+            g = mc.ls(mc.parent(g, top), long=True)[0]
+            for loc in mc.listRelatives(g, allDescendents=True, type="locator", fullPath=True) or []:
+                mc.setAttr(loc + ".visibility", False)
+            kids = mc.listRelatives(g, allDescendents=True, type="transform", fullPath=True) or []
+            short = lambda n: n.split("|")[-1].split(":")[-1]
+            for name, display in (("clearance", 1), ("markers", 2)):
+                nodes = [n for n in kids if short(n) == name]
+                if nodes:
+                    lay = mc.createDisplayLayer(name="ftf_%s_%s" % (level, name), empty=True)
+                    mc.editDisplayLayerMembers(lay, nodes, noRecurse=True)
+                    mc.setAttr(lay + ".displayType", display)
+        else:
+            mc.warning("track guides FBX missing (%s): run glb_to_fbx.py" % gpath)
+
     assets = data["assets"]
     interactive = not mc.about(batch=True)
     if interactive:

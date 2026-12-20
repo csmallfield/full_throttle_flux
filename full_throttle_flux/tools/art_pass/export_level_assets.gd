@@ -8,11 +8,19 @@ extends SceneTree
 ##   <district>/<id>/<id>_guide.glb   the asset's Greybox at the origin, true size
 ##   kit/<id>/<id>_guide.glb          a component that assemblies are built from
 ##   _track/<level>_track.glb         road + walls baked from the CSG, world space
-##   <level>_assets.json              every asset with its world transform
+##   _track/<level>_guides.glb        clearance envelope + an arrow every 100 m of the lap
+##   <level>_assets.json             every asset with its world transform
 ##
 ## Guides carry one plain material per gray box material, named after it
 ## (night_windows, neon_cyan, ...), so assignments survive the trip.
 ## Not headless: CSG and instance parameters need a real renderer.
+
+## The space that must stay empty, as in tools/utopia/check_clearance.gd.
+const CLEAR_HALF_W := 31.0
+const CLEAR_BOTTOM := -2.0
+const CLEAR_TOP := 19.0
+const CLEAR_STEP := 10.0
+const MARKER_STEP := 100.0
 
 var kit: UtopiaKit
 var _mat_cache := {}
@@ -56,6 +64,12 @@ func _initialize() -> void:
 		var rel := "_track/%s_track.glb" % level
 		if _export_track(track, base.path_join(rel)):
 			manifest.track["glb"] = rel
+		var grel := "_track/%s_guides.glb" % level
+		if _export_guides(base.path_join(grel)):
+			manifest.track["guides"] = grel
+			manifest.track["clearance"] = {"half_width": CLEAR_HALF_W, "bottom": CLEAR_BOTTOM, "top": CLEAR_TOP,
+				"frame": "banked track frame, heights from the centreline (the road surface is about 2 m above it)"}
+			manifest.track["marker_step"] = MARKER_STEP
 
 	var layout: Node3D = (load(cfg.layout) as PackedScene).instantiate()
 	root.add_child(layout)
@@ -273,6 +287,69 @@ func _export_track(track: Node3D, path: String) -> bool:
 		n += 1
 	print("track: %d CSG shapes baked" % n)
 	return n > 0 and _write_glb(tmp, path)
+
+## Guides to gray box against: the space that must stay empty (the same
+## envelope check_clearance.gd sweeps) and an arrow on the road every
+## MARKER_STEP metres, named after its track distance and pointing along the lap.
+func _export_guides(path: String) -> bool:
+	var tmp := Node3D.new()
+	tmp.name = "TrackGuides"
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n := int(ceil(kit.length / CLEAR_STEP))
+	var rings := []
+	for i in n:
+		var d := kit.length * i / n
+		var b := kit.frame(d)
+		var c := kit.center(d)
+		rings.append([c - b.x * CLEAR_HALF_W + b.y * CLEAR_BOTTOM, c + b.x * CLEAR_HALF_W + b.y * CLEAR_BOTTOM,
+				c + b.x * CLEAR_HALF_W + b.y * CLEAR_TOP, c - b.x * CLEAR_HALF_W + b.y * CLEAR_TOP])
+	for i in n:
+		var a: Array = rings[i]
+		var e: Array = rings[(i + 1) % n]
+		for k in 4:
+			var k2 := (k + 1) % 4
+			for p in [a[k], e[k], e[k2], a[k], e[k2], a[k2]]:
+				st.add_vertex(p)
+	st.generate_normals()
+	var clear_mat := StandardMaterial3D.new()
+	clear_mat.resource_name = "clearance"
+	clear_mat.albedo_color = Color(0.2, 0.9, 0.5)
+	clear_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var cm := MeshInstance3D.new()
+	cm.name = "clearance"
+	cm.mesh = st.commit()
+	cm.material_override = clear_mat
+	tmp.add_child(cm)
+
+	# a flat arrow, 10 m long, pointing -Z (the direction of travel)
+	var at := SurfaceTool.new()
+	at.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for p in [Vector3(0, 0, -5), Vector3(4, 0, 0), Vector3(-4, 0, 0),
+			Vector3(-1.5, 0, 0), Vector3(1.5, 0, 0), Vector3(1.5, 0, 5),
+			Vector3(-1.5, 0, 0), Vector3(1.5, 0, 5), Vector3(-1.5, 0, 5)]:
+		at.add_vertex(p)
+	at.generate_normals()
+	var arrow := at.commit()
+	var mark_mat := StandardMaterial3D.new()
+	mark_mat.resource_name = "marker"
+	mark_mat.albedo_color = Color(1.0, 0.8, 0.1)
+	mark_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var markers := Node3D.new()
+	markers.name = "markers"
+	tmp.add_child(markers)
+	var d := 0.0
+	while d < kit.length - MARKER_STEP * 0.5:
+		var b := kit.frame(d)
+		var mi := MeshInstance3D.new()
+		mi.name = "d%04d" % int(d)
+		mi.mesh = arrow
+		mi.material_override = mark_mat
+		mi.transform = Transform3D(b, kit.center(d) + b.y * 2.4)
+		markers.add_child(mi)
+		d += MARKER_STEP
+	print("guides: clearance envelope of %d sections, %d distance markers" % [n, markers.get_child_count()])
+	return _write_glb(tmp, path)
 
 func _write_glb(tmp: Node3D, path: String) -> bool:
 	ArtLevels.ensure_dir(path.get_base_dir())
