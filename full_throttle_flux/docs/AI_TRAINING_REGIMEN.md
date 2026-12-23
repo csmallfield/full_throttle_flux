@@ -177,6 +177,12 @@ Recorded, so nobody re-derives them.
 | 6 | 65.47s | assembled |
 | 7 | pending | |
 
+### Difficulty levels
+
+Hard drives the lines as trained and should be as fast as possible. Medium is set so its fastest ship matches the best human flying lap on Utopia (circuit 3, 52.78s), and Easy is the same step below Medium again (about 58.3s). When Hard gets faster, re-tune the other two afterwards.
+
+The levels differ in `RaceMode.medium_corner_grip` / `easy_corner_grip`: the most lateral acceleration a ship allows itself in bends (`BakedRacingLine.eased()`). Recorded laps showed that people are flat out on the straights like Hard and lose the time in the bends, while lowering `skill_level` slows the straights too and makes ships clip walls. More grip is faster: on Utopia about 0.05 to 0.09s a lap per unit at Medium and 0.18s at Easy. The same values are used on every track.
+
 ### A balance result worth knowing
 
 On circuit 3 the two ships are within **0.03s of each other** (51.42s vs 51.45s) despite `fast_racer` carrying `max_speed` 142 against 120 and `thrust_power` 90 against 65. Circuit 3 is corner-limited rather than top-speed-limited, so an entire speed class buys nothing there.

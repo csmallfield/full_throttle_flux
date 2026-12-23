@@ -43,6 +43,11 @@ signal ai_disabled()
 ## way. 0 (tools, time trial) = always exactly skill_level. RaceMode sets it.
 @export_range(0.0, 0.5) var form_range: float = 0.0
 
+## Lateral acceleration (m/s^2) this driver allows itself in bends, 0 = the
+## racing line's own speeds. Set before initialize(). It makes easier
+## opponents slower in the bends and leaves the straights alone.
+@export var corner_grip: float = 0.0
+
 ## Enable AI control (can be toggled at runtime)
 @export var ai_active: bool = true
 
@@ -221,6 +226,9 @@ func initialize(p_track_root: Node, p_baked_line: BakedRacingLine = null) -> voi
 				line_source = "self bake (untrained)"
 	if baked_line == null:
 		line_source = "centreline fallback (no line)"
+	
+	if corner_grip > 0.0 and baked_line != null and baked_line.is_usable():
+		baked_line = baked_line.eased(corner_grip)
 	
 	# Create line follower
 	line_follower = AILineFollower.new()

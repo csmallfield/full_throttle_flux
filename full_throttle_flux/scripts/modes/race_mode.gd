@@ -33,14 +33,23 @@ enum Difficulty { EASY, MEDIUM, HARD }
 @export_group("AI Skill Ranges")
 
 ## Skill range for Easy difficulty
-@export var easy_skill_range := Vector2(0.25, 0.45)
+@export var easy_skill_range := Vector2(0.65, 0.85)
 
 ## Skill range for Medium difficulty
-@export var medium_skill_range := Vector2(0.50, 0.72)
+@export var medium_skill_range := Vector2(0.75, 0.95)
 
 ## Skill range for Hard difficulty (top AI now runs the full computed
 ## profile -- skill no longer acts as an artificial speed governor)
 @export var hard_skill_range := Vector2(0.78, 1.0)
+
+## Most lateral acceleration (m/s^2) the AI allows itself in bends. This is
+## what separates the levels: easier opponents are flat out on the straights
+## but careful in the bends, like people. 0 = the racing line's own speeds
+## (Hard). Medium is set so its fastest ship matches the best human lap on
+## Utopia; Easy is the same step below Medium again.
+@export var easy_corner_grip: float = 98.5
+@export var medium_corner_grip: float = 154.0
+@export var hard_corner_grip: float = 0.0
 
 ## How far each AI's pace may drift from its skill, re-rolled every lap.
 @export_range(0.0, 0.5) var ai_form_range: float = 0.10
@@ -341,6 +350,7 @@ func _spawn_ai_ship(grid_position: int, skill: float) -> void:
 	ai_controller.ship = ai_ship
 	ai_controller.skill_level = skill
 	ai_controller.form_range = ai_form_range
+	ai_controller.corner_grip = _ai_corner_grip()
 	ai_controller.ai_active = false  # Activate after countdown
 	ai_controller.debug_draw_enabled = false  # Disable debug visualization
 	ai_controller.avoidance_enabled = ai_avoidance_enabled  # Set avoidance flag
@@ -364,6 +374,14 @@ func _deal_ai_skills() -> Array[float]:
 		skills.append(_calculate_ai_skill(i))
 	skills.shuffle()
 	return skills
+
+func _ai_corner_grip() -> float:
+	match difficulty:
+		Difficulty.EASY:
+			return easy_corner_grip
+		Difficulty.MEDIUM:
+			return medium_corner_grip
+	return hard_corner_grip
 
 func _calculate_ai_skill(ai_index: int) -> float:
 	"""Skill number `ai_index` of the field, from the top of the range down."""

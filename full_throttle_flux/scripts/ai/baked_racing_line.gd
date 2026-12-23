@@ -160,6 +160,84 @@ func variant_line(i: int) -> BakedRacingLine:
 	return line
 
 # ============================================================================
+# CAUTIOUS CORNERING (easier opponents)
+# ============================================================================
+
+## Cornering limit this copy was made with (see eased()), 0 = as trained.
+var corner_grip: float = 0.0
+
+## Curvature is averaged over this many metres each way before it limits speed.
+const EASE_SMOOTH := 24.0
+## How hard a cautious driver slows for a bend, m/s^2.
+const EASE_BRAKE := 25.0
+## Metres it stays inside the corridor. The trained line counts on ships
+## sliding wide at full speed; slower ones follow it exactly and clip walls.
+const EASE_ROOM := 5.0
+var _eased_lines: Dictionary = {}   # grip -> BakedRacingLine, shared by the field
+
+## A copy of the line that takes bends at no more than `grip` m/s^2 of lateral
+## acceleration and stays flat out on the straights, which is how people are
+## slower than the trained line.
+func eased(grip: float) -> BakedRacingLine:
+	if _eased_lines.has(grip):
+		return _eased_lines[grip]
+	var line: BakedRacingLine = duplicate()
+	_eased_lines[grip] = line
+	line.corner_grip = grip
+	line.target_speeds = _ease(target_speeds, grip)
+	line.lateral_offsets = _keep_room(lateral_offsets)
+	for i in line.variant_count():
+		# From the trained speeds: the alternates store differences to those.
+		line._variant_lines[i] = _eased_variant(i, grip)
+	return line
+
+func _eased_variant(i: int, grip: float) -> BakedRacingLine:
+	var line: BakedRacingLine = variant_line(i).duplicate()
+	line.corner_grip = grip
+	line.target_speeds = _ease(line.target_speeds, grip)
+	line.lateral_offsets = _keep_room(line.lateral_offsets)
+	return line
+
+## The line, at least EASE_ROOM metres inside the corridor.
+func _keep_room(laterals: PackedFloat32Array) -> PackedFloat32Array:
+	var n := sample_count
+	if corridor_min.size() != n or corridor_max.size() != n:
+		return laterals
+	var held := PackedFloat32Array()
+	held.resize(n)
+	for i in n:
+		var middle := (corridor_min[i] + corridor_max[i]) * 0.5
+		held[i] = clampf(laterals[i], minf(corridor_min[i] + EASE_ROOM, middle), maxf(corridor_max[i] - EASE_ROOM, middle))
+	# Round off where the clamp starts and ends.
+	var out := held.duplicate()
+	for i in n:
+		var total := 0.0
+		for k in range(-4, 5):
+			total += held[posmod(i + k, n)]
+		out[i] = total / 9.0
+	return out
+
+func _ease(speeds: PackedFloat32Array, grip: float) -> PackedFloat32Array:
+	var n := sample_count
+	var out := speeds.duplicate()
+	if curvatures.size() != n or track_length <= 0.0:
+		return out
+	var ds := track_length / n
+	var reach := maxi(int(EASE_SMOOTH / ds), 1)
+	var total := 0.0
+	for k in range(-reach, reach + 1):
+		total += curvatures[posmod(k, n)]
+	for i in n:
+		out[i] = minf(out[i], sqrt(grip / maxf(total / (2 * reach + 1), 0.0001)))
+		total += curvatures[(i + reach + 1) % n] - curvatures[posmod(i - reach, n)]
+	# Slow down before the bend, not in it. Twice round, so it also holds
+	# across the start line.
+	for j in range(2 * n - 1, -1, -1):
+		var next: float = out[(j + 1) % n]
+		out[j % n] = minf(out[j % n], sqrt(next * next + 2.0 * EASE_BRAKE * ds))
+	return out
+
+# ============================================================================
 # VALIDITY
 # ============================================================================
 
