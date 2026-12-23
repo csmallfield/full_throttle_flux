@@ -77,6 +77,7 @@ var time_since_grounded := 0.0
 var current_track_normal := Vector3.UP
 var smoothed_track_normal := Vector3.UP
 var ground_distance := 0.0
+var _bottomed_query: PhysicsRayQueryParameters3D
 
 # Input state
 var throttle_input := 0.0
@@ -91,6 +92,8 @@ var is_airbraking := false
 
 ## Vertical velocity retained per second while airborne (was 0.995/frame)
 const AIRBORNE_VERTICAL_RETAIN := 0.74
+## How far above the origin _road_above_origin() looks; the hull's top is at 1.3.
+const BOTTOMED_PROBE_HEIGHT := 1.2
 
 # Visual state (applied to mesh, not physics)
 var visual_pitch := 0.0
@@ -849,7 +852,15 @@ func _update_ground_detection() -> void:
 	
 	hover_ray.force_raycast_update()
 	
-	if hover_ray.is_colliding():
+	var sunk := _road_above_origin()
+	if not sunk.is_empty():
+		is_grounded = true
+		time_since_grounded = 0.0
+		ground_distance = -global_position.distance_to(sunk.position)
+		smoothed_track_normal = smoothed_track_normal.lerp(sunk.normal,
+				_smooth(_normal_smoothing_rate(), get_physics_process_delta_time())).normalized()
+		current_track_normal = smoothed_track_normal
+	elif hover_ray.is_colliding():
 		# --- v7 fix: another ship's hull is NOT track surface ---
 		# Previously, riding over another ship fed its hull normal into
 		# smoothed_track_normal, so the hover spring (+ _align_to_track)
@@ -881,6 +892,24 @@ func _update_ground_detection() -> void:
 		var dt_air: float = get_physics_process_delta_time()
 		time_since_grounded += dt_air
 		current_track_normal = current_track_normal.lerp(_air_up(), _smooth(2.0, dt_air))
+
+## The hull's underside is about 0.1 m above the ship's origin, so when it
+## bottoms out on the road the hover ray starts below the surface and misses.
+## The ship then counted as airborne and gravity held it there. This looks for
+## road between the origin and BOTTOMED_PROBE_HEIGHT above it, inside the hull;
+## it finds nothing unless the ship has bottomed out. Returns the hit or {}.
+func _road_above_origin() -> Dictionary:
+	if _bottomed_query == null:
+		_bottomed_query = PhysicsRayQueryParameters3D.new()
+		_bottomed_query.collision_mask = 1  # ground
+		_bottomed_query.exclude = [get_rid()]
+	var up := global_basis.y.normalized()
+	_bottomed_query.from = global_position + up * BOTTOMED_PROBE_HEIGHT
+	_bottomed_query.to = global_position
+	var hit := get_world_3d().direct_space_state.intersect_ray(_bottomed_query)
+	if hit.is_empty() or (hit.normal as Vector3).dot(up) < 0.5:
+		return {}
+	return hit
 
 func _apply_hover_force(delta: float) -> void:
 	if not is_grounded:
