@@ -59,6 +59,26 @@ Watch it. See "Watch mode" below.
 
 ---
 
+### 6. Corner search — the last few seconds
+
+`tools/dev/corner_search/` starts from a trained line and changes line, speed and controls together, corner by corner, judged only by driven time. It found 2.4 to 7 s a lap on the four circuits. It needs Python with numpy, and about 3 to 4 hours per track on a fast desktop (20 headless games at once).
+
+```
+set GODOT=<Godot 4 console executable>
+python search.py     test_circuit_6_live 110 s        # then "120 s2 s" etc. to continue from a result
+python alternates.py test_circuit_6_live s 40 a
+python routes.py     test_circuit_6_live a r
+python straighten.py test_circuit_6_live r t
+python export.py     test_circuit_6_live t ../../../resources/ai_data/test_circuit_6_live_default_racer_trained_line.tres
+```
+
+What to know:
+
+- **Score many skill levels.** Skill scales the line and the speeds, so a line tuned at four fixed levels brushed walls at the levels in between. `search.py` uses eight and moves them every round.
+- **`precise_tracking`.** These lines are driven with the exact lap position (the spline helper's own moves in steps of up to 14 m) and without the automatic lookahead cut. Older lines are tuned around both and get slower without them, so it is set per line.
+- **Alternate lines** (`variant_*` in `BakedRacingLine`) are second ways through a braking zone, a pass-width beside the main one. `AIContactStrategy` picks between them when attacking, covering, or after a knock.
+- **Races differ from solo laps.** With 90% of the lap flat out there is little speed difference left, so these lines produce fewer lead changes. Check wall touches and respawns with `ai_race_probe`.
+
 ## Adding a new ship
 
 1. Create the `.tres` under `resources/ships/`. Set `ship_id` — it keys the output filename.
@@ -119,6 +139,8 @@ Recorded, so nobody re-derives them.
 
 **Per-segment line geometry.** Four geometry variants (late apex, early apex, centre bias, shortest path) were built and searched. Every one is substantially slower as a whole lap than the min-curvature line, and splicing them per segment produced 51.27s against 50.93s for control styles alone. Ships behind `USE_GEOMETRY_VARIANTS = false`. Kept because it is the right basis for **opponent variance** — four distinct drivable lines with a 7-second spread on circuit 3, without touching ship performance.
 
+(The corner search above does change geometry per corner, but by small bumps judged on driven time, not by swapping whole variants.)
+
 **A wider corridor.** Cutting `ship_clearance` from 4.0 to 2.5 to 1.5 raised max curvature from 0.0746 to 0.0888 to 0.1005. The extra width lets the line reach into regions where the surface probe is noisy and the solver chases that noise.
 
 **Global `cornering_confidence` as a tuning knob.** It sat at 1.05 for a while, which is openly compensating for the analytic model being wrong rather than describing anything. The trainer and style search replace it with per-segment measurement. It is back at 1.0 as the honest starting point.
@@ -137,16 +159,14 @@ Recorded, so nobody re-derives them.
 
 ## Current results
 
-`default_racer`, the four gameworthy circuits:
+`default_racer`, the four gameworthy circuits (corner search, December 2026; solo laps from `ai_lap_probe`):
 
-| circuit | lap | notes |
+| circuit | lap | before the corner search |
 |---|---|---|
-| 3 | 50.93s | assembled |
-| 5 | 71.70s | assembled |
-| 6 | 65.43s | best single style; assembly refused |
-| 7 | 63.93s | assembled; human reference 63.12s |
-
-Circuit 7 has a recorded human lap at 63.12s, so the AI is within 1.3% of a good human there.
+| 3 | 48.05s | 50.46s |
+| 5 | 66.22s | 70.96s |
+| 6 | 57.27s | 64.30s |
+| 7 | 58.20s | 62.54s |
 
 `fast_racer` (all-rounder Starling):
 

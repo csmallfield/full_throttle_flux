@@ -237,6 +237,9 @@ func _ready() -> void:
 		print("PROBESTRAT %-12s aggr=%.2f risk=%.2f overtakes=%d/%d defends=%d shoves=%d yields=%d recovers=%d |%s | hits:%s" % [
 			s.name, cs.aggression, cs.risk, cs.stats.overtakes_done, cs.stats.overtakes, cs.stats.defends,
 			cs.stats.shoves, cs.stats.yields, cs.stats.recovers, secs, hits])
+		if follower_has_alternates(ai):
+			print("PROBEALT %-12s attack=%d cover=%d whim=%d nearest=%d" % [s.name, cs.stats.alt_attack,
+				cs.stats.alt_cover, cs.stats.alt_whim, cs.stats.alt_nearest])
 	# v34: ship-to-ship contact counters from the central resolver.
 	var cr := ShipContactResolver.current()
 	if cr != null:
@@ -764,3 +767,6 @@ func _fork_report() -> void:
 			last_ok[mixed] += 1
 	print("FORK flicker: pairs in the fork together: same-route %d (order changed more than once: %d; last order = exit order: %d), mixed-route %d (more than once: %d; last = exit: %d)" % [
 		pairs[0], multi[0], last_ok[0], pairs[1], multi[1], last_ok[1]])
+
+func follower_has_alternates(ai: AIShipController) -> bool:
+	return ai.baked_line != null and ai.baked_line.variant_count() > 0

@@ -273,13 +273,16 @@ func initialize(p_track_root: Node, p_baked_line: BakedRacingLine = null) -> voi
 ## gains. A no-op when the line carries none, which is the case for any line
 ## that has not been through tools/style_search.
 func _apply_style_gains() -> void:
-	if baked_line == null or not baked_line.has_style_gains():
+	# The follower's line may be an alternate (AIContactStrategy); forks keep
+	# using the main lap's gains.
+	var line: BakedRacingLine = baked_line if route_follower else line_follower.baked_line
+	if line == null or not line.has_style_gains():
 		return
 	var offset: float = line_follower.current_spline_offset
-	control_decider.max_corner_airbrake = baked_line.get_style_airbrake_at(offset)
-	control_decider.corner_steer_reserve = baked_line.get_style_reserve_at(offset)
-	control_decider.steering_sensitivity = baked_line.get_style_sensitivity_at(offset)
-	line_follower.baked_steer_lookahead_max = baked_line.get_style_lookahead_at(offset)
+	control_decider.max_corner_airbrake = line.get_style_airbrake_at(offset)
+	control_decider.corner_steer_reserve = line.get_style_reserve_at(offset)
+	control_decider.steering_sensitivity = line.get_style_sensitivity_at(offset)
+	line_follower.baked_steer_lookahead_max = line.get_style_lookahead_at(offset)
 	if control_decider.perf_model:
 		control_decider.perf_model.corner_airbrake_application = \
 				control_decider.max_corner_airbrake

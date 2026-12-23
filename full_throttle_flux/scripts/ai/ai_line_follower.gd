@@ -150,13 +150,15 @@ var speed_cap: float = INF
 var tow_speed: float = 0.0
 ## Sharpest bend of the line (1/m) within tow_look metres that still counts as
 ## a straight for the tow. Flat-out bends go down to about 120 m radius.
-var tow_max_curvature: float = 0.005
+var tow_max_curvature: float = 0.009
 var tow_look: float = 120.0
 ## Speed the line asks for before speed_cap, i.e. with a clear road ahead.
 var free_speed: float = 0.0
 
 var spline_helper: TrackSplineHelper
 var baked_line: BakedRacingLine  # May be null if not baked
+var main_line: BakedRacingLine   # baked_line without an alternate in it
+var line_variant: int = -1       # alternate being driven, -1 = main line
 var perf_model: ShipPerformanceModel  # May be null (legacy heuristics used)
 
 var current_spline_offset: float = 0.0
@@ -193,10 +195,22 @@ func initialize(p_spline_helper: TrackSplineHelper,
 		p_baked_line: BakedRacingLine = null, p_perf_model: ShipPerformanceModel = null) -> void:
 	spline_helper = p_spline_helper
 	baked_line = p_baked_line
+	main_line = p_baked_line
+	line_variant = -1
 	perf_model = p_perf_model
 
 func set_skill(skill: float) -> void:
 	skill_level = clamp(skill, 0.0, 1.0)
+
+## Drive alternate `i` of the main line (-1 = the main line itself). Returns
+## how far the line moved sideways at the ship, so the caller can ease it in.
+func set_line_variant(i: int) -> float:
+	if i == line_variant or main_line == null:
+		return 0.0
+	var before: float = baked_line.get_lateral_at(current_spline_offset)
+	line_variant = i
+	baked_line = main_line if i < 0 else main_line.variant_line(i)
+	return baked_line.get_lateral_at(current_spline_offset) - before
 
 func has_baked_line() -> bool:
 	return baked_line != null and baked_line.is_usable()
@@ -211,6 +225,13 @@ func update_position(world_position: Vector3) -> void:
 
 	if spline_helper and spline_helper.is_valid:
 		current_spline_offset = spline_helper.world_to_spline_offset(world_position)
+		if has_baked_line() and baked_line.precise_tracking:
+			# The helper's offset moves in steps of up to 14 m; refine it along
+			# the tangent so braking and steering cues don't jump.
+			var tangent := spline_helper.get_tangent_at_offset(current_spline_offset)
+			var ahead := (world_position - spline_helper.spline_offset_to_world(current_spline_offset)).dot(tangent)
+			current_spline_offset = fposmod(current_spline_offset
+					+ clampf(ahead, -15.0, 15.0) / spline_helper.total_length, 1.0)
 		_update_curvature_analysis()
 		_update_racing_line()
 
@@ -482,6 +503,9 @@ func get_target_position(ship_speed: float, max_speed: float) -> Dictionary:
 func _apply_curvature_lookahead_adjustment(base_lookahead: float) -> float:
 	"""Reduce lookahead when approaching tight corners."""
 	if cached_max_upcoming_curvature < tight_corner_threshold:
+		return base_lookahead
+	# These lines carry their own lookahead per sample.
+	if has_baked_line() and baked_line.precise_tracking:
 		return base_lookahead
 
 	var tightness: float = (cached_max_upcoming_curvature - tight_corner_threshold) / (very_tight_corner_threshold - tight_corner_threshold)
