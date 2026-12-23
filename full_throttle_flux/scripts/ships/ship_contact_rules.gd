@@ -16,6 +16,10 @@ class_name ShipContactRules
 ## Minimum |closing| for a "hit" (feedback + yaw) as opposed to touching.
 const TOUCH_SPEED := 1.0
 
+## Most the pair is pushed apart in one tick (metres), so ships that end up
+## deep inside each other (one landing on another) slide apart, not teleport.
+const MAX_SEPARATION_STEP := 1.0
+
 ## Resolve one touching pair. `fresh` is true on the first tick of a contact
 ## episode: only then does a hit twitch the hulls (a ship pressing into another
 ## for several ticks keeps closing a little each tick through grip, and
@@ -33,7 +37,8 @@ static func resolve(a: ShipController, b: ShipController, n: Vector3, point: Vec
 
 	# --- Position: share the separation by inverse mass (the heavy ship moves less).
 	if depth > 0.0:
-		var corr: float = depth * 0.5 * (pa.ship_collision_separation + pb.ship_collision_separation)
+		var corr: float = minf(depth * 0.5 * (pa.ship_collision_separation + pb.ship_collision_separation),
+				MAX_SEPARATION_STEP)
 		a.global_position += n * corr * (wa / wsum)
 		b.global_position -= n * corr * (wb / wsum)
 
