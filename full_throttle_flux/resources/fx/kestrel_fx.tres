@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShipFxProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/ship_fx_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+thrust_width_head = 0.5
+fallback_thrust = PackedVector3Array(-0.665, 0, 3.667, 0.665, 0, 3.667)
+fallback_wingtip_l = Vector3(-1.887, -0.101, 0.888)
+fallback_wingtip_r = Vector3(1.887, -0.101, 0.888)
+fallback_airbrake_l = Vector3(-1.35, 0.394, 0.953)
+fallback_airbrake_r = Vector3(1.35, 0.394, 0.953)
+fallback_belly = Vector3(0, -1.098, 1.746)

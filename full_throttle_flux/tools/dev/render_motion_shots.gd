@@ -114,7 +114,7 @@ func _mask_env() -> Environment:
 
 
 func _make_ship() -> Node3D:
-	var s: Node3D = load("res://scenes/red_yellowmodel.tscn").instantiate()
+	var s: Node3D = load("res://scenes/ships/variants/variant_kestrel.tscn").instantiate()
 	root.add_child(s)
 	return s
 
@@ -136,7 +136,7 @@ func _line_pose(d: float, lat_extra: float = 0.0) -> Dictionary:
 
 func _place(n: Node3D, pose: Dictionary) -> void:
 	n.global_transform = Transform3D(Basis.looking_at(pose["fwd"], pose["up"]), pose["pos"])
-	n.scale = Vector3.ONE * 1.808
+	n.scale = Vector3.ONE
 
 
 func _render(shot: Dictionary, variant: String, outdir: String) -> void:

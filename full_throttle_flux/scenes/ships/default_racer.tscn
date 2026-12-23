@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://s3b8psg6to1c" path="res://scripts/ships/ship_controller.gd" id="1_lepve"]
 [ext_resource type="Script" uid="uid://d4f1mpwy8pny2" path="res://scripts/ship_audio_controller.gd" id="4_2x183"]
-[ext_resource type="PackedScene" uid="uid://cdpw804je2xae" path="res://scenes/red_yellowmodel.tscn" id="4_aqvae"]
+[ext_resource type="PackedScene" path="res://scenes/ships/variants/variant_kestrel.tscn" id="4_kestrel"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ship"]
 radius = 1.0771484
@@ -33,5 +33,6 @@ wind_max_volume = -12.0
 wall_hit_volume = -10.0
 metadata/_custom_type_script = "uid://d4f1mpwy8pny2"
 
-[node name="ShipMesh" parent="." unique_id=191710823 instance=ExtResource("4_aqvae")]
-transform = Transform3D(1.808, 0, 0, 0, 1.808, 0, 0, 0, 1.808, 0, 0.709, 0.265)
+[node name="ShipMesh" type="Node3D" parent="."]
+
+[node name="Model" parent="ShipMesh" instance=ExtResource("4_kestrel")]

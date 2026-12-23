@@ -314,6 +314,7 @@ func _spawn_ai_ship(grid_position: int, skill: float) -> void:
 	
 	# TEMPORARY: random model from the profile's visual pool (before add_child)
 	_apply_visual_variant(ai_ship, ship_profile)
+	_apply_ai_livery(ai_ship)
 	
 	# NEW ORDER - position BEFORE adding to scene:
 # Position on grid first (while not in scene tree)
@@ -325,9 +326,6 @@ func _spawn_ai_ship(grid_position: int, skill: float) -> void:
 	# Wait one frame for scene to be fully ready
 	await get_tree().process_frame
 
-	# Apply random hull color to AI ship
-	_apply_random_hull_color(ai_ship)
-	
 	# Lock controls until race starts
 	if ai_ship.has_method("lock_controls"):
 		ai_ship.lock_controls()
@@ -378,87 +376,29 @@ func _calculate_ai_skill(ai_index: int) -> float:
 	return lerp(skill_range.x, skill_range.y, t)
 
 # ============================================================================
-# SHIP APPEARANCE (UPDATED - using find_child)
+# SHIP APPEARANCE
 # ============================================================================
 
-func _apply_random_hull_color(ship: Node3D) -> void:
-	"""Apply a random vibrant color to the ship's hull with maximum distinction."""
-	# Get the ship's index to ensure distinct colors
-	var ship_index = ai_ships.find(ship)
-	if ship_index == -1:
-		ship_index = ai_ships.size()  # Fallback for ships not yet in array
-	
-	# Evenly space hues around the color wheel for maximum distinction
-	var hue = (float(ship_index) / float(num_ai_opponents)) + randf_range(-0.05, 0.05)
-	hue = fmod(hue, 1.0)  # Wrap around if needed
-	
-	var saturation = randf_range(0.7, 0.95)  # High saturation
-	var value = randf_range(0.6, 0.85)  # Good brightness
-	
-	var random_color = Color.from_hsv(hue, saturation, value)
-	
-	ship.set_meta("hull_color", random_color)
-	_set_hull_color(ship, random_color)
-	
-	print("RaceMode: Applied hull color to %s: %s (hue: %.2f)" % [ship.name, random_color, hue])
+const AI_LIVERIES := "res://resources/ships/liveries/ai_liveries.tres"
 
-func _set_hull_color(ship: Node3D, color: Color) -> void:
-	"""Set the hull color on a ship's mesh using find_child (robust for inherited scenes)."""
-	# Use find_child to recursively search for the hull node
-	# This works better with inherited scenes and GLB imports
-	var hull = ship.find_child("hull", true, false)  # recursive=true, owned=false
-	
-	if not hull:
-		# Textured models (e.g. the Tripo imports) have no 'hull' node and keep
-		# their own look. Only variants with a MeshInstance3D named 'hull' get
-		# tinted. Quiet on purpose -- with mixed pools this is the normal case.
-		return
-	
-	if not hull is MeshInstance3D:
-		push_warning("RaceMode: hull found but is not a MeshInstance3D (it's a %s)" % hull.get_class())
-		return
-	
-	print("RaceMode: Found hull at path: %s" % hull.get_path())
-	
-	# Get the current material or create a new one
-	var material: StandardMaterial3D
-	
-	# Try multiple sources for the material
-	if hull.material_override and hull.material_override is StandardMaterial3D:
-		# Duplicate the material_override
-		material = hull.material_override.duplicate()
-		print("  Duplicating material_override")
-	elif hull.get_surface_override_material(0) and hull.get_surface_override_material(0) is StandardMaterial3D:
-		# Try surface override
-		material = hull.get_surface_override_material(0).duplicate()
-		print("  Duplicating surface material")
-	else:
-		# Create a new StandardMaterial3D with default ship values
-		material = StandardMaterial3D.new()
-		material.metallic = 0.73
-		material.roughness = 0.52
-		print("  Creating new material")
-	
-	print("  Material albedo before: %s" % material.albedo_color)
-	
-	# Apply the new color
-	material.albedo_color = color
-	
-	print("  Material albedo after: %s" % material.albedo_color)
-	
-	# Assign the modified material to the hull (try both methods)
-	hull.material_override = material
-	hull.set_surface_override_material(0, material)
-	
-	print("  Material applied to hull!")
-	print("  Verification - hull.material_override.albedo_color: %s" % hull.material_override.albedo_color)
+## This race's AI liveries, dealt once: no two alike while the set lasts, and
+## none like the player's.
+var _ai_liveries: Array[ShipLivery] = []
 
-func restore_hull_color_on_respawn(ship: Node3D) -> void:
-	"""Restore the ship's hull color after respawning (if needed)."""
-	if ship.has_meta("hull_color"):
-		var stored_color = ship.get_meta("hull_color")
-		_set_hull_color(ship, stored_color)
-		print("RaceMode: Restored hull color for %s" % ship.name)
+## Call before add_child(), so the ship is never seen in the wrong colours.
+func _apply_ai_livery(ship: Node3D) -> void:
+	var rig := ShipRig.of(ship)
+	if rig == null:
+		return   # a model without paint masks keeps its own look
+	if _ai_liveries.is_empty():
+		var livery_set := load(AI_LIVERIES) as ShipLiverySet
+		if livery_set == null:
+			return
+		var player_rig := ShipRig.of(ship_instance)
+		_ai_liveries = livery_set.deal(num_ai_opponents, player_rig.livery if player_rig else null)
+		if _ai_liveries.is_empty():
+			return
+	rig.livery = _ai_liveries[ai_ships.size() % _ai_liveries.size()]
 
 # ============================================================================
 # AI AVOIDANCE SETUP

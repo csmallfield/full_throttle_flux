@@ -177,7 +177,7 @@ func _test_track(track_path: String) -> void:
 	var ship: ShipController = (load(SHIP_SCENE) as PackedScene).instantiate()
 	ship.profile = load(SHIP_PROFILE)
 	ship.ai_controlled = true
-	ShipVisuals.swap_mesh(ship, load("res://scenes/ships/variants/variant_red_yellow.tscn"))
+	ShipVisuals.swap_mesh(ship, load("res://scenes/ships/variants/variant_kestrel.tscn"))
 	add_child(ship)
 	ship.wall_hit.connect(func(_p, _n, _s, _c): _hits += 1)
 	ship.wall_scrape.connect(func(_p, _n, _s, _c): _scrapes += 1)
@@ -264,6 +264,7 @@ func _test_track(track_path: String) -> void:
 		await get_tree().process_frame
 		_check(fx.thrust[0].point_count() <= 3, "respawn clears the trails (%d points left)" % fx.thrust[0].point_count())
 		await _dust_checks(ship, kit, probe, env, fx)
+	await _rig_checks(ship)
 
 	# --- into the wall ---------------------------------------------------------
 	_hits = 0
@@ -490,6 +491,86 @@ func _phase4_checks(ship: ShipController, kit: UtopiaKit, probe: ShipEnvProbe,
 
 
 ## Phase 2: which pool, how much, from where.
+## The model's flaps, nozzles and lights follow the ship's controls, whoever
+## writes them: the AI (straight to the variables) or the player (input map).
+func _rig_checks(ship: ShipController) -> void:
+	print("ENVTEST rig")
+	var rig := ShipRig.of(ship)
+	_check(rig != null and rig.ship == ship, "ShipRig found and bound to its ship")
+	if rig == null:
+		return
+	var part := func(n: String) -> Node3D: return rig.find_child(n, true, false) as Node3D
+	var missing := 0
+	for n in ["Brake_L", "Brake_R", "NozzlePitch_L", "NozzlePitch_R", "NozzleYaw_L", "NozzleYaw_R"]:
+		if part.call(n) == null:
+			missing += 1
+	_check(missing == 0, "all six moving parts on the model (%d missing)" % missing)
+	if missing > 0:
+		return
+	var fl: Node3D = part.call("Brake_L")
+	var fr: Node3D = part.call("Brake_R")
+	var body: MeshInstance3D = part.call("Body")
+
+	await _hold(ship, 0.0, 0.0, 0.0, 0.0, 0.0)
+	_check(absf(fl.rotation.x) < 0.01 and absf(fr.rotation.x) < 0.01, "flaps shut at rest")
+	var rest: Vector4 = body.get_instance_shader_parameter("light_levels")
+	await _hold(ship, 1.0, 0.0, 0.0, 0.0, 1.0)
+	_check(rad_to_deg(fl.rotation.x) < -50.0 and absf(fr.rotation.x) < 0.01,
+		"left airbrake opens the left flap only (%.0f / %.0f deg)" % [rad_to_deg(fl.rotation.x), rad_to_deg(fr.rotation.x)])
+	var lit: Vector4 = body.get_instance_shader_parameter("light_levels")
+	_check(lit.x > rest.x + 0.5 and lit.z > rest.z + 1.0,
+		"throttle lights the engines, braking the tail lights (%.2f, %.2f)" % [lit.x, lit.z])
+	await _hold(ship, 0.0, 1.0, 0.0, 0.0, 0.0)
+	_check(rad_to_deg(fr.rotation.x) < -50.0 and rad_to_deg(fl.rotation.x) > -2.0, "right airbrake opens the right one")
+
+	ship.set_boost_overspeed(60.0)
+	for i in 20:
+		await get_tree().physics_frame
+	lit = body.get_instance_shader_parameter("light_levels")
+	_check(lit.y > 1.5, "boost lights the outer jets (%.2f)" % lit.y)
+	ship.set_boost_overspeed(0.0)
+
+	# Exhaust direction in model space: +Z is straight back, -X is left.
+	var exhaust := func(side: String) -> Vector3:
+		var y: Node3D = part.call("NozzleYaw_" + side)
+		return (rig.global_basis.inverse() * y.global_basis).orthonormalized() * Vector3(0, 0, 1)
+	await _hold(ship, 0.0, 0.0, 1.0, 0.0, 0.0)
+	var el: Vector3 = exhaust.call("L")
+	var er: Vector3 = exhaust.call("R")
+	_check(el.x < -0.12 and er.x < -0.12 and el.y > 0.03 and er.y < -0.03,
+		"steering left: both exhausts left, left one up, right one down (%s %s)" % [el.snappedf(0.01), er.snappedf(0.01)])
+	await _hold(ship, 0.0, 0.0, 0.0, 1.0, 0.0)
+	el = exhaust.call("L")
+	_check(el.y > 0.1 and absf(el.x) < 0.01, "nose up: exhausts up (%s)" % el.snappedf(0.01))
+	ship.ship_respawned.emit()
+	el = exhaust.call("L")
+	_check(absf(el.y) < 0.001, "respawn puts the parts back at rest")
+
+	# The player's way in.
+	ship.ai_controlled = false
+	Input.action_press("airbrake_right")
+	Input.action_press("steer_right")
+	for i in 40:
+		await get_tree().physics_frame
+	er = exhaust.call("R")
+	_check(rad_to_deg(fr.rotation.x) < -50.0 and er.x > 0.12,
+		"the player's input moves them too (flap %.0f deg, exhaust %s)" % [rad_to_deg(fr.rotation.x), er.snappedf(0.01)])
+	Input.action_release("airbrake_right")
+	Input.action_release("steer_right")
+	ship.ai_controlled = true
+
+
+## Holds the controls for 40 ticks, long enough for every part to arrive.
+func _hold(ship: ShipController, left: float, right: float, steer: float, pitch: float, throttle: float) -> void:
+	for i in 40:
+		ship.airbrake_left = left
+		ship.airbrake_right = right
+		ship.steer_input = steer
+		ship.pitch_input = pitch
+		ship.throttle_input = throttle
+		await get_tree().physics_frame
+
+
 func _dust_checks(ship: ShipController, kit: UtopiaKit, probe: ShipEnvProbe,
 		env: EnvironmentState, fx: ShipFx) -> void:
 	print("ENVTEST dust")
