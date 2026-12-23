@@ -42,6 +42,9 @@ enum Difficulty { EASY, MEDIUM, HARD }
 ## profile -- skill no longer acts as an artificial speed governor)
 @export var hard_skill_range := Vector2(0.78, 1.0)
 
+## How far each AI's pace may drift from its skill, re-rolled every lap.
+@export_range(0.0, 0.5) var ai_form_range: float = 0.10
+
 @export_group("AI Avoidance")
 
 ## Enable ship-to-ship avoidance for AI
@@ -250,13 +253,15 @@ func _spawn_all_ships() -> void:
 	# Spawn player at random position
 	await _spawn_player_ship(player_grid_position)
 	
-	# Spawn AI ships at remaining grid positions (skip player's slot)
+	# Spawn AI ships at remaining grid positions (skip player's slot). The
+	# field always has the same spread of skill, dealt to random grid slots.
+	var skills := _deal_ai_skills()
 	var ai_slot_index = 0
 	for grid_position in range(total_slots):
 		if grid_position == player_grid_position:
 			continue  # Skip player's position
 		
-		var skill = _calculate_ai_skill(ai_slot_index)
+		var skill: float = skills[ai_slot_index]
 		await _spawn_ai_ship(grid_position, skill)
 		ai_slot_index += 1
 	
@@ -335,6 +340,7 @@ func _spawn_ai_ship(grid_position: int, skill: float) -> void:
 	ai_controller.name = "AIController_%d" % grid_position
 	ai_controller.ship = ai_ship
 	ai_controller.skill_level = skill
+	ai_controller.form_range = ai_form_range
 	ai_controller.ai_active = false  # Activate after countdown
 	ai_controller.debug_draw_enabled = false  # Disable debug visualization
 	ai_controller.avoidance_enabled = ai_avoidance_enabled  # Set avoidance flag
@@ -351,8 +357,16 @@ func _spawn_ai_ship(grid_position: int, skill: float) -> void:
 		grid_position, grid_position, skill
 	])
 
+## One skill per AI, spread evenly over the difficulty's range, in random order.
+func _deal_ai_skills() -> Array[float]:
+	var skills: Array[float] = []
+	for i in num_ai_opponents:
+		skills.append(_calculate_ai_skill(i))
+	skills.shuffle()
+	return skills
+
 func _calculate_ai_skill(ai_index: int) -> float:
-	"""Calculate skill level for an AI based on difficulty and position."""
+	"""Skill number `ai_index` of the field, from the top of the range down."""
 	var skill_range: Vector2
 	
 	match difficulty:

@@ -78,6 +78,8 @@ var current_track_normal := Vector3.UP
 var smoothed_track_normal := Vector3.UP
 var ground_distance := 0.0
 var _bottomed_query: PhysicsRayQueryParameters3D
+## Tow from the ship ahead, 0..1. Written by ShipSlipstream every tick.
+var slipstream := 0.0
 
 # Input state
 var throttle_input := 0.0
@@ -279,6 +281,7 @@ func _ready() -> void:
 	_setup_ship_collision_layer()
 	add_to_group(ShipContactResolver.GROUP)
 	ShipContactResolver.ensure(get_tree())
+	ShipSlipstream.ensure(get_tree())
 	# v35: environment FX probe (idle when there is no EnvironmentState, e.g.
 	# in the AI trainer and the dev sims).
 	ShipEnvProbe.attach(self)
@@ -675,6 +678,7 @@ func respawn(custom_position: Vector3 = Vector3.ZERO, custom_rotation: Basis = B
 	_prev_forward = -global_transform.basis.z
 	_prev_forward_speed = 0.0
 	_boost_overspeed = 0.0
+	slipstream = 0.0
 	contact_yaw_rate = 0.0
 	hover_time_accumulator = 0.0
 	hover_yaw_accumulator = 0.0
@@ -999,6 +1003,7 @@ func _apply_thrust(delta: float) -> void:
 	var thrust_force = _thrust_power * throttle_input
 	var pitch_efficiency = _calculate_pitch_efficiency()
 	thrust_force *= pitch_efficiency
+	thrust_force *= 1.0 + slipstream * ShipSlipstream.THRUST_GAIN * ShipSlipstream.strength_scale()
 	
 	var forward_dir = -global_transform.basis.z
 	
@@ -1185,7 +1190,7 @@ func _apply_speed_limit(delta: float) -> void:
 		if _boost_overspeed < 0.01:
 			_boost_overspeed = 0.0
 	
-	var limit: float = _max_speed + _boost_overspeed
+	var limit: float = _max_speed + _boost_overspeed + get_slipstream_speed()
 	var speed: float = velocity.length()
 	if speed > limit and speed > 0.001:
 		velocity *= limit / speed
@@ -1557,6 +1562,10 @@ func get_speed_ratio_raw() -> float:
 ## How far above max_speed the ship is currently allowed to run (boost).
 func get_boost_overspeed() -> float:
 	return _boost_overspeed
+
+## Extra top speed from the slipstream right now (u/s).
+func get_slipstream_speed() -> float:
+	return _max_speed * slipstream * ShipSlipstream.SPEED_GAIN * ShipSlipstream.strength_scale()
 
 func set_boost_overspeed(v: float) -> void:
 	_boost_overspeed = maxf(v, 0.0)

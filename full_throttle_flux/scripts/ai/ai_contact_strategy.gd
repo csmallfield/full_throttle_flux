@@ -21,6 +21,7 @@ class_name AIContactStrategy
 ## decider does the driving, so there is one controller per axis.
 
 enum Intent { FOLLOW, OVERTAKE, DEFEND, SHOVE, YIELD, RECOVER }
+const HULL_LENGTH := 7.4
 const NAMES := ["FOLLOW", "OVERTAKE", "DEFEND", "SHOVE", "YIELD", "RECOVER"]
 
 # --- Perception ---
@@ -29,7 +30,10 @@ var lane_width: float = 6.0             ## |lateral gap| within which a ship is 
 var hull_gap: float = 4.6               ## lateral spacing to pass at (two hulls + margin)
 
 # --- Behaviour ---
-var follow_ttc: float = 1.1             ## lift when TTC to the ship ahead is below this
+var follow_gap: Vector2 = Vector2(6.0, 2.0)  ## metres between hulls when following: timid, aggressive
+var follow_rate: float = 1.0            ## closing speed allowed per metre of gap beyond that (1/s)
+var held_up_gap: float = 12.0           ## within this many metres of a slower ship: held up by it
+var held_up_margin: float = 2.0         ## ... when the road ahead allows this much more speed (u/s)
 var shove_max_closing: float = 6.0      ## only shove a ship running at our speed
 var yield_speed_margin: float = 1.02    ## yield only to a ship faster than our class
 var overtake_ttc: float = 1.6           ## consider passing when TTC is below this
@@ -95,9 +99,9 @@ func initialize(p_ship: ShipController, p_helper: TrackSplineHelper, p_follower:
 	follower = p_follower
 	skill_level = p_skill
 	corridor = TrackCorridor.new(helper, ship.get_world_3d(), track_root)
-	# Deterministic personality per ship name, so a field has characters and
-	# a probe run is repeatable.
-	_rng.seed = hash(ship.name)
+	# A new personality every race. Seeded from the global RNG, so a probe that
+	# calls seed() is still repeatable.
+	_rng.seed = randi()
 	aggression = clampf(_rng.randf_range(0.25, 0.85) * lerpf(0.6, 1.0, skill_level), 0.0, 1.0)
 	patience = _rng.randf_range(0.2, 0.8)
 	risk = clampf(_rng.randf_range(0.2, 0.8) * lerpf(0.5, 1.0, skill_level), 0.0, 1.0)
@@ -204,7 +208,8 @@ func update(delta: float) -> void:
 				_switch(Intent.YIELD, threat.ship)
 				side = -signf(threat.dlat) if absf(threat.dlat) > 0.3 else -signf(line_lat if absf(line_lat) > 0.1 else 1.0)
 				stats.yields += 1
-			elif not lead.is_empty() and lead.ttc < overtake_ttc and lead.closing > overtake_min_closing \
+			elif not lead.is_empty() \
+					and ((lead.ttc < overtake_ttc and lead.closing > overtake_min_closing) or _held_up(lead)) \
 					and (corner_distance > v * 0.8 or lead.closing > 8.0) \
 					and _cooldowns.overtake <= 0.0 and _rng.randf() < lerpf(0.4, 1.0, aggression):
 				side = _pick_side(lead, kappa_ahead)
@@ -264,9 +269,7 @@ func update(delta: float) -> void:
 			# straight back into it.
 			if not beside.is_empty() and absf(beside.dlat) < hull_gap:
 				want_bias = -signf(beside.dlat) * (hull_gap - absf(beside.dlat))
-			if not lead.is_empty() and lead.ttc < follow_ttc:
-				var urgency: float = clampf(1.0 - lead.ttc / follow_ttc, 0.0, 1.0)
-				want_cap = maxf(lead.s_speed * lerpf(0.98, 0.90, urgency), 10.0)
+			want_cap = _follow_cap(lead)
 			# Side by side for seconds and the other is (even slightly) ahead:
 			# the one behind tucks in rather than leaning on them forever.
 			if not beside.is_empty() and beside.ds > 0.0 and _beside_time > tuck_after * lerpf(0.6, 1.4, patience) \
@@ -300,13 +303,27 @@ func update(delta: float) -> void:
 			want_bias = 0.0
 			if not beside.is_empty() and absf(beside.dlat) < hull_gap:
 				want_bias = -signf(beside.dlat) * (hull_gap - absf(beside.dlat))
-			if not lead.is_empty() and lead.ttc < follow_ttc:
-				want_cap = maxf(lead.s_speed * 0.92, 10.0)
+			want_cap = _follow_cap(lead)
 
 	# Clamp the aimed lateral to the corridor (bias is relative to the line).
 	var aimed: float = clampf(line_lat + want_bias, lim.x, lim.y)
 	want_bias = aimed - line_lat
 	_settle(want_bias, want_cap, delta, rate)
+
+## Speed that settles in behind the ship ahead instead of running into it.
+## Gaps are measured between hulls: ds is centre to centre, a hull is 7.4 m long.
+func _follow_cap(lead: Dictionary) -> float:
+	if lead.is_empty() or absf(lead.dlat) > hull_gap * 0.85:
+		return INF
+	var spare: float = _gap(lead) - lerpf(follow_gap.x, follow_gap.y, aggression)
+	return maxf(lead.s_speed + spare * follow_rate, lead.s_speed * 0.9)
+
+func _gap(lead: Dictionary) -> float:
+	return lead.ds - HULL_LENGTH
+
+## Close behind a ship that is slower than this one could go.
+func _held_up(lead: Dictionary) -> bool:
+	return _gap(lead) < held_up_gap and follower.free_speed > lead.s_speed + held_up_margin
 
 func _settle(want_bias: float, want_cap: float, delta: float, rate: float) -> void:
 	lateral_bias = move_toward(lateral_bias, want_bias, rate * delta)

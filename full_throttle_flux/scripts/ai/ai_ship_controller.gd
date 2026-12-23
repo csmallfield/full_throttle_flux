@@ -39,6 +39,10 @@ signal ai_disabled()
 ## AI skill level (0.0 = easy, 1.0 = expert)
 @export_range(0.0, 1.0) var skill_level: float = 1.0
 
+## Form: every lap the skill this AI drives at moves by up to this much either
+## way. 0 (tools, time trial) = always exactly skill_level. RaceMode sets it.
+@export_range(0.0, 0.5) var form_range: float = 0.0
+
 ## Enable AI control (can be toggled at runtime)
 @export var ai_active: bool = true
 
@@ -91,6 +95,12 @@ var track_root: Node = null
 # Race position (updated by RaceMode)
 var current_race_position: int = 1
 var total_race_ships: int = 1
+
+# Form (see form_range)
+const FORM_RATE := 0.05   ## skill per second, so pace drifts instead of jumping
+var form: float = 0.0
+var _form_target: float = 0.0
+var _form_last_offset: float = -1.0
 
 # Debug visualization
 var debug_target_marker: MeshInstance3D
@@ -248,6 +258,10 @@ func initialize(p_track_root: Node, p_baked_line: BakedRacingLine = null) -> voi
 		ship.ai_controlled = true
 	
 	is_initialized = true
+	if form_range > 0.0:
+		_form_target = randf_range(-form_range, form_range)
+		form = _form_target
+		_apply_skill()
 	
 	# Print initialization summary
 	var avoidance_status := ("strategy" if contact_strategy else "enabled") if avoidance_enabled else "disabled"
@@ -334,6 +348,9 @@ func _physics_process(delta: float) -> void:
 	
 	# Update line follower with current position
 	line_follower.update_position(ship.global_position)
+	line_follower.tow_speed = ship.get_slipstream_speed()
+	if form_range > 0.0:
+		_update_form(delta)
 	
 	# Apply per-sample style gains before deciding, so the controller uses
 	# the technique that measured fastest for THIS part of the track.
@@ -373,6 +390,27 @@ func _physics_process(delta: float) -> void:
 	
 	if debug_print_enabled and Engine.get_physics_frames() % 30 == 0:
 		_print_debug_info()
+
+## New form at the start of every lap, eased in.
+func _update_form(delta: float) -> void:
+	var offset: float = line_follower.current_spline_offset
+	if _form_last_offset >= 0.0 and offset < _form_last_offset - 0.5:
+		_form_target = randf_range(-form_range, form_range)
+	_form_last_offset = offset
+	if form != _form_target:
+		form = move_toward(form, _form_target, FORM_RATE * delta)
+		_apply_skill()
+
+## The skill it is driving at right now: skill_level plus today's form.
+func get_driving_skill() -> float:
+	return clampf(skill_level + form, 0.0, 1.0)
+
+func _apply_skill() -> void:
+	var driving := get_driving_skill()
+	if line_follower:
+		line_follower.set_skill(driving)
+	if control_decider:
+		control_decider.set_skill(driving)
 
 func _apply_controls(controls: Dictionary) -> void:
 	"""Apply calculated controls to the ship."""
@@ -695,10 +733,7 @@ func toggle_ai() -> void:
 func set_skill(new_skill: float) -> void:
 	"""Update skill level at runtime."""
 	skill_level = clamp(new_skill, 0.0, 1.0)
-	if line_follower:
-		line_follower.set_skill(skill_level)
-	if control_decider:
-		control_decider.set_skill(skill_level)
+	_apply_skill()
 	if ship_avoidance:
 		ship_avoidance.set_skill(skill_level)
 	if contact_strategy:

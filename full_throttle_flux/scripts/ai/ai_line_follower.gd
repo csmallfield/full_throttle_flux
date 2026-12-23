@@ -145,6 +145,15 @@ var respect_profile_max_speed: bool = false
 ## aimed lateral (metres, +right); the speed cap bounds the suggested speed.
 var lateral_bias: float = 0.0
 var speed_cap: float = INF
+## Extra speed the slipstream allows right now (u/s). Used only on straights,
+## so corner speeds stay as trained.
+var tow_speed: float = 0.0
+## Sharpest bend of the line (1/m) within tow_look metres that still counts as
+## a straight for the tow. Flat-out bends go down to about 120 m radius.
+var tow_max_curvature: float = 0.005
+var tow_look: float = 120.0
+## Speed the line asks for before speed_cap, i.e. with a clear road ahead.
+var free_speed: float = 0.0
 
 var spline_helper: TrackSplineHelper
 var baked_line: BakedRacingLine  # May be null if not baked
@@ -488,7 +497,7 @@ func _apply_curvature_lookahead_adjustment(base_lookahead: float) -> float:
 # TARGET SOURCE: BAKED RACING LINE
 # ============================================================================
 
-func _get_baked_target(lookahead: float, ship_speed: float, _max_speed: float) -> Dictionary:
+func _get_baked_target(lookahead: float, ship_speed: float, max_speed: float) -> Dictionary:
 	"""
 	Target from the baked racing line + speed profile.
 	Position: optimized lateral offset at the lookahead point.
@@ -518,7 +527,11 @@ func _get_baked_target(lookahead: float, ship_speed: float, _max_speed: float) -
 	var anticipation: float = clampf(ship_speed * anticipation_t, 10.0, 90.0)
 	var raw_speed: float = baked_line.get_min_speed_ahead(current_spline_offset, anticipation)
 	var speed_margin: float = lerpf(skill_speed_margin_min, 1.0, skill_level)
-	var target_speed: float = minf(raw_speed * speed_margin, speed_cap)
+	var wanted_speed: float = raw_speed * speed_margin
+	if tow_speed > 0.0 and raw_speed >= max_speed * 0.985 and _straight_ahead():
+		wanted_speed += tow_speed
+	free_speed = wanted_speed
+	var target_speed: float = minf(wanted_speed, speed_cap)
 
 	var tangent: Vector3 = spline_helper.get_tangent_at_offset(target_offset)
 
@@ -541,6 +554,14 @@ func _get_baked_target(lookahead: float, ship_speed: float, _max_speed: float) -
 # ============================================================================
 # SIGNED CURVATURE OF THE BAKED LINE
 # ============================================================================
+
+## No bend sharper than tow_max_curvature on the line within tow_look metres.
+func _straight_ahead() -> bool:
+	var length: float = spline_helper.total_length
+	for i in 7:
+		if baked_line.get_curvature_at(current_spline_offset + tow_look * i / 6.0 / length) > tow_max_curvature:
+			return false
+	return true
 
 ## Distance (meters) between the three samples used for the finite-difference
 ## curvature estimate. Too small and it picks up sampling noise, too large and
