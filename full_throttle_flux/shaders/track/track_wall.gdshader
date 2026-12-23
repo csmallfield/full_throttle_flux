@@ -81,7 +81,7 @@ void fragment() {
 	vec2 dx = dFdx(vec2(h, s));
 	vec2 dy = dFdy(vec2(h, s));
 	float q = (s + h) * 0.70710678;
-	float fw_q = aa_fw(q) * aa_s_bias * 2.0;
+	float fw_q = aa_fw(q);
 
 	float pl = path_length > 0.0 ? path_length / max(1.0, round(path_length / wall_panel_len)) : wall_panel_len;
 	float dot_phase = mod(TIME * light_flow, led_every);
