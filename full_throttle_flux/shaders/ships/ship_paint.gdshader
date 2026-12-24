@@ -1,5 +1,5 @@
 shader_type spatial;
-// Kestrel exterior and cockpit, with team paint and clear coat. ShipRig sets the
+// Ship exterior and cockpit (Kestrel, Tiburon), with team paint and clear coat. ShipRig sets the
 // instance uniforms: the colours from a ShipLivery, the lights from the controls.
 //
 // Maps: MRCW = metallic, roughness, coat, white band mask (alpha).
@@ -29,12 +29,14 @@ instance uniform vec3 band_color : source_color = vec3(0.86275, 0.89020, 0.89804
 // Engine rings, boost jets, brake lights, lift coils.
 instance uniform vec4 light_levels = vec4(1.0);
 
-// The colours the base map is painted in (linear). Paint shifts away from these,
-// which keeps the wear and shading in the map.
-const vec3 CYAN = vec3(0.01444384, 0.38132611, 0.56471163);
-const vec3 GOLD = vec3(0.79910284, 0.34670410, 0.00212469);
-const vec3 RED = vec3(0.73046088, 0.01032982, 0.01599629);
-const vec3 WHITE = vec3(0.71569365, 0.76815128, 0.78353792);
+// The colours this ship's base map is painted in (linear, from the model's
+// package). Paint shifts away from these, which keeps the wear and shading in the
+// map. They belong to the texture: a livery never changes them. Defaults: Kestrel.
+uniform vec3 stock_shell = vec3(0.01444384, 0.38132611, 0.56471163);
+uniform vec3 stock_panels = vec3(0.79910284, 0.34670410, 0.00212469);
+uniform vec3 stock_trim = vec3(0.01444384, 0.38132611, 0.56471163);
+uniform vec3 stock_stripes = vec3(0.73046088, 0.01032982, 0.01599629);
+uniform vec3 stock_band = vec3(0.71569365, 0.76815128, 0.78353792);
 
 varying vec4 groups;
 void vertex() { groups = COLOR; }
@@ -45,9 +47,9 @@ void fragment() {
 	float paint = 0.0;
 	if (has_team) {
 		vec4 t = texture(team_map, UV);
-		vec3 shift = (shell_color - CYAN) * t.r + (panel_color - GOLD) * t.g
-				+ (trim_color - CYAN) * t.b + (stripe_color - RED) * t.a
-				+ (band_color - WHITE) * m.a;
+		vec3 shift = (shell_color - stock_shell) * t.r + (panel_color - stock_panels) * t.g
+				+ (trim_color - stock_trim) * t.b + (stripe_color - stock_stripes) * t.a
+				+ (band_color - stock_band) * m.a;
 		paint = clamp(dot(t, vec4(1.0)) + m.a, 0.0, 1.0);
 		base = clamp(base + 1.25 * shift, 0.0, 1.0);
 	}

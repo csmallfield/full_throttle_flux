@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://s3b8psg6to1c" path="res://scripts/ships/ship_controller.gd" id="1_lepve"]
+[ext_resource type="Script" uid="uid://d4f1mpwy8pny2" path="res://scripts/ship_audio_controller.gd" id="4_2x183"]
+[ext_resource type="PackedScene" path="res://scenes/ships/variants/variant_tiburon.tscn" id="4_tiburon"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hull"]
+points = PackedVector3Array(0.392, 0.303, -4.384, -0.392, 0.303, -4.384, 1.563, 0.632, 1.198, -1.563, 0.632, 1.198, 0.155, 0.852, 4.384, -0.155, 0.852, 4.384, 0.036, 1.45, 1.191, -0.036, 1.45, 1.191, 0, 0.107, -4.246, 1.55, 0.711, 2.544, -1.55, 0.711, 2.544, 0.619, 0.138, 1.728, -0.619, 0.138, 1.728, -0.45, 1.241, 3.881, 0.45, 1.241, 3.881, -0.625, 0.606, 4.379, 0.625, 0.606, 4.379, -0.628, 1.114, 4.379, 0.628, 1.114, 4.379, 0.303, 0.123, -4.247, -0.303, 0.123, -4.247, -0.132, 1.273, -0.069, 0.132, 1.273, -0.069, -0.142, 1.436, 2.601, 0.142, 1.436, 2.601, 1.682, 0.2, 0.89, -1.682, 0.2, 0.89, 1.712, 0.2, 1.198, -1.712, 0.2, 1.198, 1.699, 0.2, 2.544, -1.699, 0.2, 2.544, 0.813, 0.2, 4.359, -0.813, 0.2, 4.359)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_contact"]
+radius = 1.56
+height = 8.77
+
+[node name="Tiburon" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_lepve")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_hull")
+
+[node name="ShipContactCapsule" type="CollisionShape3D" parent="."]
+editor_description = "Footprint for ship-to-ship contact, read by ShipContactResolver. Disabled on purpose: walls and road use CollisionShape3D."
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_contact")
+disabled = true
+
+[node name="HoverRay" type="RayCast3D" parent="."]
+target_position = Vector3(0, -6, 0)
+
+[node name="ShipAudioController" type="Node3D" parent="." node_paths=PackedStringArray("ship")]
+script = ExtResource("4_2x183")
+ship = NodePath("..")
+engine_base_volume = 5.0
+engine_max_pitch = 1.5
+boost_pitch_duration = 4.0
+boost_layer_volume = 20.0
+airbrake_pitch_strain = 0.05
+wind_min_speed_ratio = 0.3
+wind_max_volume = -12.0
+wall_hit_volume = -10.0
+metadata/_custom_type_script = "uid://d4f1mpwy8pny2"
+
+[node name="ShipMesh" type="Node3D" parent="."]
+
+[node name="Model" parent="ShipMesh" instance=ExtResource("4_tiburon")]

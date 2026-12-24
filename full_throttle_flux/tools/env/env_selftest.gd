@@ -265,6 +265,7 @@ func _test_track(track_path: String) -> void:
 		_check(fx.thrust[0].point_count() <= 3, "respawn clears the trails (%d points left)" % fx.thrust[0].point_count())
 		await _dust_checks(ship, kit, probe, env, fx)
 	await _rig_checks(ship)
+	await _tiburon_checks(kit)
 
 	# --- into the wall ---------------------------------------------------------
 	_hits = 0
@@ -558,6 +559,57 @@ func _rig_checks(ship: ShipController) -> void:
 	Input.action_release("airbrake_right")
 	Input.action_release("steer_right")
 	ship.ai_controlled = true
+
+
+## The Tiburon flies as its profile sets it up: own scene, own collision shape,
+## the pistons under its airbrakes stay in line, and its livery can be swapped.
+func _tiburon_checks(kit: UtopiaKit) -> void:
+	print("ENVTEST tiburon")
+	var profile: ShipProfile = load("res://resources/ships/tiburon.tres")
+	var ship := AILineTrainer.spawn_ship(profile)
+	ship.ai_controlled = true
+	add_child(ship)
+	var b := kit.frame(START_D)
+	ship.global_transform = Transform3D(b, kit.center(START_D) + b.y * 4.0)
+	await get_tree().physics_frame
+	ship.settle_on_surface()
+	var rig := ShipRig.of(ship)
+	_check(rig != null and rig.ship == ship, "ShipRig found and bound to its ship")
+	if rig == null:
+		ship.queue_free()
+		return
+	var part := func(n: String) -> Node3D: return rig.find_child(n, true, false) as Node3D
+	var missing := 0
+	for n in ["Brake_L", "Brake_R", "NozzlePitch_L", "NozzlePitch_R", "NozzleYaw_L", "NozzleYaw_R",
+			"Barrel_L", "Barrel_R", "Ram_L", "Ram_R"]:
+		if part.call(n) == null:
+			missing += 1
+	_check(missing == 0, "all ten moving parts on the model (%d missing)" % missing)
+	if missing == 0:
+		await _hold(ship, 1.0, 1.0, 0.0, 0.0, 0.0)
+		for side in ["L", "R"]:
+			var flap: Node3D = part.call("Brake_" + side)
+			var barrel: Node3D = part.call("Barrel_" + side)
+			var ram: Node3D = part.call("Ram_" + side)
+			var q := barrel.global_basis.orthonormalized().get_rotation_quaternion()
+			var off := rad_to_deg(q.angle_to(ram.global_basis.orthonormalized().get_rotation_quaternion()))
+			_check(rad_to_deg(flap.rotation.x) < -40.0 and off < 0.5,
+				"airbrake %s open, its piston in line (%.0f deg, %.2f deg off)" % [side, rad_to_deg(flap.rotation.x), off])
+		await _hold(ship, 0.0, 0.0, 0.0, 0.0, 0.0)
+
+	var liveries := ShipLiverySet.of(profile.ship_id)
+	_check(liveries != null and liveries.standard == rig.livery, "wears its standard livery")
+	if liveries:
+		var body: MeshInstance3D = part.call("Body")
+		var before: Variant = body.get_instance_shader_parameter("shell_color")
+		var other: ShipLivery = null
+		for l in liveries.all():
+			if l != rig.livery:
+				other = l
+				break
+		rig.livery = other
+		_check(body.get_instance_shader_parameter("shell_color") != before, "livery swaps to %s" % other.display_name)
+	ship.queue_free()
 
 
 ## Holds the controls for 40 ticks, long enough for every part to arrive.

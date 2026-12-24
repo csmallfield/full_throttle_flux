@@ -107,7 +107,7 @@ var visual_accel_pitch := 0.0
 # Measured motion state (drives the aesthetic rotations)
 var measured_yaw_rate := 0.0   ## rad/s about the ship's own up axis, + = left
 var slip_angle := 0.0          ## rad between velocity and facing, + = vel left
-var longitudinal_accel := 0.0  ## u/s^2 along facing, for the camera FOV kick
+var longitudinal_accel := 0.0  ## u/s^2 along facing, for the camera FOV kick and accel pitch
 var _prev_forward := Vector3.FORWARD
 var _prev_forward_speed := 0.0
 
@@ -239,6 +239,8 @@ var _roll_frequency: float
 var _roll_damping_ratio: float
 var _visual_yaw_from_slip: float
 var _visual_yaw_max: float
+var _accel_pitch_max: float
+var _accel_pitch_full_accel: float
 var _wall_scrape_min_speed: float
 var _wall_bounce_retain: float
 var _wall_rotation_force: float
@@ -345,6 +347,8 @@ func _apply_profile() -> void:
 	_roll_damping_ratio = profile.roll_damping_ratio
 	_visual_yaw_from_slip = profile.visual_yaw_from_slip
 	_visual_yaw_max = profile.visual_yaw_max
+	_accel_pitch_max = profile.accel_pitch_max
+	_accel_pitch_full_accel = profile.accel_pitch_full_accel
 	_wall_scrape_min_speed = profile.wall_scrape_min_speed
 	_wall_bounce_retain = profile.wall_bounce_retain
 	_wall_rotation_force = profile.wall_rotation_force
@@ -425,6 +429,8 @@ func _set_default_values() -> void:
 	_roll_damping_ratio = 0.62
 	_visual_yaw_from_slip = 0.40
 	_visual_yaw_max = 9.0
+	_accel_pitch_max = 4.0
+	_accel_pitch_full_accel = 60.0
 	_wall_scrape_min_speed = 20.0
 	_wall_bounce_retain = 0.9
 	_wall_rotation_force = 1.5
@@ -1445,7 +1451,7 @@ func _update_motion_state(delta: float) -> void:
 	else:
 		slip_angle = lerpf(slip_angle, 0.0, _smooth(8.0, delta))
 	
-	# Longitudinal acceleration, for the camera's FOV kick.
+	# Longitudinal acceleration, for the camera's FOV kick and the accel pitch.
 	var forward_speed: float = velocity.dot(forward)
 	longitudinal_accel = (forward_speed - _prev_forward_speed) / delta
 	_prev_forward_speed = forward_speed
@@ -1484,7 +1490,11 @@ func _update_visuals(delta: float) -> void:
 			-deg_to_rad(_visual_yaw_max), deg_to_rad(_visual_yaw_max))
 	visual_yaw = lerpf(visual_yaw, target_yaw, _smooth(9.0, delta))
 	
-	var target_accel_pitch = -throttle_input * deg_to_rad(5.0)
+	# --- accel pitch: nose up under acceleration, down under braking ---
+	# This used to be 5 degrees nose-DOWN times the throttle input. The throttle
+	# is open nearly all the time, so every ship looked permanently tilted down.
+	var target_accel_pitch: float = deg_to_rad(_accel_pitch_max) \
+			* clampf(longitudinal_accel / maxf(_accel_pitch_full_accel, 0.01), -1.0, 1.0)
 	visual_accel_pitch = lerpf(visual_accel_pitch, target_accel_pitch, _smooth(6.0, delta))
 	
 	var total_pitch = visual_pitch + visual_accel_pitch

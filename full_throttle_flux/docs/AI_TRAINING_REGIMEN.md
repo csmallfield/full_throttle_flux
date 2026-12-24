@@ -168,7 +168,7 @@ Recorded, so nobody re-derives them.
 | 6 | 57.27s | 64.30s |
 | 7 | 58.20s | 62.54s |
 
-`fast_racer` (all-rounder Starling):
+`tiburon` (all-rounder Starling; called `fast_racer` when these were measured, with the old model):
 
 | circuit | lap | notes |
 |---|---|---|
@@ -185,7 +185,7 @@ The levels differ in `RaceMode.medium_corner_grip` / `easy_corner_grip`: the mos
 
 ### A balance result worth knowing
 
-On circuit 3 the two ships are within **0.03s of each other** (51.42s vs 51.45s) despite `fast_racer` carrying `max_speed` 142 against 120 and `thrust_power` 90 against 65. Circuit 3 is corner-limited rather than top-speed-limited, so an entire speed class buys nothing there.
+On circuit 3 the two ships are within **0.03s of each other** (51.42s vs 51.45s) despite `tiburon` (then `fast_racer`) carrying `max_speed` 142 against 120 and `thrust_power` 90 against 65. Circuit 3 is corner-limited rather than top-speed-limited, so an entire speed class buys nothing there.
 
 Circuit 5 is only marginally better: 71.48s against 71.70s, 0.3%.
 

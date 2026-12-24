@@ -1,13 +1,15 @@
 [gd_resource type="Resource" script_class="ShipProfile" format=3 uid="uid://bt6qq2cglf3pv"]
 
 [ext_resource type="Script" uid="uid://c6tw7wvs5p0n1" path="res://scripts/resources/ship_profile.gd" id="1_nr1hc"]
+[ext_resource type="PackedScene" path="res://scenes/ships/tiburon.tscn" id="2_ship"]
 
 [resource]
 script = ExtResource("1_nr1hc")
-ship_id = "fast_racer"
-display_name = "Fast Racer"
+ship_id = "tiburon"
+display_name = "Tiburon"
 description = "A fast ship suitable for all tracks. Good handling and speed."
 manufacturer = "Flux Industries"
+ship_scene = ExtResource("2_ship")
 max_speed = 142.0
 thrust_power = 90.0
 air_drag = 0.297

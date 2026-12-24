@@ -14,7 +14,8 @@ class_name ShipRig
 ##   boost overspeed        outer jets and engine rings flare
 ##
 ## Parts it looks for by name, all optional: Brake_L/R, NozzlePitch_L/R,
-## NozzleYaw_L/R. Purely visual: reads the ship, never writes to it.
+## NozzleYaw_L/R, and Barrel_L/R with Ram_L/R under the flap: a piston, whose two
+## halves are kept pointing at each other as the flap opens. Purely visual: reads the ship, never writes to it.
 ##
 ## Runs on physics ticks, after the ship: ships are drawn interpolated between
 ## ticks, and parts moved at any other time would judder against the hull.
@@ -65,6 +66,7 @@ var _pitch_l: Node3D
 var _pitch_r: Node3D
 var _yaw_l: Node3D
 var _yaw_r: Node3D
+var _pistons: Array[Piston] = []
 var _meshes: Array[MeshInstance3D] = []
 var _lights := Vector4(-1.0, -1.0, -1.0, -1.0)
 
@@ -91,6 +93,10 @@ func _ready() -> void:
 	_pitch_r = _part("NozzlePitch_R")
 	_yaw_l = _part("NozzleYaw_L")
 	_yaw_r = _part("NozzleYaw_R")
+	for side: String in ["L", "R"]:
+		var piston := Piston.new(_part("Brake_" + side), _part("Barrel_" + side), _part("Ram_" + side))
+		if piston.is_complete():
+			_pistons.append(piston)
 	for m in find_children("*", "MeshInstance3D", true, false):
 		_meshes.append(m as MeshInstance3D)
 	_apply_livery()
@@ -143,6 +149,8 @@ func _pose() -> void:
 	# Hinges are at the flaps' front edge: negative X lifts the rear edge.
 	_turn_x(_brake_l, -flap_open * flap_l)
 	_turn_x(_brake_r, -flap_open * flap_r)
+	for p in _pistons:
+		p.follow_flap()
 	# Steering left (+) points the exhaust left, which pushes the tail right.
 	_turn_y(_yaw_l, -nozzle_yaw * steer)
 	_turn_y(_yaw_r, -nozzle_yaw * steer)
@@ -191,3 +199,32 @@ static func _turn_x(n: Node3D, degrees: float) -> void:
 static func _turn_y(n: Node3D, degrees: float) -> void:
 	if n:
 		n.rotation.y = deg_to_rad(degrees)
+
+
+## A flap's piston. The barrel turns on the hull, the ram on the flap, and both
+## swing across the ship's side view only.
+class Piston:
+	var flap: Node3D
+	var barrel: Node3D
+	var ram: Node3D
+	var _rest: float
+
+	func _init(p_flap: Node3D, p_barrel: Node3D, p_ram: Node3D) -> void:
+		flap = p_flap
+		barrel = p_barrel
+		ram = p_ram
+		if is_complete():
+			_rest = _angle()
+
+	func is_complete() -> bool:
+		return flap != null and barrel != null and ram != null
+
+	func follow_flap() -> void:
+		var turn := _angle() - _rest
+		barrel.rotation.x = turn
+		ram.rotation.x = turn - flap.rotation.x
+
+	## Direction from the barrel's hinge to the ram's.
+	func _angle() -> float:
+		var d := flap.transform * ram.position - barrel.position
+		return atan2(d.z, d.y)

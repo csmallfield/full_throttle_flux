@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ships/ship_rig.gd" id="1_rig"]
+[ext_resource type="PackedScene" path="res://assets/ships/tiburon/tiburon.glb" id="2_model"]
+[ext_resource type="Resource" path="res://resources/ships/liveries/tiburon_factory.tres" id="3_livery"]
+[ext_resource type="Resource" path="res://resources/fx/tiburon_fx.tres" id="4_fx"]
+
+[node name="VariantTiburon" type="Node3D"]
+script = ExtResource("1_rig")
+livery = ExtResource("3_livery")
+flap_open = 46.0
+nozzle_yaw = 6.0
+nozzle_pitch_max = 8.0
+nozzle_pitch_from_pitch = 6.0
+nozzle_pitch_from_steer = 3.0
+metadata/fx_profile = ExtResource("4_fx")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
