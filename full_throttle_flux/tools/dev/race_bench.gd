@@ -5,7 +5,8 @@ extends Node
 ##
 ##   godot --path . -s res://tools/dev/race_bench_boot.gd
 ##
-## Env: RB_TRACK (test_circuit_3_live), RB_SECONDS (15), RB_WARMUP (8, from
+## Env: RB_TRACK (test_circuit_3_live), RB_SHIP (default_racer),
+## RB_SECONDS (15), RB_WARMUP (8, from
 ## the green light), RB_VSYNC (1; 0 = off), RB_FPS (0 = uncapped),
 ## RB_DIFFICULTY (1), RB_PLAYER_AI (1: the player ship is driven by the AI
 ## too, so it races with the pack). Prints RACEBENCH lines: FPS, frame time
@@ -227,7 +228,7 @@ func _run() -> void:
 		return
 	GameManager.select_mode("race")
 	GameManager.select_track_by_id(track_id)
-	GameManager.select_ship_by_id("default_racer")
+	GameManager.select_ship_by_id(_env("RB_SHIP", "default_racer"))
 	GameManager.select_race_difficulty(int(_env("RB_DIFFICULTY", "1")))
 	get_tree().change_scene_to_file("res://scenes/race_launcher.tscn")
 

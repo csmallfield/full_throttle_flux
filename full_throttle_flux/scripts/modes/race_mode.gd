@@ -30,6 +30,10 @@ class_name RaceMode
 enum Difficulty { EASY, MEDIUM, HARD }
 @export var difficulty: Difficulty = Difficulty.MEDIUM
 
+## The ship AI opponents fly, whatever the player picked: its model, handling and
+## trained lines belong together. Tiburon can go here once it has trained lines.
+@export var ai_ship_profile: ShipProfile = preload("res://resources/ships/default_racer.tres")
+
 @export_group("AI Skill Ranges")
 
 ## Skill range for Easy difficulty
@@ -203,16 +207,15 @@ func setup_race() -> void:
 func _bake_racing_line() -> void:
 	"""Bake (or cache-load) the shared racing line + speed profile for this
 	track + ship profile combo. All AI controllers receive the same line;
-	NOTE: all AIs currently race the player's selected ship profile, so one
-	bake covers everyone. If per-AI profiles are introduced later, bake once
-	per unique profile (the cache makes repeats near-free)."""
-	var ship_profile = GameManager.get_selected_ship()
+	NOTE: all AIs fly ai_ship_profile, so one bake covers everyone. If per-AI
+	profiles are introduced later, bake once per unique profile (the cache
+	makes repeats near-free)."""
+	var ship_profile := ai_ship_profile
 	if not ship_profile or not track_instance:
 		push_warning("RaceMode: cannot bake racing line (missing ship profile or track)")
 		return
 	
-	# Every AI races the player's selected ship, and each AI loads a trained
-	# line for its own profile when one exists (AIShipController.initialize).
+	# Each AI loads a trained line for its own profile when one exists (AIShipController.initialize).
 	# The shared bake is then only a fallback nobody uses, so skip it.
 	var trained_id := AILineTrainer.track_id_for(track_instance)
 	if AILineTrainer.load_trained_line(trained_id, ship_profile.ship_id) != null:
@@ -312,11 +315,10 @@ func _spawn_player_ship(grid_position: int = 0) -> void:
 	
 func _spawn_ai_ship(grid_position: int, skill: float) -> void:
 	"""Spawn an AI-controlled ship at the given grid position."""
-	var ship_profile = GameManager.get_selected_ship()  # Use same ship for now
+	var ship_profile := ai_ship_profile
 	
 	# Load ship scene
-	var ship_scene_path = "res://scenes/ships/default_racer.tscn"
-	var ship_scene = load(ship_scene_path)
+	var ship_scene = load("res://scenes/ships/%s.tscn" % ship_profile.ship_id)
 	var ai_ship = ship_scene.instantiate()
 	ai_ship.name = "AI_Ship_%d" % grid_position
 	
@@ -411,8 +413,6 @@ func _calculate_ai_skill(ai_index: int) -> float:
 # SHIP APPEARANCE
 # ============================================================================
 
-const AI_LIVERIES := "res://resources/ships/liveries/ai_liveries.tres"
-
 ## This race's AI liveries, dealt once: no two alike while the set lasts, and
 ## none like the player's.
 var _ai_liveries: Array[ShipLivery] = []
@@ -423,7 +423,7 @@ func _apply_ai_livery(ship: Node3D) -> void:
 	if rig == null:
 		return   # a model without paint masks keeps its own look
 	if _ai_liveries.is_empty():
-		var livery_set := load(AI_LIVERIES) as ShipLiverySet
+		var livery_set := ShipLiverySet.of(ai_ship_profile.ship_id)
 		if livery_set == null:
 			return
 		var player_rig := ShipRig.of(ship_instance)

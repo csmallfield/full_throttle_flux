@@ -4,9 +4,9 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "Fast Racer"
+display_name = "Graphite"
 shell = Color(0.16471, 0.18431, 0.22745, 1)
-panels = Color(0.87843, 0.6902, 0.18824, 1)
-trim = Color(0.16471, 0.18431, 0.22745, 1)
+panels = Color(0.10196, 0.11373, 0.14118, 1)
+trim = Color(0.87843, 0.6902, 0.18824, 1)
 stripes = Color(0.87843, 0.6902, 0.18824, 1)
 band = Color(0.86275, 0.8902, 0.89804, 1)

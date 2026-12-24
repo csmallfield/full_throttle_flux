@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ShipLiverySet" format=3]
+
+[ext_resource type="Script" path="res://scripts/ships/ship_livery_set.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ships/ship_livery.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/ships/liveries/tiburon_factory.tres" id="std"]
+[ext_resource type="Resource" path="res://resources/ships/liveries/tiburon_reef.tres" id="l0"]
+[ext_resource type="Resource" path="res://resources/ships/liveries/tiburon_graphite.tres" id="l1"]
+[ext_resource type="Resource" path="res://resources/ships/liveries/tiburon_lagoon.tres" id="l2"]
+[ext_resource type="Resource" path="res://resources/ships/liveries/tiburon_abyss.tres" id="l3"]
+[ext_resource type="Resource" path="res://resources/ships/liveries/tiburon_bone.tres" id="l4"]
+[ext_resource type="Resource" path="res://resources/ships/liveries/tiburon_venom.tres" id="l5"]
+[ext_resource type="Resource" path="res://resources/ships/liveries/tiburon_dusk.tres" id="l6"]
+
+[resource]
+script = ExtResource("1")
+standard = ExtResource("std")
+liveries = Array[ExtResource("2")]([ExtResource("l0"), ExtResource("l1"), ExtResource("l2"), ExtResource("l3"), ExtResource("l4"), ExtResource("l5"), ExtResource("l6")])

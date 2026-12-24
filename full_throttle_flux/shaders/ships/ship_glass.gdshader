@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_back, specular_schlick_ggx;
-// Kestrel canopy. The tint is linear.
+// Ship canopy. The tint is linear.
 uniform vec3 tint = vec3(0.0091, 0.0529, 0.0976);
 uniform float opacity = 0.51;
 void fragment() {

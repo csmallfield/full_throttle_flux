@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://shaders/ships/kestrel_paint.gdshader" id="s"]
+[ext_resource type="Shader" path="res://shaders/ships/ship_paint.gdshader" id="s"]
 [ext_resource type="Texture2D" path="res://assets/ships/kestrel/textures/T_KST_Keel_BaseColor.png" id="base_map"]
 [ext_resource type="Texture2D" path="res://assets/ships/kestrel/textures/T_KST_Keel_MRCW.png" id="mrcw_map"]
 [ext_resource type="Texture2D" path="res://assets/ships/kestrel/textures/T_KST_Keel_Normal_GL.png" id="normal_map"]

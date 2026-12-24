@@ -1,7 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="PackedScene" path="res://scenes/ships/variants/variant_kestrel.tscn" id="1_kestrel"]
-[ext_resource type="Resource" path="res://resources/ships/liveries/kestrel_fast.tres" id="2_livery"]
-
-[node name="VariantKestrelFast" instance=ExtResource("1_kestrel")]
-livery = ExtResource("2_livery")
