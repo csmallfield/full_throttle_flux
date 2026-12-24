@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShipLivery" format=3]
+
+[ext_resource type="Script" path="res://scripts/ships/ship_livery.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Cobalt"
+shell = Color(0.10588, 0.24706, 0.68235, 1)
+panels = Color(0.94902, 0.94902, 0.94902, 1)
+trim = Color(0.10588, 0.24706, 0.68235, 1)
+stripes = Color(0.94118, 0.41569, 0.10196, 1)
+band = Color(0.86275, 0.8902, 0.89804, 1)

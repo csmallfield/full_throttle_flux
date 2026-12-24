@@ -7,7 +7,7 @@ extends Node
 const TRACK := "res://scenes/tracks/test_circuit_3_live.tscn"
 const SHIP_SCENE := "res://scenes/ships/default_racer.tscn"
 const SHIP_PROFILE := "res://resources/ships/default_racer.tres"
-const VARIANT := "res://scenes/ships/variants/variant_red_yellow.tscn"
+const VARIANT := "res://scenes/ships/variants/variant_kestrel.tscn"
 const START_D := 1950.0
 
 var outdir := "user://render_trails"

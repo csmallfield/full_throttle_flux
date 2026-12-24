@@ -21,6 +21,8 @@ const MAT_AIR := "res://resources/fx/trail_air.tres"
 const BIND_RETRY := 1.0
 ## Smoothing rate (per second) for intensities, so throttle blips don't strobe.
 const RESPONSE := 10.0
+## Share of the boost look at full slipstream.
+const TOW_LOOK := 0.6
 
 var ship: ShipController
 var env: EnvironmentState
@@ -152,7 +154,8 @@ func _drive_thrust(delta: float) -> void:
 	var throttle := clampf(absf(ship.throttle_input), 0.0, 1.0)
 	var target := lerpf(p.thrust_idle, 1.0, throttle)
 	_thrust_level = lerpf(_thrust_level, target, ShipController._smooth(RESPONSE, delta))
-	var boost_target := 1.0 if ship.get_boost_overspeed() > 0.5 else 0.0
+	# A slipstream shows as part of the boost look, so a player sees the tow.
+	var boost_target := 1.0 if ship.get_boost_overspeed() > 0.5 else ship.slipstream * TOW_LOOK
 	_boost_level = lerpf(_boost_level, boost_target, ShipController._smooth(4.0, delta))
 	var on := lod != FxSettings.Lod.OFF
 	var far := lod == FxSettings.Lod.FAR

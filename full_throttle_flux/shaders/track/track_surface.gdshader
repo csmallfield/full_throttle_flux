@@ -368,8 +368,7 @@ void fragment() {
 	x.dx = dFdx(vec2(x.t, x.s));
 	x.dy = dFdy(vec2(x.t, x.s));
 	x.lat01 = clamp(x.t < 0.0 ? -x.t / max(x.wl, 0.01) : x.t / max(x.wr, 0.01), 0.0, 1.0);
-	// The hazard diagonals: highest contrast, on thin lips: filter twice as hard.
-	x.fw_q = aa_fw(x.q) * aa_s_bias * 2.0;
+	x.fw_q = aa_fw(x.q);
 
 	// The track frame in view space (normal detail and parallax only).
 	vec3 n_geo = normalize(NORMAL);

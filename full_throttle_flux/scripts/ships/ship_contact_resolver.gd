@@ -48,7 +48,7 @@ static func ensure(tree: SceneTree) -> ShipContactResolver:
 static func current() -> ShipContactResolver:
 	return _instance if is_instance_valid(_instance) else null
 
-## Capsule per ship: [radius, half-segment length, local centre, local axis].
+## Capsule per ship, from the ship scene's ShipContactCapsule: [radius, half-segment length, local centre, local axis].
 var _capsules: Dictionary = {}
 ## "idA:idB" -> physics frame of the last tick the pair was touching. A pair
 ## stays in its episode through EPISODE_GRACE ticks of separation, so two
@@ -60,6 +60,9 @@ const EPISODE_GRACE := 12
 ## Ships closer than this (metres between hulls) count as touching for the
 ## lean rules, so a lean is continuous rather than flickering.
 const CONTACT_SKIN := 0.25
+## Hull height: ships further apart than this along the track's up axis pass
+## over each other. The capsule is as wide as the hull, so it is much taller.
+const HULL_HEIGHT := 2.2
 ## Hits (closing >= this) counted in hits_total; below it is a touch.
 const HIT_COUNT_SPEED := 3.0
 ## Probes may set this to a Callable(a, b) -> String for extra big-hit context.
@@ -186,6 +189,8 @@ func _test_pair(a: ShipController, b: ShipController) -> Dictionary:
 	if d.length_squared() >= (rsum + CONTACT_SKIN) * (rsum + CONTACT_SKIN):
 		return {}
 	var up: Vector3 = (ta.basis.y + tb.basis.y).normalized()
+	if absf(d.dot(up)) > HULL_HEIGHT:
+		return {}
 	var dp: Vector3 = d - up * d.dot(up)
 	var n: Vector3
 	if dp.length() < 0.05:
