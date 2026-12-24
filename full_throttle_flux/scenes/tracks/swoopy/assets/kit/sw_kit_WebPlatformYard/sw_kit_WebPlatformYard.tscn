@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_web_platform_yard.res" id="1_q13on"]
+
+[node name="sw_kit_WebPlatformYard" type="Node3D" unique_id=1864906301]
+metadata/ftf_asset_id = "sw_kit_WebPlatformYard"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(54, 53.5, 78)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=122827448]
+
+[node name="WebPlatformYard" type="MeshInstance3D" parent="Greybox" unique_id=366801596]
+mesh = ExtResource("1_q13on")

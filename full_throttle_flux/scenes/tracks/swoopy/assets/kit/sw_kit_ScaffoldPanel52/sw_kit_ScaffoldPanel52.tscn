@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_scaffold_panel_52.res" id="1_ysnxn"]
+
+[node name="sw_kit_ScaffoldPanel52" type="Node3D" unique_id=959127332]
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel52"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.60425, 53.333996)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1011294348]
+
+[node name="ScaffoldPanel52" type="MeshInstance3D" parent="Greybox" unique_id=877017631]
+mesh = ExtResource("1_ysnxn")

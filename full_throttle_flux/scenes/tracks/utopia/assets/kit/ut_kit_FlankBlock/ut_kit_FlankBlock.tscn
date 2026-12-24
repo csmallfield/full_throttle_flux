@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_flank_block.res" id="1_d265t"]
+
+[node name="ut_kit_FlankBlock" type="Node3D" unique_id=1067494840]
+metadata/ftf_asset_id = "ut_kit_FlankBlock"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(42, 190, 48)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1718700459]
+
+[node name="FlankBlock" type="MeshInstance3D" parent="Greybox" unique_id=385408896]
+mesh = ExtResource("1_d265t")

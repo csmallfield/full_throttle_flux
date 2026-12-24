@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_accent_round.res" id="1_nvdx7"]
+
+[node name="ut_kit_AccentRound" type="Node3D" unique_id=648324303]
+metadata/ftf_asset_id = "ut_kit_AccentRound"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(31.845911, 200, 31.845911)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1491539228]
+
+[node name="AccentRound" type="MeshInstance3D" parent="Greybox" unique_id=974488074]
+mesh = ExtResource("1_nvdx7")

@@ -1,16 +1,94 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_piers_pier_2124.res" id="1_sw7kj"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_TrestleHead/sw_kit_TrestleHead.tscn" id="1_dpojq"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_LatticeSectionFloor/sw_kit_LatticeSectionFloor.tscn" id="2_l4nkk"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_LatticeSection/sw_kit_LatticeSection.tscn" id="3_xqubs"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_LatticeBase/sw_kit_LatticeBase.tscn" id="4_y6bo3"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_Footing/sw_kit_Footing.tscn" id="5_gmjva"]
 
-[node name="sw_piers_Trestle_2124" type="Node3D" unique_id=469145422]
+[node name="sw_piers_Trestle_2124" type="Node3D" unique_id=1459122900]
 metadata/ftf_asset_id = "sw_piers_Trestle_2124"
 metadata/ftf_district = "piers"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(124.3562, 610.48413, 124.542694)
 metadata/ftf_source_nodes = PackedStringArray("Supports/Trestle_2124")
+metadata/ftf_assembly = true
+metadata/ftf_greybox_size = Vector3(114.45422, 672.0603, 114.64087)
 
-[node name="Greybox" type="Node3D" parent="." unique_id=1674453926]
+[node name="Greybox" type="Node3D" parent="." unique_id=128982605]
 
-[node name="Trestle_2124" type="MeshInstance3D" parent="Greybox" unique_id=1190506877]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 346.47, 520.83203, -200.51701)
-mesh = ExtResource("1_sw7kj")
+[node name="TrestleHead_01" type="Node3D" parent="Greybox" unique_id=1827799709 instance=ExtResource("1_dpojq")]
+transform = Transform3D(-0.58974785, 0.39871234, 0.7023005, 0.4240903, 0.8929703, -0.15083568, -0.68727356, 0.20888378, -0.6957174, -4.983917, 599.8906, -2.6110535)
+metadata/ftf_asset_id = "sw_kit_TrestleHead"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(40, 15.703927, 28)
+
+[node name="LatticeSectionFloor_01" type="Node3D" parent="Greybox" unique_id=699215992 instance=ExtResource("2_l4nkk")]
+transform = Transform3D(-0.7037693, 0, 0.7104286, 0, 1, 0, -0.7104286, 0, -0.7037693, -9.17038, 515.51447, -4.8043213)
+metadata/ftf_asset_id = "sw_kit_LatticeSectionFloor"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(45, 72.45625, 35)
+
+[node name="LatticeSection_01" type="Node3D" parent="Greybox" unique_id=1037851355 instance=ExtResource("3_xqubs")]
+transform = Transform3D(-0.7037693, 0, 0.7104286, 0, 1, 0, -0.7104286, 0, -0.7037693, -9.17038, 443.51447, -4.8043213)
+metadata/ftf_asset_id = "sw_kit_LatticeSection"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39, 72.45625, 29)
+
+[node name="LatticeSection_02" type="Node3D" parent="Greybox" unique_id=1540976065 instance=ExtResource("3_xqubs")]
+transform = Transform3D(-0.7037693, 0, 0.7104286, 0, 1, 0, -0.7104286, 0, -0.7037693, -9.17038, 371.51447, -4.8043213)
+metadata/ftf_asset_id = "sw_kit_LatticeSection"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39, 72.45625, 29)
+
+[node name="LatticeSectionFloor_02" type="Node3D" parent="Greybox" unique_id=1648112985 instance=ExtResource("2_l4nkk")]
+transform = Transform3D(-0.7037693, 0, 0.7104286, 0, 1, 0, -0.7104286, 0, -0.7037693, -9.17038, 299.51447, -4.8043213)
+metadata/ftf_asset_id = "sw_kit_LatticeSectionFloor"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(45, 72.45625, 35)
+
+[node name="LatticeSection_03" type="Node3D" parent="Greybox" unique_id=478064188 instance=ExtResource("3_xqubs")]
+transform = Transform3D(-0.7037693, 0, 0.7104286, 0, 1, 0, -0.7104286, 0, -0.7037693, -9.17038, 227.51447, -4.8043213)
+metadata/ftf_asset_id = "sw_kit_LatticeSection"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39, 72.45625, 29)
+
+[node name="LatticeBase_01" type="Node3D" parent="Greybox" unique_id=1324019784 instance=ExtResource("4_y6bo3")]
+transform = Transform3D(-0.7037693, 0, 0.7104286, 0, 1, 0, -0.7104286, 0, -0.7037693, -9.17038, -60.485535, -4.8043213)
+metadata/ftf_asset_id = "sw_kit_LatticeBase"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(95.01153, 289.38974, 66.98496)
+
+[node name="Footing_01" type="Node3D" parent="Greybox" unique_id=88573356 instance=ExtResource("5_gmjva")]
+transform = Transform3D(-0.7037693, 0, 0.7104286, 0, 1, 0, -0.7104286, 0, -0.7037693, -0.83898926, 0.8324585, 40.485474)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="Footing_02" type="Node3D" parent="Greybox" unique_id=212040083 instance=ExtResource("5_gmjva")]
+transform = Transform3D(-0.7037693, 0, 0.7104286, 0, 1, 0, -0.7104286, 0, -0.7037693, -54.3797, 0.8324585, -13.561859)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="Footing_03" type="Node3D" parent="Greybox" unique_id=1444726700 instance=ExtResource("5_gmjva")]
+transform = Transform3D(-0.7037693, 0, 0.7104286, 0, 1, 0, -0.7104286, 0, -0.7037693, -17.50177, 0.8324585, -50.094116)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="Footing_04" type="Node3D" parent="Greybox" unique_id=1167653479 instance=ExtResource("5_gmjva")]
+transform = Transform3D(-0.7037693, 0, 0.7104286, 0, 1, 0, -0.7104286, 0, -0.7037693, 36.03894, 0.8324585, 3.9532166)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)

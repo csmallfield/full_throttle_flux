@@ -30,17 +30,33 @@ class_name RaceMode
 enum Difficulty { EASY, MEDIUM, HARD }
 @export var difficulty: Difficulty = Difficulty.MEDIUM
 
+## The ship AI opponents fly, whatever the player picked: its model, handling and
+## trained lines belong together. Tiburon can go here once it has trained lines.
+@export var ai_ship_profile: ShipProfile = preload("res://resources/ships/default_racer.tres")
+
 @export_group("AI Skill Ranges")
 
 ## Skill range for Easy difficulty
-@export var easy_skill_range := Vector2(0.25, 0.45)
+@export var easy_skill_range := Vector2(0.65, 0.85)
 
 ## Skill range for Medium difficulty
-@export var medium_skill_range := Vector2(0.50, 0.72)
+@export var medium_skill_range := Vector2(0.75, 0.95)
 
 ## Skill range for Hard difficulty (top AI now runs the full computed
 ## profile -- skill no longer acts as an artificial speed governor)
 @export var hard_skill_range := Vector2(0.78, 1.0)
+
+## Most lateral acceleration (m/s^2) the AI allows itself in bends. This is
+## what separates the levels: easier opponents are flat out on the straights
+## but careful in the bends, like people. 0 = the racing line's own speeds
+## (Hard). Medium is set so its fastest ship matches the best human lap on
+## Utopia; Easy is the same step below Medium again.
+@export var easy_corner_grip: float = 98.5
+@export var medium_corner_grip: float = 154.0
+@export var hard_corner_grip: float = 0.0
+
+## How far each AI's pace may drift from its skill, re-rolled every lap.
+@export_range(0.0, 0.5) var ai_form_range: float = 0.10
 
 @export_group("AI Avoidance")
 
@@ -191,16 +207,15 @@ func setup_race() -> void:
 func _bake_racing_line() -> void:
 	"""Bake (or cache-load) the shared racing line + speed profile for this
 	track + ship profile combo. All AI controllers receive the same line;
-	NOTE: all AIs currently race the player's selected ship profile, so one
-	bake covers everyone. If per-AI profiles are introduced later, bake once
-	per unique profile (the cache makes repeats near-free)."""
-	var ship_profile = GameManager.get_selected_ship()
+	NOTE: all AIs fly ai_ship_profile, so one bake covers everyone. If per-AI
+	profiles are introduced later, bake once per unique profile (the cache
+	makes repeats near-free)."""
+	var ship_profile := ai_ship_profile
 	if not ship_profile or not track_instance:
 		push_warning("RaceMode: cannot bake racing line (missing ship profile or track)")
 		return
 	
-	# Every AI races the player's selected ship, and each AI loads a trained
-	# line for its own profile when one exists (AIShipController.initialize).
+	# Each AI loads a trained line for its own profile when one exists (AIShipController.initialize).
 	# The shared bake is then only a fallback nobody uses, so skip it.
 	var trained_id := AILineTrainer.track_id_for(track_instance)
 	if AILineTrainer.load_trained_line(trained_id, ship_profile.ship_id) != null:
@@ -250,13 +265,15 @@ func _spawn_all_ships() -> void:
 	# Spawn player at random position
 	await _spawn_player_ship(player_grid_position)
 	
-	# Spawn AI ships at remaining grid positions (skip player's slot)
+	# Spawn AI ships at remaining grid positions (skip player's slot). The
+	# field always has the same spread of skill, dealt to random grid slots.
+	var skills := _deal_ai_skills()
 	var ai_slot_index = 0
 	for grid_position in range(total_slots):
 		if grid_position == player_grid_position:
 			continue  # Skip player's position
 		
-		var skill = _calculate_ai_skill(ai_slot_index)
+		var skill: float = skills[ai_slot_index]
 		await _spawn_ai_ship(grid_position, skill)
 		ai_slot_index += 1
 	
@@ -298,11 +315,10 @@ func _spawn_player_ship(grid_position: int = 0) -> void:
 	
 func _spawn_ai_ship(grid_position: int, skill: float) -> void:
 	"""Spawn an AI-controlled ship at the given grid position."""
-	var ship_profile = GameManager.get_selected_ship()  # Use same ship for now
+	var ship_profile := ai_ship_profile
 	
 	# Load ship scene
-	var ship_scene_path = "res://scenes/ships/default_racer.tscn"
-	var ship_scene = load(ship_scene_path)
+	var ship_scene = load("res://scenes/ships/%s.tscn" % ship_profile.ship_id)
 	var ai_ship = ship_scene.instantiate()
 	ai_ship.name = "AI_Ship_%d" % grid_position
 	
@@ -314,6 +330,7 @@ func _spawn_ai_ship(grid_position: int, skill: float) -> void:
 	
 	# TEMPORARY: random model from the profile's visual pool (before add_child)
 	_apply_visual_variant(ai_ship, ship_profile)
+	_apply_ai_livery(ai_ship)
 	
 	# NEW ORDER - position BEFORE adding to scene:
 # Position on grid first (while not in scene tree)
@@ -325,9 +342,6 @@ func _spawn_ai_ship(grid_position: int, skill: float) -> void:
 	# Wait one frame for scene to be fully ready
 	await get_tree().process_frame
 
-	# Apply random hull color to AI ship
-	_apply_random_hull_color(ai_ship)
-	
 	# Lock controls until race starts
 	if ai_ship.has_method("lock_controls"):
 		ai_ship.lock_controls()
@@ -337,6 +351,8 @@ func _spawn_ai_ship(grid_position: int, skill: float) -> void:
 	ai_controller.name = "AIController_%d" % grid_position
 	ai_controller.ship = ai_ship
 	ai_controller.skill_level = skill
+	ai_controller.form_range = ai_form_range
+	ai_controller.corner_grip = _ai_corner_grip()
 	ai_controller.ai_active = false  # Activate after countdown
 	ai_controller.debug_draw_enabled = false  # Disable debug visualization
 	ai_controller.avoidance_enabled = ai_avoidance_enabled  # Set avoidance flag
@@ -353,8 +369,24 @@ func _spawn_ai_ship(grid_position: int, skill: float) -> void:
 		grid_position, grid_position, skill
 	])
 
+## One skill per AI, spread evenly over the difficulty's range, in random order.
+func _deal_ai_skills() -> Array[float]:
+	var skills: Array[float] = []
+	for i in num_ai_opponents:
+		skills.append(_calculate_ai_skill(i))
+	skills.shuffle()
+	return skills
+
+func _ai_corner_grip() -> float:
+	match difficulty:
+		Difficulty.EASY:
+			return easy_corner_grip
+		Difficulty.MEDIUM:
+			return medium_corner_grip
+	return hard_corner_grip
+
 func _calculate_ai_skill(ai_index: int) -> float:
-	"""Calculate skill level for an AI based on difficulty and position."""
+	"""Skill number `ai_index` of the field, from the top of the range down."""
 	var skill_range: Vector2
 	
 	match difficulty:
@@ -378,87 +410,27 @@ func _calculate_ai_skill(ai_index: int) -> float:
 	return lerp(skill_range.x, skill_range.y, t)
 
 # ============================================================================
-# SHIP APPEARANCE (UPDATED - using find_child)
+# SHIP APPEARANCE
 # ============================================================================
 
-func _apply_random_hull_color(ship: Node3D) -> void:
-	"""Apply a random vibrant color to the ship's hull with maximum distinction."""
-	# Get the ship's index to ensure distinct colors
-	var ship_index = ai_ships.find(ship)
-	if ship_index == -1:
-		ship_index = ai_ships.size()  # Fallback for ships not yet in array
-	
-	# Evenly space hues around the color wheel for maximum distinction
-	var hue = (float(ship_index) / float(num_ai_opponents)) + randf_range(-0.05, 0.05)
-	hue = fmod(hue, 1.0)  # Wrap around if needed
-	
-	var saturation = randf_range(0.7, 0.95)  # High saturation
-	var value = randf_range(0.6, 0.85)  # Good brightness
-	
-	var random_color = Color.from_hsv(hue, saturation, value)
-	
-	ship.set_meta("hull_color", random_color)
-	_set_hull_color(ship, random_color)
-	
-	print("RaceMode: Applied hull color to %s: %s (hue: %.2f)" % [ship.name, random_color, hue])
+## This race's AI liveries, dealt once: no two alike while the set lasts, and
+## none like the player's.
+var _ai_liveries: Array[ShipLivery] = []
 
-func _set_hull_color(ship: Node3D, color: Color) -> void:
-	"""Set the hull color on a ship's mesh using find_child (robust for inherited scenes)."""
-	# Use find_child to recursively search for the hull node
-	# This works better with inherited scenes and GLB imports
-	var hull = ship.find_child("hull", true, false)  # recursive=true, owned=false
-	
-	if not hull:
-		# Textured models (e.g. the Tripo imports) have no 'hull' node and keep
-		# their own look. Only variants with a MeshInstance3D named 'hull' get
-		# tinted. Quiet on purpose -- with mixed pools this is the normal case.
-		return
-	
-	if not hull is MeshInstance3D:
-		push_warning("RaceMode: hull found but is not a MeshInstance3D (it's a %s)" % hull.get_class())
-		return
-	
-	print("RaceMode: Found hull at path: %s" % hull.get_path())
-	
-	# Get the current material or create a new one
-	var material: StandardMaterial3D
-	
-	# Try multiple sources for the material
-	if hull.material_override and hull.material_override is StandardMaterial3D:
-		# Duplicate the material_override
-		material = hull.material_override.duplicate()
-		print("  Duplicating material_override")
-	elif hull.get_surface_override_material(0) and hull.get_surface_override_material(0) is StandardMaterial3D:
-		# Try surface override
-		material = hull.get_surface_override_material(0).duplicate()
-		print("  Duplicating surface material")
-	else:
-		# Create a new StandardMaterial3D with default ship values
-		material = StandardMaterial3D.new()
-		material.metallic = 0.73
-		material.roughness = 0.52
-		print("  Creating new material")
-	
-	print("  Material albedo before: %s" % material.albedo_color)
-	
-	# Apply the new color
-	material.albedo_color = color
-	
-	print("  Material albedo after: %s" % material.albedo_color)
-	
-	# Assign the modified material to the hull (try both methods)
-	hull.material_override = material
-	hull.set_surface_override_material(0, material)
-	
-	print("  Material applied to hull!")
-	print("  Verification - hull.material_override.albedo_color: %s" % hull.material_override.albedo_color)
-
-func restore_hull_color_on_respawn(ship: Node3D) -> void:
-	"""Restore the ship's hull color after respawning (if needed)."""
-	if ship.has_meta("hull_color"):
-		var stored_color = ship.get_meta("hull_color")
-		_set_hull_color(ship, stored_color)
-		print("RaceMode: Restored hull color for %s" % ship.name)
+## Call before add_child(), so the ship is never seen in the wrong colours.
+func _apply_ai_livery(ship: Node3D) -> void:
+	var rig := ShipRig.of(ship)
+	if rig == null:
+		return   # a model without paint masks keeps its own look
+	if _ai_liveries.is_empty():
+		var livery_set := ShipLiverySet.of(ai_ship_profile.ship_id)
+		if livery_set == null:
+			return
+		var player_rig := ShipRig.of(ship_instance)
+		_ai_liveries = livery_set.deal(num_ai_opponents, player_rig.livery if player_rig else null)
+		if _ai_liveries.is_empty():
+			return
+	rig.livery = _ai_liveries[ai_ships.size() % _ai_liveries.size()]
 
 # ============================================================================
 # AI AVOIDANCE SETUP

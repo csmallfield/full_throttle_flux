@@ -1,29 +1,32 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_so467"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_knrab"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="3_ml0gw"]
-[ext_resource type="QuadMesh" path="res://scenes/tracks/hairpin_alley/meshes/unit_quad.tres" id="4_ppwck"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_Podium45/hp_kit_Podium45.tscn" id="1_5f1cn"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_AdScreen16/hp_kit_AdScreen16.tscn" id="2_so467"]
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="3_knrab"]
 
 [node name="hp_frontage_R_B058" type="Node3D" unique_id=733123223]
 metadata/ftf_asset_id = "hp_frontage_R_B058"
 metadata/ftf_district = "frontage"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(38.122803, 65.928825, 57.23064)
+metadata/ftf_greybox_size = Vector3(45, 120, 60.549698)
 metadata/ftf_source_nodes = PackedStringArray("Right/B058", "Right/B058_Ad")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=1972574801]
 
-[node name="B058" type="MeshInstance3D" parent="Greybox" unique_id=1981140248]
-transform = Transform3D(0, 0, -38.1228, 0, 65.928795, 0, 56.6806, 0, 0, 0, 32.964, 0.275)
-material_override = ExtResource("1_so467")
-mesh = ExtResource("2_knrab")
+[node name="Podium45_01" type="Node3D" parent="Greybox" unique_id=401245016 instance=ExtResource("1_5f1cn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 65.928406, 1.9347)
+metadata/ftf_asset_id = "hp_kit_Podium45"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(45, 120, 60)
 
-[node name="B058_Ad" type="MeshInstance3D" parent="Greybox" unique_id=904732588]
-transform = Transform3D(-19.0614, 0, 0, 0, 9.5307, 0, 0, 0, -1, 2.7400002, 53.209003, -28.615002)
-material_override = ExtResource("3_ml0gw")
-cast_shadow = 0
-instance_shader_parameters/arrow_dir = 0.0
-instance_shader_parameters/pattern_seed = 4.091953933238983
-instance_shader_parameters/screen_color = Color(1, 0.58, 0.15, 1)
-mesh = ExtResource("4_ppwck")
+[node name="AdScreen16_01" type="Node3D" parent="Greybox" unique_id=1573203570 instance=ExtResource("2_so467")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.74, 53.209, -28.615)
+script = ExtResource("3_knrab")
+color = Color(1, 0.58, 0.15, 1)
+pattern_seed = 4.09195393323898
+metadata/ftf_asset_id = "hp_kit_AdScreen16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(17.2, 9.2, 0.55)

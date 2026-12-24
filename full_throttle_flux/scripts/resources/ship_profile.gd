@@ -217,6 +217,16 @@ class_name ShipProfile
 ## Cap on that visual yaw, degrees.
 @export var visual_yaw_max: float = 9.0
 
+## Degrees the nose lifts under hard acceleration and dips under hard braking.
+## Follows the ship's MEASURED acceleration, so it is level at a steady speed.
+## 0 = disabled.
+@export var accel_pitch_max: float = 4.0
+
+## Acceleration (u/s^2) that gives the full accel_pitch_max. Lower = the nose
+## moves more readily. Full throttle out of a corner is around 35, hard braking
+## around 70.
+@export var accel_pitch_full_accel: float = 60.0
+
 # ============================================================================
 # COLLISION PARAMETERS
 # ============================================================================
@@ -365,6 +375,7 @@ const NON_HANDLING_PROPERTIES := [
 	# visual rotation (mesh only)
 	"roll_max_angle", "roll_from_yaw_rate", "roll_from_slip", "roll_from_input",
 	"roll_frequency", "roll_damping_ratio", "visual_yaw_from_slip", "visual_yaw_max",
+	"accel_pitch_max", "accel_pitch_full_accel",
 	# camera shake and hover animation (presentation only)
 	"collision_shake_enabled", "shake_intensity", "shake_speed_threshold",
 	"hover_animation_enabled", "hover_pulse_amplitude", "hover_pulse_speed",

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_kit_podium_100.res" id="1_383ml"]
+
+[node name="hp_kit_Podium100" type="Node3D" unique_id=510427730]
+metadata/ftf_asset_id = "hp_kit_Podium100"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(100, 120, 60)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=923694928]
+
+[node name="Podium100" type="MeshInstance3D" parent="Greybox" unique_id=44204000]
+mesh = ExtResource("1_383ml")

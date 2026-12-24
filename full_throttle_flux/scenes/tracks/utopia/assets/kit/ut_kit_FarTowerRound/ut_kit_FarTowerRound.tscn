@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_far_tower_round.res" id="1_papf4"]
+
+[node name="ut_kit_FarTowerRound" type="Node3D" unique_id=170438759]
+metadata/ftf_asset_id = "ut_kit_FarTowerRound"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(43.154552, 260, 43.154552)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1735869861]
+
+[node name="FarTowerRound" type="MeshInstance3D" parent="Greybox" unique_id=460773642]
+mesh = ExtResource("1_papf4")

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_kit_podium_120_shallow.res" id="1_2a7sv"]
+
+[node name="hp_kit_Podium120Shallow" type="Node3D" unique_id=927267938]
+metadata/ftf_asset_id = "hp_kit_Podium120Shallow"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(120, 120, 30)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=547035977]
+
+[node name="Podium120Shallow" type="MeshInstance3D" parent="Greybox" unique_id=474757711]
+mesh = ExtResource("1_2a7sv")

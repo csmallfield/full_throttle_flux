@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_facade_block_low.res" id="1_eg7bo"]
+
+[node name="ut_kit_FacadeBlockLow" type="Node3D" unique_id=1857156737]
+metadata/ftf_asset_id = "ut_kit_FacadeBlockLow"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(70, 177.5, 52)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=2127774036]
+
+[node name="FacadeBlockLow" type="MeshInstance3D" parent="Greybox" unique_id=182100126]
+mesh = ExtResource("1_eg7bo")

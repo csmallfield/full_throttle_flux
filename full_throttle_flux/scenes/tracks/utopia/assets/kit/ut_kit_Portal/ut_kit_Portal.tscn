@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_portal.res" id="1_mv111"]
+
+[node name="ut_kit_Portal" type="Node3D" unique_id=1326432052]
+metadata/ftf_asset_id = "ut_kit_Portal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 110, 8)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=420166972]
+
+[node name="Portal" type="MeshInstance3D" parent="Greybox" unique_id=936338384]
+mesh = ExtResource("1_mv111")

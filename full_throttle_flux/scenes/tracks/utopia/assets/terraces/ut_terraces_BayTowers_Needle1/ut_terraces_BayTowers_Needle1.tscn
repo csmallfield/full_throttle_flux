@@ -1,31 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_i6umi"]
-[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_taper.tres" id="2_0wo56"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_jytd3"]
-[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="4_s26wg"]
-[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cone.tres" id="5_jg4qc"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_NeedleSmall/ut_kit_NeedleSmall.tscn" id="1_rr0vp"]
 
 [node name="ut_terraces_BayTowers_Needle1" type="Node3D" unique_id=1189474252]
 metadata/ftf_asset_id = "ut_terraces_BayTowers_Needle1"
 metadata/ftf_district = "terraces"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(39.599976, 190.00002, 39.600006)
+metadata/ftf_greybox_size = Vector3(34.831467, 186, 34.831467)
 metadata/ftf_source_nodes = PackedStringArray("BayTowers/Needle1/Shaft", "BayTowers/Needle1/Pod", "BayTowers/Needle1/Spike")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=107701339]
 
-[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=356700545]
-transform = Transform3D(18, 0, 0, 0, 155.8, 0, 0, 0, 18, 0, 77.9, 0)
-material_override = ExtResource("1_i6umi")
-mesh = ExtResource("2_0wo56")
-
-[node name="Pod" type="MeshInstance3D" parent="Greybox" unique_id=115441705]
-transform = Transform3D(39.6, 0, 0, 0, 10, 0, 0, 0, 39.6, 0, 145.6, 0)
-material_override = ExtResource("3_jytd3")
-mesh = ExtResource("4_s26wg")
-
-[node name="Spike" type="MeshInstance3D" parent="Greybox" unique_id=1153875383]
-transform = Transform3D(4.32, 0, 0, 0, 34.2, 0, 0, 0, 4.32, 0, 172.90001, 0)
-material_override = ExtResource("1_i6umi")
-mesh = ExtResource("5_jg4qc")
+[node name="NeedleSmall_01" type="Node3D" parent="Greybox" unique_id=332061043 instance=ExtResource("1_rr0vp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 190, 0)
+metadata/ftf_asset_id = "ut_kit_NeedleSmall"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(34.831467, 186, 34.831467)

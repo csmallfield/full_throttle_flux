@@ -1,6 +1,8 @@
 # Hairpin Alley: night city greybox
 
 > **Art pass:** every district (all but the track dressing) is now per-asset scenes placed by `hairpin_layout.tscn`, and `build_hairpin.gd` no longer generates any of them. The district scenes and regeneration steps below describe the gray box as it was built. See `FTF_ART_PASS.md` at the repo root. The core spire described below was never built (its placement check rejects the spot).
+>
+> **Component kit:** the frontage, pylons, corner signs and tunnels are assembled from 28 reusable components in `assets/kit/` by `tools/hairpin/build_hairpin_kit.gd`, so sizes differ from the descriptions below (six lot lengths, even megablock slices, fixed heights sunk into the street). See "The component kit" in `FTF_ART_PASS.md`.
 
 The environment for **Hairpin Alley** (`test_circuit_6_live`). It's built with the same toolkit as Utopia, so read `scenes/tracks/utopia/README_UTOPIA_GREYBOX.md` for the shared systems: track space, clearance guards, zone dressing, the sky controller and detail swaps.
 

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_trestle_head.res" id="1_c7rdo"]
+
+[node name="sw_kit_TrestleHead" type="Node3D" unique_id=1827799709]
+metadata/ftf_asset_id = "sw_kit_TrestleHead"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(40, 15.703927, 28)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=457840371]
+
+[node name="TrestleHead" type="MeshInstance3D" parent="Greybox" unique_id=643700085]
+mesh = ExtResource("1_c7rdo")

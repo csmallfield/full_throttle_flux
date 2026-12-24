@@ -1,73 +1,38 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_dark.tres" id="1_78uyv"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_sv1sl"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_concrete.tres" id="3_fitq4"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="4_v1qdg"]
-[ext_resource type="QuadMesh" path="res://scenes/tracks/hairpin_alley/meshes/unit_quad.tres" id="5_41ogf"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/neon_white.tres" id="6_lku4i"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_BillboardLarge/hp_kit_BillboardLarge.tscn" id="1_5hu2t"]
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="2_54lmt"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_ArrowGantry/hp_kit_ArrowGantry.tscn" id="3_gfi7h"]
 
 [node name="hp_signs_Corner02_R149" type="Node3D" unique_id=1298351932]
 metadata/ftf_asset_id = "hp_signs_Corner02_R149"
 metadata/ftf_district = "signs"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(265.9105, 66.35393, 89.04376)
+metadata/ftf_greybox_size = Vector3(266.0015, 135.341, 89.13364)
 metadata/ftf_source_nodes = PackedStringArray("Corner02_R149/Frame", "Corner02_R149/Leg-3", "Corner02_R149/Leg3", "Corner02_R149/Screen", "Corner02_R149/TopNeon", "Corner02_R149/GantryLegL", "Corner02_R149/GantryLegR", "Corner02_R149/GantryBeam", "Corner02_R149/GantryScreen", "lights/SignSpill/Spill02")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=450181069]
 
-[node name="Frame" type="MeshInstance3D" parent="Greybox" unique_id=2077065807]
-transform = Transform3D(0, 0, -2, 0, 22, 0, 62, 0, 0, 131.955, 51.013004, -13.522)
-material_override = ExtResource("1_78uyv")
-mesh = ExtResource("2_sv1sl")
+[node name="BillboardLarge_01" type="Node3D" parent="Greybox" unique_id=630582972 instance=ExtResource("1_5hu2t")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 130.555, 51.013, -13.522)
+script = ExtResource("2_54lmt")
+color = Color(1, 0.58, 0.15, 1)
+arrow = 1.0
+metadata/ftf_asset_id = "hp_kit_BillboardLarge"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(62, 131.6, 2.4)
 
-[node name="Leg-3" type="MeshInstance3D" parent="Greybox" unique_id=30455432]
-transform = Transform3D(0, 0, -2, 0, 41.0132, 0, 2, 0, 0, 131.955, 20.507002, -34.522003)
-material_override = ExtResource("3_fitq4")
-mesh = ExtResource("2_sv1sl")
-
-[node name="Leg3" type="MeshInstance3D" parent="Greybox" unique_id=650559808]
-transform = Transform3D(0, 0, -2, 0, 41.0132, 0, 2, 0, 0, 131.955, 20.507002, 7.478)
-material_override = ExtResource("3_fitq4")
-mesh = ExtResource("2_sv1sl")
-
-[node name="Screen" type="MeshInstance3D" parent="Greybox" unique_id=850218135]
-transform = Transform3D(0, 0, -1, 0, 20, 0, 60.000008, 0, 0, 130.55501, 51.013004, -13.522)
-material_override = ExtResource("4_v1qdg")
-cast_shadow = 0
-instance_shader_parameters/arrow_dir = 1.0
-instance_shader_parameters/pattern_seed = 0.0
-instance_shader_parameters/screen_color = Color(1, 0.58, 0.15, 1)
-mesh = ExtResource("5_41ogf")
-
-[node name="TopNeon" type="MeshInstance3D" parent="Greybox" unique_id=209797339]
-transform = Transform3D(0, 0, -0.6, 0, 0.6, 0, 62, 0, 0, 131.155, 62.313004, -13.522)
-material_override = ExtResource("6_lku4i")
-mesh = ExtResource("2_sv1sl")
-
-[node name="GantryLegL" type="MeshInstance3D" parent="Greybox" unique_id=174965570]
-transform = Transform3D(-2.313614, 0, -1.1862508, 0, 66.35393, 0, 1.1862508, 0, -2.313614, -61.22, 33.177002, 6.9540005)
-material_override = ExtResource("3_fitq4")
-mesh = ExtResource("2_sv1sl")
-
-[node name="GantryLegR" type="MeshInstance3D" parent="Greybox" unique_id=1990502991]
-transform = Transform3D(-2.313614, 0, -1.1862508, 0, 66.35393, 0, 1.1862508, 0, -2.313614, -130.628, 33.177002, 42.542004)
-material_override = ExtResource("3_fitq4")
-mesh = ExtResource("2_sv1sl")
-
-[node name="GantryBeam" type="MeshInstance3D" parent="Greybox" unique_id=819783792]
-transform = Transform3D(-72.96782, 0, -1.095, 0, 2, 0, 37.412525, 0, -2.1356437, -95.924, 65.354004, 24.748001)
-material_override = ExtResource("3_fitq4")
-mesh = ExtResource("2_sv1sl")
-
-[node name="GantryScreen" type="MeshInstance3D" parent="Greybox" unique_id=425212037]
-transform = Transform3D(-26.695545, 0, -0.4562503, 0, 5, 0, 13.68751, 0, -0.88985145, -96.563, 61.854004, 23.502)
-material_override = ExtResource("4_v1qdg")
-cast_shadow = 0
-instance_shader_parameters/arrow_dir = 1.0
-instance_shader_parameters/pattern_seed = 0.0
-instance_shader_parameters/screen_color = Color(1, 0.58, 0.15, 1)
-mesh = ExtResource("5_41ogf")
+[node name="ArrowGantry_01" type="Node3D" parent="Greybox" unique_id=1700895153 instance=ExtResource("3_gfi7h")]
+transform = Transform3D(-0.8898414, 0, -0.45626992, 0, 1, 0, 0.45626992, 0, -0.8898414, -96.563, 61.854, 23.502)
+script = ExtResource("2_54lmt")
+color = Color(1, 0.58, 0.15, 1)
+arrow = 1.0
+metadata/ftf_asset_id = "hp_kit_ArrowGantry"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(82, 110, 2.6999998)
 
 [node name="Lights" type="Node3D" parent="." unique_id=1642401604]
 

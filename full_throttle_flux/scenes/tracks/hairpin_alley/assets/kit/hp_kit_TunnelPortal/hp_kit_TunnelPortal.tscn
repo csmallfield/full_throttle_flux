@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="1_cy3lm"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_kit_tunnel_portal.res" id="2_bciyt"]
+[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="3_6cloe"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_cy3lm"]
+size = Vector2(46, 10)
+
+[node name="hp_kit_TunnelPortal" type="Node3D" unique_id=83943934]
+script = ExtResource("1_cy3lm")
+metadata/ftf_asset_id = "hp_kit_TunnelPortal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(110, 20.599998, 5.5)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=889999127]
+
+[node name="TunnelPortal" type="MeshInstance3D" parent="Greybox" unique_id=1787288364]
+mesh = ExtResource("2_bciyt")
+
+[node name="Screen" type="MeshInstance3D" parent="Greybox" unique_id=1743322493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.7)
+material_override = ExtResource("3_6cloe")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_cy3lm")

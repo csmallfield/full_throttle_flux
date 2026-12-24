@@ -1,23 +1,27 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_floor.tres" id="1_0cu5u"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_alwvd"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_TerraceStepLow/ut_kit_TerraceStepLow.tscn" id="1_7a4er"]
 
 [node name="ut_base_Fabric_R080" type="Node3D" unique_id=1958783142]
 metadata/ftf_asset_id = "ut_base_Fabric_R080"
 metadata/ftf_district = "base"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(175.34262, 18, 99.74884)
+metadata/ftf_greybox_size = Vector3(169.17737, 20, 99.53917)
 metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_terrace_1020/R080/Step2_0", "Fabric/Band_terrace_1020/R080/Step2_1")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=242515510]
 
-[node name="Step2_0" type="MeshInstance3D" parent="Greybox" unique_id=1916109685]
-transform = Transform3D(-6.3895073, 0, 85.97428, 0, 18, 0, -93.78259, 0, -5.857518, 41.489002, 9, -0.054)
-material_override = ExtResource("1_0cu5u")
-mesh = ExtResource("2_alwvd")
+[node name="TerraceStepLow_01" type="Node3D" parent="Greybox" unique_id=1016696806 instance=ExtResource("1_7a4er")]
+transform = Transform3D(-0.067999005, 0, 0.9976854, 0, 1, 0, -0.9976854, 0, -0.067999005, 41.489, 18, -0.054)
+metadata/ftf_asset_id = "ut_kit_TerraceStepLow"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(94, 20, 80)
 
-[node name="Step2_1" type="MeshInstance3D" parent="Greybox" unique_id=446114654]
-transform = Transform3D(6.67572e-06, 0, 86.173584, 0, 18, 0, -94, 0, 5.722046e-06, -44.585003, 9, 2.874)
-material_override = ExtResource("1_0cu5u")
-mesh = ExtResource("2_alwvd")
+[node name="TerraceStepLow_02" type="Node3D" parent="Greybox" unique_id=262861038 instance=ExtResource("1_7a4er")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -44.585, 18, 2.874)
+metadata/ftf_asset_id = "ut_kit_TerraceStepLow"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(94, 20, 80)

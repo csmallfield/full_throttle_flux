@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_signal_pylon.res" id="1_qyfr1"]
+
+[node name="sw_kit_SignalPylon" type="Node3D" unique_id=1919215385]
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=974023976]
+
+[node name="SignalPylon" type="MeshInstance3D" parent="Greybox" unique_id=1643163453]
+mesh = ExtResource("1_qyfr1")

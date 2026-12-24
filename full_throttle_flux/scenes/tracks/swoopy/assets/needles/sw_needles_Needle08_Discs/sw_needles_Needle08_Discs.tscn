@@ -1,17 +1,28 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_needles_needle_08.res" id="1_eyxu6"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_NeedlePodium/sw_kit_NeedlePodium.tscn" id="1_x1t6s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_NeedleDiscs/sw_kit_NeedleDiscs.tscn" id="2_unbln"]
 
-[node name="sw_needles_Needle08_Discs" type="Node3D" unique_id=1572581130]
+[node name="sw_needles_Needle08_Discs" type="Node3D" unique_id=1835490355]
 metadata/ftf_asset_id = "sw_needles_Needle08_Discs"
 metadata/ftf_district = "needles"
 metadata/ftf_tier = "hero"
-metadata/ftf_greybox_size = Vector3(126.674805, 964.318, 126.674805)
 metadata/ftf_source_nodes = PackedStringArray("Needles/Needle08_Discs")
+metadata/ftf_assembly = true
+metadata/ftf_needle_height = 961.068
+metadata/ftf_greybox_size = Vector3(90, 1003.25, 90)
 
-[node name="Greybox" type="Node3D" parent="." unique_id=716238308]
+[node name="Greybox" type="Node3D" parent="." unique_id=1087208440]
 
-[node name="Needle08_Discs" type="MeshInstance3D" parent="Greybox" unique_id=1836319288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 571.99805, 520, -1430.817)
-cast_shadow = 0
-mesh = ExtResource("1_eyxu6")
+[node name="NeedlePodium_01" type="Node3D" parent="Greybox" unique_id=1575243094 instance=ExtResource("1_x1t6s")]
+metadata/ftf_asset_id = "sw_kit_NeedlePodium"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 34, 90)
+
+[node name="NeedleDiscs_01" type="Node3D" parent="Greybox" unique_id=1921496068 instance=ExtResource("2_unbln")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -38.932007, 0)
+metadata/ftf_asset_id = "sw_kit_NeedleDiscs"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(82.289925, 1003.25, 82.289925)

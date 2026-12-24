@@ -1,23 +1,28 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_hb3r0"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_vwss6"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_PylonShaft/ut_kit_PylonShaft.tscn" id="1_hb3r0"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_PylonHead/ut_kit_PylonHead.tscn" id="2_vwss6"]
 
 [node name="ut_viaduct_Pylons_Pylon08" type="Node3D" unique_id=1249414082]
 metadata/ftf_asset_id = "ut_viaduct_Pylons_Pylon08"
 metadata/ftf_district = "viaduct"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(8.455688, 145.16812, 41.584625)
+metadata/ftf_greybox_size = Vector3(10.057968, 152.81604, 41.749424)
 metadata/ftf_source_nodes = PackedStringArray("Pylons/Pylon08", "Pylons/Cap08")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=104710103]
 
-[node name="Pylon08" type="MeshInstance3D" parent="Greybox" unique_id=1267282046]
-transform = Transform3D(0, 0, -7, 0, 127.53657, 0, 18.200003, 0, 0, -0.049000002, 63.768, -1.8100001)
-material_override = ExtResource("1_hb3r0")
-mesh = ExtResource("2_vwss6")
+[node name="PylonShaft_01" type="Node3D" parent="Greybox" unique_id=1704853451 instance=ExtResource("1_hb3r0")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.049, 127.5363, -1.81)
+metadata/ftf_asset_id = "ut_kit_PylonShaft"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(20, 135, 8)
 
-[node name="Cap08" type="MeshInstance3D" parent="Greybox" unique_id=646047186]
-transform = Transform3D(-0.047146797, -0.008546114, -8.399972, 18.102728, 3.2811825, -0.021878168, 40.103477, -1.4811374, 0, 0, 134.46501, 0)
-material_override = ExtResource("1_hb3r0")
-mesh = ExtResource("2_vwss6")
+[node name="PylonHead_01" type="Node3D" parent="Greybox" unique_id=303726889 instance=ExtResource("2_vwss6")]
+transform = Transform3D(-0.0011000544, -0.0024001102, -0.99999654, 0.41142035, 0.9114419, -0.002640155, 0.9114451, -0.41142184, -1.5181475e-05, 0, 134.465, 0)
+metadata/ftf_asset_id = "ut_kit_PylonHead"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44, 4, 10)

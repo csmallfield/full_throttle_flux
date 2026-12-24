@@ -1,23 +1,28 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_t0cte"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_8s6c4"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_CourtBar94/ut_kit_CourtBar94.tscn" id="1_t0cte"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_CourtBar70/ut_kit_CourtBar70.tscn" id="2_8s6c4"]
 
 [node name="ut_base_Fabric_C045" type="Node3D" unique_id=1267658401]
 metadata/ftf_asset_id = "ut_base_Fabric_C045"
 metadata/ftf_district = "base"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(117.777466, 69.660706, 247.38824)
+metadata/ftf_greybox_size = Vector3(117.50774, 104.274345, 247.38284)
 metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_court_455/C045/Arc0_0", "Fabric/Band_court_455/C045/Arc1_1")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=454289236]
 
-[node name="Arc0_0" type="MeshInstance3D" parent="Greybox" unique_id=1316440674]
-transform = Transform3D(0, 0, -94.262115, 0, 69.660706, 0, 18, 0, -3.8146973e-06, -11.758, 34.83, 114.69401)
-material_override = ExtResource("1_t0cte")
-mesh = ExtResource("2_8s6c4")
+[node name="CourtBar94_01" type="Node3D" parent="Greybox" unique_id=1015436210 instance=ExtResource("1_t0cte")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.758, 69.66035, 114.694)
+metadata/ftf_asset_id = "ut_kit_CourtBar94"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(18, 80, 94)
 
-[node name="Arc1_1" type="MeshInstance3D" parent="Greybox" unique_id=6414460]
-transform = Transform3D(-0.9153671, 0, -70.18872, 0, 45.38597, 0, 17.976711, 0, -3.5739822, 23.337002, 22.693, -112.91901)
-material_override = ExtResource("1_t0cte")
-mesh = ExtResource("2_8s6c4")
+[node name="CourtBar70_01" type="Node3D" parent="Greybox" unique_id=380260679 instance=ExtResource("2_8s6c4")]
+transform = Transform3D(-0.05090019, 0, -0.9987038, 0, 1, 0, 0.9987038, 0, -0.05090019, 23.337, 45.386, -112.919)
+metadata/ftf_asset_id = "ut_kit_CourtBar70"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(18, 80, 70)

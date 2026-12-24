@@ -1,23 +1,31 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_bpfyp"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_4527p"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_Podium120Shallow/hp_kit_Podium120Shallow.tscn" id="1_4527p"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_TowerSlab/hp_kit_TowerSlab.tscn" id="2_hwkfb"]
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="3_gdk30"]
 
 [node name="hp_frontage_R_B004" type="Node3D" unique_id=447812505]
 metadata/ftf_asset_id = "hp_frontage_R_B004"
 metadata/ftf_district = "frontage"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(104.20984, 103.303276, 41.327225)
+metadata/ftf_greybox_size = Vector3(120, 173.95474, 54.52275)
 metadata/ftf_source_nodes = PackedStringArray("Right/B004", "Right/B004_Tower")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=297769384]
 
-[node name="B004" type="MeshInstance3D" parent="Greybox" unique_id=55036245]
-transform = Transform3D(0, 0, -104.2099, 0, 51.8489, 0, 41.327198, 0, 0, 0, 25.924002, 0)
-material_override = ExtResource("1_bpfyp")
-mesh = ExtResource("2_4527p")
+[node name="Podium120Shallow_01" type="Node3D" parent="Greybox" unique_id=927267938 instance=ExtResource("1_4527p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 51.84845, -5.663601)
+metadata/ftf_asset_id = "hp_kit_Podium120Shallow"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(120, 120, 30)
 
-[node name="B004_Tower" type="MeshInstance3D" parent="Greybox" unique_id=2076226204]
-transform = Transform3D(0, 0, -64.7439, 0, 51.4544, 0, 30.9977, 0, 0, 3.6460001, 77.576004, 4.058)
-material_override = ExtResource("1_bpfyp")
-mesh = ExtResource("2_4527p")
+[node name="TowerSlab_01" type="Node3D" parent="Greybox" unique_id=43188484 instance=ExtResource("2_hwkfb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.646, 103.30319, 11.059151)
+script = ExtResource("3_gdk30")
+color = Color(0, 0, 0, 1)
+metadata/ftf_asset_id = "hp_kit_TowerSlab"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(85.6, 142.5, 45.6)

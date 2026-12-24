@@ -21,6 +21,7 @@ class_name AIContactStrategy
 ## decider does the driving, so there is one controller per axis.
 
 enum Intent { FOLLOW, OVERTAKE, DEFEND, SHOVE, YIELD, RECOVER }
+const HULL_LENGTH := 7.4
 const NAMES := ["FOLLOW", "OVERTAKE", "DEFEND", "SHOVE", "YIELD", "RECOVER"]
 
 # --- Perception ---
@@ -29,7 +30,10 @@ var lane_width: float = 6.0             ## |lateral gap| within which a ship is 
 var hull_gap: float = 4.6               ## lateral spacing to pass at (two hulls + margin)
 
 # --- Behaviour ---
-var follow_ttc: float = 1.1             ## lift when TTC to the ship ahead is below this
+var follow_gap: Vector2 = Vector2(6.0, 2.0)  ## metres between hulls when following: timid, aggressive
+var follow_rate: float = 1.0            ## closing speed allowed per metre of gap beyond that (1/s)
+var held_up_gap: float = 12.0           ## within this many metres of a slower ship: held up by it
+var held_up_margin: float = 2.0         ## ... when the road ahead allows this much more speed (u/s)
 var shove_max_closing: float = 6.0      ## only shove a ship running at our speed
 var yield_speed_margin: float = 1.02    ## yield only to a ship faster than our class
 var overtake_ttc: float = 1.6           ## consider passing when TTC is below this
@@ -50,6 +54,13 @@ var recover_time: float = 1.0
 var recover_yaw: float = 0.3
 var bias_rate: float = 7.0              ## m/s the lateral bias may move
 var bias_rate_shove: float = 5.0        ## slower into a shove: a lean, not a hit
+
+# --- Alternate lines (BakedRacingLine variants) ---
+var variant_window: float = 60.0        ## metres before an alternate starts: choose a line
+var variant_attack_gap: float = 40.0    ## attack on the other line when this close behind
+var variant_cover_gap: float = 25.0     ## a ship this close behind may be covered
+var variant_cover: float = 0.35         ## chance of covering, times aggression
+var variant_whim: float = 0.08          ## chance of taking an alternate with nobody near
 
 # --- Personality (0..1), layered under skill ---
 var aggression: float = 0.5
@@ -77,6 +88,10 @@ var _cooldowns := {"overtake": 0.0, "defend": 0.0, "shove": 0.0}
 var _best_gap: float = INF              ## overtake stall detection
 var _stall_time: float = 0.0
 var _hit_timer: float = 0.0
+var _knocked := false                   ## shoved or into a wall: pick the nearest line
+var _zone_chosen: int = -1              ## braking zone the line was last chosen for
+var _use_variants: bool = OS.get_environment("FTF_AI_VARIANTS") != "0"
+static var _variant_of: Dictionary = {}   ## ship instance id -> alternate it is driving
 var _beside_time: float = 0.0           ## how long the same ship has been alongside
 var _beside_ship: ShipController = null
 var _tuck_timer: float = 0.0
@@ -85,7 +100,8 @@ var tuck_time: float = 1.5
 var _rng := RandomNumberGenerator.new()
 
 # --- Stats for probes ---
-var stats := {"overtakes": 0, "overtakes_done": 0, "defends": 0, "shoves": 0, "yields": 0, "recovers": 0}
+var stats := {"overtakes": 0, "overtakes_done": 0, "defends": 0, "shoves": 0, "yields": 0, "recovers": 0,
+		"alt_attack": 0, "alt_cover": 0, "alt_whim": 0, "alt_nearest": 0}
 var intent_seconds := [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
 func initialize(p_ship: ShipController, p_helper: TrackSplineHelper, p_follower: AILineFollower,
@@ -95,14 +111,15 @@ func initialize(p_ship: ShipController, p_helper: TrackSplineHelper, p_follower:
 	follower = p_follower
 	skill_level = p_skill
 	corridor = TrackCorridor.new(helper, ship.get_world_3d(), track_root)
-	# Deterministic personality per ship name, so a field has characters and
-	# a probe run is repeatable.
-	_rng.seed = hash(ship.name)
+	# A new personality every race. Seeded from the global RNG, so a probe that
+	# calls seed() is still repeatable.
+	_rng.seed = randi()
 	aggression = clampf(_rng.randf_range(0.25, 0.85) * lerpf(0.6, 1.0, skill_level), 0.0, 1.0)
 	patience = _rng.randf_range(0.2, 0.8)
 	risk = clampf(_rng.randf_range(0.2, 0.8) * lerpf(0.5, 1.0, skill_level), 0.0, 1.0)
 	horizon_time *= lerpf(0.8, 1.0, skill_level)
 	ship.ship_collision.connect(_on_hit)
+	ship.wall_hit.connect(_on_wall)
 
 func set_skill(skill: float) -> void:
 	skill_level = clampf(skill, 0.0, 1.0)
@@ -122,6 +139,10 @@ func _on_hit(_other: ShipController, impact: float) -> void:
 	hits_by_intent[intent][1] = maxf(hits_by_intent[intent][1], impact)
 	if impact >= 6.0:
 		_hit_timer = recover_time
+		_knocked = true
+
+func _on_wall(_point: Vector3, _normal: Vector3, _speed: float, _closing_speed: float) -> void:
+	_knocked = true
 
 # ============================================================================
 # MAIN UPDATE: call before the decider; writes follower.lateral_bias / speed_cap
@@ -145,12 +166,13 @@ func update(delta: float) -> void:
 	var v: float = maxf(me.speed, 1.0)
 	var track_len: float = helper.total_length
 	var lim: Vector2 = corridor.limits(my_offset)
-	var line_lat: float = follower.baked_line.get_lateral_at(my_offset) if follower.has_baked_line() else 0.0
 
 	# --- Perceive: nearest relevant ship ahead and behind ---
 	var lead: Dictionary = {}
 	var threat: Dictionary = {}
 	var beside: Dictionary = {}
+	var near_ahead: Dictionary = {}      # any lane, for the choice of line
+	var pressed := false                 # somebody close behind
 	var reach: float = v * horizon_time
 	for o in all_race_ships:
 		var other := o as ShipController
@@ -169,6 +191,10 @@ func update(delta: float) -> void:
 			rec.ttc = -ds / -closing
 			if threat.is_empty() or rec.ttc < threat.ttc:
 				threat = rec
+		if ds > 0.0 and ds < variant_attack_gap and (near_ahead.is_empty() or ds < near_ahead.ds):
+			near_ahead = rec
+		if ds < 0.0 and -ds < variant_cover_gap:
+			pressed = true
 		if absf(ds) < 7.0 and absf(dlat) < lane_width and absf(dlat) > 0.5:
 			if beside.is_empty() or absf(ds) < absf(beside.ds):
 				beside = rec
@@ -181,6 +207,9 @@ func update(delta: float) -> void:
 		_beside_ship = beside.ship if not beside.is_empty() else null
 	_tuck_timer = maxf(0.0, _tuck_timer - delta)
 	
+	_choose_line(my_offset, my_lat, near_ahead, pressed)
+	var line_lat: float = follower.baked_line.get_lateral_at(my_offset) if follower.has_baked_line() else 0.0
+
 	# --- Corner context (signed: + = left turn) ---
 	var kappa_ahead: float = follower.cached_max_curvature_signed
 	var corner_distance: float = follower.cached_corner_distance
@@ -204,7 +233,8 @@ func update(delta: float) -> void:
 				_switch(Intent.YIELD, threat.ship)
 				side = -signf(threat.dlat) if absf(threat.dlat) > 0.3 else -signf(line_lat if absf(line_lat) > 0.1 else 1.0)
 				stats.yields += 1
-			elif not lead.is_empty() and lead.ttc < overtake_ttc and lead.closing > overtake_min_closing \
+			elif not lead.is_empty() \
+					and ((lead.ttc < overtake_ttc and lead.closing > overtake_min_closing) or _held_up(lead)) \
 					and (corner_distance > v * 0.8 or lead.closing > 8.0) \
 					and _cooldowns.overtake <= 0.0 and _rng.randf() < lerpf(0.4, 1.0, aggression):
 				side = _pick_side(lead, kappa_ahead)
@@ -264,9 +294,7 @@ func update(delta: float) -> void:
 			# straight back into it.
 			if not beside.is_empty() and absf(beside.dlat) < hull_gap:
 				want_bias = -signf(beside.dlat) * (hull_gap - absf(beside.dlat))
-			if not lead.is_empty() and lead.ttc < follow_ttc:
-				var urgency: float = clampf(1.0 - lead.ttc / follow_ttc, 0.0, 1.0)
-				want_cap = maxf(lead.s_speed * lerpf(0.98, 0.90, urgency), 10.0)
+			want_cap = _follow_cap(lead)
 			# Side by side for seconds and the other is (even slightly) ahead:
 			# the one behind tucks in rather than leaning on them forever.
 			if not beside.is_empty() and beside.ds > 0.0 and _beside_time > tuck_after * lerpf(0.6, 1.4, patience) \
@@ -300,13 +328,98 @@ func update(delta: float) -> void:
 			want_bias = 0.0
 			if not beside.is_empty() and absf(beside.dlat) < hull_gap:
 				want_bias = -signf(beside.dlat) * (hull_gap - absf(beside.dlat))
-			if not lead.is_empty() and lead.ttc < follow_ttc:
-				want_cap = maxf(lead.s_speed * 0.92, 10.0)
+			want_cap = _follow_cap(lead)
 
 	# Clamp the aimed lateral to the corridor (bias is relative to the line).
 	var aimed: float = clampf(line_lat + want_bias, lim.x, lim.y)
 	want_bias = aimed - line_lat
 	_settle(want_bias, want_cap, delta, rate)
+
+## Which line to take through the next braking zone. Decided once, just before
+## the alternates of that zone begin; a hard hit inside the zone picks again,
+## the line nearest to where the ship ended up.
+func _choose_line(my_offset: float, my_lat: float, ahead: Dictionary, pressed: bool) -> void:
+	var line: BakedRacingLine = follower.main_line
+	if not _use_variants or line == null or line.variant_count() == 0 or helper.graph != null:
+		return
+	var length: float = helper.total_length
+	if follower.line_variant >= 0:
+		var r := line.variant_range(follower.line_variant)
+		if AIFieldSense.along(my_offset, r.y, length) < 0.0:
+			_take_line(-1)
+	var zone := -1
+	var inside := false
+	for i in line.variant_count():
+		var r := line.variant_range(i)
+		var to_start: float = AIFieldSense.along(my_offset, r.x, length)
+		if to_start > 0.0 and to_start < variant_window:
+			zone = line.variant_zones[i]
+		elif to_start <= 0.0 and AIFieldSense.along(my_offset, r.y, length) > 0.0:
+			zone = line.variant_zones[i]
+			inside = true
+	if zone < 0:
+		_zone_chosen = -1
+		return
+
+	if inside:
+		if _knocked:
+			_knocked = false
+			var nearest := -1
+			var gap: float = absf(line.get_lateral_at(my_offset) - my_lat)
+			for i in line.variant_count():
+				if line.variant_zones[i] != zone:
+					continue
+				var d: float = absf(line.variant_line(i).get_lateral_at(my_offset) - my_lat)
+				if d < gap - 0.5:
+					gap = d
+					nearest = i
+			if nearest != follower.line_variant:
+				stats.alt_nearest += 1
+				_take_line(nearest)
+		return
+	if _zone_chosen == zone or follower.line_variant >= 0:
+		return
+	_zone_chosen = zone
+	_knocked = false
+
+	var best := -1
+	for i in line.variant_count():
+		if line.variant_zones[i] == zone and (best < 0 or line.variant_costs[i] < line.variant_costs[best]):
+			best = i
+	if not ahead.is_empty():
+		# The ship ahead on an alternate leaves the main line open.
+		var theirs: int = _variant_of.get(ahead.ship.get_instance_id(), -1)
+		if theirs < 0 and _rng.randf() < lerpf(0.45, 0.95, aggression):
+			stats.alt_attack += 1
+			_take_line(best)
+	elif pressed:
+		if _rng.randf() < variant_cover * aggression:
+			stats.alt_cover += 1
+			_take_line(best)
+	elif _rng.randf() < variant_whim:
+		stats.alt_whim += 1
+		_take_line(best)
+
+func _take_line(i: int) -> void:
+	# Whatever the line moves sideways here goes into the bias, which then
+	# settles at its own rate: no step in the steering target.
+	lateral_bias -= follower.set_line_variant(i)
+	_variant_of[ship.get_instance_id()] = i
+
+## Speed that settles in behind the ship ahead instead of running into it.
+## Gaps are measured between hulls: ds is centre to centre, a hull is 7.4 m long.
+func _follow_cap(lead: Dictionary) -> float:
+	if lead.is_empty() or absf(lead.dlat) > hull_gap * 0.85:
+		return INF
+	var spare: float = _gap(lead) - lerpf(follow_gap.x, follow_gap.y, aggression)
+	return maxf(lead.s_speed + spare * follow_rate, lead.s_speed * 0.9)
+
+func _gap(lead: Dictionary) -> float:
+	return lead.ds - HULL_LENGTH
+
+## Close behind a ship that is slower than this one could go.
+func _held_up(lead: Dictionary) -> bool:
+	return _gap(lead) < held_up_gap and follower.free_speed > lead.s_speed + held_up_margin
 
 func _settle(want_bias: float, want_cap: float, delta: float, rate: float) -> void:
 	lateral_bias = move_toward(lateral_bias, want_bias, rate * delta)
@@ -345,6 +458,11 @@ func _pick_side(lead: Dictionary, kappa: float) -> float:
 	var me: Dictionary = AIFieldSense.state_of(ship, helper)
 	var lead_offset: float = fposmod(me.offset + lead.ds / helper.total_length, 1.0)
 	var lim: Vector2 = corridor.limits(lead_offset)
+	# On an alternate line: pass on the side it runs on.
+	if follower.line_variant >= 0:
+		var off: float = follower.baked_line.get_lateral_at(lead_offset) - lead.lat
+		if absf(off) > 1.5 and (lim.y - lead.lat if off > 0.0 else lead.lat - lim.x) >= hull_gap:
+			return signf(off)
 	var room_left: float = lead.lat - lim.x
 	var room_right: float = lim.y - lead.lat
 	var inside: float = -signf(kappa) if absf(kappa) > 0.005 else 0.0   # + = right

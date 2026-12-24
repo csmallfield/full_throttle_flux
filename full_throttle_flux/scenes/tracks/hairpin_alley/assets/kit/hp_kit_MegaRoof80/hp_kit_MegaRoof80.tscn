@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_kit_mega_roof_80.res" id="1_3u3qn"]
+
+[node name="hp_kit_MegaRoof80" type="Node3D" unique_id=235519866]
+metadata/ftf_asset_id = "hp_kit_MegaRoof80"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 80, 34)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1262742812]
+
+[node name="MegaRoof80" type="MeshInstance3D" parent="Greybox" unique_id=1280575217]
+mesh = ExtResource("1_3u3qn")

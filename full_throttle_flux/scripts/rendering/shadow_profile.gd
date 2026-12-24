@@ -14,13 +14,17 @@ class_name ShadowProfile
 ## greebles, railings) altogether. They then "form" as they cross into the
 ## first cascade. v36 tracks had that boundary at 42 m (Utopia's 0.03 of
 ## 1400 m), which is the 50-70 m band where shadows appeared to grow in.
+##
+## Cascade 1 now covers only the player's ship and its shadow, which looked
+## pixelated when it was stretched over 80 m. Cascade 2 does what cascade 1 did
+## before, at nearly the same resolution, so props still don't grow in.
 
 ## Shadows end here (fading out over the last part, see fade_start).
 @export_range(50.0, 4000.0, 10.0, "suffix:m") var max_distance := 1300.0
 ## Where cascade 1 ends / 2 ends / 3 ends.
-@export_range(5.0, 2000.0, 1.0, "suffix:m") var split_1_m := 80.0
-@export_range(10.0, 3000.0, 1.0, "suffix:m") var split_2_m := 230.0
-@export_range(20.0, 4000.0, 1.0, "suffix:m") var split_3_m := 560.0
+@export_range(5.0, 2000.0, 1.0, "suffix:m") var split_1_m := 20.0
+@export_range(10.0, 3000.0, 1.0, "suffix:m") var split_2_m := 90.0
+@export_range(20.0, 4000.0, 1.0, "suffix:m") var split_3_m := 380.0
 ## Fraction of max_distance where the fade-out starts (lower = a longer,
 ## softer fade instead of a visible band).
 @export_range(0.0, 1.0, 0.01) var fade_start := 0.65

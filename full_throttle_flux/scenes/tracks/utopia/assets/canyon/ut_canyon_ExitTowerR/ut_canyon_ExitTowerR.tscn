@@ -1,30 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_ebg5x"]
-[ext_resource type="CylinderMesh" path="res://scenes/tracks/utopia/meshes/unit_cyl.tres" id="2_lvyq1"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="3_g1146"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="4_xh6hf"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_RoundTower/ut_kit_RoundTower.tscn" id="1_4ccmv"]
 
 [node name="ut_canyon_ExitTowerR" type="Node3D" unique_id=1335879337]
 metadata/ftf_asset_id = "ut_canyon_ExitTowerR"
 metadata/ftf_district = "canyon"
 metadata/ftf_tier = "hero"
-metadata/ftf_greybox_size = Vector3(36, 292, 36)
+metadata/ftf_greybox_size = Vector3(39.80739, 302, 39.80739)
 metadata/ftf_source_nodes = PackedStringArray("ExitTowerR/Shaft", "ExitTowerR/Band1", "ExitTowerR/Top")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=816449932]
 
-[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=369691944]
-transform = Transform3D(0, 0, -30, 0, 270, 0, 30, 0, 0, 0, 135, 0)
-material_override = ExtResource("1_ebg5x")
-mesh = ExtResource("2_lvyq1")
-
-[node name="Band1" type="MeshInstance3D" parent="Greybox" unique_id=3332836]
-transform = Transform3D(0, 0, -36, 0, 5, 0, 36, 0, 0, 0, 169.90001, 0)
-material_override = ExtResource("3_g1146")
-mesh = ExtResource("2_lvyq1")
-
-[node name="Top" type="MeshInstance3D" parent="Greybox" unique_id=157197740]
-transform = Transform3D(0, 0, -19.2, 0, 22, 0, 19.2, 0, 0, 0, 281, 0)
-material_override = ExtResource("4_xh6hf")
-mesh = ExtResource("2_lvyq1")
+[node name="RoundTower_01" type="Node3D" parent="Greybox" unique_id=1521724203 instance=ExtResource("1_4ccmv")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 292, 0)
+metadata/ftf_asset_id = "ut_kit_RoundTower"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39.80739, 302, 39.80739)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShipLivery" format=3]
+
+[ext_resource type="Script" path="res://scripts/ships/ship_livery.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Venom"
+shell = Color(0.56078, 0.81569, 0.1098, 1)
+panels = Color(0.18431, 0.2902, 0.04706, 1)
+trim = Color(0.1451, 0.15686, 0.17647, 1)
+stripes = Color(0.07843, 0.09412, 0.05882, 1)
+band = Color(0.9451, 0.96078, 0.89412, 1)

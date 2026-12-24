@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_arcade_bay.res" id="1_0lpbh"]
+[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="2_q7hmo"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_arcade_bay_1.res" id="3_l7yyj"]
+
+[node name="ut_kit_ArcadeBay" type="Node3D" unique_id=2003033849]
+metadata/ftf_asset_id = "ut_kit_ArcadeBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(134, 138, 30)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=2041009123]
+
+[node name="ArcadeBay" type="MeshInstance3D" parent="Greybox" unique_id=828944913]
+mesh = ExtResource("1_0lpbh")
+
+[node name="@MeshInstance3D@6" type="MeshInstance3D" parent="Greybox" unique_id=174444543]
+material_override = ExtResource("2_q7hmo")
+mesh = ExtResource("3_l7yyj")

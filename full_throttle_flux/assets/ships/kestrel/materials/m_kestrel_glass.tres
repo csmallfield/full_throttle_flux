@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ships/ship_glass.gdshader" id="s"]
+
+[resource]
+resource_name = "m_kestrel_glass"
+shader = ExtResource("s")
+shader_parameter/tint = Vector3(0.0091, 0.0529, 0.0976)
+shader_parameter/opacity = 0.51

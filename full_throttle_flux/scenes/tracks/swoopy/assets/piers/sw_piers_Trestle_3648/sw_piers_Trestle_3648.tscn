@@ -1,16 +1,101 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_piers_pier_3648.res" id="1_tn1ab"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_TrestleHead/sw_kit_TrestleHead.tscn" id="1_h854q"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_LatticeSectionFloor/sw_kit_LatticeSectionFloor.tscn" id="2_qlbon"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_LatticeSection/sw_kit_LatticeSection.tscn" id="3_1b58u"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_LatticeBase/sw_kit_LatticeBase.tscn" id="4_opynq"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_Footing/sw_kit_Footing.tscn" id="5_8p6pg"]
 
-[node name="sw_piers_Trestle_3648" type="Node3D" unique_id=1461819704]
+[node name="sw_piers_Trestle_3648" type="Node3D" unique_id=511985468]
 metadata/ftf_asset_id = "sw_piers_Trestle_3648"
 metadata/ftf_district = "piers"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(111.35826, 678.9921, 124.165405)
 metadata/ftf_source_nodes = PackedStringArray("Supports/Trestle_3648")
+metadata/ftf_assembly = true
+metadata/ftf_greybox_size = Vector3(101.98239, 740.5615, 114.80172)
 
-[node name="Greybox" type="Node3D" parent="." unique_id=1245073414]
+[node name="Greybox" type="Node3D" parent="." unique_id=75881032]
 
-[node name="Trestle_3648" type="MeshInstance3D" parent="Greybox" unique_id=781393050]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 307.89, 520.83105, -915.52203)
-mesh = ExtResource("1_tn1ab")
+[node name="TrestleHead_01" type="Node3D" parent="Greybox" unique_id=1827799709 instance=ExtResource("1_h854q")]
+transform = Transform3D(0.4690295, 0.15555035, -0.8693765, 0.145203, 0.95739144, 0.2496353, 0.87116444, -0.24332239, 0.42645842, -1.9443665, 672.59314, 3.041504)
+metadata/ftf_asset_id = "sw_kit_TrestleHead"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(40, 15.703927, 28)
+
+[node name="LatticeSectionFloor_01" type="Node3D" parent="Greybox" unique_id=699215992 instance=ExtResource("2_qlbon")]
+transform = Transform3D(0.44040158, 0, -0.8978009, 0, 1, 0, 0.8978009, 0, 0.44040158, -3.5776672, 587.5405, 5.5964355)
+metadata/ftf_asset_id = "sw_kit_LatticeSectionFloor"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(45, 72.45625, 35)
+
+[node name="LatticeSection_01" type="Node3D" parent="Greybox" unique_id=1037851355 instance=ExtResource("3_1b58u")]
+transform = Transform3D(0.44040158, 0, -0.8978009, 0, 1, 0, 0.8978009, 0, 0.44040158, -3.5776672, 515.5405, 5.5964355)
+metadata/ftf_asset_id = "sw_kit_LatticeSection"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39, 72.45625, 29)
+
+[node name="LatticeSection_02" type="Node3D" parent="Greybox" unique_id=289856366 instance=ExtResource("3_1b58u")]
+transform = Transform3D(0.44040158, 0, -0.8978009, 0, 1, 0, 0.8978009, 0, 0.44040158, -3.5776672, 443.54056, 5.5964355)
+metadata/ftf_asset_id = "sw_kit_LatticeSection"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39, 72.45625, 29)
+
+[node name="LatticeSectionFloor_02" type="Node3D" parent="Greybox" unique_id=502231173 instance=ExtResource("2_qlbon")]
+transform = Transform3D(0.44040158, 0, -0.8978009, 0, 1, 0, 0.8978009, 0, 0.44040158, -3.5776672, 371.54056, 5.5964355)
+metadata/ftf_asset_id = "sw_kit_LatticeSectionFloor"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(45, 72.45625, 35)
+
+[node name="LatticeSection_03" type="Node3D" parent="Greybox" unique_id=1942379396 instance=ExtResource("3_1b58u")]
+transform = Transform3D(0.44040158, 0, -0.8978009, 0, 1, 0, 0.8978009, 0, 0.44040158, -3.5776672, 299.54056, 5.5964355)
+metadata/ftf_asset_id = "sw_kit_LatticeSection"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39, 72.45625, 29)
+
+[node name="LatticeSection_04" type="Node3D" parent="Greybox" unique_id=710756268 instance=ExtResource("3_1b58u")]
+transform = Transform3D(0.44040158, 0, -0.8978009, 0, 1, 0, 0.8978009, 0, 0.44040158, -3.5776672, 227.54056, 5.5964355)
+metadata/ftf_asset_id = "sw_kit_LatticeSection"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(39, 72.45625, 29)
+
+[node name="LatticeBase_01" type="Node3D" parent="Greybox" unique_id=1324019784 instance=ExtResource("4_opynq")]
+transform = Transform3D(0.44040158, 0, -0.8978009, 0, 1, 0, 0.8978009, 0, 0.44040158, -3.5776672, -60.459473, 5.5964355)
+metadata/ftf_asset_id = "sw_kit_LatticeBase"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(95.01153, 289.38974, 66.98496)
+
+[node name="Footing_01" type="Node3D" parent="Greybox" unique_id=88573356 instance=ExtResource("5_8p6pg")]
+transform = Transform3D(0.44040158, 0, -0.8978009, 0, 1, 0, 0.8978009, 0, 0.44040158, 2.9727173, 0.8310547, -39.98828)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="Footing_02" type="Node3D" parent="Greybox" unique_id=1637346547 instance=ExtResource("5_8p6pg")]
+transform = Transform3D(0.44040158, 0, -0.8978009, 0, 1, 0, 0.8978009, 0, 0.44040158, 36.479553, 0.8310547, 28.318604)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="Footing_03" type="Node3D" parent="Greybox" unique_id=708643548 instance=ExtResource("5_8p6pg")]
+transform = Transform3D(0.44040158, 0, -0.8978009, 0, 1, 0, 0.8978009, 0, 0.44040158, -10.128052, 0.8310547, 51.181152)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="Footing_04" type="Node3D" parent="Greybox" unique_id=307683366 instance=ExtResource("5_8p6pg")]
+transform = Transform3D(0.44040158, 0, -0.8978009, 0, 1, 0, 0.8978009, 0, 0.44040158, -43.634888, 0.8310547, -17.125732)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)

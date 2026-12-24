@@ -34,7 +34,7 @@ const TRACKS: Array[String] = [
 ## Every ship gets its own search: the fastest technique for one ship is not
 ## the fastest for another, and a class with more top speed shifts where the
 ## time is won.
-## Only ships that are real candidates for the game. fast_racer was removed in
+## Only ships that are real candidates for the game. fast_racer (now tiburon) was removed in
 ## v17: it turned out not to be a genuine class difference (within 0.03s of
 ## default_racer on circuit 3). Add ships back here once they are designed.
 const SHIP_PROFILES: Array[String] = [

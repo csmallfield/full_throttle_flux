@@ -434,6 +434,11 @@ func _measure_hull(ship: ShipController) -> Vector3:
 						c.height * sc.z)
 			if s is BoxShape3D:
 				return (s as BoxShape3D).size * sc
+			if s is ConvexPolygonShape3D:
+				var box := AABB((s as ConvexPolygonShape3D).points[0], Vector3.ZERO)
+				for p in (s as ConvexPolygonShape3D).points:
+					box = box.expand(p)
+				return box.size * sc
 			if s is SphereShape3D:
 				var r: float = (s as SphereShape3D).radius
 				return Vector3(r * 2.0, r * 2.0, r * 2.0) * sc

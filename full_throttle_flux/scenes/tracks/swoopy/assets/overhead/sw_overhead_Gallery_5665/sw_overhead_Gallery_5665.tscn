@@ -1,16 +1,1218 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_overhead_oh_gallery_5665.res" id="1_umd28"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_OverheadLeg/sw_kit_OverheadLeg.tscn" id="1_i4guo"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_Footing/sw_kit_Footing.tscn" id="2_hj43s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_LegTie/sw_kit_LegTie.tscn" id="3_a3jdo"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_GalleryPortal/sw_kit_GalleryPortal.tscn" id="4_k3b7t"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_ScaffoldPanel28/sw_kit_ScaffoldPanel28.tscn" id="5_nhcho"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_ScaffoldPanel40/sw_kit_ScaffoldPanel40.tscn" id="6_onqao"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_GalleryBay/sw_kit_GalleryBay.tscn" id="7_nr3o1"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_ScaffoldPanel16/sw_kit_ScaffoldPanel16.tscn" id="8_xyiaf"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_ScaffoldPanel52/sw_kit_ScaffoldPanel52.tscn" id="9_5jhu6"]
 
-[node name="sw_overhead_Gallery_5665" type="Node3D" unique_id=8233804]
+[node name="sw_overhead_Gallery_5665" type="Node3D" unique_id=2046687748]
 metadata/ftf_asset_id = "sw_overhead_Gallery_5665"
 metadata/ftf_district = "overhead"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(169.70447, 620.2188, 204.12668)
 metadata/ftf_source_nodes = PackedStringArray("Overhead/Gallery_5665")
+metadata/ftf_assembly = true
+metadata/ftf_greybox_size = Vector3(171.87303, 656.81335, 206.35184)
 
-[node name="Greybox" type="Node3D" parent="." unique_id=1783262656]
+[node name="Greybox" type="Node3D" parent="." unique_id=1665593591]
 
-[node name="Gallery_5665" type="MeshInstance3D" parent="Greybox" unique_id=203861884]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 502.61304, 520, -429.05902)
-mesh = ExtResource("1_umd28")
+[node name="OverheadLeg_01" type="Node3D" parent="Greybox" unique_id=545764674 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -78.19177, 486.77472, 4.0340576)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_02" type="Node3D" parent="Greybox" unique_id=2144734056 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -78.19177, 358.77472, 4.0340576)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_03" type="Node3D" parent="Greybox" unique_id=391854082 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -78.19177, 230.77472, 4.0340576)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_04" type="Node3D" parent="Greybox" unique_id=552048723 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -78.19177, 102.77472, 4.0340576)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_05" type="Node3D" parent="Greybox" unique_id=1089049062 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -78.19177, -25.22528, 4.0340576)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_01" type="Node3D" parent="Greybox" unique_id=88573356 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -78.19177, 0, 4.0340576)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_01" type="Node3D" parent="Greybox" unique_id=838918887 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(0.10918281, -0.12498541, -0.9861328, 0.06335237, 0.9909216, -0.11857813, 0.9920008, -0.049527146, 0.116109736, -78.19177, 551.9283, 4.0340576)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="OverheadLeg_06" type="Node3D" parent="Greybox" unique_id=968562488 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -67.433716, 486.77472, 95.40289)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_07" type="Node3D" parent="Greybox" unique_id=2022939021 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -67.433716, 358.77472, 95.40289)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_08" type="Node3D" parent="Greybox" unique_id=259923609 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -67.433716, 230.77472, 95.40289)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_09" type="Node3D" parent="Greybox" unique_id=2143991425 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -67.433716, 102.77472, 95.40289)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_10" type="Node3D" parent="Greybox" unique_id=1759587653 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -67.433716, -25.22528, 95.40289)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_02" type="Node3D" parent="Greybox" unique_id=1696941885 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -67.433716, 0, 95.40289)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_02" type="Node3D" parent="Greybox" unique_id=85728825 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(-0.10918289, -0.124985404, 0.9861328, -0.06335237, 0.9909217, 0.118578106, -0.99200076, -0.04952715, -0.11610982, -67.433716, 557.7686, 95.40289)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="GalleryPortal_01" type="Node3D" parent="Greybox" unique_id=912734610 instance=ExtResource("4_k3b7t")]
+transform = Transform3D(0.11693475, 0, -0.9931396, 0, 1, 0, 0.9931396, 0, 0.11693475, -72.812744, 596.7747, 49.718475)
+metadata/ftf_asset_id = "sw_kit_GalleryPortal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(93.13137, 27.865685, 2.6)
+
+[node name="OverheadLeg_11" type="Node3D" parent="Greybox" unique_id=2129779078 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -49.344482, 490.41333, -0.030181885)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_12" type="Node3D" parent="Greybox" unique_id=2088628712 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -49.344482, 362.41333, -0.030181885)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_13" type="Node3D" parent="Greybox" unique_id=1881463423 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -49.344482, 234.41333, -0.030181885)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_14" type="Node3D" parent="Greybox" unique_id=1172032108 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -49.344482, 106.41333, -0.030181885)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_15" type="Node3D" parent="Greybox" unique_id=654318801 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -49.344482, -21.58667, -0.030181885)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_03" type="Node3D" parent="Greybox" unique_id=1906277855 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -49.344482, 0, -0.030181885)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_03" type="Node3D" parent="Greybox" unique_id=213641895 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(0.20626974, -0.09907793, -0.9734662, 0.12849775, 0.98898757, -0.07343002, 0.9700212, -0.109941825, 0.2167295, -49.344482, 552.1736, -0.030181885)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="OverheadLeg_16" type="Node3D" parent="Greybox" unique_id=10374127 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -29.35144, 490.41333, 89.77112)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_17" type="Node3D" parent="Greybox" unique_id=2072682257 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -29.35144, 362.41333, 89.77112)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_18" type="Node3D" parent="Greybox" unique_id=1981589549 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -29.35144, 234.41333, 89.77112)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_19" type="Node3D" parent="Greybox" unique_id=1955591832 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -29.35144, 106.41333, 89.77112)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_20" type="Node3D" parent="Greybox" unique_id=230655369 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -29.35144, -21.58667, 89.77112)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_04" type="Node3D" parent="Greybox" unique_id=1793697247 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -29.35144, 0, 89.77112)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_04" type="Node3D" parent="Greybox" unique_id=1266741446 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(-0.20626985, -0.09907792, 0.97346616, -0.12849778, 0.9889876, 0.07342999, -0.9700212, -0.10994186, -0.2167296, -29.35144, 564.0947, 89.77112)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="GalleryPortal_02" type="Node3D" parent="Greybox" unique_id=404850658 instance=ExtResource("4_k3b7t")]
+transform = Transform3D(0.21731617, 0, -0.9761013, 0, 1, 0, 0.9761013, 0, 0.21731617, -39.34796, 600.4133, 44.870483)
+metadata/ftf_asset_id = "sw_kit_GalleryPortal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(93.13137, 27.865685, 2.6)
+
+[node name="ScaffoldPanel28_01" type="Node3D" parent="Greybox" unique_id=1577470643 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.13951027, 0, 0.9902206, 0, 1, 0, -0.9902206, 0, -0.13951027, -63.768127, 490.0747, 2.0019531)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_02" type="Node3D" parent="Greybox" unique_id=58499990 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.13951027, 0, 0.9902206, 0, 1, 0, -0.9902206, 0, -0.13951027, -63.768127, 370.0747, 2.0019531)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_03" type="Node3D" parent="Greybox" unique_id=56255081 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.13951027, 0, 0.9902206, 0, 1, 0, -0.9902206, 0, -0.13951027, -63.768127, 250.0747, 2.0019531)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_04" type="Node3D" parent="Greybox" unique_id=1788779347 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.13951027, 0, 0.9902206, 0, 1, 0, -0.9902206, 0, -0.13951027, -63.768127, 130.0747, 2.0019531)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_05" type="Node3D" parent="Greybox" unique_id=2126320700 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.13951027, 0, 0.9902206, 0, 1, 0, -0.9902206, 0, -0.13951027, -63.768127, 10.074707, 2.0019531)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel40_01" type="Node3D" parent="Greybox" unique_id=1499417944 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.14629334, 0, 0.98924124, 0, 1, 0, -0.98924124, 0, -0.14629334, -48.39258, 490.0747, 92.587036)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_02" type="Node3D" parent="Greybox" unique_id=934940255 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.14629334, 0, 0.98924124, 0, 1, 0, -0.98924124, 0, -0.14629334, -48.39258, 370.0747, 92.587036)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_03" type="Node3D" parent="Greybox" unique_id=1467720699 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.14629334, 0, 0.98924124, 0, 1, 0, -0.98924124, 0, -0.14629334, -48.39258, 250.0747, 92.587036)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_04" type="Node3D" parent="Greybox" unique_id=1425140841 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.14629334, 0, 0.98924124, 0, 1, 0, -0.98924124, 0, -0.14629334, -48.39258, 130.0747, 92.587036)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_05" type="Node3D" parent="Greybox" unique_id=2050628860 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.14629334, 0, 0.98924124, 0, 1, 0, -0.98924124, 0, -0.14629334, -48.39258, 10.074707, 92.587036)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="GalleryBay_01" type="Node3D" parent="Greybox" unique_id=1539526891 instance=ExtResource("7_nr3o1")]
+transform = Transform3D(-0.1433718, -0.10588353, 0.98398846, 0, 0.9942602, 0.10698885, -0.9896689, 0.015339184, -0.14254889, -56.080383, 610.594, 47.294495)
+metadata/ftf_asset_id = "sw_kit_GalleryBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(33, 1.8, 36)
+
+[node name="OverheadLeg_21" type="Node3D" parent="Greybox" unique_id=1706681961 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, -33.47461, 492.21887, -5.9320374)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_22" type="Node3D" parent="Greybox" unique_id=2134177227 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, -33.47461, 364.21887, -5.9320374)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_23" type="Node3D" parent="Greybox" unique_id=2001618160 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, -33.47461, 236.21887, -5.9320374)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_24" type="Node3D" parent="Greybox" unique_id=1715215713 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, -33.47461, 108.21887, -5.9320374)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_25" type="Node3D" parent="Greybox" unique_id=1787957850 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, -33.47461, -19.781128, -5.9320374)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_05" type="Node3D" parent="Greybox" unique_id=816614770 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, -33.47461, 0, -5.9320374)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_05" type="Node3D" parent="Greybox" unique_id=957447389 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(0.5458766, -0.09704137, -0.832227, 0.19479649, 0.98075205, 0.013411411, 0.8149068, -0.16943587, 0.5542729, -33.47461, 550.0422, -5.9320374)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="OverheadLeg_26" type="Node3D" parent="Greybox" unique_id=1315941889 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, 17.523102, 492.21887, 70.63974)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_27" type="Node3D" parent="Greybox" unique_id=1856983768 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, 17.523102, 364.21887, 70.63974)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_28" type="Node3D" parent="Greybox" unique_id=553701178 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, 17.523102, 236.21887, 70.63974)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_29" type="Node3D" parent="Greybox" unique_id=1980062670 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, 17.523102, 108.21887, 70.63974)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_30" type="Node3D" parent="Greybox" unique_id=1234745244 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, 17.523102, -19.781128, 70.63974)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_06" type="Node3D" parent="Greybox" unique_id=252533947 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, 17.523102, 0, 70.63974)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_06" type="Node3D" parent="Greybox" unique_id=121392298 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(-0.54587674, -0.097041346, 0.8322268, -0.19479644, 0.98075205, -0.013411432, -0.8149067, -0.16943583, -0.554273, 17.523102, 568.3135, 70.63974)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="GalleryPortal_03" type="Node3D" parent="Greybox" unique_id=701765744 instance=ExtResource("4_k3b7t")]
+transform = Transform3D(0.5543227, 0, -0.83230186, 0, 1, 0, 0.83230186, 0, 0.5543227, -7.9757385, 602.2189, 32.35385)
+metadata/ftf_asset_id = "sw_kit_GalleryPortal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(93.13137, 27.865685, 2.6)
+
+[node name="ScaffoldPanel16_01" type="Node3D" parent="Greybox" unique_id=517081950 instance=ExtResource("8_xyiaf")]
+transform = Transform3D(-0.34856698, 0, 0.9372839, 0, 1, 0, -0.9372839, 0, -0.34856698, -41.409546, 493.71332, -2.9811096)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.24166, 17.7339)
+
+[node name="ScaffoldPanel16_02" type="Node3D" parent="Greybox" unique_id=302591062 instance=ExtResource("8_xyiaf")]
+transform = Transform3D(-0.34856698, 0, 0.9372839, 0, 1, 0, -0.9372839, 0, -0.34856698, -41.409546, 373.71332, -2.9811096)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.24166, 17.7339)
+
+[node name="ScaffoldPanel16_03" type="Node3D" parent="Greybox" unique_id=1527028339 instance=ExtResource("8_xyiaf")]
+transform = Transform3D(-0.34856698, 0, 0.9372839, 0, 1, 0, -0.9372839, 0, -0.34856698, -41.409546, 253.71332, -2.9811096)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.24166, 17.7339)
+
+[node name="ScaffoldPanel16_04" type="Node3D" parent="Greybox" unique_id=1962470541 instance=ExtResource("8_xyiaf")]
+transform = Transform3D(-0.34856698, 0, 0.9372839, 0, 1, 0, -0.9372839, 0, -0.34856698, -41.409546, 133.71332, -2.9811096)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.24166, 17.7339)
+
+[node name="ScaffoldPanel16_05" type="Node3D" parent="Greybox" unique_id=443570974 instance=ExtResource("8_xyiaf")]
+transform = Transform3D(-0.34856698, 0, 0.9372839, 0, 1, 0, -0.9372839, 0, -0.34856698, -41.409546, 13.713318, -2.9811096)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.24166, 17.7339)
+
+[node name="ScaffoldPanel52_01" type="Node3D" parent="Greybox" unique_id=959127332 instance=ExtResource("9_5jhu6")]
+transform = Transform3D(-0.37787858, 0, 0.92585516, 0, 1, 0, -0.92585516, 0, -0.37787858, -5.9141846, 493.71332, 80.205444)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel52"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.60425, 53.333996)
+
+[node name="ScaffoldPanel52_02" type="Node3D" parent="Greybox" unique_id=673042523 instance=ExtResource("9_5jhu6")]
+transform = Transform3D(-0.37787858, 0, 0.92585516, 0, 1, 0, -0.92585516, 0, -0.37787858, -5.9141846, 373.71332, 80.205444)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel52"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.60425, 53.333996)
+
+[node name="ScaffoldPanel52_03" type="Node3D" parent="Greybox" unique_id=135741571 instance=ExtResource("9_5jhu6")]
+transform = Transform3D(-0.37787858, 0, 0.92585516, 0, 1, 0, -0.92585516, 0, -0.37787858, -5.9141846, 253.71332, 80.205444)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel52"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.60425, 53.333996)
+
+[node name="ScaffoldPanel52_04" type="Node3D" parent="Greybox" unique_id=663570541 instance=ExtResource("9_5jhu6")]
+transform = Transform3D(-0.37787858, 0, 0.92585516, 0, 1, 0, -0.92585516, 0, -0.37787858, -5.9141846, 133.71332, 80.205444)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel52"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.60425, 53.333996)
+
+[node name="ScaffoldPanel52_05" type="Node3D" parent="Greybox" unique_id=835298804 instance=ExtResource("9_5jhu6")]
+transform = Transform3D(-0.37787858, 0, 0.92585516, 0, 1, 0, -0.92585516, 0, -0.37787858, -5.9141846, 13.713318, 80.205444)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel52"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.60425, 53.333996)
+
+[node name="GalleryBay_02" type="Node3D" parent="Greybox" unique_id=1958558586 instance=ExtResource("7_nr3o1")]
+transform = Transform3D(-0.37056726, -0.04957818, 0.92748153, 0, 0.9985744, 0.05337842, -0.92880565, 0.019780295, -0.370039, -23.661865, 613.3161, 38.612183)
+metadata/ftf_asset_id = "sw_kit_GalleryBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(33, 1.8, 36)
+
+[node name="OverheadLeg_31" type="Node3D" parent="Greybox" unique_id=72819197 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, -25.223938, 492.02286, -15.206146)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_32" type="Node3D" parent="Greybox" unique_id=1136403798 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, -25.223938, 364.02286, -15.206146)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_33" type="Node3D" parent="Greybox" unique_id=512639734 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, -25.223938, 236.02286, -15.206146)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_34" type="Node3D" parent="Greybox" unique_id=370888325 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, -25.223938, 108.02286, -15.206146)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_35" type="Node3D" parent="Greybox" unique_id=1091893871 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, -25.223938, -19.977173, -15.206146)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_07" type="Node3D" parent="Greybox" unique_id=1168331553 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, -25.223938, 0, -15.206146)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_07" type="Node3D" parent="Greybox" unique_id=2096551762 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(0.8590926, -0.13814378, -0.49282482, 0.2154449, 0.97102904, 0.10337443, 0.4642667, -0.1949848, 0.8639661, -25.223938, 546.9176, -15.206146)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="OverheadLeg_36" type="Node3D" parent="Greybox" unique_id=1819082784 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, 54.689056, 492.02286, 30.37796)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_37" type="Node3D" parent="Greybox" unique_id=1200956331 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, 54.689056, 364.02286, 30.37796)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_38" type="Node3D" parent="Greybox" unique_id=732647986 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, 54.689056, 236.02286, 30.37796)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_39" type="Node3D" parent="Greybox" unique_id=438202107 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, 54.689056, 108.02286, 30.37796)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_40" type="Node3D" parent="Greybox" unique_id=995244148 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, 54.689056, -19.977173, 30.37796)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_08" type="Node3D" parent="Greybox" unique_id=1221932146 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, 54.689056, 0, 30.37796)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_08" type="Node3D" parent="Greybox" unique_id=809418563 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(-0.8590926, -0.13814375, 0.49282473, -0.21544483, 0.971029, -0.10337445, -0.46426657, -0.19498478, -0.8639661, 54.689056, 567.2205, 30.37796)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="GalleryPortal_04" type="Node3D" parent="Greybox" unique_id=1882722448 instance=ExtResource("4_k3b7t")]
+transform = Transform3D(0.86861974, 0, -0.49547938, 0, 1, 0, 0.49547938, 0, 0.86861974, 14.732544, 602.0228, 7.585907)
+metadata/ftf_asset_id = "sw_kit_GalleryPortal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(93.13137, 27.865685, 2.6)
+
+[node name="ScaffoldPanel16_06" type="Node3D" parent="Greybox" unique_id=1319472148 instance=ExtResource("8_xyiaf")]
+transform = Transform3D(-0.7471285, 0, 0.66467965, 0, 1, 0, -0.66467965, 0, -0.7471285, -29.349304, 495.32285, -10.569092)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.24166, 17.7339)
+
+[node name="ScaffoldPanel16_07" type="Node3D" parent="Greybox" unique_id=2114503849 instance=ExtResource("8_xyiaf")]
+transform = Transform3D(-0.7471285, 0, 0.66467965, 0, 1, 0, -0.66467965, 0, -0.7471285, -29.349304, 375.32285, -10.569092)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.24166, 17.7339)
+
+[node name="ScaffoldPanel16_08" type="Node3D" parent="Greybox" unique_id=1022606069 instance=ExtResource("8_xyiaf")]
+transform = Transform3D(-0.7471285, 0, 0.66467965, 0, 1, 0, -0.66467965, 0, -0.7471285, -29.349304, 255.32285, -10.569092)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.24166, 17.7339)
+
+[node name="ScaffoldPanel16_09" type="Node3D" parent="Greybox" unique_id=223398873 instance=ExtResource("8_xyiaf")]
+transform = Transform3D(-0.7471285, 0, 0.66467965, 0, 1, 0, -0.66467965, 0, -0.7471285, -29.349304, 135.32285, -10.569092)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.24166, 17.7339)
+
+[node name="ScaffoldPanel16_10" type="Node3D" parent="Greybox" unique_id=1728484193 instance=ExtResource("8_xyiaf")]
+transform = Transform3D(-0.7471285, 0, 0.66467965, 0, 1, 0, -0.66467965, 0, -0.7471285, -29.349304, 15.322845, -10.569092)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel16"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.24166, 17.7339)
+
+[node name="ScaffoldPanel52_06" type="Node3D" parent="Greybox" unique_id=448352614 instance=ExtResource("9_5jhu6")]
+transform = Transform3D(-0.73479223, 0, 0.6782923, 0, 1, 0, -0.6782923, 0, -0.73479223, 36.10608, 495.32285, 50.50885)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel52"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.60425, 53.333996)
+
+[node name="ScaffoldPanel52_07" type="Node3D" parent="Greybox" unique_id=1803299116 instance=ExtResource("9_5jhu6")]
+transform = Transform3D(-0.73479223, 0, 0.6782923, 0, 1, 0, -0.6782923, 0, -0.73479223, 36.10608, 375.32285, 50.50885)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel52"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.60425, 53.333996)
+
+[node name="ScaffoldPanel52_08" type="Node3D" parent="Greybox" unique_id=1316420751 instance=ExtResource("9_5jhu6")]
+transform = Transform3D(-0.73479223, 0, 0.6782923, 0, 1, 0, -0.6782923, 0, -0.73479223, 36.10608, 255.32285, 50.50885)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel52"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.60425, 53.333996)
+
+[node name="ScaffoldPanel52_09" type="Node3D" parent="Greybox" unique_id=2046173421 instance=ExtResource("9_5jhu6")]
+transform = Transform3D(-0.73479223, 0, 0.6782923, 0, 1, 0, -0.6782923, 0, -0.73479223, 36.10608, 135.32285, 50.50885)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel52"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.60425, 53.333996)
+
+[node name="ScaffoldPanel52_10" type="Node3D" parent="Greybox" unique_id=1227608692 instance=ExtResource("9_5jhu6")]
+transform = Transform3D(-0.73479223, 0, 0.6782923, 0, 1, 0, -0.6782923, 0, -0.73479223, 36.10608, 15.322845, 50.50885)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel52"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.60425, 53.333996)
+
+[node name="GalleryBay_03" type="Node3D" parent="Greybox" unique_id=1143181535 instance=ExtResource("7_nr3o1")]
+transform = Transform3D(-0.7370899, 0.0039419313, 0.6757832, 0, 0.999983, -0.00583303, -0.6757947, -0.0042994674, -0.73707736, 3.378418, 614.12085, 19.96988)
+metadata/ftf_asset_id = "sw_kit_GalleryBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(33, 1.8, 36)
+
+[node name="OverheadLeg_41" type="Node3D" parent="Greybox" unique_id=989264920 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, -17.189575, 488.5628, -35.867188)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_42" type="Node3D" parent="Greybox" unique_id=260358777 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, -17.189575, 360.5628, -35.867188)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_43" type="Node3D" parent="Greybox" unique_id=2114168442 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, -17.189575, 232.5628, -35.867188)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_44" type="Node3D" parent="Greybox" unique_id=1918006390 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, -17.189575, 104.562805, -35.867188)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_45" type="Node3D" parent="Greybox" unique_id=30074938 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, -17.189575, -23.437195, -35.867188)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_09" type="Node3D" parent="Greybox" unique_id=1091065824 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, -17.189575, 0, -35.867188)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_09" type="Node3D" parent="Greybox" unique_id=1285290424 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(0.957542, -0.12008081, -0.26209554, 0.16578826, 0.97311974, 0.1598509, 0.23585533, -0.19651629, 0.95171094, -17.189575, 544.96674, -35.867188)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="OverheadLeg_46" type="Node3D" parent="Greybox" unique_id=1163865744 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, 71.50836, 488.5628, -11.440308)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_47" type="Node3D" parent="Greybox" unique_id=1454031796 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, 71.50836, 360.5628, -11.440308)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_48" type="Node3D" parent="Greybox" unique_id=1343927038 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, 71.50836, 232.5628, -11.440308)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_49" type="Node3D" parent="Greybox" unique_id=1407632582 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, 71.50836, 104.562805, -11.440308)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_50" type="Node3D" parent="Greybox" unique_id=1655335335 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, 71.50836, -23.437195, -11.440308)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_10" type="Node3D" parent="Greybox" unique_id=1774387995 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, 71.50836, 0, -11.440308)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_10" type="Node3D" parent="Greybox" unique_id=1329556632 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(-0.95754194, -0.120080814, 0.26209548, -0.16578825, 0.97311974, -0.1598509, -0.2358552, -0.19651628, -0.95171094, 71.50836, 560.439, -11.440308)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="GalleryPortal_05" type="Node3D" parent="Greybox" unique_id=1574254268 instance=ExtResource("4_k3b7t")]
+transform = Transform3D(0.9641082, 0, -0.26550967, 0, 1, 0, 0.26550967, 0, 0.9641082, 27.159393, 598.5628, -23.653748)
+metadata/ftf_asset_id = "sw_kit_GalleryPortal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(93.13137, 27.865685, 2.6)
+
+[node name="ScaffoldPanel28_06" type="Node3D" parent="Greybox" unique_id=580823275 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.93201214, 0, 0.3624272, 0, 1, 0, -0.3624272, 0, -0.93201214, -21.206726, 491.8628, -25.536682)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_07" type="Node3D" parent="Greybox" unique_id=1085649495 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.93201214, 0, 0.3624272, 0, 1, 0, -0.3624272, 0, -0.93201214, -21.206726, 371.8628, -25.536682)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_08" type="Node3D" parent="Greybox" unique_id=475287459 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.93201214, 0, 0.3624272, 0, 1, 0, -0.3624272, 0, -0.93201214, -21.206726, 251.8628, -25.536682)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_09" type="Node3D" parent="Greybox" unique_id=630741521 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.93201214, 0, 0.3624272, 0, 1, 0, -0.3624272, 0, -0.93201214, -21.206726, 131.8628, -25.536682)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_10" type="Node3D" parent="Greybox" unique_id=730833956 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.93201214, 0, 0.3624272, 0, 1, 0, -0.3624272, 0, -0.93201214, -21.206726, 11.862793, -25.536682)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel40_06" type="Node3D" parent="Greybox" unique_id=1270709225 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.9277712, 0, 0.37314954, 0, 1, 0, -0.37314954, 0, -0.9277712, 63.098694, 491.8628, 9.468811)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_07" type="Node3D" parent="Greybox" unique_id=892918515 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.9277712, 0, 0.37314954, 0, 1, 0, -0.37314954, 0, -0.9277712, 63.098694, 371.8628, 9.468811)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_08" type="Node3D" parent="Greybox" unique_id=1755236717 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.9277712, 0, 0.37314954, 0, 1, 0, -0.37314954, 0, -0.9277712, 63.098694, 251.8628, 9.468811)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_09" type="Node3D" parent="Greybox" unique_id=1992773584 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.9277712, 0, 0.37314954, 0, 1, 0, -0.37314954, 0, -0.9277712, 63.098694, 131.8628, 9.468811)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_10" type="Node3D" parent="Greybox" unique_id=1899329527 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.9277712, 0, 0.37314954, 0, 1, 0, -0.37314954, 0, -0.9277712, 63.098694, 11.862793, 9.468811)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="GalleryBay_04" type="Node3D" parent="Greybox" unique_id=84919805 instance=ExtResource("7_nr3o1")]
+transform = Transform3D(-0.9291828, 0.037839457, 0.3676785, 0, 0.994746, -0.10237382, -0.36962044, -0.095124, -0.9243009, 20.945984, 612.29285, -8.033936)
+metadata/ftf_asset_id = "sw_kit_GalleryBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(33, 1.8, 36)
+
+[node name="OverheadLeg_51" type="Node3D" parent="Greybox" unique_id=175732108 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, -13.331238, 482.44257, -59.351105)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_52" type="Node3D" parent="Greybox" unique_id=673535329 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, -13.331238, 354.44257, -59.351105)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_53" type="Node3D" parent="Greybox" unique_id=1682238576 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, -13.331238, 226.44257, -59.351105)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_54" type="Node3D" parent="Greybox" unique_id=158435820 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, -13.331238, 98.442566, -59.351105)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_55" type="Node3D" parent="Greybox" unique_id=1609420003 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, -13.331238, -29.557434, -59.351105)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_11" type="Node3D" parent="Greybox" unique_id=1809260271 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, -13.331238, 0, -59.351105)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_11" type="Node3D" parent="Greybox" unique_id=643633671 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(0.9949665, -0.080937244, -0.059083976, 0.09128977, 0.9752601, 0.20133024, 0.04132713, -0.20571057, 0.97773993, -13.331238, 542.4252, -59.351105)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="OverheadLeg_56" type="Node3D" parent="Greybox" unique_id=448712567 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, 78.50125, 482.44257, -53.801727)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_57" type="Node3D" parent="Greybox" unique_id=1565530006 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, 78.50125, 354.44257, -53.801727)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_58" type="Node3D" parent="Greybox" unique_id=1084107270 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, 78.50125, 226.44257, -53.801727)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_59" type="Node3D" parent="Greybox" unique_id=1417399193 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, 78.50125, 98.442566, -53.801727)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_60" type="Node3D" parent="Greybox" unique_id=1013992129 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, 78.50125, -29.557434, -53.801727)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_12" type="Node3D" parent="Greybox" unique_id=1198363601 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, 78.50125, 0, -53.801727)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_12" type="Node3D" parent="Greybox" unique_id=1175499331 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(-0.9949665, -0.08093724, 0.05908389, -0.09128975, 0.97526014, -0.20133024, -0.04132705, -0.20571059, -0.9777399, 78.50125, 550.8606, -53.801727)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="GalleryPortal_06" type="Node3D" parent="Greybox" unique_id=1350560018 instance=ExtResource("4_k3b7t")]
+transform = Transform3D(0.99817914, 0, -0.060319096, 0, 1, 0, 0.060319096, 0, 0.99817914, 32.585022, 592.44257, -56.576416)
+metadata/ftf_asset_id = "sw_kit_GalleryPortal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(93.13137, 27.865685, 2.6)
+
+[node name="ScaffoldPanel28_11" type="Node3D" parent="Greybox" unique_id=561189078 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.9867705, 0, 0.16212346, 0, 1, 0, -0.16212346, 0, -0.9867705, -15.260437, 485.74258, -47.60913)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_12" type="Node3D" parent="Greybox" unique_id=1705969298 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.9867705, 0, 0.16212346, 0, 1, 0, -0.16212346, 0, -0.9867705, -15.260437, 365.74255, -47.60913)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_13" type="Node3D" parent="Greybox" unique_id=36638386 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.9867705, 0, 0.16212346, 0, 1, 0, -0.16212346, 0, -0.9867705, -15.260437, 245.74258, -47.60913)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_14" type="Node3D" parent="Greybox" unique_id=917078889 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.9867705, 0, 0.16212346, 0, 1, 0, -0.16212346, 0, -0.9867705, -15.260437, 125.742584, -47.60913)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_15" type="Node3D" parent="Greybox" unique_id=2126093693 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.9867705, 0, 0.16212346, 0, 1, 0, -0.16212346, 0, -0.9867705, -15.260437, 5.7425537, -47.60913)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel40_11" type="Node3D" parent="Greybox" unique_id=131391924 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.9866471, 0, 0.16287261, 0, 1, 0, -0.16287261, 0, -0.9866471, 75.00482, 485.74258, -32.621033)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_12" type="Node3D" parent="Greybox" unique_id=93364764 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.9866471, 0, 0.16287261, 0, 1, 0, -0.16287261, 0, -0.9866471, 75.00482, 365.74255, -32.621033)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_13" type="Node3D" parent="Greybox" unique_id=141747398 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.9866471, 0, 0.16287261, 0, 1, 0, -0.16287261, 0, -0.9866471, 75.00482, 245.74258, -32.621033)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_14" type="Node3D" parent="Greybox" unique_id=447652532 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.9866471, 0, 0.16287261, 0, 1, 0, -0.16287261, 0, -0.9866471, 75.00482, 125.742584, -32.621033)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_15" type="Node3D" parent="Greybox" unique_id=114823419 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.9866471, 0, 0.16287261, 0, 1, 0, -0.16287261, 0, -0.9866471, 75.00482, 5.7425537, -32.621033)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="GalleryBay_05" type="Node3D" parent="Greybox" unique_id=1383468931 instance=ExtResource("7_nr3o1")]
+transform = Transform3D(-0.9866911, 0.029336268, 0.1599377, 0, 0.9835909, -0.18041329, -0.16260591, -0.17801219, -0.9705004, 29.872192, 607.5027, -40.11508)
+metadata/ftf_asset_id = "sw_kit_GalleryBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(33, 1.8, 36)
+
+[node name="OverheadLeg_61" type="Node3D" parent="Greybox" unique_id=2080582368 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, -14.209045, 475.40552, -84.087616)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_62" type="Node3D" parent="Greybox" unique_id=1350408771 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, -14.209045, 347.40552, -84.087616)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_63" type="Node3D" parent="Greybox" unique_id=908258145 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, -14.209045, 219.40552, -84.087616)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_64" type="Node3D" parent="Greybox" unique_id=1793771612 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, -14.209045, 91.40552, -84.087616)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_65" type="Node3D" parent="Greybox" unique_id=1344480950 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, -14.209045, -36.594482, -84.087616)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_13" type="Node3D" parent="Greybox" unique_id=1764339837 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, -14.209045, 0, -84.087616)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_13" type="Node3D" parent="Greybox" unique_id=2047074676 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(0.9918819, -0.043145344, 0.119619526, 0.015714435, 0.9750591, 0.22138856, -0.126188, -0.21771155, 0.9678214, -14.209045, 538.7342, -84.087616)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="OverheadLeg_66" type="Node3D" parent="Greybox" unique_id=2025095559 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, 77.09622, 475.40552, -95.37265)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_67" type="Node3D" parent="Greybox" unique_id=575467060 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, 77.09622, 347.40552, -95.37265)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_68" type="Node3D" parent="Greybox" unique_id=1614806502 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, 77.09622, 219.40552, -95.37265)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_69" type="Node3D" parent="Greybox" unique_id=990010975 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, 77.09622, 91.40552, -95.37265)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="OverheadLeg_70" type="Node3D" parent="Greybox" unique_id=755548062 instance=ExtResource("1_i4guo")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, 77.09622, -36.594482, -95.37265)
+metadata/ftf_asset_id = "sw_kit_OverheadLeg"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(7.6, 128, 7.6)
+
+[node name="Footing_14" type="Node3D" parent="Greybox" unique_id=632289621 instance=ExtResource("2_hj43s")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, 77.09622, 0, -95.37265)
+metadata/ftf_asset_id = "sw_kit_Footing"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(14, 12, 14)
+
+[node name="LegTie_14" type="Node3D" parent="Greybox" unique_id=78032235 instance=ExtResource("3_a3jdo")]
+transform = Transform3D(-0.99188185, -0.043145344, -0.11961962, -0.015714414, 0.97505903, -0.22138858, 0.12618807, -0.21771155, -0.9678214, 77.09622, 540.1801, -95.37265)
+metadata/ftf_asset_id = "sw_kit_LegTie"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44.5, 5, 9)
+
+[node name="GalleryPortal_07" type="Node3D" parent="Greybox" unique_id=711095340 instance=ExtResource("4_k3b7t")]
+transform = Transform3D(0.99244833, 0, 0.12266333, 0, 1, 0, -0.12266333, 0, 0.99244833, 31.443604, 585.4055, -89.73013)
+metadata/ftf_asset_id = "sw_kit_GalleryPortal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(93.13137, 27.865685, 2.6)
+
+[node name="ScaffoldPanel28_16" type="Node3D" parent="Greybox" unique_id=2039862771 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.999371, 0, -0.03546398, 0, 1, 0, 0.03546398, 0, -0.999371, -13.770142, 478.7055, -71.71936)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_17" type="Node3D" parent="Greybox" unique_id=1057029697 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.999371, 0, -0.03546398, 0, 1, 0, 0.03546398, 0, -0.999371, -13.770142, 358.7055, -71.71936)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_18" type="Node3D" parent="Greybox" unique_id=795195679 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.999371, 0, -0.03546398, 0, 1, 0, 0.03546398, 0, -0.999371, -13.770142, 238.7055, -71.71936)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_19" type="Node3D" parent="Greybox" unique_id=772862461 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.999371, 0, -0.03546398, 0, 1, 0, 0.03546398, 0, -0.999371, -13.770142, 118.705505, -71.71936)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel28_20" type="Node3D" parent="Greybox" unique_id=876989964 instance=ExtResource("5_nhcho")]
+transform = Transform3D(-0.999371, 0, -0.03546398, 0, 1, 0, 0.03546398, 0, -0.999371, -13.770142, -1.2944946, -71.71936)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.394585, 29.617785)
+
+[node name="ScaffoldPanel40_16" type="Node3D" parent="Greybox" unique_id=1888354599 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.99942935, 0, -0.03377907, 0, 1, 0, 0.03377907, 0, -0.99942935, 77.79874, 478.7055, -74.58719)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_17" type="Node3D" parent="Greybox" unique_id=1374425543 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.99942935, 0, -0.03377907, 0, 1, 0, 0.03377907, 0, -0.99942935, 77.79874, 358.7055, -74.58719)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_18" type="Node3D" parent="Greybox" unique_id=1473363482 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.99942935, 0, -0.03377907, 0, 1, 0, 0.03377907, 0, -0.99942935, 77.79874, 238.7055, -74.58719)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_19" type="Node3D" parent="Greybox" unique_id=521660028 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.99942935, 0, -0.03377907, 0, 1, 0, 0.03377907, 0, -0.99942935, 77.79874, 118.705505, -74.58719)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="ScaffoldPanel40_20" type="Node3D" parent="Greybox" unique_id=259536168 instance=ExtResource("6_onqao")]
+transform = Transform3D(-0.99942935, 0, -0.03377907, 0, 1, 0, 0.03377907, 0, -0.99942935, 77.79874, -1.2944946, -74.58719)
+metadata/ftf_asset_id = "sw_kit_ScaffoldPanel40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(2.6, 120.51456, 41.47679)
+
+[node name="GalleryBay_06" type="Node3D" parent="Greybox" unique_id=1445304804 instance=ExtResource("7_nr3o1")]
+transform = Transform3D(-0.9994079, -0.007140018, -0.033658702, 0, 0.9782324, -0.20751241, 0.03440767, -0.20738952, -0.9776532, 32.014313, 600.9241, -73.15326)
+metadata/ftf_asset_id = "sw_kit_GalleryBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(33, 1.8, 36)

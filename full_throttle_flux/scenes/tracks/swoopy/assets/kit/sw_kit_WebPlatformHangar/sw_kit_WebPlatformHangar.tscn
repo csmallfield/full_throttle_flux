@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_web_platform_hangar.res" id="1_r12ru"]
+
+[node name="sw_kit_WebPlatformHangar" type="Node3D" unique_id=2131093056]
+metadata/ftf_asset_id = "sw_kit_WebPlatformHangar"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(54, 53.5, 78)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=517296914]
+
+[node name="WebPlatformHangar" type="MeshInstance3D" parent="Greybox" unique_id=1230554591]
+mesh = ExtResource("1_r12ru")

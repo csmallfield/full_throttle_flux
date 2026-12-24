@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_terrace_step_low.res" id="1_gdy4a"]
+
+[node name="ut_kit_TerraceStepLow" type="Node3D" unique_id=1016696806]
+metadata/ftf_asset_id = "ut_kit_TerraceStepLow"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(94, 20, 80)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1901693260]
+
+[node name="TerraceStepLow" type="MeshInstance3D" parent="Greybox" unique_id=1523749817]
+mesh = ExtResource("1_gdy4a")

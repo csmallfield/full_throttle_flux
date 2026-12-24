@@ -63,6 +63,16 @@ var walls := {}
 var wall_ticks := {}
 var scraping := {}
 var frame_now := 0
+## Running order of the AI field: lap progress since the start, sampled twice a
+## second. Read-only.
+var order_progress := {}
+var order_prev_offset := {}
+var order_last: Array = []
+var order_start: Array = []
+var order_lead_changes := 0
+var order_swaps := 0
+var tow_ticks := {}
+var wall_context := {}
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -169,6 +179,7 @@ func _ready() -> void:
 				wall_ticks[s] += 1
 				if not scraping[s]:
 					walls[s] += 1
+					_wall_context(s)
 			scraping[s] = scr
 			var v: float = s.velocity.length()
 			vmin[s] = minf(vmin[s], v)
@@ -180,6 +191,7 @@ func _ready() -> void:
 		if graph:
 			_fork_tick(f)
 		_air_tick(f)
+		_order_tick(f)
 		if fm:
 			_push_tick(f)
 	
@@ -207,6 +219,7 @@ func _ready() -> void:
 			lp[s] = "laps=%d" % laps[s]
 		fm.report(lp)
 	_lap_report()
+	_order_report()
 	# v34: per-AI contact strategy stats.
 	for s in ships:
 		var ai := _ai_of(s)
@@ -224,6 +237,9 @@ func _ready() -> void:
 		print("PROBESTRAT %-12s aggr=%.2f risk=%.2f overtakes=%d/%d defends=%d shoves=%d yields=%d recovers=%d |%s | hits:%s" % [
 			s.name, cs.aggression, cs.risk, cs.stats.overtakes_done, cs.stats.overtakes, cs.stats.defends,
 			cs.stats.shoves, cs.stats.yields, cs.stats.recovers, secs, hits])
+		if follower_has_alternates(ai):
+			print("PROBEALT %-12s attack=%d cover=%d whim=%d nearest=%d" % [s.name, cs.stats.alt_attack,
+				cs.stats.alt_cover, cs.stats.alt_whim, cs.stats.alt_nearest])
 	# v34: ship-to-ship contact counters from the central resolver.
 	var cr := ShipContactResolver.current()
 	if cr != null:
@@ -308,6 +324,73 @@ func _on_ship_lap(s, n, _t) -> void:
 	laps[s] = n
 	if lap_frames.has(s):
 		lap_frames[s].append(frame_now)
+
+## What an AI was doing when it touched a wall: its intent, "+tow" with a
+## slipstream, "+beside" with a ship within 8 m.
+func _wall_context(s) -> void:
+	var ai := _ai_of(s)
+	if ai == null or ai.contact_strategy == null:
+		return
+	var what: String = ai.contact_strategy.intent_name().to_lower()
+	var tow = s.get("slipstream")
+	if tow != null and tow > 0.1:
+		what += "+tow"
+	for o in ships:
+		if o != s and o.global_position.distance_to(s.global_position) < 8.0:
+			what += "+beside"
+			break
+	wall_context[what] = int(wall_context.get(what, 0)) + 1
+
+func _order_tick(f: int) -> void:
+	for s in ships:
+		var tow = s.get("slipstream")
+		if tow != null and tow > 0.3:
+			tow_ticks[s] = int(tow_ticks.get(s, 0)) + 1
+	if f % 30 != 0:
+		return
+	var field: Array = []
+	for s in ships:
+		var ai := _ai_of(s)
+		if ai == null or ai.line_follower == null:
+			continue
+		var o: float = ai.line_follower.current_spline_offset
+		if order_prev_offset.has(s):
+			var d: float = o - float(order_prev_offset[s])
+			order_progress[s] = float(order_progress[s]) + d - roundf(d)
+		else:
+			order_progress[s] = o - roundf(o)   # the grid is behind the line
+		order_prev_offset[s] = o
+		field.append(s)
+	field.sort_custom(func(a, b): return order_progress[a] > order_progress[b])
+	if order_last.is_empty():
+		order_start = field
+	elif not field.is_empty():
+		if field[0] != order_last[0]:
+			order_lead_changes += 1
+		for i in field.size():
+			for j in range(i + 1, field.size()):
+				if order_last.find(field[i]) > order_last.find(field[j]):
+					order_swaps += 1
+	order_last = field
+
+## Lead changes, places swapped, and how many pairs of AI ships ended in the
+## same order as (a) the grid and (b) their skill.
+func _order_report() -> void:
+	var pairs := 0
+	var as_grid := 0
+	var as_skill := 0
+	for i in order_last.size():
+		for j in range(i + 1, order_last.size()):
+			pairs += 1
+			as_grid += int(order_start.find(order_last[i]) < order_start.find(order_last[j]))
+			as_skill += int(_ai_of(order_last[i]).skill_level > _ai_of(order_last[j]).skill_level)
+	var tow := 0
+	for s in tow_ticks:
+		tow += tow_ticks[s]
+	print("PROBEWALLS %s" % str(wall_context))
+	print("PROBEORDER lead_changes=%d swaps=%d pairs=%d as_grid=%d as_skill=%d winner_grid=%d tow_seconds=%.0f" % [
+		order_lead_changes, order_swaps, pairs, as_grid, as_skill,
+		order_start.find(order_last[0]) + 1 if not order_last.is_empty() else 0, tow / 60.0])
 
 ## v33: per-ship lap times in simulated seconds (lap 1 is the standing start,
 ## timed from the green light), wall contacts, and the field's spread at each
@@ -684,3 +767,6 @@ func _fork_report() -> void:
 			last_ok[mixed] += 1
 	print("FORK flicker: pairs in the fork together: same-route %d (order changed more than once: %d; last order = exit order: %d), mixed-route %d (more than once: %d; last = exit: %d)" % [
 		pairs[0], multi[0], last_ok[0], pairs[1], multi[1], last_ok[1]])
+
+func follower_has_alternates(ai: AIShipController) -> bool:
+	return ai.baked_line != null and ai.baked_line.variant_count() > 0

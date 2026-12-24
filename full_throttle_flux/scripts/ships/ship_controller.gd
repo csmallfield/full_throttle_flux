@@ -77,6 +77,9 @@ var time_since_grounded := 0.0
 var current_track_normal := Vector3.UP
 var smoothed_track_normal := Vector3.UP
 var ground_distance := 0.0
+var _bottomed_query: PhysicsRayQueryParameters3D
+## Tow from the ship ahead, 0..1. Written by ShipSlipstream every tick.
+var slipstream := 0.0
 
 # Input state
 var throttle_input := 0.0
@@ -91,6 +94,8 @@ var is_airbraking := false
 
 ## Vertical velocity retained per second while airborne (was 0.995/frame)
 const AIRBORNE_VERTICAL_RETAIN := 0.74
+## How far above the origin _road_above_origin() looks; the hull's top is at 1.3.
+const BOTTOMED_PROBE_HEIGHT := 1.2
 
 # Visual state (applied to mesh, not physics)
 var visual_pitch := 0.0
@@ -102,7 +107,7 @@ var visual_accel_pitch := 0.0
 # Measured motion state (drives the aesthetic rotations)
 var measured_yaw_rate := 0.0   ## rad/s about the ship's own up axis, + = left
 var slip_angle := 0.0          ## rad between velocity and facing, + = vel left
-var longitudinal_accel := 0.0  ## u/s^2 along facing, for the camera FOV kick
+var longitudinal_accel := 0.0  ## u/s^2 along facing, for the camera FOV kick and accel pitch
 var _prev_forward := Vector3.FORWARD
 var _prev_forward_speed := 0.0
 
@@ -234,6 +239,8 @@ var _roll_frequency: float
 var _roll_damping_ratio: float
 var _visual_yaw_from_slip: float
 var _visual_yaw_max: float
+var _accel_pitch_max: float
+var _accel_pitch_full_accel: float
 var _wall_scrape_min_speed: float
 var _wall_bounce_retain: float
 var _wall_rotation_force: float
@@ -276,6 +283,7 @@ func _ready() -> void:
 	_setup_ship_collision_layer()
 	add_to_group(ShipContactResolver.GROUP)
 	ShipContactResolver.ensure(get_tree())
+	ShipSlipstream.ensure(get_tree())
 	# v35: environment FX probe (idle when there is no EnvironmentState, e.g.
 	# in the AI trainer and the dev sims).
 	ShipEnvProbe.attach(self)
@@ -339,6 +347,8 @@ func _apply_profile() -> void:
 	_roll_damping_ratio = profile.roll_damping_ratio
 	_visual_yaw_from_slip = profile.visual_yaw_from_slip
 	_visual_yaw_max = profile.visual_yaw_max
+	_accel_pitch_max = profile.accel_pitch_max
+	_accel_pitch_full_accel = profile.accel_pitch_full_accel
 	_wall_scrape_min_speed = profile.wall_scrape_min_speed
 	_wall_bounce_retain = profile.wall_bounce_retain
 	_wall_rotation_force = profile.wall_rotation_force
@@ -419,6 +429,8 @@ func _set_default_values() -> void:
 	_roll_damping_ratio = 0.62
 	_visual_yaw_from_slip = 0.40
 	_visual_yaw_max = 9.0
+	_accel_pitch_max = 4.0
+	_accel_pitch_full_accel = 60.0
 	_wall_scrape_min_speed = 20.0
 	_wall_bounce_retain = 0.9
 	_wall_rotation_force = 1.5
@@ -672,6 +684,7 @@ func respawn(custom_position: Vector3 = Vector3.ZERO, custom_rotation: Basis = B
 	_prev_forward = -global_transform.basis.z
 	_prev_forward_speed = 0.0
 	_boost_overspeed = 0.0
+	slipstream = 0.0
 	contact_yaw_rate = 0.0
 	hover_time_accumulator = 0.0
 	hover_yaw_accumulator = 0.0
@@ -849,7 +862,15 @@ func _update_ground_detection() -> void:
 	
 	hover_ray.force_raycast_update()
 	
-	if hover_ray.is_colliding():
+	var sunk := _road_above_origin()
+	if not sunk.is_empty():
+		is_grounded = true
+		time_since_grounded = 0.0
+		ground_distance = -global_position.distance_to(sunk.position)
+		smoothed_track_normal = smoothed_track_normal.lerp(sunk.normal,
+				_smooth(_normal_smoothing_rate(), get_physics_process_delta_time())).normalized()
+		current_track_normal = smoothed_track_normal
+	elif hover_ray.is_colliding():
 		# --- v7 fix: another ship's hull is NOT track surface ---
 		# Previously, riding over another ship fed its hull normal into
 		# smoothed_track_normal, so the hover spring (+ _align_to_track)
@@ -881,6 +902,24 @@ func _update_ground_detection() -> void:
 		var dt_air: float = get_physics_process_delta_time()
 		time_since_grounded += dt_air
 		current_track_normal = current_track_normal.lerp(_air_up(), _smooth(2.0, dt_air))
+
+## The hull's underside is about 0.1 m above the ship's origin, so when it
+## bottoms out on the road the hover ray starts below the surface and misses.
+## The ship then counted as airborne and gravity held it there. This looks for
+## road between the origin and BOTTOMED_PROBE_HEIGHT above it, inside the hull;
+## it finds nothing unless the ship has bottomed out. Returns the hit or {}.
+func _road_above_origin() -> Dictionary:
+	if _bottomed_query == null:
+		_bottomed_query = PhysicsRayQueryParameters3D.new()
+		_bottomed_query.collision_mask = 1  # ground
+		_bottomed_query.exclude = [get_rid()]
+	var up := global_basis.y.normalized()
+	_bottomed_query.from = global_position + up * BOTTOMED_PROBE_HEIGHT
+	_bottomed_query.to = global_position
+	var hit := get_world_3d().direct_space_state.intersect_ray(_bottomed_query)
+	if hit.is_empty() or (hit.normal as Vector3).dot(up) < 0.5:
+		return {}
+	return hit
 
 func _apply_hover_force(delta: float) -> void:
 	if not is_grounded:
@@ -970,6 +1009,7 @@ func _apply_thrust(delta: float) -> void:
 	var thrust_force = _thrust_power * throttle_input
 	var pitch_efficiency = _calculate_pitch_efficiency()
 	thrust_force *= pitch_efficiency
+	thrust_force *= 1.0 + slipstream * ShipSlipstream.THRUST_GAIN * ShipSlipstream.strength_scale()
 	
 	var forward_dir = -global_transform.basis.z
 	
@@ -1156,7 +1196,7 @@ func _apply_speed_limit(delta: float) -> void:
 		if _boost_overspeed < 0.01:
 			_boost_overspeed = 0.0
 	
-	var limit: float = _max_speed + _boost_overspeed
+	var limit: float = _max_speed + _boost_overspeed + get_slipstream_speed()
 	var speed: float = velocity.length()
 	if speed > limit and speed > 0.001:
 		velocity *= limit / speed
@@ -1411,7 +1451,7 @@ func _update_motion_state(delta: float) -> void:
 	else:
 		slip_angle = lerpf(slip_angle, 0.0, _smooth(8.0, delta))
 	
-	# Longitudinal acceleration, for the camera's FOV kick.
+	# Longitudinal acceleration, for the camera's FOV kick and the accel pitch.
 	var forward_speed: float = velocity.dot(forward)
 	longitudinal_accel = (forward_speed - _prev_forward_speed) / delta
 	_prev_forward_speed = forward_speed
@@ -1450,7 +1490,11 @@ func _update_visuals(delta: float) -> void:
 			-deg_to_rad(_visual_yaw_max), deg_to_rad(_visual_yaw_max))
 	visual_yaw = lerpf(visual_yaw, target_yaw, _smooth(9.0, delta))
 	
-	var target_accel_pitch = -throttle_input * deg_to_rad(5.0)
+	# --- accel pitch: nose up under acceleration, down under braking ---
+	# This used to be 5 degrees nose-DOWN times the throttle input. The throttle
+	# is open nearly all the time, so every ship looked permanently tilted down.
+	var target_accel_pitch: float = deg_to_rad(_accel_pitch_max) \
+			* clampf(longitudinal_accel / maxf(_accel_pitch_full_accel, 0.01), -1.0, 1.0)
 	visual_accel_pitch = lerpf(visual_accel_pitch, target_accel_pitch, _smooth(6.0, delta))
 	
 	var total_pitch = visual_pitch + visual_accel_pitch
@@ -1528,6 +1572,10 @@ func get_speed_ratio_raw() -> float:
 ## How far above max_speed the ship is currently allowed to run (boost).
 func get_boost_overspeed() -> float:
 	return _boost_overspeed
+
+## Extra top speed from the slipstream right now (u/s).
+func get_slipstream_speed() -> float:
+	return _max_speed * slipstream * ShipSlipstream.SPEED_GAIN * ShipSlipstream.strength_scale()
 
 func set_boost_overspeed(v: float) -> void:
 	_boost_overspeed = maxf(v, 0.0)

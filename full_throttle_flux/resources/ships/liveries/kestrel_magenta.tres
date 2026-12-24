@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShipLivery" format=3]
+
+[ext_resource type="Script" path="res://scripts/ships/ship_livery.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Magenta"
+shell = Color(0.88627, 0.23529, 0.55686, 1)
+panels = Color(0.15686, 0.76863, 0.75294, 1)
+trim = Color(0.88627, 0.23529, 0.55686, 1)
+stripes = Color(0.94902, 0.94902, 0.94902, 1)
+band = Color(0.86275, 0.8902, 0.89804, 1)

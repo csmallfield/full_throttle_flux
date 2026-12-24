@@ -1,36 +1,28 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_p8txp"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_63kwb"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="3_ovgkm"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_accent.tres" id="4_47yui"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_dark.tres" id="5_mdy8w"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_CityPodium/ut_kit_CityPodium.tscn" id="1_eoa3x"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_CityTowerShaft/ut_kit_CityTowerShaft.tscn" id="2_4kf5j"]
 
 [node name="ut_base_Fabric_T019" type="Node3D" unique_id=1945541708]
 metadata/ftf_asset_id = "ut_base_Fabric_T019"
 metadata/ftf_district = "base"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(71.82507, 178.58191, 71.82507)
+metadata/ftf_greybox_size = Vector3(74, 364, 74)
 metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_tower_310/T019/Podium", "Fabric/Band_tower_310/T019/Shaft", "Fabric/Band_tower_310/T019/Crown", "Fabric/Band_tower_310/T019/Glaze")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=2040916989]
 
-[node name="Podium" type="MeshInstance3D" parent="Greybox" unique_id=243919933]
-transform = Transform3D(0, 0, 71.825096, 0, 34.581913, 0, -71.825096, 0, 0, 0, 17.291, 0)
-material_override = ExtResource("1_p8txp")
-mesh = ExtResource("2_63kwb")
+[node name="CityPodium_01" type="Node3D" parent="Greybox" unique_id=206215388 instance=ExtResource("1_eoa3x")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 34.58195, 0)
+metadata/ftf_asset_id = "ut_kit_CityPodium"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(74, 40, 74)
 
-[node name="Shaft" type="MeshInstance3D" parent="Greybox" unique_id=1150751361]
-transform = Transform3D(0, 0, 35.804092, 0, 120.000015, 0, -35.804092, 0, 0, 0, 94.582, 0)
-material_override = ExtResource("3_ovgkm")
-mesh = ExtResource("2_63kwb")
-
-[node name="Crown" type="MeshInstance3D" parent="Greybox" unique_id=1716059513]
-transform = Transform3D(0, 0, 25.062862, 0, 24.000004, 0, -25.062862, 0, 0, 0, 166.582, 0)
-material_override = ExtResource("4_47yui")
-mesh = ExtResource("2_63kwb")
-
-[node name="Glaze" type="MeshInstance3D" parent="Greybox" unique_id=359240344]
-transform = Transform3D(0, 0, 21.482456, 0, 36.000004, 0, -36.80409, 0, 0, 0, 126.58201, 0)
-material_override = ExtResource("5_mdy8w")
-mesh = ExtResource("2_63kwb")
+[node name="CityTowerShaft_01" type="Node3D" parent="Greybox" unique_id=868737522 instance=ExtResource("2_4kf5j")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 178.582, 0)
+metadata/ftf_asset_id = "ut_kit_CityTowerShaft"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(35, 364, 34)

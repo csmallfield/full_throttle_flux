@@ -1,18 +1,23 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_ahh10"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_2odg7"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_CornerBlock/hp_kit_CornerBlock.tscn" id="1_ahh10"]
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="2_2odg7"]
 
 [node name="hp_frontage_R_B036" type="Node3D" unique_id=1653648894]
 metadata/ftf_asset_id = "hp_frontage_R_B036"
 metadata/ftf_district = "frontage"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(22, 120.36047, 24)
+metadata/ftf_greybox_size = Vector3(22.6, 170.8, 24.6)
 metadata/ftf_source_nodes = PackedStringArray("Right/B036")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=1575561016]
 
-[node name="B036" type="MeshInstance3D" parent="Greybox" unique_id=1141644527]
-transform = Transform3D(0, 0, -22, 0, 120.3605, 0, 24, 0, 0, 0, 60.180004, 0)
-material_override = ExtResource("1_ahh10")
-mesh = ExtResource("2_2odg7")
+[node name="CornerBlock_01" type="Node3D" parent="Greybox" unique_id=214906419 instance=ExtResource("1_ahh10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 120.360245, 0)
+script = ExtResource("2_2odg7")
+color = Color(0, 0, 0, 1)
+metadata/ftf_asset_id = "hp_kit_CornerBlock"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(22.6, 170.8, 24.6)

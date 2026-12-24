@@ -1,35 +1,42 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="1_5fvnh"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_vpjdc"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows_tower.tres" id="3_pybh1"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="4_f1a5u"]
-[ext_resource type="QuadMesh" path="res://scenes/tracks/hairpin_alley/meshes/unit_quad.tres" id="5_tievp"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_Podium75/hp_kit_Podium75.tscn" id="1_gunfw"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_TowerSquare/hp_kit_TowerSquare.tscn" id="2_5fvnh"]
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="3_vpjdc"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_AdScreen28/hp_kit_AdScreen28.tscn" id="4_pybh1"]
 
 [node name="hp_frontage_R_B037" type="Node3D" unique_id=1127584165]
 metadata/ftf_asset_id = "hp_frontage_R_B037"
 metadata/ftf_district = "frontage"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(78.41986, 147.30803, 71.0199)
+metadata/ftf_greybox_size = Vector3(75, 186.0716, 60.55005)
 metadata/ftf_source_nodes = PackedStringArray("Right/B037", "Right/B037_Tower", "Right/B037_Ad")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=674826561]
 
-[node name="B037" type="MeshInstance3D" parent="Greybox" unique_id=1169452895]
-transform = Transform3D(0, 0, -78.4199, 0, 82.0364, 0, 70.469894, 0, 0, 0, 41.018, 0.275)
-material_override = ExtResource("1_5fvnh")
-mesh = ExtResource("2_vpjdc")
+[node name="Podium75_01" type="Node3D" parent="Greybox" unique_id=1302573624 instance=ExtResource("1_gunfw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 82.0362, -4.9599495)
+metadata/ftf_asset_id = "hp_kit_Podium75"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(75, 120, 60)
 
-[node name="B037_Tower" type="MeshInstance3D" parent="Greybox" unique_id=282874107]
-transform = Transform3D(0, 0, -43.209198, 0, 65.2716, 0, 40.785, 0, 0, -11.471001, 114.672005, -14.568001)
-material_override = ExtResource("3_pybh1")
-mesh = ExtResource("2_vpjdc")
+[node name="TowerSquare_01" type="Node3D" parent="Greybox" unique_id=762295965 instance=ExtResource("2_5fvnh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.471, 147.3078, -12.460499)
+script = ExtResource("3_vpjdc")
+color = Color(0, 0, 0, 1)
+metadata/ftf_asset_id = "hp_kit_TowerSquare"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(45.6, 140.8, 45.6)
 
-[node name="B037_Ad" type="MeshInstance3D" parent="Greybox" unique_id=133760082]
-transform = Transform3D(-24.1322, 0, 0, 0, 12.0661, 0, 0, 0, -1, -9.045, 67.091, -35.510002)
-material_override = ExtResource("4_f1a5u")
-cast_shadow = 0
-instance_shader_parameters/arrow_dir = 0.0
-instance_shader_parameters/pattern_seed = 0.3368337079882622
-instance_shader_parameters/screen_color = Color(1, 0.58, 0.15, 1)
-mesh = ExtResource("5_tievp")
+[node name="AdScreen28_01" type="Node3D" parent="Greybox" unique_id=1392608407 instance=ExtResource("4_pybh1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9.045, 67.091, -35.51)
+script = ExtResource("3_vpjdc")
+color = Color(1, 0.58, 0.15, 1)
+pattern_seed = 0.336833707988262
+metadata/ftf_asset_id = "hp_kit_AdScreen28"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(29.2, 15.2, 0.55)

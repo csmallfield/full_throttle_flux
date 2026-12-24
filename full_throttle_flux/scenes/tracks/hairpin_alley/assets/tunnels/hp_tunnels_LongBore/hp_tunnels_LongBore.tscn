@@ -4,461 +4,40 @@
 [ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_tunnels_long_bore_bore_wall_l.res" id="2_xhw1j"]
 [ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_tunnels_long_bore_bore_wall_r.res" id="3_smvqi"]
 [ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_tunnels_long_bore_bore_ceiling.res" id="4_qw83r"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_concrete.tres" id="5_u1x5s"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="6_8sm2m"]
 [ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/neon_cyan.tres" id="7_nuxns"]
 [ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_tunnels_long_bore_neon_l.res" id="8_ahj82"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_TunnelRib/hp_kit_TunnelRib.tscn" id="8_lpb3o"]
 [ext_resource type="ArrayMesh" path="res://scenes/tracks/hairpin_alley/meshes/gen_tunnels_long_bore_neon_r.res" id="9_i4wtl"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows.tres" id="10_uw0rs"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_windows_tower.tres" id="11_q36ii"]
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_screen.tres" id="12_myeeg"]
-[ext_resource type="QuadMesh" path="res://scenes/tracks/hairpin_alley/meshes/unit_quad.tres" id="13_hhjwk"]
+[ext_resource type="Script" path="res://tools/art_pass/kit_params.gd" id="9_xhw1j"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_TunnelPortal/hp_kit_TunnelPortal.tscn" id="10_smvqi"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_MegaRoof40/hp_kit_MegaRoof40.tscn" id="11_qw83r"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_MegaRoof130/hp_kit_MegaRoof130.tscn" id="12_u1x5s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_MegaSide/hp_kit_MegaSide.tscn" id="13_8sm2m"]
 
 [node name="hp_tunnels_LongBore" type="Node3D" unique_id=762314116]
 metadata/ftf_asset_id = "hp_tunnels_LongBore"
 metadata/ftf_district = "tunnels"
 metadata/ftf_tier = "hero"
-metadata/ftf_greybox_size = Vector3(364.80447, 216.17908, 208.14069)
+metadata/ftf_greybox_size = Vector3(366.19794, 258.08984, 208.14099)
 metadata/ftf_source_nodes = PackedStringArray("LongBore/Bore/WallL", "LongBore/Bore/WallR", "LongBore/Bore/Ceiling", "LongBore/Bore/Ribs/Rib00", "LongBore/Bore/Ribs/RibCol00L", "LongBore/Bore/Ribs/RibCol00R", "LongBore/Bore/Ribs/Strip00", "LongBore/Bore/Ribs/Rib01", "LongBore/Bore/Ribs/RibCol01L", "LongBore/Bore/Ribs/RibCol01R", "LongBore/Bore/Ribs/Strip01", "LongBore/Bore/Ribs/Rib02", "LongBore/Bore/Ribs/RibCol02L", "LongBore/Bore/Ribs/RibCol02R", "LongBore/Bore/Ribs/Strip02", "LongBore/Bore/Ribs/Rib03", "LongBore/Bore/Ribs/RibCol03L", "LongBore/Bore/Ribs/RibCol03R", "LongBore/Bore/Ribs/Strip03", "LongBore/Bore/Ribs/Rib04", "LongBore/Bore/Ribs/RibCol04L", "LongBore/Bore/Ribs/RibCol04R", "LongBore/Bore/Ribs/Strip04", "LongBore/Bore/Ribs/Rib05", "LongBore/Bore/Ribs/RibCol05L", "LongBore/Bore/Ribs/RibCol05R", "LongBore/Bore/Ribs/Strip05", "LongBore/Bore/Ribs/Rib06", "LongBore/Bore/Ribs/RibCol06L", "LongBore/Bore/Ribs/RibCol06R", "LongBore/Bore/Ribs/Strip06", "LongBore/Bore/Ribs/Rib07", "LongBore/Bore/Ribs/RibCol07L", "LongBore/Bore/Ribs/RibCol07R", "LongBore/Bore/Ribs/Strip07", "LongBore/Bore/Ribs/Rib08", "LongBore/Bore/Ribs/RibCol08L", "LongBore/Bore/Ribs/RibCol08R", "LongBore/Bore/Ribs/Strip08", "LongBore/Bore/Ribs/Rib09", "LongBore/Bore/Ribs/RibCol09L", "LongBore/Bore/Ribs/RibCol09R", "LongBore/Bore/Ribs/Strip09", "LongBore/Bore/Ribs/Rib10", "LongBore/Bore/Ribs/RibCol10L", "LongBore/Bore/Ribs/RibCol10R", "LongBore/Bore/Ribs/Strip10", "LongBore/Bore/Ribs/Rib11", "LongBore/Bore/Ribs/RibCol11L", "LongBore/Bore/Ribs/RibCol11R", "LongBore/Bore/Ribs/Strip11", "LongBore/Bore/Ribs/Rib12", "LongBore/Bore/Ribs/RibCol12L", "LongBore/Bore/Ribs/RibCol12R", "LongBore/Bore/Ribs/Strip12", "LongBore/Bore/Ribs/Rib13", "LongBore/Bore/Ribs/RibCol13L", "LongBore/Bore/Ribs/RibCol13R", "LongBore/Bore/Ribs/Strip13", "LongBore/Bore/Ribs/Rib14", "LongBore/Bore/Ribs/RibCol14L", "LongBore/Bore/Ribs/RibCol14R", "LongBore/Bore/Ribs/Strip14", "LongBore/Bore/Ribs/Rib15", "LongBore/Bore/Ribs/RibCol15L", "LongBore/Bore/Ribs/RibCol15R", "LongBore/Bore/Ribs/Strip15", "LongBore/Bore/Ribs/Rib16", "LongBore/Bore/Ribs/RibCol16L", "LongBore/Bore/Ribs/RibCol16R", "LongBore/Bore/Ribs/Strip16", "LongBore/Bore/Ribs/Rib17", "LongBore/Bore/Ribs/RibCol17L", "LongBore/Bore/Ribs/RibCol17R", "LongBore/Bore/Ribs/Strip17", "LongBore/Bore/Ribs/Rib18", "LongBore/Bore/Ribs/RibCol18L", "LongBore/Bore/Ribs/RibCol18R", "LongBore/Bore/Ribs/Strip18", "LongBore/Bore/Ribs/Rib19", "LongBore/Bore/Ribs/RibCol19L", "LongBore/Bore/Ribs/RibCol19R", "LongBore/Bore/Ribs/Strip19", "LongBore/Bore/Ribs/Rib20", "LongBore/Bore/Ribs/RibCol20L", "LongBore/Bore/Ribs/RibCol20R", "LongBore/Bore/Ribs/Strip20", "LongBore/NeonL", "LongBore/NeonR", "LongBore/Over00", "LongBore/Side00L", "LongBore/Side00R", "LongBore/Over01", "LongBore/Side01L", "LongBore/Side01R", "LongBore/Over02", "LongBore/Side02L", "LongBore/Side02R", "LongBore/Over03", "LongBore/Side03L", "LongBore/Side03R", "LongBore/Over04", "LongBore/Side04L", "LongBore/Over05", "LongBore/Side05L", "LongBore/Over06", "LongBore/Side06L", "LongBore/Over07", "LongBore/Side07L", "LongBore/Over08", "LongBore/Over09", "LongBore/Over10", "LongBore/Portal2700", "LongBore/PortalNeon2700", "LongBore/PortalSign2700", "LongBore/Portal3000", "LongBore/PortalNeon3000", "LongBore/PortalSign3000", "lights/TunnelLights/LongBore_00", "lights/TunnelLights/LongBore_01", "lights/TunnelLights/LongBore_02", "lights/TunnelLights/LongBore_03", "lights/TunnelLights/LongBore_04", "lights/TunnelLights/LongBore_05", "lights/TunnelLights/LongBore_06", "lights/TunnelLights/LongBore_07", "lights/TunnelLights/LongBore_08", "lights/TunnelLights/LongBore_09", "lights/TunnelLights/LongBore_10")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=1876153181]
 
-[node name="Bore" type="Node3D" parent="Greybox" unique_id=69482039]
+[node name="WallL" type="MeshInstance3D" parent="Greybox" unique_id=1145334424]
 transform = Transform3D(0.95678425, 0, 0.2908, 0, 1, 0, -0.2908, 0, 0.95678425, 344.557, 24.000002, 326.333)
-
-[node name="WallL" type="MeshInstance3D" parent="Greybox/Bore" unique_id=1145334424]
 material_override = ExtResource("1_lpb3o")
 mesh = ExtResource("2_xhw1j")
 
-[node name="WallR" type="MeshInstance3D" parent="Greybox/Bore" unique_id=871410862]
+[node name="WallR" type="MeshInstance3D" parent="Greybox" unique_id=871410862]
+transform = Transform3D(0.95678425, 0, 0.2908, 0, 1, 0, -0.2908, 0, 0.95678425, 344.557, 24.000002, 326.333)
 material_override = ExtResource("1_lpb3o")
 mesh = ExtResource("3_smvqi")
 
-[node name="Ceiling" type="MeshInstance3D" parent="Greybox/Bore" unique_id=846552887]
+[node name="Ceiling" type="MeshInstance3D" parent="Greybox" unique_id=846552887]
+transform = Transform3D(0.95678425, 0, 0.2908, 0, 1, 0, -0.2908, 0, 0.95678425, 344.557, 24.000002, 326.333)
 material_override = ExtResource("1_lpb3o")
 mesh = ExtResource("4_qw83r")
-
-[node name="Ribs" type="Node3D" parent="Greybox/Bore" unique_id=1794420836]
-
-[node name="Rib00" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=617136155]
-transform = Transform3D(31.693897, 0, 1.8363513, 0, 2.4000003, 0, -73.45405, 0, 0.79234743, -88.05555, 43.31495, -389.8305)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol00L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=270251726]
-transform = Transform3D(0.79234743, 0, 1.8363513, 0, 36.727226, 0, -1.8363513, 0, 0.79234743, -104.298676, 23.951338, -352.1853)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol00R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1139620296]
-transform = Transform3D(0.79234743, 0, 1.8363513, 0, 36.727226, 0, -1.8363513, 0, 0.79234743, -71.81242, 23.951338, -427.4757)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip00" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=2093404172]
-transform = Transform3D(23.770424, 0, 0.7345405, 0, 0.50000006, 0, -55.090538, 0, 0.31693897, -88.05555, 41.91495, -389.8305)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib01" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=919919562]
-transform = Transform3D(31.488003, 0, 1.8385636, 0, 2.4, 0, -73.54254, 0, 0.7872001, -100.91745, 43.051743, -395.3536)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol01L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1182400976]
-transform = Transform3D(0.7872001, 0, 1.8385636, 0, 36.727222, 0, -1.8385636, 0, 0.7872001, -117.05505, 23.68813, -357.66306)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol01R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=204785929]
-transform = Transform3D(0.7872001, 0, 1.8385636, 0, 36.727222, 0, -1.8385636, 0, 0.7872001, -84.77985, 23.68813, -433.04416)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip01" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=307508611]
-transform = Transform3D(23.616003, 0, 0.7354254, 0, 0.5, 0, -55.156906, 0, 0.31488004, -100.91745, 41.65174, -395.3536)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib02" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1031947039]
-transform = Transform3D(31.280165, 0, 1.8407797, 0, 2.4, 0, -73.63119, 0, 0.7820041, -113.78832, 42.99094, -400.8599)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol02L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=903764894]
-transform = Transform3D(0.7820041, 0, 1.8407797, 0, 36.727222, 0, -1.8407797, 0, 0.7820041, -129.81941, 23.627327, -363.1239)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol02R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=731988790]
-transform = Transform3D(0.7820041, 0, 1.8407797, 0, 36.727222, 0, -1.8407797, 0, 0.7820041, -97.75724, 23.627327, -438.5959)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip02" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=2039674710]
-transform = Transform3D(23.460123, 0, 0.73631185, 0, 0.5, 0, -55.22339, 0, 0.31280166, -113.78832, 41.59094, -400.8599)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib03" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=2055885692]
-transform = Transform3D(28.23941, 0, 1.8712522, 0, 2.4, 0, -74.85009, 0, 0.70598525, -126.75358, 43.082848, -406.13748)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol03L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=484403664]
-transform = Transform3D(0.70598525, 0, 1.8712522, 0, 36.727222, 0, -1.8712522, 0, 0.70598525, -141.22627, 23.719234, -367.77682)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol03R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=643721849]
-transform = Transform3D(0.70598525, 0, 1.8712522, 0, 36.727222, 0, -1.8712522, 0, 0.70598525, -112.28088, 23.719234, -444.49814)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip03" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1160341018]
-transform = Transform3D(21.179558, 0, 0.7485009, 0, 0.5, 0, -56.137566, 0, 0.2823941, -126.75358, 41.682846, -406.13748)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib04" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=605005032]
-transform = Transform3D(24.26256, 0, 1.9058018, 0, 2.4, 0, -76.23207, 0, 0.606564, -139.9762, 43.16606, -410.7304)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol04L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=692388319]
-transform = Transform3D(0.606564, 0, 1.9058018, 0, 36.727222, 0, -1.9058018, 0, 0.606564, -152.41075, 23.80245, -371.66147)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol04R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1168143290]
-transform = Transform3D(0.606564, 0, 1.9058018, 0, 36.727222, 0, -1.9058018, 0, 0.606564, -127.54163, 23.80245, -449.79935)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip04" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=579808930]
-transform = Transform3D(18.19692, 0, 0.7623207, 0, 0.5, 0, -57.174053, 0, 0.2426256, -139.9762, 41.766064, -410.7304)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib05" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=896118259]
-transform = Transform3D(20.33697, 0, 1.9342971, 0, 2.4000003, 0, -77.37189, 0, 0.5084242, -153.42027, 43.236725, -414.63034)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol05L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1994055685]
-transform = Transform3D(0.5084242, 0, 1.9342971, 0, 36.727226, 0, -1.9342971, 0, 0.5084242, -163.84297, 23.873112, -374.97723)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol05R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=702020199]
-transform = Transform3D(0.5084242, 0, 1.9342971, 0, 36.727226, 0, -1.9342971, 0, 0.5084242, -142.99757, 23.873112, -454.28345)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip05" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1618177186]
-transform = Transform3D(15.252727, 0, 0.77371883, 0, 0.50000006, 0, -58.02891, 0, 0.20336969, -153.42027, 41.836723, -414.63034)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib06" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=731774593]
-transform = Transform3D(16.541834, 0, 1.9567779, 0, 2.4, 0, -78.27112, 0, 0.41354585, -167.04233, 43.295113, -417.85306)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol06L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1020916153]
-transform = Transform3D(0.41354585, 0, 1.9567779, 0, 36.727222, 0, -1.9567779, 0, 0.41354585, -175.52002, 23.931501, -377.7391)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol06R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1511407510]
-transform = Transform3D(0.41354585, 0, 1.9567779, 0, 36.727222, 0, -1.9567779, 0, 0.41354585, -158.56464, 23.931501, -457.967)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip06" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=242216163]
-transform = Transform3D(12.406376, 0, 0.7827112, 0, 0.5, 0, -58.70334, 0, 0.16541834, -167.04233, 41.895115, -417.85306)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib07" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1636480333]
-transform = Transform3D(12.9521, 0, 1.973614, 0, 2.4, 0, -78.94456, 0, 0.3238025, -180.80205, 43.341774, -420.42838)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol07L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=483290627]
-transform = Transform3D(0.3238025, 0, 1.973614, 0, 36.727222, 0, -1.973614, 0, 0.3238025, -187.44, 23.978163, -379.9693)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol07R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=186178475]
-transform = Transform3D(0.3238025, 0, 1.973614, 0, 36.727222, 0, -1.973614, 0, 0.3238025, -174.1641, 23.978163, -460.88745)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip07" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=2014306641]
-transform = Transform3D(9.714075, 0, 0.7894456, 0, 0.5, 0, -59.20842, 0, 0.129521, -180.80205, 41.941772, -420.42838)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib08" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=894934034]
-transform = Transform3D(9.6286, 0, 1.9854614, 0, 2.4000003, 0, -79.41846, 0, 0.240715, -194.66168, 43.377453, -422.3976)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol08L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1462846320]
-transform = Transform3D(0.240715, 0, 1.9854614, 0, 36.727226, 0, -1.9854614, 0, 0.240715, -199.59634, 24.013842, -381.69565)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol08R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=768600701]
-transform = Transform3D(0.240715, 0, 1.9854614, 0, 36.727226, 0, -1.9854614, 0, 0.240715, -189.72702, 24.013842, -463.09958)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip08" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=441093656]
-transform = Transform3D(7.22145, 0, 0.79418457, 0, 0.50000006, 0, -59.56384, 0, 0.096286, -194.66168, 41.977455, -422.3976)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib09" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=691022021]
-transform = Transform3D(6.618369, 0, 1.9931442, 0, 2.4000003, 0, -79.72577, 0, 0.16545923, -208.58958, 43.40308, -423.81192)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol09L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=49571548]
-transform = Transform3D(0.16545923, 0, 1.9931442, 0, 36.727226, 0, -1.9931442, 0, 0.16545923, -211.98149, 24.039467, -382.95245)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol09R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=2123447601]
-transform = Transform3D(0.16545923, 0, 1.9931442, 0, 36.727226, 0, -1.9931442, 0, 0.16545923, -205.19768, 24.039467, -464.6714)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip09" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=548250432]
-transform = Transform3D(4.963777, 0, 0.79725766, 0, 0.50000006, 0, -59.794323, 0, 0.06618369, -208.58958, 42.00308, -423.81192)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib10" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=76127407]
-transform = Transform3D(3.9529052, 0, 1.997557, 0, 2.4, 0, -79.90228, 0, 0.09882263, -222.55986, 43.419697, -424.7291)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol10L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1029256386]
-transform = Transform3D(0.09882263, 0, 1.997557, 0, 36.727222, 0, -1.997557, 0, 0.09882263, -224.58572, 24.056086, -383.77917)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol10R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1549653456]
-transform = Transform3D(0.09882263, 0, 1.997557, 0, 36.727222, 0, -1.997557, 0, 0.09882263, -220.534, 24.056086, -465.67902)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip10" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=775873067]
-transform = Transform3D(2.964679, 0, 0.79902285, 0, 0.5, 0, -59.926712, 0, 0.03952905, -222.55986, 42.0197, -424.7291)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib11" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1141185020]
-transform = Transform3D(1.6513847, 0, 1.9995738, 0, 2.4, 0, -79.982956, 0, 0.041284617, -236.55098, 43.428436, -425.21143)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol11L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1190475254]
-transform = Transform3D(0.041284617, 0, 1.9995738, 0, 36.727222, 0, -1.9995738, 0, 0.041284617, -237.39731, 24.064823, -384.22015)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol11R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=346981993]
-transform = Transform3D(0.041284617, 0, 1.9995738, 0, 36.727222, 0, -1.9995738, 0, 0.041284617, -235.70465, 24.064823, -466.2027)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip11" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=773325558]
-transform = Transform3D(1.2385385, 0, 0.79982954, 0, 0.5, 0, -59.987213, 0, 0.016513847, -236.55098, 42.028435, -425.21143)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib12" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=617089859]
-transform = Transform3D(-0.27801377, 0, 1.999988, 0, 2.4, 0, -79.99952, 0, -0.0069503444, -250.54944, 43.430466, -425.32343)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol12L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1464347914]
-transform = Transform3D(-0.0069503444, 0, 1.999988, 0, 36.727222, 0, -1.999988, 0, -0.0069503444, -250.40695, 24.066853, -384.32367)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol12R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=2091736910]
-transform = Transform3D(-0.0069503444, 0, 1.999988, 0, 36.727222, 0, -1.999988, 0, -0.0069503444, -250.69193, 24.066853, -466.32318)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip12" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=892526311]
-transform = Transform3D(-0.20851034, 0, 0.7999952, 0, 0.5, 0, -59.999638, 0, -0.0027801378, -250.54944, 42.030464, -425.32343)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib13" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1773967650]
-transform = Transform3D(-1.8342036, 0, 1.9994743, 0, 2.4, 0, -79.97897, 0, -0.04585509, -264.54825, 43.426968, -425.13046)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol13L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1515717486]
-transform = Transform3D(-0.04585509, 0, 1.9994743, 0, 36.727222, 0, -1.9994743, 0, -0.04585509, -263.60822, 24.063356, -384.14124)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol13R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1039994135]
-transform = Transform3D(-0.04585509, 0, 1.9994743, 0, 36.727222, 0, -1.9994743, 0, -0.04585509, -265.48828, 24.063356, -466.1197)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip13" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=942429896]
-transform = Transform3D(-1.3756527, 0, 0.7997897, 0, 0.5, 0, -59.98423, 0, -0.018342037, -264.54825, 42.02697, -425.13046)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib14" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=996268585]
-transform = Transform3D(-3.0215735, 0, 1.998573, 0, 2.4, 0, -79.94292, 0, -0.075539336, -278.5414, 43.419125, -424.6976)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol14L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1989979687]
-transform = Transform3D(-0.075539336, 0, 1.998573, 0, 36.727222, 0, -1.998573, 0, -0.075539336, -276.99286, 24.055513, -383.72687)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol14R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=639522355]
-transform = Transform3D(-0.075539336, 0, 1.998573, 0, 36.727222, 0, -1.998573, 0, -0.075539336, -280.08997, 24.055513, -465.66833)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip14" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=902188197]
-transform = Transform3D(-2.26618, 0, 0.7994292, 0, 0.5, 0, -59.957188, 0, -0.030215735, -278.5414, 42.019127, -424.6976)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib15" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1985600034]
-transform = Transform3D(-3.8469722, 0, 1.9976864, 0, 2.4000003, 0, -79.907455, 0, -0.09617431, -292.5286, 43.408096, -424.08878)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol15L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=2030329187]
-transform = Transform3D(-0.09617431, 0, 1.9976864, 0, 36.727226, 0, -1.9976864, 0, -0.09617431, -290.557, 24.044483, -383.1362)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol15R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1898705212]
-transform = Transform3D(-0.09617431, 0, 1.9976864, 0, 36.727226, 0, -1.9976864, 0, -0.09617431, -294.50018, 24.044483, -465.04135)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip15" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=477378155]
-transform = Transform3D(-2.885229, 0, 0.7990746, 0, 0.50000006, 0, -59.93059, 0, -0.038469724, -292.5286, 42.008095, -424.08878)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib16" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=561900162]
-transform = Transform3D(-4.3174934, 0, 1.9970852, 0, 2.4, 0, -79.88341, 0, -0.107937336, -306.50992, 43.39501, -423.36673)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol16L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=348525292]
-transform = Transform3D(-0.107937336, 0, 1.9970852, 0, 36.727222, 0, -1.9970852, 0, -0.107937336, -304.2972, 24.0314, -382.42648)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol16R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=992868579]
-transform = Transform3D(-0.107937336, 0, 1.9970852, 0, 36.727222, 0, -1.9970852, 0, -0.107937336, -308.72263, 24.0314, -464.30698)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip16" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1986581472]
-transform = Transform3D(-3.23812, 0, 0.7988341, 0, 0.5, 0, -59.912556, 0, -0.043174934, -306.50992, 41.995014, -423.36673)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib17" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=749206970]
-transform = Transform3D(-4.442057, 0, 1.9969145, 0, 2.4, 0, -79.87658, 0, -0.111051425, -320.4886, 43.38099, -422.5928)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol17L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=502438875]
-transform = Transform3D(-0.111051425, 0, 1.9969145, 0, 36.727222, 0, -1.9969145, 0, -0.111051425, -318.21204, 24.017378, -381.65607)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol17R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1662413954]
-transform = Transform3D(-0.111051425, 0, 1.9969145, 0, 36.727222, 0, -1.9969145, 0, -0.111051425, -322.76514, 24.017378, -463.52954)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip17" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=262793279]
-transform = Transform3D(-3.3315427, 0, 0.79876584, 0, 0.5, 0, -59.907436, 0, -0.04442057, -320.4886, 41.98099, -422.5928)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib18" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1701193314]
-transform = Transform3D(-4.2269344, 0, 1.9972063, 0, 2.4, 0, -79.88825, 0, -0.10567336, -334.468, 43.367115, -421.8269)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol18L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=337272783]
-transform = Transform3D(-0.10567336, 0, 1.9972063, 0, 36.727222, 0, -1.9972063, 0, -0.10567336, -332.3017, 24.003502, -380.8842)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol18R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=75192897]
-transform = Transform3D(-0.10567336, 0, 1.9972063, 0, 36.727222, 0, -1.9972063, 0, -0.10567336, -336.63428, 24.003502, -462.76962)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip18" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=2143115684]
-transform = Transform3D(-3.1702008, 0, 0.79888254, 0, 0.5, 0, -59.91619, 0, -0.042269345, -334.468, 41.967113, -421.8269)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib19" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1004215553]
-transform = Transform3D(-3.6791394, 0, 1.9978839, 0, 2.4, 0, -79.91536, 0, -0.09197848, -348.4504, 43.35445, -421.12793)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol19L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=919989063]
-transform = Transform3D(-0.09197848, 0, 1.9978839, 0, 36.727222, 0, -1.9978839, 0, -0.09197848, -346.56485, 23.990837, -380.17133)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol19R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=208189991]
-transform = Transform3D(-0.09197848, 0, 1.9978839, 0, 36.727222, 0, -1.9978839, 0, -0.09197848, -350.33597, 23.990837, -462.08453)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip19" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1626631845]
-transform = Transform3D(-2.7593546, 0, 0.79915357, 0, 0.5, 0, -59.936516, 0, -0.036791395, -348.4504, 41.95445, -421.12793)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Rib20" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=846871218]
-transform = Transform3D(-2.804737, 0, 1.9987705, 0, 2.4, 0, -79.95082, 0, -0.07011843, -362.4386, 43.344044, -420.55353)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol20L" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1021059582]
-transform = Transform3D(-0.07011843, 0, 1.9987705, 0, 36.727222, 0, -1.9987705, 0, -0.07011843, -361.00116, 23.98043, -379.57874)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="RibCol20R" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1590678691]
-transform = Transform3D(-0.07011843, 0, 1.9987705, 0, 36.727222, 0, -1.9987705, 0, -0.07011843, -363.87604, 23.98043, -461.52832)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
-
-[node name="Strip20" type="MeshInstance3D" parent="Greybox/Bore/Ribs" unique_id=1844740939]
-transform = Transform3D(-2.1035528, 0, 0.7995082, 0, 0.5, 0, -59.963116, 0, -0.028047372, -362.4386, 41.944042, -420.55353)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
 
 [node name="NeonL" type="MeshInstance3D" parent="Greybox" unique_id=1012977427]
 transform = Transform3D(0.95678425, 0, 0.2908, 0, 1, 0, -0.2908, 0, 0.95678425, 344.557, 24.000002, 326.333)
@@ -470,158 +49,345 @@ transform = Transform3D(0.95678425, 0, 0.2908, 0, 1, 0, -0.2908, 0, 0.95678425, 
 material_override = ExtResource("7_nuxns")
 mesh = ExtResource("9_i4wtl")
 
-[node name="Over00" type="MeshInstance3D" parent="Greybox" unique_id=1050623024]
-transform = Transform3D(10.835192, 0, 30.48958, 0, 37.88421, 0, -95.38658, 0, 3.4633846, 149.584, 93.798004, -20.746)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_01" type="Node3D" parent="Greybox" unique_id=1894265838 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(0.11200092, 0, 0.99370813, 0, 1, 0, -0.99370813, 0, 0.11200092, 146.9441, 67.3149, -21.0441)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side00L" type="MeshInstance3D" parent="Greybox" unique_id=60541962]
-transform = Transform3D(3.6117306, 0, 30.48958, 0, 81.33603, 0, -31.795528, 0, 3.4633846, 142.81201, 40.668003, 38.870003)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_02" type="Node3D" parent="Greybox" unique_id=225675617 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(0.10930096, 0, 0.9940087, 0, 1, 0, -0.9940087, 0, 0.10930096, 133.032, 67.0517, -22.5883)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side00R" type="MeshInstance3D" parent="Greybox" unique_id=1031264351]
-transform = Transform3D(3.6117306, 0, 30.48958, 0, 76.34095, 0, -31.795528, 0, 3.4633846, 156.356, 38.170002, -80.36301)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_03" type="Node3D" parent="Greybox" unique_id=204358777 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(0.10650135, 0, 0.9943126, 0, 1, 0, -0.9943126, 0, 0.10650135, 119.1161, 66.9909, -24.1138)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Over01" type="MeshInstance3D" parent="Greybox" unique_id=29716022]
-transform = Transform3D(10.40033, 0, 30.293816, 0, 118.32857, 0, -95.434975, 0, 3.301365, 121.18101, 133.24701, -23.887001)
-material_override = ExtResource("11_q36ii")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_04" type="Node3D" parent="Greybox" unique_id=892303896 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(0.06570259, 0, 0.9978393, 0, 1, 0, -0.9978393, 0, 0.06570259, 105.1764, 67.0828, -25.393)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side01L" type="MeshInstance3D" parent="Greybox" unique_id=2033689701]
-transform = Transform3D(3.466776, 0, 30.293816, 0, 80.01469, 0, -31.811659, 0, 3.301365, 114.68101, 40.007004, 35.759003)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_05" type="Node3D" parent="Greybox" unique_id=1100261474 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(0.013100186, 0, 0.9999142, 0, 1, 0, -0.9999142, 0, 0.013100186, 91.1896, 67.1661, -25.9423)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side01R" type="MeshInstance3D" parent="Greybox" unique_id=1107247378]
-transform = Transform3D(3.466776, 0, 30.293816, 0, 83.81612, 0, -31.811659, 0, 3.301365, 127.68101, 41.908, -83.534004)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_06" type="Node3D" parent="Greybox" unique_id=212382584 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.037999157, 0, 0.99927783, 0, 1, 0, -0.99927783, 0, -0.037999157, 77.1924, 67.2367, -25.7642)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Over02" type="MeshInstance3D" parent="Greybox" unique_id=831000530]
-transform = Transform3D(2.0980835e-05, 0, 40.749664, 0, 118.85447, 0, -96.00001, 0, 8.583069e-06, 87.656006, 133.69101, -25.966002)
-material_override = ExtResource("11_q36ii")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_07" type="Node3D" parent="Greybox" unique_id=1721452604 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.08670298, 0, 0.99623424, 0, 1, 0, -0.99623424, 0, -0.08670298, 63.2219, 67.2951, -24.8863)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side02L" type="MeshInstance3D" parent="Greybox" unique_id=986092984]
-transform = Transform3D(6.67572e-06, 0, 40.749664, 0, 82.49882, 0, -32.000004, 0, 8.583069e-06, 87.656006, 41.249, 34.034)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_08" type="Node3D" parent="Greybox" unique_id=2090537724 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.13210477, 0, 0.9912358, 0, 1, 0, -0.9912358, 0, -0.13210477, 49.3079, 67.3418, -23.349)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side02R" type="MeshInstance3D" parent="Greybox" unique_id=1147609365]
-transform = Transform3D(6.67572e-06, 0, 40.749664, 0, 96.76539, 0, -32.000004, 0, 8.583069e-06, 87.656006, 48.383003, -85.966)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_09" type="Node3D" parent="Greybox" unique_id=1233260159 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.1735058, 0, 0.9848329, 0, 1, 0, -0.9848329, 0, -0.1735058, 35.4745, 67.3775, -21.2028)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Over03" type="MeshInstance3D" parent="Greybox" unique_id=1898989173]
-transform = Transform3D(-11.201113, 0, 30.230972, 0, 53.422867, 0, -95.344315, 0, -3.5515542, 54.142002, 101.077, -23.956001)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_10" type="Node3D" parent="Greybox" unique_id=2081454560 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.21059433, 0, 0.9775736, 0, 1, 0, -0.9775736, 0, -0.21059433, 21.7373, 67.4031, -18.5057)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side03L" type="MeshInstance3D" parent="Greybox" unique_id=1906555850]
-transform = Transform3D(-3.7337046, 0, 30.230972, 0, 95.16441, 0, -31.781439, 0, -3.5515542, 61.143, 47.582, 35.634003)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_11" type="Node3D" parent="Greybox" unique_id=1122833451 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.24319439, 0, 0.9699776, 0, 1, 0, -0.9699776, 0, -0.24319439, 8.104, 67.4197, -15.3207)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side03R" type="MeshInstance3D" parent="Greybox" unique_id=1118559009]
-transform = Transform3D(-3.7337046, 0, 30.230972, 0, 87.393845, 0, -31.781439, 0, -3.5515542, 47.141003, 43.697002, -83.547005)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_12" type="Node3D" parent="Greybox" unique_id=1435113419 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.27099463, 0, 0.9625809, 0, 1, 0, -0.9625809, 0, -0.27099463, -5.4227, 67.4284, -11.7136)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Over04" type="MeshInstance3D" parent="Greybox" unique_id=96790791]
-transform = Transform3D(-20.29907, 0, 39.048244, 0, 33.0275, 0, -93.82936, 0, -8.447709, 21.421001, 90.936005, -18.438002)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_13" type="Node3D" parent="Greybox" unique_id=1644696018 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.29409286, 0, 0.9557769, 0, 1, 0, -0.9557769, 0, -0.29409286, -18.8488, 67.4305, -7.75)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side04L" type="MeshInstance3D" parent="Greybox" unique_id=1875586534]
-transform = Transform3D(-6.7663565, 0, 39.048244, 0, 99.98352, 0, -31.276457, 0, -8.447709, 34.108, 49.992, 40.205)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_14" type="Node3D" parent="Greybox" unique_id=528637071 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.31268576, 0, 0.9498567, 0, 1, 0, -0.9498567, 0, -0.31268576, -32.1865, 67.427, -3.4945)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Over05" type="MeshInstance3D" parent="Greybox" unique_id=449319857]
-transform = Transform3D(-26.689154, 0, 26.2548, 0, 136.38733, 0, -92.21546, 0, -7.598708, -9.235001, 142.62401, -10.625001)
-material_override = ExtResource("11_q36ii")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_15" type="Node3D" parent="Greybox" unique_id=1234621666 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.32670867, 0, 0.9451251, 0, 1, 0, -0.9451251, 0, -0.32670867, -45.4491, 67.4191, 0.9889)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side05L" type="MeshInstance3D" parent="Greybox" unique_id=1991900390]
-transform = Transform3D(-8.896385, 0, 26.2548, 0, 83.88794, 0, -30.738485, 0, -7.598708, 7.4460006, 41.944, 47.010002)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_16" type="Node3D" parent="Greybox" unique_id=1536504563 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.33649477, 0, 0.9416854, 0, 1, 0, -0.9416854, 0, -0.33649477, -58.6548, 67.4081, 5.6389)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Over06" type="MeshInstance3D" parent="Greybox" unique_id=1695228203]
-transform = Transform3D(-30.490639, 0, 31.896503, 0, 114.17359, 0, -91.029236, 0, -10.683871, -36.41, 131.51701, -2.092)
-material_override = ExtResource("11_q36ii")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_17" type="Node3D" parent="Greybox" unique_id=651751865 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, -0.342, -71.8219, 67.395, 10.3955)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side06L" type="MeshInstance3D" parent="Greybox" unique_id=2113677715]
-transform = Transform3D(-10.163546, 0, 31.896503, 0, 88.41872, 0, -30.34308, 0, -10.683871, -17.353, 44.209003, 54.801003)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_18" type="Node3D" parent="Greybox" unique_id=626911801 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.34348476, 0, 0.9391583, 0, 1, 0, -0.9391583, 0, -0.34348476, -84.9714, 67.381, 15.201)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Over07" type="MeshInstance3D" parent="Greybox" unique_id=1908576982]
-transform = Transform3D(-32.671364, 0, 32.38678, 0, 138.2686, 0, -90.269516, 0, -11.721789, -66.644005, 143.54901, 8.514)
-material_override = ExtResource("11_q36ii")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_19" type="Node3D" parent="Greybox" unique_id=911431561 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.34089988, 0, 0.94009966, 0, 1, 0, -0.94009966, 0, -0.34089988, -98.124, 67.3671, 19.999)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Side07L" type="MeshInstance3D" parent="Greybox" unique_id=431835332]
-transform = Transform3D(-10.890453, 0, 32.38678, 0, 98.80035, 0, -30.089838, 0, -11.721789, -46.224003, 49.4, 64.93201)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_20" type="Node3D" parent="Greybox" unique_id=1747996648 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.3344987, 0, 0.9423963, 0, 1, 0, -0.9423963, 0, -0.3344987, -111.2989, 67.3545, 24.7338)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Over08" type="MeshInstance3D" parent="Greybox" unique_id=833642406]
-transform = Transform3D(-32.80438, 0, 29.48665, 0, 43.65931, 0, -90.22125, 0, -10.721323, -95.68001, 96.214005, 19.11)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelRib_21" type="Node3D" parent="Greybox" unique_id=947489822 instance=ExtResource("8_lpb3o")]
+transform = Transform3D(-0.3241965, 0, 0.9459897, 0, 1, 0, -0.9459897, 0, -0.3241965, -124.5155, 67.344, 29.3512)
+script = ExtResource("9_xhw1j")
+metadata/ftf_asset_id = "hp_kit_TunnelRib"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(84, 48.2, 2)
 
-[node name="Over09" type="MeshInstance3D" parent="Greybox" unique_id=1959930169]
-transform = Transform3D(-30.975529, 0, 35.211113, 0, 141.823, 0, -90.86539, 0, -12.0032835, -126.11301, 145.268, 29.897001)
-material_override = ExtResource("11_q36ii")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelPortal_01" type="Node3D" parent="Greybox" unique_id=83943934 instance=ExtResource("10_smvqi")]
+transform = Transform3D(0.114403956, 0, 0.9934343, 0, 1, 0, -0.9934343, 0, 0.114403956, 155.387, 80.511, -20.082)
+script = ExtResource("9_xhw1j")
+pattern_seed = 4.27292048931122
+metadata/ftf_asset_id = "hp_kit_TunnelPortal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(110, 20.599998, 5.5)
 
-[node name="Over10" type="MeshInstance3D" parent="Greybox" unique_id=1211232817]
-transform = Transform3D(-27.43227, 0, 26.858604, 0, 25.877792, 0, -91.99713, 0, -8.008864, -155.257, 87.276, 39.260002)
-material_override = ExtResource("10_uw0rs")
-mesh = ExtResource("6_8sm2m")
+[node name="TunnelPortal_02" type="Node3D" parent="Greybox" unique_id=538882420 instance=ExtResource("10_smvqi")]
+transform = Transform3D(0.31109336, 0, -0.9503794, 0, 1, 0, 0.9503794, 0, 0.31109336, -138.266, 80.337, 33.952)
+script = ExtResource("9_xhw1j")
+pattern_seed = 0.44502429664135
+metadata/ftf_asset_id = "hp_kit_TunnelPortal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(110, 20.599998, 5.5)
 
-[node name="Portal2700" type="MeshInstance3D" parent="Greybox" unique_id=15479901]
-transform = Transform3D(12.583757, 0, 4.9671755, 0, 20, 0, -109.27786, 0, 0.57198894, 155.38701, 80.511, -20.082)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
+[node name="MegaRoof40_01" type="Node3D" parent="Greybox" unique_id=1794875169 instance=ExtResource("11_qw83r")]
+transform = Transform3D(0.11285162, 0, 0.9936119, 0, 1, 0, -0.9936119, 0, 0.11285162, 149.28111, 74.8559, -20.779497)
+metadata/ftf_asset_id = "hp_kit_MegaRoof40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 40, 34)
 
-[node name="PortalNeon2700" type="MeshInstance3D" parent="Greybox" unique_id=1654767920]
-transform = Transform3D(9.151823, 0, 0.59606105, 0, 0.8, 0, -79.47481, 0, 0.0686387, 158.069, 70.311005, -19.773)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
+[node name="MegaRoof130_01" type="Node3D" parent="Greybox" unique_id=411302182 instance=ExtResource("12_u1x5s")]
+transform = Transform3D(0.098585784, 0, 0.9951286, 0, 1, 0, -0.9951286, 0, 0.09858579, 118.16303, 74.0827, -24.074154)
+metadata/ftf_asset_id = "hp_kit_MegaRoof130"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 130, 34)
 
-[node name="PortalSign2700" type="MeshInstance3D" parent="Greybox" unique_id=561984217]
-transform = Transform3D(5.2623, 0, 0.9934351, 0, 10, 0, -45.698017, 0, 0.114397794, 158.069, 80.511, -19.773)
-material_override = ExtResource("12_myeeg")
-cast_shadow = 0
-instance_shader_parameters/arrow_dir = 0.0
-instance_shader_parameters/pattern_seed = 4.272920489311218
-instance_shader_parameters/screen_color = Color(0.2, 0.9, 1, 1)
-mesh = ExtResource("13_hhjwk")
+[node name="MegaRoof130_02" type="Node3D" parent="Greybox" unique_id=1840939074 instance=ExtResource("12_u1x5s")]
+transform = Transform3D(-0.002541423, 0, 0.9999968, 0, 1, 0, -0.9999968, 0, -0.002541423, 86.927765, 74.26375, -25.922323)
+metadata/ftf_asset_id = "hp_kit_MegaRoof130"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 130, 34)
 
-[node name="Portal3000" type="MeshInstance3D" parent="Greybox" unique_id=54357232]
-transform = Transform3D(-34.225048, 0, 4.7518263, 0, 20, 0, -104.54017, 0, -1.5556841, -138.266, 80.337006, 33.952003)
-material_override = ExtResource("5_u1x5s")
-mesh = ExtResource("6_8sm2m")
+[node name="MegaRoof40_02" type="Node3D" parent="Greybox" unique_id=1650983215 instance=ExtResource("11_qw83r")]
+transform = Transform3D(-0.11133338, 0, 0.9937831, 0, 1, 0, -0.9937831, 0, -0.11133338, 55.68873, 74.36555, -24.048765)
+metadata/ftf_asset_id = "hp_kit_MegaRoof40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 40, 34)
 
-[node name="PortalNeon3000" type="MeshInstance3D" parent="Greybox" unique_id=272661997]
-transform = Transform3D(-24.890945, 0, 0.57021916, 0, 0.8, 0, -76.02922, 0, -0.1866821, -140.832, 70.137, 34.792)
-material_override = ExtResource("7_nuxns")
-mesh = ExtResource("6_8sm2m")
+[node name="MegaRoof40_03" type="Node3D" parent="Greybox" unique_id=88099640 instance=ExtResource("11_qw83r")]
+transform = Transform3D(-0.20166552, 0, 0.9794545, 0, 1, 0, -0.9794545, 0, -0.20166552, 24.810482, 74.42225, -19.009596)
+metadata/ftf_asset_id = "hp_kit_MegaRoof40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 40, 34)
 
-[node name="PortalSign3000" type="MeshInstance3D" parent="Greybox" unique_id=1679579294]
-transform = Transform3D(14.312294, 0, -0.95036525, 0, 10, 0, 43.7168, 0, 0.3111368, -140.832, 80.337006, 34.792)
-material_override = ExtResource("12_myeeg")
-cast_shadow = 0
-instance_shader_parameters/arrow_dir = 0.0
-instance_shader_parameters/pattern_seed = 0.4450242966413498
-instance_shader_parameters/screen_color = Color(0.2, 0.9, 1, 1)
-mesh = ExtResource("13_hhjwk")
+[node name="MegaRoof130_03" type="Node3D" parent="Greybox" unique_id=1696524466 instance=ExtResource("12_u1x5s")]
+transform = Transform3D(-0.2701049, 0, 0.96283096, 0, 1, 0, -0.96283096, 0, -0.2701049, -5.5739136, 74.43035, -11.558065)
+metadata/ftf_asset_id = "hp_kit_MegaRoof130"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 130, 34)
+
+[node name="MegaRoof130_04" type="Node3D" parent="Greybox" unique_id=805080484 instance=ExtResource("12_u1x5s")]
+transform = Transform3D(-0.31627262, 0, 0.94866836, 0, 1, 0, -0.94866836, 0, -0.31627262, -35.488235, 74.4302, -2.3814354)
+metadata/ftf_asset_id = "hp_kit_MegaRoof130"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 130, 34)
+
+[node name="MegaRoof130_05" type="Node3D" parent="Greybox" unique_id=949109952 instance=ExtResource("12_u1x5s")]
+transform = Transform3D(-0.3390981, 0, 0.940751, 0, 1, 0, -0.940751, 0, -0.3390981, -65.0292, 74.4147, 7.9475327)
+metadata/ftf_asset_id = "hp_kit_MegaRoof130"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 130, 34)
+
+[node name="MegaRoof40_04" type="Node3D" parent="Greybox" unique_id=1062153171 instance=ExtResource("11_qw83r")]
+transform = Transform3D(-0.34164312, 0, 0.93982977, 0, 1, 0, -0.93982977, 0, -0.34164312, -94.43523, 74.38435, 18.655748)
+metadata/ftf_asset_id = "hp_kit_MegaRoof40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 40, 34)
+
+[node name="MegaRoof130_06" type="Node3D" parent="Greybox" unique_id=1058454736 instance=ExtResource("12_u1x5s")]
+transform = Transform3D(-0.32406917, 0, 0.9460334, 0, 1, 0, -0.9460334, 0, -0.32406917, -123.928116, 74.3565, 29.122564)
+metadata/ftf_asset_id = "hp_kit_MegaRoof130"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 130, 34)
+
+[node name="MegaRoof40_05" type="Node3D" parent="Greybox" unique_id=928123040 instance=ExtResource("11_qw83r")]
+transform = Transform3D(-0.28777838, 0, 0.9576971, 0, 1, 0, -0.9576971, 0, -0.28777838, -153.70132, 74.3371, 38.760212)
+metadata/ftf_asset_id = "hp_kit_MegaRoof40"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 40, 34)
+
+[node name="MegaSide_01" type="Node3D" parent="Greybox" unique_id=645696854 instance=ExtResource("13_8sm2m")]
+transform = Transform3D(0.11277038, 0, 0.99362105, 0, 1, 0, -0.99362105, 0, 0.11277038, 142.01439, 81.336, 38.78179)
+metadata/ftf_asset_id = "hp_kit_MegaSide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 130, 34)
+
+[node name="MegaSide_02" type="Node3D" parent="Greybox" unique_id=1808673799 instance=ExtResource("13_8sm2m")]
+transform = Transform3D(0.08919942, 0, 0.99601376, 0, 1, 0, -0.99601376, 0, 0.08919942, 109.90014, 80.01435, 35.45384)
+metadata/ftf_asset_id = "hp_kit_MegaSide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 130, 34)
+
+[node name="MegaSide_03" type="Node3D" parent="Greybox" unique_id=1109491364 instance=ExtResource("13_8sm2m")]
+transform = Transform3D(-0.044026256, 0, 0.9990304, 0, 1, 0, -0.9990304, 0, -0.044026256, 77.67294, 82.4984, 34.636456)
+metadata/ftf_asset_id = "hp_kit_MegaSide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 130, 34)
+
+[node name="MegaSide_04" type="Node3D" parent="Greybox" unique_id=714026534 instance=ExtResource("13_8sm2m")]
+transform = Transform3D(-0.17121722, 0, 0.9852333, 0, 1, 0, -0.9852333, 0, -0.1712172, 45.63253, 99.98375, 38.256466)
+metadata/ftf_asset_id = "hp_kit_MegaSide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 130, 34)
+
+[node name="MegaSide_05" type="Node3D" parent="Greybox" unique_id=1654921637 instance=ExtResource("13_8sm2m")]
+transform = Transform3D(-0.26137272, 0, 0.965238, 0, 1, 0, -0.965238, 0, -0.26137272, 14.14543, 83.88795, 45.30009)
+metadata/ftf_asset_id = "hp_kit_MegaSide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 130, 34)
+
+[node name="MegaSide_06" type="Node3D" parent="Greybox" unique_id=1535359659 instance=ExtResource("13_8sm2m")]
+transform = Transform3D(-0.31667256, 0, 0.9485349, 0, 1, 0, -0.9485349, 0, -0.31667256, -16.763779, 88.41835, 54.615887)
+metadata/ftf_asset_id = "hp_kit_MegaSide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 130, 34)
+
+[node name="MegaSide_07" type="Node3D" parent="Greybox" unique_id=319602485 instance=ExtResource("13_8sm2m")]
+transform = Transform3D(-0.34030548, 0, 0.94031495, 0, 1, 0, -0.94031495, 0, -0.34030548, -47.23586, 98.80015, 65.298195)
+metadata/ftf_asset_id = "hp_kit_MegaSide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 130, 34)
+
+[node name="MegaSide_08" type="Node3D" parent="Greybox" unique_id=2069603317 instance=ExtResource("13_8sm2m")]
+transform = Transform3D(0.11255491, 0, 0.99364555, 0, 1, 0, -0.99364555, 0, 0.11255491, 154.19974, 76.3405, -80.60145)
+metadata/ftf_asset_id = "hp_kit_MegaSide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 130, 34)
+
+[node name="MegaSide_09" type="Node3D" parent="Greybox" unique_id=1305557375 instance=ExtResource("13_8sm2m")]
+transform = Transform3D(0.08582842, 0, 0.99630994, 0, 1, 0, -0.99630994, 0, 0.08582842, 119.352234, 83.81605, -84.04007)
+metadata/ftf_asset_id = "hp_kit_MegaSide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 130, 34)
+
+[node name="MegaSide_10" type="Node3D" parent="Greybox" unique_id=1549450410 instance=ExtResource("13_8sm2m")]
+transform = Transform3D(-0.009422779, 0, 0.9999556, 0, 1, 0, -0.9999556, 0, -0.009422779, 84.39198, 96.7657, -85.77112)
+metadata/ftf_asset_id = "hp_kit_MegaSide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 130, 34)
+
+[node name="MegaSide_11" type="Node3D" parent="Greybox" unique_id=620645551 instance=ExtResource("13_8sm2m")]
+transform = Transform3D(-0.1101315, 0, 0.99391705, 0, 1, 0, -0.99391705, 0, -0.1101315, 49.42973, 87.3939, -83.68365)
+metadata/ftf_asset_id = "hp_kit_MegaSide"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 130, 34)
 
 [node name="Lights" type="Node3D" parent="." unique_id=153858469]
 

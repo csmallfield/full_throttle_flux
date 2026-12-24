@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_flank_block_low.res" id="1_pkrs2"]
+
+[node name="ut_kit_FlankBlockLow" type="Node3D" unique_id=213638059]
+metadata/ftf_asset_id = "ut_kit_FlankBlockLow"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(42, 90, 48)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=744207609]
+
+[node name="FlankBlockLow" type="MeshInstance3D" parent="Greybox" unique_id=948534960]
+mesh = ExtResource("1_pkrs2")

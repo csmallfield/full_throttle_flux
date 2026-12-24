@@ -76,6 +76,12 @@ const CURRENT_BAKE_VERSION := 4
 ## AIControlDecider.steering_sensitivity per sample.
 @export var style_sensitivity: PackedFloat32Array = PackedFloat32Array()
 
+## Drive this line with the ship's exact lap position and only the per-sample
+## lookahead. Lines from the corner search are tuned that way; older lines are
+## tuned around the stepped position and the automatic lookahead cut, and get
+## slower or touch walls without them.
+@export var precise_tracking: bool = false
+
 ## Human-readable record of which style won which segment, for debugging.
 @export var style_log: PackedStringArray = PackedStringArray()
 
@@ -102,6 +108,134 @@ func get_style_sensitivity_at(offset: float) -> float:
 ## and future per-pilot line variation.
 @export var corridor_min: PackedFloat32Array = PackedFloat32Array()
 @export var corridor_max: PackedFloat32Array = PackedFloat32Array()
+
+# ============================================================================
+# ALTERNATE LINES
+# ============================================================================
+#
+# Second ways through a braking zone, a pass-width beside the main line. Each
+# is stored as differences from the main line over a range of samples and fades
+# to zero at both ends, so a ship can switch outside the range without a step.
+
+## First sample of each alternate's range.
+@export var variant_starts: PackedInt32Array = PackedInt32Array()
+## Braking zone each alternate belongs to (a zone may have one on each side).
+@export var variant_zones: PackedInt32Array = PackedInt32Array()
+## Side of the main line it runs on (+1 = right).
+@export var variant_sides: PackedInt32Array = PackedInt32Array()
+## Seconds it loses against the main line.
+@export var variant_costs: PackedFloat32Array = PackedFloat32Array()
+## Per alternate: lateral, speed, airbrake, reserve, lookahead and sensitivity
+## differences, one block of samples after the other.
+@export var variant_deltas: Array[PackedFloat32Array] = []
+
+const VARIANT_CHANNELS := ["lateral_offsets", "target_speeds", "style_airbrake",
+		"style_reserve", "style_lookahead", "style_sensitivity"]
+var _variant_lines: Dictionary = {}   # index -> BakedRacingLine, built on first use
+
+func variant_count() -> int:
+	return variant_deltas.size()
+
+## Lap position (0-1) where alternate `i` begins and ends.
+func variant_range(i: int) -> Vector2:
+	var length: int = variant_deltas[i].size() / VARIANT_CHANNELS.size()
+	return Vector2(variant_starts[i], variant_starts[i] + length) / float(sample_count)
+
+## The whole lap with alternate `i` in place of the main line.
+func variant_line(i: int) -> BakedRacingLine:
+	if _variant_lines.has(i):
+		return _variant_lines[i]
+	var line := BakedRacingLine.new()
+	for key in ["track_id", "ship_id", "track_length", "sample_count", "curvatures", "is_trained",
+			"profile_hash", "corridor_min", "corridor_max", "precise_tracking"]:
+		line.set(key, get(key))
+	var deltas := variant_deltas[i]
+	var length: int = deltas.size() / VARIANT_CHANNELS.size()
+	for c in VARIANT_CHANNELS.size():
+		var values: PackedFloat32Array = get(VARIANT_CHANNELS[c]).duplicate()
+		for k in length:
+			values[(variant_starts[i] + k) % sample_count] += deltas[c * length + k]
+		line.set(VARIANT_CHANNELS[c], values)
+	_variant_lines[i] = line
+	return line
+
+# ============================================================================
+# CAUTIOUS CORNERING (easier opponents)
+# ============================================================================
+
+## Cornering limit this copy was made with (see eased()), 0 = as trained.
+var corner_grip: float = 0.0
+
+## Curvature is averaged over this many metres each way before it limits speed.
+const EASE_SMOOTH := 24.0
+## How hard a cautious driver slows for a bend, m/s^2.
+const EASE_BRAKE := 25.0
+## Metres it stays inside the corridor. The trained line counts on ships
+## sliding wide at full speed; slower ones follow it exactly and clip walls.
+const EASE_ROOM := 5.0
+var _eased_lines: Dictionary = {}   # grip -> BakedRacingLine, shared by the field
+
+## A copy of the line that takes bends at no more than `grip` m/s^2 of lateral
+## acceleration and stays flat out on the straights, which is how people are
+## slower than the trained line.
+func eased(grip: float) -> BakedRacingLine:
+	if _eased_lines.has(grip):
+		return _eased_lines[grip]
+	var line: BakedRacingLine = duplicate()
+	_eased_lines[grip] = line
+	line.corner_grip = grip
+	line.target_speeds = _ease(target_speeds, grip)
+	line.lateral_offsets = _keep_room(lateral_offsets)
+	for i in line.variant_count():
+		# From the trained speeds: the alternates store differences to those.
+		line._variant_lines[i] = _eased_variant(i, grip)
+	return line
+
+func _eased_variant(i: int, grip: float) -> BakedRacingLine:
+	var line: BakedRacingLine = variant_line(i).duplicate()
+	line.corner_grip = grip
+	line.target_speeds = _ease(line.target_speeds, grip)
+	line.lateral_offsets = _keep_room(line.lateral_offsets)
+	return line
+
+## The line, at least EASE_ROOM metres inside the corridor.
+func _keep_room(laterals: PackedFloat32Array) -> PackedFloat32Array:
+	var n := sample_count
+	if corridor_min.size() != n or corridor_max.size() != n:
+		return laterals
+	var held := PackedFloat32Array()
+	held.resize(n)
+	for i in n:
+		var middle := (corridor_min[i] + corridor_max[i]) * 0.5
+		held[i] = clampf(laterals[i], minf(corridor_min[i] + EASE_ROOM, middle), maxf(corridor_max[i] - EASE_ROOM, middle))
+	# Round off where the clamp starts and ends.
+	var out := held.duplicate()
+	for i in n:
+		var total := 0.0
+		for k in range(-4, 5):
+			total += held[posmod(i + k, n)]
+		out[i] = total / 9.0
+	return out
+
+func _ease(speeds: PackedFloat32Array, grip: float) -> PackedFloat32Array:
+	var n := sample_count
+	var out := speeds.duplicate()
+	if curvatures.size() != n or track_length <= 0.0:
+		return out
+	var ds := track_length / n
+	var reach := maxi(int(EASE_SMOOTH / ds), 1)
+	var total := 0.0
+	for k in range(-reach, reach + 1):
+		total += curvatures[posmod(k, n)]
+	for i in n:
+		out[i] = minf(out[i], sqrt(grip / maxf(total / (2 * reach + 1), 0.0001)))
+		total += curvatures[(i + reach + 1) % n] - curvatures[posmod(i - reach, n)]
+	# Slow down before the bend, not in it. Twice round, so it also holds
+	# across the start line.
+	for j in range(2 * n - 1, -1, -1):
+		var next: float = out[(j + 1) % n]
+		out[j % n] = minf(out[j % n], sqrt(next * next + 2.0 * EASE_BRAKE * ds))
+	return out
 
 # ============================================================================
 # VALIDITY

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_city_tower_shaft.res" id="1_3x062"]
+
+[node name="ut_kit_CityTowerShaft" type="Node3D" unique_id=868737522]
+metadata/ftf_asset_id = "ut_kit_CityTowerShaft"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(35, 364, 34)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=157352136]
+
+[node name="CityTowerShaft" type="MeshInstance3D" parent="Greybox" unique_id=1886890849]
+mesh = ExtResource("1_3x062")

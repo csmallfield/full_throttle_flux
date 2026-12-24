@@ -1,18 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_floor.tres" id="1_2ns3t"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_x0ouu"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_QuayBlock/ut_kit_QuayBlock.tscn" id="1_dgdse"]
 
 [node name="ut_skyway_InnerQuay_Quay07" type="Node3D" unique_id=273180392]
 metadata/ftf_asset_id = "ut_skyway_InnerQuay_Quay07"
 metadata/ftf_district = "skyway"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(50, 73.63512, 30)
+metadata/ftf_greybox_size = Vector3(50, 80, 30)
 metadata/ftf_source_nodes = PackedStringArray("InnerQuay/Quay07")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=142054046]
 
-[node name="Quay07" type="MeshInstance3D" parent="Greybox" unique_id=2081433278]
-transform = Transform3D(0, 0, -50, 0, 73.63512, 0, 30, 0, 0, 0, 36.818, 0)
-material_override = ExtResource("1_2ns3t")
-mesh = ExtResource("2_x0ouu")
+[node name="QuayBlock_01" type="Node3D" parent="Greybox" unique_id=835099751 instance=ExtResource("1_dgdse")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 73.63555, 0)
+metadata/ftf_asset_id = "ut_kit_QuayBlock"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(30, 80, 50)

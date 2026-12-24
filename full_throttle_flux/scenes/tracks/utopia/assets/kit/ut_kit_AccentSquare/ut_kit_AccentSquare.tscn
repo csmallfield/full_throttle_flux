@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_accent_square.res" id="1_tyrsf"]
+
+[node name="ut_kit_AccentSquare" type="Node3D" unique_id=2100539476]
+metadata/ftf_asset_id = "ut_kit_AccentSquare"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(30, 200, 30)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=421206886]
+
+[node name="AccentSquare" type="MeshInstance3D" parent="Greybox" unique_id=2084581805]
+mesh = ExtResource("1_tyrsf")

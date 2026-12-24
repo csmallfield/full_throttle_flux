@@ -1,16 +1,280 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_platforms_start_stands.res" id="1_fak58"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_SignalPylon/sw_kit_SignalPylon.tscn" id="1_vucqt"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_StandBay/sw_kit_StandBay.tscn" id="2_tr468"]
 
-[node name="sw_platforms_StartStands" type="Node3D" unique_id=1860213792]
+[node name="sw_platforms_StartStands" type="Node3D" unique_id=1465641579]
 metadata/ftf_asset_id = "sw_platforms_StartStands"
 metadata/ftf_district = "platforms"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(373.06555, 74.43477, 263.499)
 metadata/ftf_source_nodes = PackedStringArray("StartStands/StartStands")
+metadata/ftf_assembly = true
+metadata/ftf_greybox_size = Vector3(373.0656, 74.43477, 263.49902)
 
-[node name="Greybox" type="Node3D" parent="." unique_id=911782984]
+[node name="Greybox" type="Node3D" parent="." unique_id=743760865]
 
-[node name="StartStands" type="MeshInstance3D" parent="Greybox" unique_id=1179624599]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.367, 31.584002, -85.57201)
-mesh = ExtResource("1_fak58")
+[node name="SignalPylon_01" type="Node3D" parent="Greybox" unique_id=1919215385 instance=ExtResource("1_vucqt")]
+transform = Transform3D(-0.09198774, 0, 0.99576014, 0, 1, 0, -0.99576014, 0, -0.09198774, 164.45984, 30.051292, 1.7438889)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_02" type="Node3D" parent="Greybox" unique_id=111293611 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.040533233, 0, 0.99917823, 0, 1, 0, -0.99917823, 0, 0.040533233, 144.48726, 30, 2.4400558)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_03" type="Node3D" parent="Greybox" unique_id=562262296 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.21018249, 0, 0.9776622, 0, 1, 0, -0.9776622, 0, 0.21018249, 124.67049, 30.064613, -0.06652832)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_04" type="Node3D" parent="Greybox" unique_id=794075017 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.36513826, 0, 0.9309533, 0, 1, 0, -0.9309533, 0, 0.36513826, 105.55734, 30.182001, -5.877327)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_05" type="Node3D" parent="Greybox" unique_id=870861580 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.4842432, 0, 0.8749334, 0, 1, 0, -0.8749334, 0, 0.4842432, 87.5085, 30.342627, -14.459953)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_06" type="Node3D" parent="Greybox" unique_id=552982371 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.56140447, 0, 0.82754153, 0, 1, 0, -0.82754153, 0, 0.56140447, 70.52381, 30.532864, -25.00547)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_07" type="Node3D" parent="Greybox" unique_id=315316604 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.5996569, 0, 0.8002572, 0, 1, 0, -0.8002572, 0, 0.5996569, 54.301407, 30.73931, -36.696487)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_08" type="Node3D" parent="Greybox" unique_id=1519115977 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.60186666, 0, 0.7985966, 0, 1, 0, -0.7985966, 0, 0.60186666, 38.374985, 30.94995, -48.79143)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_09" type="Node3D" parent="Greybox" unique_id=1774807043 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.5655013, 0, 0.82474744, 0, 1, 0, -0.82474744, 0, 0.5655013, 22.205666, 31.15291, -60.55818)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_10" type="Node3D" parent="Greybox" unique_id=1882335556 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.48099396, 0, 0.87672395, 0, 1, 0, -0.87672395, 0, 0.48099396, 5.2465897, 31.334225, -71.14207)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_11" type="Node3D" parent="Greybox" unique_id=1730536496 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.33636385, 0, 0.9417321, 0, 1, 0, -0.9417321, 0, 0.33636385, -12.914776, 31.475887, -79.44861)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_12" type="Node3D" parent="Greybox" unique_id=513504834 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.13648428, 0, 0.99064225, 0, 1, 0, -0.99064225, 0, 0.13648428, -32.28872, 31.557957, -84.263985)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_13" type="Node3D" parent="Greybox" unique_id=390173208 instance=ExtResource("1_vucqt")]
+transform = Transform3D(0.0044050543, 0, 0.99999034, 0, 1, 0, -0.99999034, 0, 0.0044050543, -52.24859, 31.665588, -85.23893)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_14" type="Node3D" parent="Greybox" unique_id=156845743 instance=ExtResource("1_vucqt")]
+transform = Transform3D(-0.03920114, 0, 0.99923134, 0, 1, 0, -0.99923134, 0, -0.03920114, -72.23257, 32.319412, -84.887764)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_15" type="Node3D" parent="Greybox" unique_id=1315684633 instance=ExtResource("1_vucqt")]
+transform = Transform3D(-0.082486466, 0, 0.9965922, 0, 1, 0, -0.9965922, 0, -0.082486466, -92.15976, 33.48397, -83.67491)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_16" type="Node3D" parent="Greybox" unique_id=503805368 instance=ExtResource("1_vucqt")]
+transform = Transform3D(-0.12765443, 0, 0.9918187, 0, 1, 0, -0.9918187, 0, -0.12765443, -111.985756, 35.06202, -81.58682)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_17" type="Node3D" parent="Greybox" unique_id=1587656612 instance=ExtResource("1_vucqt")]
+transform = Transform3D(-0.17689292, 0, 0.9842301, 0, 1, 0, -0.9842301, 0, -0.17689292, -131.66072, 36.98288, -78.567406)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_18" type="Node3D" parent="Greybox" unique_id=511225888 instance=ExtResource("1_vucqt")]
+transform = Transform3D(-0.23277648, 0, 0.9725303, 0, 1, 0, -0.9725303, 0, -0.23277648, -151.11789, 39.191483, -74.51432)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="SignalPylon_19" type="Node3D" parent="Greybox" unique_id=1814068147 instance=ExtResource("1_vucqt")]
+transform = Transform3D(-0.29870299, 0, 0.9543462, 0, 1, 0, -0.9543462, 0, -0.29870299, -170.25723, 41.640465, -69.26722)
+metadata/ftf_asset_id = "sw_kit_SignalPylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(5, 49.5, 5)
+
+[node name="StandBay_01" type="Node3D" parent="Greybox" unique_id=1371947780 instance=ExtResource("2_tr468")]
+transform = Transform3D(0.091987826, 0, -0.99576014, 0, 1, 0, 0.99576014, 0, 0.091987826, 164.45984, 30.051292, 1.7438889)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_02" type="Node3D" parent="Greybox" unique_id=647301813 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.040533148, 0, -0.99917823, 0, 1, 0, 0.99917823, 0, -0.040533148, 144.48726, 30, 2.4400558)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_03" type="Node3D" parent="Greybox" unique_id=1472897512 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.2101824, 0, -0.9776622, 0, 1, 0, 0.9776622, 0, -0.2101824, 124.67049, 30.064613, -0.06652832)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_04" type="Node3D" parent="Greybox" unique_id=1589570515 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.36513817, 0, -0.9309534, 0, 1, 0, 0.9309534, 0, -0.36513817, 105.55734, 30.182001, -5.877327)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_05" type="Node3D" parent="Greybox" unique_id=331223229 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.48424312, 0, -0.8749335, 0, 1, 0, 0.8749335, 0, -0.48424312, 87.5085, 30.342627, -14.459953)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_06" type="Node3D" parent="Greybox" unique_id=1094177118 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.5614044, 0, -0.8275416, 0, 1, 0, 0.8275416, 0, -0.5614044, 70.52381, 30.532864, -25.00547)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_07" type="Node3D" parent="Greybox" unique_id=1410621546 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.5996568, 0, -0.80025727, 0, 1, 0, 0.80025727, 0, -0.5996568, 54.301407, 30.73931, -36.696487)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_08" type="Node3D" parent="Greybox" unique_id=1852254350 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.6018666, 0, -0.7985967, 0, 1, 0, 0.7985967, 0, -0.6018666, 38.374985, 30.94995, -48.79143)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_09" type="Node3D" parent="Greybox" unique_id=618401737 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.5655012, 0, -0.8247475, 0, 1, 0, 0.8247475, 0, -0.5655012, 22.205666, 31.15291, -60.55818)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_10" type="Node3D" parent="Greybox" unique_id=1674962810 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.48099387, 0, -0.876724, 0, 1, 0, 0.876724, 0, -0.48099387, 5.2465897, 31.334225, -71.14207)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_11" type="Node3D" parent="Greybox" unique_id=1609946934 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.3363638, 0, -0.94173217, 0, 1, 0, 0.94173217, 0, -0.33636382, -12.914776, 31.475887, -79.44861)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_12" type="Node3D" parent="Greybox" unique_id=1164269744 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.13648419, 0, -0.99064225, 0, 1, 0, 0.99064225, 0, -0.13648419, -32.28872, 31.557957, -84.263985)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_13" type="Node3D" parent="Greybox" unique_id=1688818458 instance=ExtResource("2_tr468")]
+transform = Transform3D(-0.0044049667, 0, -0.99999034, 0, 1, 0, 0.99999034, 0, -0.0044049667, -52.24859, 31.665588, -85.23893)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_14" type="Node3D" parent="Greybox" unique_id=999046060 instance=ExtResource("2_tr468")]
+transform = Transform3D(0.039201226, 0, -0.99923134, 0, 1, 0, 0.99923134, 0, 0.039201226, -72.23257, 32.319412, -84.887764)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_15" type="Node3D" parent="Greybox" unique_id=1665935761 instance=ExtResource("2_tr468")]
+transform = Transform3D(0.082486555, 0, -0.9965922, 0, 1, 0, 0.9965922, 0, 0.082486555, -92.15976, 33.48397, -83.67491)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_16" type="Node3D" parent="Greybox" unique_id=784584419 instance=ExtResource("2_tr468")]
+transform = Transform3D(0.12765452, 0, -0.9918187, 0, 1, 0, 0.9918187, 0, 0.12765452, -111.985756, 35.06202, -81.58682)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_17" type="Node3D" parent="Greybox" unique_id=926786668 instance=ExtResource("2_tr468")]
+transform = Transform3D(0.17689301, 0, -0.9842301, 0, 1, 0, 0.9842301, 0, 0.17689301, -131.66072, 36.98288, -78.567406)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_18" type="Node3D" parent="Greybox" unique_id=1755161863 instance=ExtResource("2_tr468")]
+transform = Transform3D(0.23277657, 0, -0.9725303, 0, 1, 0, 0.9725303, 0, 0.23277657, -151.11789, 39.191483, -74.51432)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)
+
+[node name="StandBay_19" type="Node3D" parent="Greybox" unique_id=843850523 instance=ExtResource("2_tr468")]
+transform = Transform3D(0.29870307, 0, -0.9543462, 0, 1, 0, 0.9543462, 0, 0.29870307, -170.25723, 41.640465, -69.26722)
+metadata/ftf_asset_id = "sw_kit_StandBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(90, 45.794304, 20.5)

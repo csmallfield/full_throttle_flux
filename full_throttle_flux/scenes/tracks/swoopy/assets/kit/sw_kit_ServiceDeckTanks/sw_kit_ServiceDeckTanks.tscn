@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_service_deck_tanks.res" id="1_ne2hd"]
+
+[node name="sw_kit_ServiceDeckTanks" type="Node3D" unique_id=404919960]
+metadata/ftf_asset_id = "sw_kit_ServiceDeckTanks"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(130.19754, 171.0575, 84)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=557894204]
+
+[node name="ServiceDeckTanks" type="MeshInstance3D" parent="Greybox" unique_id=1031918356]
+mesh = ExtResource("1_ne2hd")

@@ -1,34 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_v61wn"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_xqhos"]
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_glow.tres" id="3_oqo8s"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_Portal/ut_kit_Portal.tscn" id="1_edyw3"]
 
 [node name="ut_spirerun_Portals_Portal3" type="Node3D" unique_id=384005818]
 metadata/ftf_asset_id = "ut_spirerun_Portals_Portal3"
 metadata/ftf_district = "spirerun"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(8, 101.996414, 96)
+metadata/ftf_greybox_size = Vector3(8, 110, 96)
 metadata/ftf_source_nodes = PackedStringArray("Portals/Portal3/PierL", "Portals/Portal3/PierR", "Portals/Portal3/Lintel", "Portals/Portal3/LintelGlow")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=1032173360]
 
-[node name="PierL" type="MeshInstance3D" parent="Greybox" unique_id=1540218479]
-transform = Transform3D(0, 0, -8, 0, 101.996414, 0, 8, 0, 0, 0, 50.998, -44.000004)
-material_override = ExtResource("1_v61wn")
-mesh = ExtResource("2_xqhos")
-
-[node name="PierR" type="MeshInstance3D" parent="Greybox" unique_id=747904056]
-transform = Transform3D(0, 0, -8, 0, 101.996414, 0, 8, 0, 0, 0, 50.998, 44.000004)
-material_override = ExtResource("1_v61wn")
-mesh = ExtResource("2_xqhos")
-
-[node name="Lintel" type="MeshInstance3D" parent="Greybox" unique_id=1767820116]
-transform = Transform3D(-2.0980835e-05, 0, -8, 0, 10, 0, 96, 0, 0, 0, 96.996, 0)
-material_override = ExtResource("1_v61wn")
-mesh = ExtResource("2_xqhos")
-
-[node name="LintelGlow" type="MeshInstance3D" parent="Greybox" unique_id=2093807417]
-transform = Transform3D(-1.7166138e-05, 0, -1, 0, 0.6, 0, 80, 0, 0, 0, 91.69601, 0)
-material_override = ExtResource("3_oqo8s")
-mesh = ExtResource("2_xqhos")
+[node name="Portal_01" type="Node3D" parent="Greybox" unique_id=1326432052 instance=ExtResource("1_edyw3")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 101.996, 0)
+metadata/ftf_asset_id = "ut_kit_Portal"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(96, 110, 8)

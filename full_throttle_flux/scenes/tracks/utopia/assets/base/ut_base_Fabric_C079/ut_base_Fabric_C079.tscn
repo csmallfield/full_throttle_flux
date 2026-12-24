@@ -1,23 +1,28 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_21kla"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_wojpu"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_CourtBar122/ut_kit_CourtBar122.tscn" id="1_21kla"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_CourtBar209/ut_kit_CourtBar209.tscn" id="2_wojpu"]
 
 [node name="ut_base_Fabric_C079" type="Node3D" unique_id=1272835583]
 metadata/ftf_asset_id = "ut_base_Fabric_C079"
 metadata/ftf_district = "base"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(240.50531, 55.89209, 122.68222)
+metadata/ftf_greybox_size = Vector3(238.01567, 82.082306, 122.95694)
 metadata/ftf_source_nodes = PackedStringArray("Fabric/Band_court_735/C079/Arc0_0", "Fabric/Band_court_735/C079/Rad1")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=2006197197]
 
-[node name="Arc0_0" type="MeshInstance3D" parent="Greybox" unique_id=684607701]
-transform = Transform3D(17.956358, 0, 8.471358, 0, 55.89209, 0, -1.2527, 0, 121.42951, 107.039, 27.946001, 0)
-material_override = ExtResource("1_21kla")
-mesh = ExtResource("2_wojpu")
+[node name="CourtBar122_01" type="Node3D" parent="Greybox" unique_id=826437572 instance=ExtResource("1_21kla")]
+transform = Transform3D(0.99757516, 0, 0.069598265, 0, 1, 0, -0.069598265, 0, 0.99757516, 107.039, 55.89205, 0)
+metadata/ftf_asset_id = "ut_kit_CourtBar122"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(18, 80, 122)
 
-[node name="Rad1" type="MeshInstance3D" parent="Greybox" unique_id=1279392409]
-transform = Transform3D(0, 0, 214, 0, 53.809464, 0, -18, 0, 1.335144e-05, -13.253, 26.905, -51.605003)
-material_override = ExtResource("1_21kla")
-mesh = ExtResource("2_wojpu")
+[node name="CourtBar209_01" type="Node3D" parent="Greybox" unique_id=1926349917 instance=ExtResource("2_wojpu")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.253, 53.80975, -51.605)
+metadata/ftf_asset_id = "ut_kit_CourtBar209"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(18, 80, 209)

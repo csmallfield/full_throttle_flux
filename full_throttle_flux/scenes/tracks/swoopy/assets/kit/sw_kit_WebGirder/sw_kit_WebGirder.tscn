@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_web_girder.res" id="1_ixdlk"]
+
+[node name="sw_kit_WebGirder" type="Node3D" unique_id=1437115793]
+metadata/ftf_asset_id = "sw_kit_WebGirder"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(9, 10, 48)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1597836506]
+
+[node name="WebGirder" type="MeshInstance3D" parent="Greybox" unique_id=874637752]
+mesh = ExtResource("1_ixdlk")

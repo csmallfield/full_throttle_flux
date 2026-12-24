@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_tower_crown.res" id="1_trslu"]
+
+[node name="sw_kit_TowerCrown" type="Node3D" unique_id=534752231]
+metadata/ftf_asset_id = "sw_kit_TowerCrown"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(63, 261.45627, 48)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=882065654]
+
+[node name="TowerCrown" type="MeshInstance3D" parent="Greybox" unique_id=1580755397]
+mesh = ExtResource("1_trslu")

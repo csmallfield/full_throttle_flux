@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_bay_pavilion.res" id="1_0fo5b"]
+
+[node name="ut_kit_BayPavilion" type="Node3D" unique_id=1800271393]
+metadata/ftf_asset_id = "ut_kit_BayPavilion"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(70, 70, 40)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=2063593912]
+
+[node name="BayPavilion" type="MeshInstance3D" parent="Greybox" unique_id=2068848377]
+mesh = ExtResource("1_0fo5b")

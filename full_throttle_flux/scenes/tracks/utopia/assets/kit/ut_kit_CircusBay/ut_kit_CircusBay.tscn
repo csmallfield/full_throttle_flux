@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/utopia/meshes/gen_kit_circus_bay.res" id="1_yem6a"]
+
+[node name="ut_kit_CircusBay" type="Node3D" unique_id=1432535776]
+metadata/ftf_asset_id = "ut_kit_CircusBay"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(30, 80, 26)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1575682513]
+
+[node name="CircusBay" type="MeshInstance3D" parent="Greybox" unique_id=1615032801]
+mesh = ExtResource("1_yem6a")

@@ -28,8 +28,8 @@ func _initialize() -> void:
 	root.add_child(cam)
 	cam.make_current()
 	var ship: Node3D = null
-	if FileAccess.file_exists("res://scenes/red_yellowmodel.tscn"):
-		ship = load("res://scenes/red_yellowmodel.tscn").instantiate()
+	if FileAccess.file_exists("res://scenes/ships/variants/variant_kestrel.tscn"):
+		ship = load("res://scenes/ships/variants/variant_kestrel.tscn").instantiate()
 		root.add_child(ship)
 	await process_frame
 	var h := TrackSplineHelper.new(track)
@@ -90,9 +90,7 @@ func _initialize() -> void:
 			cam.look_at_from_position(cam_pos, aim, u)
 			if ship:
 				ship.visible = shot.get("ship", true)
-				ship.scale = Vector3.ONE * 1.808
 				ship.global_transform = Transform3D(Basis.looking_at(fwd, u), ship_pos)
-				ship.scale = Vector3.ONE * 1.808
 		else:
 			if ship: ship.visible = false
 			var pos := Vector3(shot["pos"][0], shot["pos"][1], shot["pos"][2])

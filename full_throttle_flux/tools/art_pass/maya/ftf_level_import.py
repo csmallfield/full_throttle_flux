@@ -8,6 +8,12 @@ Reads <level>_assets.json written by tools/art_pass/export_level_assets.gd
       _library         hidden: one copy of every source (guide or your art)
       <district>       one group per district
         <asset id>     an instance of its source, placed from the JSON
+        <asset id>     or, for an assembly, a group of instances of its components
+
+An assembly (Swoopy's supports, webs, overhead clusters ...) is built from a
+small kit of components, so one model in kit/<component id>/ shows up in
+every assembly that uses it. Put <asset id>.ma in the assembly's own folder
+to replace that one assembly with a model of its own.
 
 Your art replaces the guide automatically: if <district>/<id>/ next to the
 guide holds <id>.ma, <id>.mb or <id>_art.fbx, that file is referenced instead.
@@ -28,6 +34,9 @@ Modelling an asset (Edit / Back):
     ftf.back()            # saves the asset, reopens the level scene, swaps in new art
     ftf.refresh()         # in a level scene: swaps guides that now have art, no rebuild
     ftf.select_same()     # selects every placement that shares the selected one's model
+
+In an assembly, Edit opens the component you selected, and Same selects that
+component in every assembly.
 
 Model the asset at the origin, under the <id> group. The guide is tagged
 ftf_guide and hidden when the file is used in a level. Nothing is ever moved
@@ -194,6 +203,18 @@ def _instance_under(src_kids, parent_obj, name):
     return fn.fullPathName()
 
 
+def _source_kids(src, asset, level, lib, is_art, sources, source_kids):
+    """Loads a source file into _library once and returns its children, which
+    every placement of it instances."""
+    if src not in sources:
+        sid = _source(asset)
+        g = _load(src, _ns(level, ("art_" if is_art else "guide_") + sid), "src_" + sid, reference=is_art)
+        sources[src] = mc.ls(mc.parent(g, lib), long=True)[0]
+        fn = om.MFnDagNode(_mobject(sources[src]))
+        source_kids[src] = [fn.child(c) for c in range(fn.childCount())]
+    return source_kids[src]
+
+
 def _tag(node, asset, has_art):
     for attr, val in (("ftf_id", asset["id"]), ("ftf_source", _source(asset)), ("ftf_district", asset["district"]),
                       ("ftf_tier", asset.get("tier", "")), ("ftf_scene", asset.get("scene", ""))):
@@ -246,6 +267,25 @@ def build(json_path=None, use_art=True, with_track=True):
         else:
             mc.warning("track FBX missing (%s): run glb_to_fbx.py" % tpath)
 
+    if with_track and data.get("track", {}).get("guides"):
+        gpath = os.path.join(base, os.path.splitext(data["track"]["guides"])[0] + ".fbx")
+        if os.path.isfile(gpath):
+            # the space to keep empty (wireframe) and an arrow every 100 m of the lap
+            g = _load(gpath, _ns(level, "guides"), "track_guides", reference=True)
+            g = mc.ls(mc.parent(g, top), long=True)[0]
+            for loc in mc.listRelatives(g, allDescendents=True, type="locator", fullPath=True) or []:
+                mc.setAttr(loc + ".visibility", False)
+            kids = mc.listRelatives(g, allDescendents=True, type="transform", fullPath=True) or []
+            short = lambda n: n.split("|")[-1].split(":")[-1]
+            for name, display in (("clearance", 1), ("markers", 2)):
+                nodes = [n for n in kids if short(n) == name]
+                if nodes:
+                    lay = mc.createDisplayLayer(name="ftf_%s_%s" % (level, name), empty=True)
+                    mc.editDisplayLayerMembers(lay, nodes, noRecurse=True)
+                    mc.setAttr(lay + ".displayType", display)
+        else:
+            mc.warning("track guides FBX missing (%s): run glb_to_fbx.py" % gpath)
+
     assets = data["assets"]
     interactive = not mc.about(batch=True)
     if interactive:
@@ -258,6 +298,7 @@ def build(json_path=None, use_art=True, with_track=True):
     sets = {}
     missing = []
     placed = 0
+    placed_parts = 0
     try:
         for i, a in enumerate(assets):
             if interactive:
@@ -272,7 +313,35 @@ def build(json_path=None, use_art=True, with_track=True):
                 district_obj[d] = _mobject(districts[d])
                 lay = mc.createDisplayLayer(name="ftf_%s_%s" % (level, d), empty=True)
                 mc.editDisplayLayerMembers(lay, districts[d], noRecurse=True)
-            if src is None and a.get("kind") == "light":
+            parts = a.get("parts") or []
+            if art is None and parts:
+                # an assembly: a group at the asset's placement, one instance per component
+                node = mc.createNode("transform", name=a["id"], parent=districts[d])
+                node = mc.ls(node, long=True)[0]
+                node_obj = _mobject(node)
+                all_art = True
+                if src is not None:
+                    # what the assembly has besides components (swept tunnel walls)
+                    own = _instance_under(_source_kids(src, a, level, lib, False, sources, source_kids),
+                                          node_obj, a["id"] + "_own")
+                for p in parts:
+                    part_art = _find_art(base, p) if use_art else None
+                    psrc = part_art or _guide_fbx(base, p)
+                    if psrc is None:
+                        missing.append("%s/%s" % (a["id"], p["id"]))
+                        continue
+                    all_art = all_art and bool(part_art)
+                    kids = _source_kids(psrc, p, level, lib, bool(part_art), sources, source_kids)
+                    child = _instance_under(kids, node_obj, p["id"])
+                    pm = list(p["matrix"])
+                    pm[12], pm[13], pm[14] = pm[12] * k, pm[13] * k, pm[14] * k
+                    mc.xform(child, matrix=pm, worldSpace=False)
+                    for attr, val in (("ftf_id", p["id"]), ("ftf_source", _source(p))):
+                        mc.addAttr(child, longName=attr, dataType="string")
+                        mc.setAttr(child + "." + attr, val, type="string")
+                    placed_parts += 1
+                art = all_art  # for the ftf_has_art tag
+            elif src is None and a.get("kind") == "light":
                 # light-only asset (deck lights): a 1 m locator marks it
                 node = mc.createNode("transform", name=a["id"], parent=districts[d])
                 node = mc.ls(node, long=True)[0]
@@ -282,14 +351,8 @@ def build(json_path=None, use_art=True, with_track=True):
                 missing.append(a["id"])
                 continue
             else:
-                if src not in sources:
-                    sid = _source(a)
-                    g = _load(src, _ns(level, ("art_" if art else "guide_") + sid),
-                              "src_" + sid, reference=bool(art))
-                    sources[src] = mc.ls(mc.parent(g, lib), long=True)[0]
-                    fn = om.MFnDagNode(_mobject(sources[src]))
-                    source_kids[src] = [fn.child(c) for c in range(fn.childCount())]
-                node = _instance_under(source_kids[src], district_obj[d], a["id"])
+                kids = _source_kids(src, a, level, lib, bool(art), sources, source_kids)
+                node = _instance_under(kids, district_obj[d], a["id"])
             m = list(a["matrix"])
             m[12], m[13], m[14] = m[12] * k, m[13] * k, m[14] * k
             mc.xform(node, matrix=m, worldSpace=False)
@@ -304,6 +367,8 @@ def build(json_path=None, use_art=True, with_track=True):
             mc.progressWindow(endProgress=True)
     mc.select(clear=True)
     msg = "FTF %s: %d assets placed from %d sources (%s units)" % (level, placed, len(sources), unit)
+    if placed_parts:
+        msg += ", %d component placements" % placed_parts
     if missing:
         msg += "; %d without an FBX guide (run glb_to_fbx.py): %s" % (
             len(missing), ", ".join(missing[:5]) + (" ..." if len(missing) > 5 else ""))
@@ -410,6 +475,27 @@ def _placement_of(node):
     return place, None
 
 
+def _placements(top):
+    """Every placement under an FTF_<level> group as (node, components). The
+    components are the instances inside an assembly; empty for other assets."""
+    out = []
+    for d in mc.listRelatives(top, children=True, type="transform", fullPath=True) or []:
+        for n in mc.listRelatives(d, children=True, type="transform", fullPath=True) or []:
+            if mc.attributeQuery("ftf_source", node=n, exists=True):
+                kids = mc.listRelatives(n, children=True, type="transform", fullPath=True) or []
+                out.append((n, [k for k in kids if mc.attributeQuery("ftf_source", node=k, exists=True)]))
+    return out
+
+
+def _by_source(data):
+    """{source id: a JSON entry that uses it}, assets and kit components."""
+    out = {}
+    for a in data["assets"]:
+        for x in [a] + (a.get("parts") or []):
+            out.setdefault(_source(x), x)
+    return out
+
+
 def _asset_target(place, top):
     """(source id, folder, guide FBX or None) for a placement."""
     json_path = mc.getAttr(top + "." + TAG)
@@ -423,10 +509,10 @@ def _asset_target(place, top):
     sid = mc.getAttr(place + ".ftf_source")
     with open(json_path, "r") as f:
         data = json.load(f)
-    for a in data["assets"]:
-        if _source(a) == sid:
-            return sid, os.path.join(base, a["district"], sid), _guide_fbx(base, a)
-    raise RuntimeError("%s is not in %s" % (sid, json_path))
+    a = _by_source(data).get(sid)
+    if a is None:
+        raise RuntimeError("%s is not in %s" % (sid, json_path))
+    return sid, os.path.join(base, a["district"], sid), _guide_fbx(base, a)
 
 
 def _save_scene(why):
@@ -493,6 +579,9 @@ def edit_selected(node=None):
     if not place or not top:
         mc.warning("FTF Edit: %s is not part of an FTF build" % node)
         return None
+    if dict(_placements(top)).get(place):
+        mc.warning("FTF Edit: %s is an assembly of kit components. Select one of its components" % place.split("|")[-1])
+        return None
     sid, folder, guide = _asset_target(place, top)
     level_scene = mc.file(q=True, sceneName=True)
     if mc.file(q=True, modified=True) or not level_scene:
@@ -528,6 +617,13 @@ def back():
     return refresh()
 
 
+def _is_art(src):
+    """True if a _library source is an art file: those are referenced, guides
+    are imported."""
+    kids = mc.listRelatives(src, children=True, fullPath=True) if mc.objExists(src) else None
+    return bool(kids) and mc.referenceQuery(kids[0], isNodeReferenced=True)
+
+
 def refresh():
     """In a scene with FTF builds: placements still showing a guide whose
     asset now has art are switched to that art, without a rebuild. (Art that
@@ -556,20 +652,22 @@ def refresh():
                 swapped += len(stale)
             continue
         level = data["level"]
-        by_source = {}
-        for a in data["assets"]:
-            by_source.setdefault(_source(a), a)
+        by_source = _by_source(data)
         lib = top + "|_library"
         places = {}
-        for d in mc.listRelatives(top, children=True, type="transform", fullPath=True) or []:
-            for n in mc.listRelatives(d, children=True, type="transform", fullPath=True) or []:
-                if mc.attributeQuery("ftf_source", node=n, exists=True) and not mc.getAttr(n + ".ftf_has_art"):
-                    places.setdefault(mc.getAttr(n + ".ftf_source"), []).append(n)
+        assemblies = []
+        for n, parts in _placements(top):
+            if mc.getAttr(n + ".ftf_has_art"):
+                continue
+            if parts:
+                assemblies.append((n, parts))
+            for x in parts or [n]:
+                places.setdefault(mc.getAttr(x + ".ftf_source"), []).append(x)
         for sid, nodes in places.items():
             a = by_source.get(sid)
             art = _find_art(base, a) if a else None
             old = lib + "|src_" + sid
-            if not art or not mc.objExists(old):
+            if not art or not mc.objExists(old) or _is_art(old):
                 continue
             g = _load(art, _ns(level, "art_" + sid), "src_new_" + sid, reference=True)
             g = mc.ls(mc.parent(g, lib), long=True)[0]
@@ -583,7 +681,8 @@ def refresh():
                     fn.removeChild(k)
                 for k in new_kids:
                     fn.addChild(k, om.MFnDagNode.kNextPos, True)
-                mc.setAttr(n + ".ftf_has_art", True)
+                if mc.attributeQuery("ftf_has_art", node=n, exists=True):  # not on components
+                    mc.setAttr(n + ".ftf_has_art", True)
             mc.delete(old)
             mc.rename(g, "src_" + sid)
             gns = _ns(level, "guide_" + sid)
@@ -593,6 +692,9 @@ def refresh():
                 except RuntimeError:
                     pass
             swapped += 1
+        for n, parts in assemblies:
+            if all(_is_art(lib + "|src_" + mc.getAttr(p + ".ftf_source")) for p in parts):
+                mc.setAttr(n + ".ftf_has_art", True)
     mc.select(clear=True)
     print("FTF refresh: %d asset(s) switched to art" % swapped)
     return swapped
@@ -608,7 +710,8 @@ SHELF = (
 
 def select_same(node=None):
     """Selects every placement that shares the selected one's model (its
-    ftf_source): the instances of it. Placements are unique transforms; only
+    ftf_source): the instances of it, in every assembly if it is a kit
+    component. Placements are unique transforms; only
     the geometry under them is shared."""
     if node is None:
         sel = mc.ls(selection=True, long=True)
@@ -621,11 +724,8 @@ def select_same(node=None):
         mc.warning("FTF: %s is not a level placement" % node)
         return []
     sid = mc.getAttr(place + ".ftf_source")
-    same = []
-    for d in mc.listRelatives(top, children=True, type="transform", fullPath=True) or []:
-        for n in mc.listRelatives(d, children=True, type="transform", fullPath=True) or []:
-            if mc.attributeQuery("ftf_source", node=n, exists=True) and mc.getAttr(n + ".ftf_source") == sid:
-                same.append(n)
+    same = [x for n, parts in _placements(top) for x in [n] + parts
+            if mc.getAttr(x + ".ftf_source") == sid]
     mc.select(same, replace=True)
     if len(same) == 1:
         msg = "FTF Same: %s is unique, the only placement of its model" % sid

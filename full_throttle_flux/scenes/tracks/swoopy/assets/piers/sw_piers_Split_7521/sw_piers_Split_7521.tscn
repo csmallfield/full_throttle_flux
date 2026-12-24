@@ -1,16 +1,66 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_piers_pier_7521.res" id="1_lgrdx"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_PierHead/sw_kit_PierHead.tscn" id="1_vbfnw"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_PierFork/sw_kit_PierFork.tscn" id="2_5ijyt"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_PierShaftB/sw_kit_PierShaftB.tscn" id="3_k285k"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_PierShaftC/sw_kit_PierShaftC.tscn" id="4_3dwx1"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/swoopy/assets/kit/sw_kit_PierBase/sw_kit_PierBase.tscn" id="5_copou"]
 
-[node name="sw_piers_Split_7521" type="Node3D" unique_id=1925874145]
+[node name="sw_piers_Split_7521" type="Node3D" unique_id=926907993]
 metadata/ftf_asset_id = "sw_piers_Split_7521"
 metadata/ftf_district = "piers"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(49.170837, 482.7784, 73.128815)
 metadata/ftf_source_nodes = PackedStringArray("Supports/Split_7521")
+metadata/ftf_assembly = true
+metadata/ftf_greybox_size = Vector3(51.467785, 483.08746, 77.26871)
 
-[node name="Greybox" type="Node3D" parent="." unique_id=2146002465]
+[node name="Greybox" type="Node3D" parent="." unique_id=1524773910]
 
-[node name="Split_7521" type="MeshInstance3D" parent="Greybox" unique_id=1490108985]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 207.34001, 520, -213.686)
-mesh = ExtResource("1_lgrdx")
+[node name="PierHead_01" type="Node3D" parent="Greybox" unique_id=1670252264 instance=ExtResource("1_vbfnw")]
+transform = Transform3D(-0.077882916, -0.013246818, -0.9968746, 0.12256952, 0.99219894, -0.02276069, 0.9893993, -0.1239591, -0.07565169, 0.16558838, 480.89172, 1.5494843)
+metadata/ftf_asset_id = "sw_kit_PierHead"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(28, 15.703927, 16)
+
+[node name="PierFork_01" type="Node3D" parent="Greybox" unique_id=1007765696 instance=ExtResource("2_5ijyt")]
+transform = Transform3D(-0.075671285, 0, -0.99713284, 0, 1, 0, 0.99713284, 0, -0.075671285, 0.30467224, 267.47363, 2.851059)
+metadata/ftf_asset_id = "sw_kit_PierFork"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(32, 200, 16)
+
+[node name="PierShaftB_01" type="Node3D" parent="Greybox" unique_id=21775738 instance=ExtResource("3_k285k")]
+transform = Transform3D(-0.075671285, 0, -0.99713284, 0, 1, 0, 0.99713284, 0, -0.075671285, 0.30467224, 203.47363, 2.851059)
+metadata/ftf_asset_id = "sw_kit_PierShaftB"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(29, 64, 19)
+
+[node name="PierShaftB_02" type="Node3D" parent="Greybox" unique_id=690202347 instance=ExtResource("3_k285k")]
+transform = Transform3D(-0.075671285, 0, -0.99713284, 0, 1, 0, 0.99713284, 0, -0.075671285, 0.30467224, 139.47363, 2.851059)
+metadata/ftf_asset_id = "sw_kit_PierShaftB"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(29, 64, 19)
+
+[node name="PierShaftC_01" type="Node3D" parent="Greybox" unique_id=769399720 instance=ExtResource("4_3dwx1")]
+transform = Transform3D(-0.075671285, 0, -0.99713284, 0, 1, 0, 0.99713284, 0, -0.075671285, 0.30467224, 75.47363, 2.851059)
+metadata/ftf_asset_id = "sw_kit_PierShaftC"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(37, 64, 24)
+
+[node name="PierShaftC_02" type="Node3D" parent="Greybox" unique_id=885971299 instance=ExtResource("4_3dwx1")]
+transform = Transform3D(-0.075671285, 0, -0.99713284, 0, 1, 0, 0.99713284, 0, -0.075671285, 0.30467224, 11.473633, 2.851059)
+metadata/ftf_asset_id = "sw_kit_PierShaftC"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(37, 64, 24)
+
+[node name="PierBase_01" type="Node3D" parent="Greybox" unique_id=166820533 instance=ExtResource("5_copou")]
+transform = Transform3D(-0.075671285, 0, -0.99713284, 0, 1, 0, 0.99713284, 0, -0.075671285, 0.30467224, 0, 2.851059)
+metadata/ftf_asset_id = "sw_kit_PierBase"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(74, 30, 46)

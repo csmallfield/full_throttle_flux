@@ -1,23 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/hairpin_alley/materials/night_concrete.tres" id="1_nm87p"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_s6jh3"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/hairpin_alley/assets/kit/hp_kit_Pylon/hp_kit_Pylon.tscn" id="1_lg4yl"]
 
 [node name="hp_ground_Pylon91" type="Node3D" unique_id=1613723725]
 metadata/ftf_asset_id = "hp_ground_Pylon91"
 metadata/ftf_district = "ground"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(7.225891, 112.546646, 41.260986)
+metadata/ftf_greybox_size = Vector3(8.165592, 138.37187, 96.84703)
 metadata/ftf_source_nodes = PackedStringArray("DeckPylons/Pylon91", "DeckPylons/Cap91")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=2046107865]
 
-[node name="Pylon91" type="MeshInstance3D" parent="Greybox" unique_id=161191164]
-transform = Transform3D(0.048853874, 0, -5.9999714, 0, 94.18112, 0, 15.599924, 0, 0.018790007, 0.032, 47.091003, 1.9000001)
-material_override = ExtResource("1_nm87p")
-mesh = ExtResource("2_s6jh3")
-
-[node name="Cap91" type="MeshInstance3D" parent="Greybox" unique_id=1037029597]
-transform = Transform3D(0, 0.0261, -7.199811, -19.00575, 3.2467477, 0.047078237, 39.683517, 1.554975, 0.022547483, 0, 101.397, 0)
-material_override = ExtResource("1_nm87p")
-mesh = ExtResource("2_s6jh3")
+[node name="Pylon_01" type="Node3D" parent="Greybox" unique_id=1135308525 instance=ExtResource("1_lg4yl")]
+transform = Transform3D(0, 0.007299947, -0.9999734, -0.4319084, 0.90189344, 0.00658395, 0.9019175, 0.43189687, 0.0031529085, 0, 101.397, 0)
+metadata/ftf_asset_id = "hp_kit_Pylon"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(44, 132.3, 7.2)

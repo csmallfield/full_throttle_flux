@@ -1,18 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_mid.tres" id="1_min5o"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_vg0mr"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_BackdropBlock/ut_kit_BackdropBlock.tscn" id="1_n00od"]
 
 [node name="ut_corner_Backdrop_B01" type="Node3D" unique_id=1167538222]
 metadata/ftf_asset_id = "ut_corner_Backdrop_B01"
 metadata/ftf_district = "corner"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(60, 187.42886, 50)
+metadata/ftf_greybox_size = Vector3(60, 220, 50)
 metadata/ftf_source_nodes = PackedStringArray("Backdrop/B01")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=1534623273]
 
-[node name="B01" type="MeshInstance3D" parent="Greybox" unique_id=1140808303]
-transform = Transform3D(1.1444092e-05, 0, 60, 0, 187.42888, 0, -50, 0, 1.7166138e-05, 0, 93.714005, 0)
-material_override = ExtResource("1_min5o")
-mesh = ExtResource("2_vg0mr")
+[node name="BackdropBlock_01" type="Node3D" parent="Greybox" unique_id=1710935798 instance=ExtResource("1_n00od")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 187.42845, 0)
+metadata/ftf_asset_id = "ut_kit_BackdropBlock"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(50, 220, 60)

@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ships/ship_paint.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://assets/ships/kestrel/textures/T_KST_Spars_BaseColor.png" id="base_map"]
+[ext_resource type="Texture2D" path="res://assets/ships/kestrel/textures/T_KST_Spars_MRCW.png" id="mrcw_map"]
+[ext_resource type="Texture2D" path="res://assets/ships/kestrel/textures/T_KST_Spars_Normal_GL.png" id="normal_map"]
+[ext_resource type="Texture2D" path="res://assets/ships/kestrel/textures/T_KST_Spars_Emissive.png" id="emissive_map"]
+[ext_resource type="Texture2D" path="res://assets/ships/kestrel/textures/T_KST_Spars_Team.png" id="team_map"]
+
+[resource]
+resource_name = "m_kestrel_spars"
+shader = ExtResource("s")
+shader_parameter/has_team = true
+shader_parameter/coat_roughness = 0.9
+shader_parameter/paint_min_roughness = 0.5
+shader_parameter/emission_energy = 4.0
+shader_parameter/base_map = ExtResource("base_map")
+shader_parameter/mrcw_map = ExtResource("mrcw_map")
+shader_parameter/normal_map = ExtResource("normal_map")
+shader_parameter/emissive_map = ExtResource("emissive_map")
+shader_parameter/team_map = ExtResource("team_map")

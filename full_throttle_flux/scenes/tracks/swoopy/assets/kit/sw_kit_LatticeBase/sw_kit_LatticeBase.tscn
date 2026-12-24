@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/swoopy/meshes/gen_kit_lattice_base.res" id="1_d6lkf"]
+
+[node name="sw_kit_LatticeBase" type="Node3D" unique_id=1324019784]
+metadata/ftf_asset_id = "sw_kit_LatticeBase"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(95.01153, 289.38974, 66.98496)
+
+[node name="Greybox" type="Node3D" parent="." unique_id=1585894559]
+
+[node name="LatticeBase" type="MeshInstance3D" parent="Greybox" unique_id=1368581661]
+mesh = ExtResource("1_d6lkf")

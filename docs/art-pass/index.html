@@ -131,6 +131,7 @@ img.shot { cursor: zoom-in; }
     <li><a href="#back">Bringing art back</a></li>
     <li><a href="#families">Families</a></li>
     <li><a href="#clearance">Clearance</a></li>
+    <li><a href="#greybox">Gray boxing in Maya</a></li>
     <li class="group">Reference</li>
     <li><a href="#greebles">Greebles</a></li>
     <li><a href="#newdistrict">Converting a district</a></li>
@@ -157,6 +158,7 @@ img.shot { cursor: zoom-in; }
   <li><strong>A Maya importer</strong> that builds the whole level from that JSON, so you can model in context.</li>
 </ul>
 <p>When an asset's scene gets real art, every place it is used in the level updates. Placement never leaves Godot.</p>
+<p>A level that has only its track goes the other way round: <a href="#greybox">its gray box is made in Maya</a> and imported into the same asset scenes and layout.</p>
 <div class="note"><strong>Greebles are separate.</strong> They are one library shared by every level, and where they go is level editing (the <a href="../track-builder/">Track Builder</a>'s zones), so they have <a href="#greebles">their own export</a>.</div>
 </section>
 
@@ -200,12 +202,14 @@ img.shot { cursor: zoom-in; }
 <div class="tablewrap"><table>
   <thead><tr><th>Level</th><th>Prefix</th><th>Scenes</th><th>Placements</th><th>What became an asset</th></tr></thead>
   <tbody>
-    <tr><td>Utopia</td><td><code>ut</code></td><td>246</td><td>246</td><td>Set pieces stay whole (<code>ut_concourse_Gate</code>, <code>ut_canyon_Atrium</code>, <code>ut_hairpin_Pivot</code>): 32 hero. Rows of buildings, walls, pylons, portals and towers are one asset each (<code>ut_arcade_Flanks_N03</code>), as are the radial city's 102 buildings (<code>ut_base_Fabric_T003</code>): 213 family. The water is <code>env</code>.</td></tr>
-    <tr><td>Swoopy</td><td><code>sw</code></td><td>237</td><td>12,107</td><td>Every girder, support, truss link, overhead cluster and service deck (199 family), the 11 needles and 8 spires (hero), the clouds, ground and river (<code>env</code>), and a city of 11,885 blocks drawn from 15 <a href="#city">prototypes</a>.</td></tr>
+    <tr><td>Utopia</td><td><code>ut</code></td><td>293</td><td>246</td><td>Set pieces stay whole (<code>ut_concourse_Gate</code>, <code>ut_canyon_Atrium</code>, <code>ut_hairpin_Pivot</code>): 32 hero. Rows of buildings, walls, pylons, portals and towers are one asset each (<code>ut_arcade_Flanks_N03</code>), as are the radial city's 102 buildings (<code>ut_base_Fabric_T003</code>): 213 family. The water is <code>env</code>. 223 of them are assembled from a kit of 47 components (<code>ut_kit_PylonShaft</code>), placed 727 times.</td></tr>
+    <tr><td>Swoopy</td><td><code>sw</code></td><td>278</td><td>12,107</td><td>Every girder, support, truss link, overhead cluster and service deck (199 family), the 11 needles and 8 spires (hero), the clouds, ground and river (<code>env</code>), and a city of 11,885 blocks drawn from 15 <a href="#city">prototypes</a>. The supports, links, clusters, decks and needles (189 assets) are assemblies of 41 reusable components, placed 2,940 times.</td></tr>
   </tbody>
 </table></div>
 <ul>
   <li>Everything sits where it was, to the millimetre, with the same materials, and both levels still report 0 <a href="#clearance">clearance</a> intrusions.</li>
+  <li>Swoopy's structures are built from a kit: <code>assets/kit/sw_kit_PierShaftA</code>, <code>sw_kit_WebTruss</code>, <code>sw_kit_GalleryPortal</code> and 38 more, all placed at scale 1. Model a component once and every support, link or cluster that uses it follows. In Maya an assembly is a group of component instances. The list is under "The component kit" in <code>FTF_ART_PASS.md</code>.</li>
+  <li>Utopia's families and ten of its set pieces are built from a kit too: <code>assets/kit/ut_kit_RoundTower</code>, <code>ut_kit_FlankBlock</code>, <code>ut_kit_CourtBar94</code> and 44 more. A component's origin is at its top and its foot sinks into the water or ground, so one height serves every placement.</li>
   <li>In Swoopy's names the number is usually the distance along the lap: <code>sw_piers_Trestle_2124</code>, <code>sw_overhead_Gallery_0295</code>.</li>
   <li>Swoopy's city prototypes are split by footprint (a 27 m lot, a 54 × 27 m bar, a 54 × 54 m block) and height, and by its two materials (<code>A_</code> has the towers). Footprints hardly stretch; heights stretch 0.4–2.2 times. The full table is in <code>FTF_ART_PASS.md</code>.</li>
   <li>The <code>env</code> tier marks water, ground and cloud planes: their look comes from shaders, so they're placed like assets but not modelled like buildings.</li>
@@ -369,6 +373,7 @@ img.shot { cursor: zoom-in; }
 <pre><code>D:\03_projects\FTF_MPJ\data\level_assets\hairpin_alley\
   hairpin_alley_assets.json                    every placement: id, tier, scene, world matrix, size, track position
   _track\hairpin_alley_track.glb               road, walls and start posts baked from the CSG, world space
+  _track\hairpin_alley_guides.glb              the clearance envelope and an arrow every 100 m of the lap
   &lt;district&gt;\&lt;id&gt;\&lt;id&gt;_guide.glb               the asset's gray box at the origin
   &lt;district&gt;\&lt;id&gt;\&lt;id&gt;.ma|.mb|_art.fbx         your Maya work (optional; the level importer prefers it)</code></pre>
 <p>Guides carry one plain material per gray box material, named after it (<code>night_windows</code>, <code>night_windows_tower</code>, <code>night_screen</code>, <code>beacon_red</code>, <code>neon_cyan</code> ..), so you can see which parts were glass, screens or neon. Guides are stored per source, so the 611 city blocks share eight guides.</p>
@@ -399,6 +404,8 @@ ftf.install_shelf_button()   # adds FTF, Edit, Back and Same buttons</code></pre
   _library     hidden: one copy of each source
   track        the track FBX, referenced, on a
                reference layer (visible, not selectable)
+  track_guides the clearance envelope (wireframe) and
+               the 100 m distance arrows
   landmarks    one group per district, each on
                its own display layer
     hp_landmarks_Pin00   an instance of its source
@@ -413,6 +420,7 @@ ftf.install_shelf_button()   # adds FTF, Edit, Back and Same buttons</code></pre
       <li>Selection sets per tier: <code>ftf_hairpin_alley_hero</code>, <code>_family</code>, <code>_prototype</code>.</li>
       <li>Light-only placements (deck lights) appear as 1 m locators.</li>
       <li><strong>Instances:</strong> every placement is its own transform, so the Outliner lists each one, but placements with the same <code>ftf_source</code> share one model. Select one and press <strong>Same</strong> to select them all.</li>
+      <li><code>track_guides</code> holds the <a href="#clearance">clearance</a> envelope as a wireframe tube and a yellow arrow on the road every 100 m, named for its lap distance (<code>d0000</code>, <code>d0100</code> ..). Each has its own display layer to hide. They arrive after the level's next export.</li>
       <li>Works in a cm or m scene.</li>
     </ul>
   </div>
@@ -444,7 +452,7 @@ ftf.install_shelf_button()   # adds FTF, Edit, Back and Same buttons</code></pre
 <h3>Edit and Back</h3>
 <p>You never move an asset to the origin and back. Each asset has its own file at the origin, and only the level scene places it:</p>
 <ol class="steps">
-  <li><strong>Edit:</strong> select any part of a placement and press <strong>Edit</strong>. The level scene is saved, and the asset's file opens. The first time, Edit makes <code>&lt;id&gt;.ma</code> in the asset's working folder, with the guide on a reference layer and an empty <code>&lt;id&gt;</code> group for your model.</li>
+  <li><strong>Edit:</strong> select any part of a placement and press <strong>Edit</strong>. The level scene is saved, and the asset's file opens. The first time, Edit makes <code>&lt;id&gt;.ma</code> in the asset's working folder, with the guide on a reference layer and an empty <code>&lt;id&gt;</code> group for your model. In a structure built from kit components, Edit opens the component you clicked, and your model shows up in every structure that uses it.</li>
   <li><strong>Model</strong> under the <code>&lt;id&gt;</code> group, on top of the guide. The pivot is the game's, so the shape lines up at every placement.</li>
   <li><strong>Back:</strong> saves the asset, reopens the level scene and swaps the guide for your model on every placement of it, with no rebuild.</li>
 </ol>
@@ -466,6 +474,74 @@ ftf.install_shelf_button()   # adds FTF, Edit, Back and Same buttons</code></pre
 <p>New art must stay out of the space the ships fly through: nothing within ±31 m of the centreline sideways, from −2 to +19 m above the road, measured in the banked track frame. Check after your art goes in:</p>
 <pre><code>godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_6_live.tscn HairpinCity</code></pre>
 <p>It must still report 0 intrusions. Hairpin's gray box checks 1,370 meshes with none.</p>
+<p>In Maya the same space is the wireframe tube in <code>track_guides</code>, so you can see it while you model.</p>
+</section>
+
+<section id="greybox">
+<h2>Gray boxing in Maya</h2>
+<p>The Drop (<code>the_drop</code>, 7,100 m a lap) has only its track, so its gray box is made in Maya and brought into Godot. It ends up exactly like the converted levels: one scene per asset, placed in the level's layout.</p>
+<figure><img class="shot" src="img/drop_guides.jpg" alt="The Drop's start line: the road inside a translucent green tube, with a yellow arrow on the road pointing along the lap." width="1280" height="720" loading="lazy"><figcaption>What you gray box against: the track, the clearance envelope (green) and a distance arrow every 100 m. In Maya the envelope is a wireframe.</figcaption></figure>
+<ol class="steps">
+  <li><a href="#export">Export</a> <code>the_drop</code>, <a href="#fbx">convert to FBX</a>, and press <strong>FTF</strong> with <code>the_drop_assets.json</code>. You get the track and <code>track_guides</code>.</li>
+  <li>Model the gray box in its own group, <a href="#gb-names">grouped and named</a> as below.</li>
+  <li>Press <strong>chk</strong> for the <a href="#gb-check">flight check</a> and fix what it lists.</li>
+  <li>Press <strong>exp</strong>, then run the <a href="#gb-import">import</a> in Godot.</li>
+  <li>Repeat 2 to 4 as often as you like. Maya stays the source while you gray box.</li>
+</ol>
+
+<h3 id="gb-names">Grouping and naming</h3>
+<p>Put the gray box in a group at the top of the scene. Not inside <code>FTF_the_drop</code>: the level build deletes and remakes that.</p>
+<pre><code>the_drop_greybox          &lt;level&gt;_greybox
+  summit                  a district: lowercase letters, digits and _
+    StartTower            an asset: a group, or a single mesh
+      Shaft, Cap ...      anything below is that asset's gray box
+    Pylon01
+    Pylon02</code></pre>
+<div class="tablewrap"><table>
+  <tbody>
+    <tr><td>ID</td><td><code>td_&lt;district&gt;_&lt;Asset&gt;</code>: <code>td_summit_StartTower</code>. Asset names are letters, digits and <code>_</code>.</td></tr>
+    <tr><td>Placement</td><td>The asset node's rotation and scale. Turn assets about Y only and leave scale at 1.</td></tr>
+    <tr><td>Pivot</td><td>Worked out for you: the centre of the footprint at the lowest point, in the asset node's own axes. A group made with Ctrl+G needs nothing done to it.</td></tr>
+    <tr><td>Shared scenes</td><td>Assets with the same geometry share one scene, whether they are instances or plain duplicates. It is named after what their names have in common: <code>Pylon01</code> and <code>Pylon02</code> become <code>td_summit_Pylon</code>, placed twice. A stretched copy shares it too, with its scale in the placement.</td></tr>
+    <tr><td>Materials</td><td>One Godot material per Maya material name, in <code>scenes/tracks/the_drop/materials/</code>. It is made plain, with the Maya colour, the first time, and never overwritten. Faces on Maya's default material come in as <code>greybox</code>.</td></tr>
+    <tr><td>Tier</td><td><code>family</code>, unless the asset or its district has an <code>ftf_tier</code> attribute (<code>hero</code>, <code>family</code> or <code>env</code>). <code>gb.set_tier("hero")</code> sets it on the selection.</td></tr>
+    <tr><td>Left out</td><td>Hidden nodes, and anything that isn't a mesh (curves, lights, cameras).</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="gb-check">The flight check</h3>
+<p><code>ftf_greybox.py</code> sits next to <code>ftf_level_import.py</code>. Once, in the Script Editor:</p>
+<pre><code>import ftf_greybox as gb
+gb.install_shelf_buttons()   # adds "chk" and "exp" to the current shelf</code></pre>
+<p><strong>chk</strong> lists what it found. Click a line to select what it is about.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Level</th><th>What</th></tr></thead>
+  <tbody>
+    <tr><td>Error: stops the export</td><td>A district or asset name that breaks the rules. A mesh outside a district. A sheared or mirrored asset node. An unknown tier. Anything <strong>inside the clearance envelope</strong>, with the nearest distance arrow.</td></tr>
+    <tr><td>Warning</td><td>A Maya default name (<code>pCube9</code>). Scale other than 1. An asset tilted off vertical. Hidden or empty assets. Ignored node types. A very heavy or suspiciously tiny asset.</td></tr>
+    <tr><td>Info</td><td>How many placements, assets, districts and triangles.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>FTF gray box check, the_drop: NOT ready: 2 to fix (2 errors, 1 warnings)
+  [ERROR] basin|Beam: inside the clearance envelope near d0100 (at -100, 333, 6 m) ...
+  [ERROR] BadDistrict: district names are lowercase letters, digits and _ (rename 'BadDistrict')
+  [WARNING] basin|pCube9: still has Maya's default name: it becomes the asset's id
+  [INFO] the_drop_greybox: 10 placements of 7 assets in 2 districts, 144 triangles</code></pre>
+<div class="note">The clearance test is made against the envelope mesh itself, so <strong>the level has to be built in the same scene</strong>. Without it the check says so and tests everything else.</div>
+<p><strong>exp</strong> runs the check and, if there are no errors, writes <code>the_drop\_greybox\</code> next to <code>the_drop_assets.json</code>. <code>gb.export(force=True)</code> exports anyway and leaves out the assets with errors.</p>
+
+<h3 id="gb-import">Into Godot</h3>
+<pre><code>godot --path . -s res://tools/art_pass/import_greybox.gd -- the_drop [--in &lt;dir&gt;] [--dry-run] [--prune]</code></pre>
+<p>It writes each <a href="#assets">asset scene</a> (<code>assets/&lt;district&gt;/&lt;id&gt;/&lt;id&gt;.tscn</code>, with its gray box as <code>Greybox/Mesh</code>) and places it in <code>the_drop_layout.tscn</code>. The track scene already instances that layout, so the gray box is in the game the next time you run it.</p>
+<figure><img class="shot" src="img/drop_greybox.jpg" alt="The Drop in Godot with a gray tower topped by a red cap beside the start line, pylons under the road and a slab bridging it." width="1280" height="720" loading="lazy"><figcaption>A test gray box after the import: a tower, four pylons sharing one scene, and a bridge. Every vertex is where Maya had it.</figcaption></figure>
+<p>It is safe to run after every export:</p>
+<ul>
+  <li>An asset scene that already exists keeps everything except <code>Greybox/Mesh</code>, so art, lights and a hidden <code>Greybox</code> survive. Unchanged assets aren't rewritten.</li>
+  <li>Placements follow Maya: moved, added, and removed if they came from Maya. Anything you add to the layout in Godot is left alone.</li>
+  <li>Asset scenes Maya no longer has are listed, and deleted only with <code>--prune</code>.</li>
+</ul>
+<div class="tip"><strong>Settle names before adding art.</strong> Renaming an asset in Maya makes a new asset and leaves the old scene behind as stale.</div>
+<p>Then run the <a href="#clearance">clearance check</a> (<code>test_circuit_7_live.tscn DropCity</code>) and an <a href="#export">export</a>. The gray box comes back into <code>FTF_the_drop</code> as guides, so hide <code>the_drop_greybox</code> or the district layers to avoid seeing it twice. From here each asset is modelled and <a href="#back">brought back</a> like any other.</p>
 </section>
 
 <section id="greebles">
@@ -483,7 +559,7 @@ ftf.install_shelf_button()   # adds FTF, Edit, Back and Same buttons</code></pre
 
 <section id="newdistrict">
 <h2>Converting a district</h2>
-<p>For a new level or a new gray box district, the bake does the conversion once:</p>
+<p>For a gray box that Godot scripts generate, the bake does the conversion once. (A gray box <a href="#greybox">made in Maya</a> doesn't need it: its import writes the asset scenes directly.)</p>
 <pre><code>godot --path . -s res://tools/art_pass/bake_assets.gd -- &lt;level&gt; &lt;district&gt; [...] [--force]</code></pre>
 <ol class="steps">
   <li>List the level and its districts in <code>tools/art_pass/art_levels.gd</code>: which districts, each one's tier, and how its nodes group into assets (<code>child</code>: every child is an asset; <code>prefix</code>: nodes sharing a name stem are one asset). Under <code>child</code>, <code>split</code> breaks a container into one asset per child, as Utopia does with its rows of buildings.</li>
@@ -501,11 +577,14 @@ ftf.install_shelf_button()   # adds FTF, Edit, Back and Same buttons</code></pre
 <div class="tablewrap"><table>
   <thead><tr><th>To</th><th>Run</th></tr></thead>
   <tbody>
-    <tr><td>Export a level</td><td><code>godot --path . -s res://tools/art_pass/export_level_assets.gd -- &lt;level&gt; [--out &lt;dir&gt;] [--no-track]</code>, where <code>&lt;level&gt;</code> is <code>hairpin_alley</code>, <code>utopia</code> or <code>swoopy</code></td></tr>
+    <tr><td>Export a level</td><td><code>godot --path . -s res://tools/art_pass/export_level_assets.gd -- &lt;level&gt; [--out &lt;dir&gt;] [--no-track]</code>, where <code>&lt;level&gt;</code> is <code>hairpin_alley</code>, <code>utopia</code>, <code>swoopy</code> or <code>the_drop</code></td></tr>
     <tr><td>Convert to FBX</td><td><code>blender -b --factory-startup -P tools/art_pass/blender/glb_to_fbx.py -- &lt;export folder&gt; [--force] [--reverse]</code></td></tr>
     <tr><td>Build in Maya</td><td>the <strong>FTF</strong> shelf button, or <code>ftf.build(r"&lt;json&gt;")</code></td></tr>
     <tr><td>Select near a spot</td><td><code>ftf.select_near("hairpin_alley", &lt;lap metres&gt;, &lt;radius&gt;)</code></td></tr>
-    <tr><td>Check clearance</td><td><code>godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_6_live.tscn HairpinCity</code><br>Utopia: <code>test_circuit_3_live.tscn UtopiaCity</code>; Swoopy: <code>test_circuit_5_live.tscn SwoopyCity</code></td></tr>
+    <tr><td>Check clearance</td><td><code>godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_6_live.tscn HairpinCity</code><br>Utopia: <code>test_circuit_3_live.tscn UtopiaCity</code>; Swoopy: <code>test_circuit_5_live.tscn SwoopyCity</code>; The Drop: <code>test_circuit_7_live.tscn DropCity</code></td></tr>
+    <tr><td>Check a Maya gray box</td><td>the <strong>chk</strong> shelf button, or <code>gb.check()</code></td></tr>
+    <tr><td>Export a Maya gray box</td><td>the <strong>exp</strong> shelf button, or <code>gb.export()</code></td></tr>
+    <tr><td>Import it into Godot</td><td><code>godot --path . -s res://tools/art_pass/import_greybox.gd -- &lt;level&gt; [--in &lt;dir&gt;] [--dry-run] [--prune]</code></td></tr>
     <tr><td>Model an asset in Maya</td><td>Select a placement, press <strong>Edit</strong>, model, press <strong>Back</strong></td></tr>
     <tr><td>Export the greebles</td><td><code>godot --path . -s res://tools/art_pass/export_greebles.gd</code></td></tr>
     <tr><td>Bake a district</td><td><code>godot --path . -s res://tools/art_pass/bake_assets.gd -- &lt;level&gt; &lt;district&gt; [...] [--force]</code></td></tr>
@@ -545,7 +624,7 @@ ftf.install_shelf_button()   # adds FTF, Edit, Back and Same buttons</code></pre
 <section id="limits">
 <h2>Limits</h2>
 <ul>
-  <li><strong>Placement only goes one way</strong>, from Godot to Maya. Moving an asset in Maya does nothing in the game; move it in the <a href="#layout">layout</a> and export again. A small write-back (a JSON of moves applied to the layout) can be added if it's missed.</li>
+  <li><strong>Placement only goes one way</strong>, from Godot to Maya, once a level is converted. (A <a href="#greybox">gray box made in Maya</a> is the exception: its placements come from Maya for as long as you keep importing it.) Moving an asset in Maya does nothing in the game; move it in the <a href="#layout">layout</a> and export again. A small write-back (a JSON of moves applied to the layout) can be added if it's missed.</li>
   <li><strong>Prototypes can't hold lights</strong> or per-instance shader parameters.</li>
 </ul>
 <p>Fuller technical notes are in <a href="https://github.com/csmallfield/full_throttle_flux/blob/main/FTF_ART_PASS.md"><code>FTF_ART_PASS.md</code></a>. To retake the pictures on this page: the in-game ones with <code>tools/art_pass/art_pass_tour.gd</code>, the editor ones by opening <code>tools/art_pass/art_pass_tour.tscn</code> in the editor, both with <code>ART_TOUR</code> set to a folder; and the Maya ones with <code>tools/art_pass/maya/ftf_tour_shots.py</code>. Each script says how at its top.</p>

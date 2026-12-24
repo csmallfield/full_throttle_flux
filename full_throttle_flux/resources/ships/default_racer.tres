@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_profile")
+display_name = "Kestrel"
 description = "A balanced ship suitable for all tracks. Good handling and speed."
 manufacturer = "Flux Industries"
 recordable = true

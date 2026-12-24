@@ -1,18 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://scenes/tracks/utopia/materials/greybox_light.tres" id="1_aglah"]
-[ext_resource type="BoxMesh" path="res://scenes/tracks/utopia/meshes/unit_box.tres" id="2_hl0wq"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/utopia/assets/kit/ut_kit_FlankBlock/ut_kit_FlankBlock.tscn" id="1_rboc2"]
 
 [node name="ut_arcade_Flanks_N02" type="Node3D" unique_id=767028135]
 metadata/ftf_asset_id = "ut_arcade_Flanks_N02"
 metadata/ftf_district = "arcade"
 metadata/ftf_tier = "family"
-metadata/ftf_greybox_size = Vector3(44, 144, 40)
+metadata/ftf_greybox_size = Vector3(48, 190, 42)
 metadata/ftf_source_nodes = PackedStringArray("Flanks/N02")
+metadata/ftf_assembly = true
 
 [node name="Greybox" type="Node3D" parent="." unique_id=1419654901]
 
-[node name="N02" type="MeshInstance3D" parent="Greybox" unique_id=1155739574]
-transform = Transform3D(-2.861023e-06, 0, 43.999996, 0, 144, 0, -40, 0, -3.33786e-06, 0, 72, 0)
-material_override = ExtResource("1_aglah")
-mesh = ExtResource("2_hl0wq")
+[node name="FlankBlock_01" type="Node3D" parent="Greybox" unique_id=1067494840 instance=ExtResource("1_rboc2")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 144, 0)
+metadata/ftf_asset_id = "ut_kit_FlankBlock"
+metadata/ftf_district = "kit"
+metadata/ftf_tier = "component"
+metadata/ftf_greybox_size = Vector3(42, 190, 48)
