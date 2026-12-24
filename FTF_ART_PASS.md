@@ -169,10 +169,12 @@ godot --headless --path . -s res://tools/utopia/check_clearance.gd -- res://scen
 
 ## Bringing art back
 
-1. Model in Maya against `<id>_guide.fbx`, alone or in context with the level importer (below). Save your work as `<id>.ma` in the asset's working folder, and the level scene shows it in place of the guide.
-2. Export FBX or glTF with textures into `scenes/tracks/<level>/assets/<district>/<id>/`.
+1. Model in Maya at the origin: in the level scene, select any placement and press **Edit** (below). Save, then press **Back**, and every placement of that asset shows your model.
+2. From that same asset file, export FBX or glTF with textures into `scenes/tracks/<level>/assets/<district>/<id>/`.
 3. Open `<id>.tscn`, instance your model under the root, hide `Greybox`, add lights or anything else you want.
 4. Every placement of that asset in the layout updates.
+
+Nothing is moved by hand at any step: every asset file stays at the origin, and the layout in Godot holds where each placement goes.
 
 For families: make an archetype scene (for example `assets/frontage/_archetypes/podium_tower_a.tscn`), then replace the contents of each member's scene with an instance of it, or make the member an inherited scene. Each placement keeps its own ID and scene, so any single one can still become special.
 
@@ -495,7 +497,7 @@ In Maya's Script Editor (Python tab), once:
 import sys
 sys.path.append(r"D:/06_GitHub/Godot/full_throttle_flux/full_throttle_flux/tools/art_pass/maya")
 import ftf_level_import as ftf
-ftf.install_shelf_button()   # adds an "FTF" button to the current shelf
+ftf.install_shelf_button()   # adds FTF, Edit, Back and Same buttons to the current shelf
 ```
 
 Then press **FTF** and pick `hairpin_alley_assets.json`. It builds:
@@ -514,6 +516,7 @@ FTF_hairpin_alley
 * **Your art replaces the guide automatically:** if the asset's (or, for shared scenes, the source's) working folder has `<id>.ma`, `<id>.mb` or `<id>_art.fbx`, that file is **referenced** instead of the guide. Edit the asset file, reload the reference, and the level scene follows.
 * **Assemblies** come in as a group at the asset's placement holding one instance per component, so the 2,940 component placements in Swoopy share 41 sources (Hairpin: 641 from 28). Anything an assembly has besides components, such as a tunnel's swept walls, is its own guide, instanced as `<id>_own`. A component's art goes in `kit/<component id>/<component id>.ma`; a model for one whole assembly goes in that assembly's own folder and replaces its components.
 * Light-only placements (deck lights) appear as 1 m locators.
+* **Instances:** each placement is its own transform, named after its game ID, so the Outliner lists every one. Only the geometry under it is shared with the hidden `_library` source. Placements with the same `ftf_source` share one model: select one and press **Same** (`ftf.select_same()`) to select them all. In Swoopy, 11,885 of the 12,107 placements are 15 city prototypes; everything else is placed once.
 * Each build has its own namespaces (`ftf_<level>__...`), so several levels and the greeble library can be in one scene, and rebuilding one leaves the others alone.
 * Every placed node has `ftf_id`, `ftf_source`, `ftf_district`, `ftf_tier`, `ftf_scene`, `track_d`, `track_lat` and `ftf_has_art` attributes.
 * Selection sets per tier (`ftf_hairpin_alley_hero`, `ftf_hairpin_alley_family`).
@@ -523,6 +526,14 @@ FTF_hairpin_alley
 * Tested in Maya 2027 and 2025: positions match Godot to the centimetre.
 
 Placements are instances of the library source, so once families share archetypes (an `archetype` field in the JSON), many placements will point at one file. That's where Bifrost or MASH setups can take over.
+
+### Modelling an asset: Edit and Back
+
+1. In the level scene, select any part of a placement and press **Edit**. The level scene is saved (it asks for a name if it has none), then the asset's file opens, at the origin. If it has no file yet, Edit makes `<id>.ma` in the asset's working folder: the guide on a reference layer (visible, not selectable) and an empty `<id>` group for your model. For a shared source (a city prototype, a greeble), that's the one file every placement uses. In an assembly, Edit opens the kit component you clicked, and Back swaps it in every assembly that uses it; **Same** selects it in all of them.
+2. Model under the `<id>` group, on top of or around the guide. Its pivot is the game's pivot, so the shape lines up wherever it is placed.
+3. Press **Back**. It saves the asset (or asks), reopens the level scene, and swaps the guide for your file on every placement of it, without a rebuild (`ftf.refresh()`). Art that was already in use reloads from disk when the level scene opens.
+
+The guide stays in the asset file, tagged `ftf_guide`, and is hidden wherever the file is used. Leave it out when you export the model for Godot. Greebles work the same way: Edit on a greeble in `FTF_greebles` opens `shared/greebles/<name>/<name>.ma`.
 
 ### Later, if wanted: writing back
 

@@ -25,7 +25,22 @@ Usage (Script Editor, Python tab, or a shelf button):
     import ftf_level_import as ftf
     ftf.build()                     # asks for the JSON
     ftf.build(r"D:/03_projects/FTF_MPJ/data/level_assets/hairpin_alley/hairpin_alley_assets.json")
-    ftf.install_shelf_button()      # adds an "FTF" button to the current shelf
+    ftf.install_shelf_button()      # adds FTF, Edit, Back and Same buttons to the current shelf
+
+Modelling an asset (Edit / Back):
+
+    ftf.edit_selected()   # select any placement, then Edit: opens <id>.ma, or makes it
+                          # at the origin with the guide on a reference layer
+    ftf.back()            # saves the asset, reopens the level scene, swaps in new art
+    ftf.refresh()         # in a level scene: swaps guides that now have art, no rebuild
+    ftf.select_same()     # selects every placement that shares the selected one's model
+
+In an assembly, Edit opens the component you selected, and Same selects that
+component in every assembly.
+
+Model the asset at the origin, under the <id> group. The guide is tagged
+ftf_guide and hidden when the file is used in a level. Nothing is ever moved
+back: the layout in Godot holds where every asset goes.
 
 Re-running rebuilds FTF_<level> and removes only what this script created
 (namespaces ftf_<level>__*, the level's layers and sets). Works in any linear working unit
@@ -126,7 +141,20 @@ def _load(path, ns, group_name, reference):
         mc.parent(new, grp)
     if not reference:
         _clean_imported(grp)
+    else:
+        _hide_guides(grp)
     return grp
+
+
+def _hide_guides(group):
+    """An asset file made by edit_selected() keeps its guide for reference;
+    hide it wherever the file is used."""
+    for n in mc.listRelatives(group, allDescendents=True, type="transform", fullPath=True) or []:
+        if mc.attributeQuery("ftf_guide", node=n, exists=True):
+            try:
+                mc.setAttr(n + ".visibility", False)
+            except RuntimeError:
+                pass
 
 
 def _cleanup(level):
@@ -423,14 +451,310 @@ def select_near(level, d, radius=300.0):
     return nodes
 
 
+# --- editing one asset -------------------------------------------------------
+
+LEVEL_SCENE_VAR = "ftf_level_scene"
+
+
+def _interactive():
+    return not mc.about(batch=True)
+
+
+def _placement_of(node):
+    """The FTF placement a selected node belongs to (it, or the nearest parent
+    with ftf_id), and the FTF_* group above it."""
+    path = mc.ls(node, long=True)[0]
+    place = None
+    parts = path.split("|")
+    for i in range(len(parts), 1, -1):
+        p = "|".join(parts[:i])
+        if place is None and mc.attributeQuery("ftf_id", node=p, exists=True):
+            place = p
+        if mc.attributeQuery(TAG, node=p, exists=True):
+            return place, p
+    return place, None
+
+
+def _placements(top):
+    """Every placement under an FTF_<level> group as (node, components). The
+    components are the instances inside an assembly; empty for other assets."""
+    out = []
+    for d in mc.listRelatives(top, children=True, type="transform", fullPath=True) or []:
+        for n in mc.listRelatives(d, children=True, type="transform", fullPath=True) or []:
+            if mc.attributeQuery("ftf_source", node=n, exists=True):
+                kids = mc.listRelatives(n, children=True, type="transform", fullPath=True) or []
+                out.append((n, [k for k in kids if mc.attributeQuery("ftf_source", node=k, exists=True)]))
+    return out
+
+
+def _by_source(data):
+    """{source id: a JSON entry that uses it}, assets and kit components."""
+    out = {}
+    for a in data["assets"]:
+        for x in [a] + (a.get("parts") or []):
+            out.setdefault(_source(x), x)
+    return out
+
+
+def _asset_target(place, top):
+    """(source id, folder, guide FBX or None) for a placement."""
+    json_path = mc.getAttr(top + "." + TAG)
+    base = os.path.dirname(json_path)
+    sid = mc.getAttr(place + ".ftf_id")
+    if not mc.attributeQuery("ftf_source", node=place, exists=True):
+        # a greeble: shared/greebles/<id>/
+        folder = os.path.join(base, sid)
+        guide = os.path.join(folder, sid + "_guide.fbx")
+        return sid, folder, guide if os.path.isfile(guide) else None
+    sid = mc.getAttr(place + ".ftf_source")
+    with open(json_path, "r") as f:
+        data = json.load(f)
+    a = _by_source(data).get(sid)
+    if a is None:
+        raise RuntimeError("%s is not in %s" % (sid, json_path))
+    return sid, os.path.join(base, a["district"], sid), _guide_fbx(base, a)
+
+
+def _save_scene(why):
+    """Saves the open scene, asking for a name if it has none. False if the
+    user cancels."""
+    if not mc.file(q=True, sceneName=True):
+        if not _interactive():
+            raise RuntimeError("the scene has no name: save it first")
+        res = mc.fileDialog2(fileMode=0, caption=why, fileFilter="Maya ASCII (*.ma);;Maya Binary (*.mb)")
+        if not res:
+            return False
+        mc.file(rename=res[0])
+    ext = os.path.splitext(mc.file(q=True, sceneName=True))[1].lower()
+    mc.file(save=True, type="mayaBinary" if ext == ".mb" else "mayaAscii")
+    return True
+
+
+def _ask_save(why):
+    """Before leaving a modified scene: save, discard, or stay. False = stay."""
+    if not mc.file(q=True, modified=True):
+        return True
+    if not _interactive():
+        return _save_scene(why)
+    name = os.path.basename(mc.file(q=True, sceneName=True)) or "this untitled scene"
+    ans = mc.confirmDialog(title="FTF", message="Save %s first?" % name,
+                           button=["Save", "Don't Save", "Cancel"], defaultButton="Save",
+                           cancelButton="Cancel", dismissString="Cancel")
+    if ans == "Cancel":
+        return False
+    return _save_scene(why) if ans == "Save" else True
+
+
+def _new_asset_file(path, sid, guide):
+    mc.file(new=True, force=True)
+    _ensure_fbx()
+    if guide:
+        g = _load(guide, "guide", sid + "_guide", reference=False)
+        mc.addAttr(g, longName="ftf_guide", attributeType="bool")
+        mc.setAttr(g + ".ftf_guide", True)
+        lay = mc.createDisplayLayer(name="ftf_guide_layer", empty=True)
+        mc.editDisplayLayerMembers(lay, g, noRecurse=True)
+        mc.setAttr(lay + ".displayType", 2)  # visible, not selectable
+    else:
+        mc.warning("%s has no guide FBX (a light-only asset, or run glb_to_fbx.py)" % sid)
+    mc.group(empty=True, world=True, name=sid)
+    mc.fileInfo("ftf_asset", sid)
+    if not os.path.isdir(os.path.dirname(path)):
+        os.makedirs(os.path.dirname(path))
+    mc.file(rename=path)
+    mc.file(save=True, type="mayaAscii")
+
+
+def edit_selected(node=None):
+    """Opens the selected placement's asset file, at the origin. Makes
+    <id>.ma (guide on a reference layer, an empty <id> group for your model)
+    if there is none yet. The level scene is saved first, for back()."""
+    if node is None:
+        sel = mc.ls(selection=True, long=True)
+        if not sel:
+            mc.warning("FTF Edit: select a placement in an FTF level or the greebles")
+            return None
+        node = sel[0]
+    place, top = _placement_of(node)
+    if not place or not top:
+        mc.warning("FTF Edit: %s is not part of an FTF build" % node)
+        return None
+    if dict(_placements(top)).get(place):
+        mc.warning("FTF Edit: %s is an assembly of kit components. Select one of its components" % place.split("|")[-1])
+        return None
+    sid, folder, guide = _asset_target(place, top)
+    level_scene = mc.file(q=True, sceneName=True)
+    if mc.file(q=True, modified=True) or not level_scene:
+        if not _save_scene("Save the level scene, to come back to it"):
+            return None
+        level_scene = mc.file(q=True, sceneName=True)
+    mc.optionVar(stringValue=(LEVEL_SCENE_VAR, level_scene))
+    existing = [os.path.join(folder, n % sid) for n in ("%s.ma", "%s.mb")]
+    existing = [p for p in existing if os.path.isfile(p)]
+    existing = [p.replace("\\", "/") for p in existing]
+    if existing:
+        mc.file(existing[0], open=True, force=True)
+        print("FTF Edit: opened %s" % existing[0])
+        return existing[0]
+    path = os.path.join(folder, sid + ".ma").replace("\\", "/")
+    _new_asset_file(path, sid, guide)
+    print("FTF Edit: made %s. Model under the %s group; Back returns to the level." % (path, sid))
+    return path
+
+
+def back():
+    """Saves the asset (or asks), reopens the level scene edit_selected() left,
+    and swaps in any new art."""
+    level_scene = mc.optionVar(q=LEVEL_SCENE_VAR) if mc.optionVar(exists=LEVEL_SCENE_VAR) else ""
+    if not level_scene or not os.path.isfile(level_scene):
+        mc.warning("FTF Back: no level scene to go back to (use Edit from a level first)")
+        return None
+    if mc.file(q=True, sceneName=True) == level_scene:
+        return refresh()
+    if not _ask_save("Save the asset"):
+        return None
+    mc.file(level_scene, open=True, force=True)
+    return refresh()
+
+
+def _is_art(src):
+    """True if a _library source is an art file: those are referenced, guides
+    are imported."""
+    kids = mc.listRelatives(src, children=True, fullPath=True) if mc.objExists(src) else None
+    return bool(kids) and mc.referenceQuery(kids[0], isNodeReferenced=True)
+
+
+def refresh():
+    """In a scene with FTF builds: placements still showing a guide whose
+    asset now has art are switched to that art, without a rebuild. (Art that
+    was already in use reloads from disk when the scene is opened.)"""
+    _ensure_fbx()
+    swapped = 0
+    for top in mc.ls(assemblies=True, long=True) or []:
+        if not mc.attributeQuery(TAG, node=top, exists=True):
+            continue
+        json_path = mc.getAttr(top + "." + TAG)
+        if not os.path.isfile(json_path):
+            continue
+        with open(json_path, "r") as f:
+            data = json.load(f)
+        base = os.path.dirname(json_path)
+        if data.get("format") == "ftf-greebles":
+            stale = []
+            for row in mc.listRelatives(top, children=True, fullPath=True) or []:
+                for n in mc.listRelatives(row, children=True, fullPath=True) or []:
+                    if mc.attributeQuery("ftf_has_art", node=n, exists=True) and not mc.getAttr(n + ".ftf_has_art"):
+                        gid = mc.getAttr(n + ".ftf_id")
+                        if _find_art(base, {"id": gid, "district": ""}):
+                            stale.append(gid)
+            if stale:
+                build_greebles(json_path)  # seconds; simpler than swapping in place
+                swapped += len(stale)
+            continue
+        level = data["level"]
+        by_source = _by_source(data)
+        lib = top + "|_library"
+        places = {}
+        assemblies = []
+        for n, parts in _placements(top):
+            if mc.getAttr(n + ".ftf_has_art"):
+                continue
+            if parts:
+                assemblies.append((n, parts))
+            for x in parts or [n]:
+                places.setdefault(mc.getAttr(x + ".ftf_source"), []).append(x)
+        for sid, nodes in places.items():
+            a = by_source.get(sid)
+            art = _find_art(base, a) if a else None
+            old = lib + "|src_" + sid
+            if not art or not mc.objExists(old) or _is_art(old):
+                continue
+            g = _load(art, _ns(level, "art_" + sid), "src_new_" + sid, reference=True)
+            g = mc.ls(mc.parent(g, lib), long=True)[0]
+            new_fn = om.MFnDagNode(_mobject(g))
+            new_kids = [new_fn.child(c) for c in range(new_fn.childCount())]
+            old_fn = om.MFnDagNode(_mobject(old))
+            old_kids = [old_fn.child(c) for c in range(old_fn.childCount())]
+            for n in nodes:
+                fn = om.MFnDagNode(_mobject(n))
+                for k in old_kids:
+                    fn.removeChild(k)
+                for k in new_kids:
+                    fn.addChild(k, om.MFnDagNode.kNextPos, True)
+                if mc.attributeQuery("ftf_has_art", node=n, exists=True):  # not on components
+                    mc.setAttr(n + ".ftf_has_art", True)
+            mc.delete(old)
+            mc.rename(g, "src_" + sid)
+            gns = _ns(level, "guide_" + sid)
+            if mc.namespace(exists=gns):
+                try:
+                    mc.namespace(removeNamespace=gns, deleteNamespaceContent=True)
+                except RuntimeError:
+                    pass
+            swapped += 1
+        for n, parts in assemblies:
+            if all(_is_art(lib + "|src_" + mc.getAttr(p + ".ftf_source")) for p in parts):
+                mc.setAttr(n + ".ftf_has_art", True)
+    mc.select(clear=True)
+    print("FTF refresh: %d asset(s) switched to art" % swapped)
+    return swapped
+
+
+SHELF = (
+    ("FTF", "build()", "Build an FTF level (or the greebles) from its JSON"),
+    ("Edit", "edit_selected()", "FTF: open the selected placement's asset at the origin"),
+    ("Back", "back()", "FTF: save the asset and return to the level"),
+    ("Same", "select_same()", "FTF: select every placement sharing the selected one's model"),
+)
+
+
+def select_same(node=None):
+    """Selects every placement that shares the selected one's model (its
+    ftf_source): the instances of it, in every assembly if it is a kit
+    component. Placements are unique transforms; only
+    the geometry under them is shared."""
+    if node is None:
+        sel = mc.ls(selection=True, long=True)
+        if not sel:
+            mc.warning("FTF: select a placement")
+            return []
+        node = sel[0]
+    place, top = _placement_of(node)
+    if not place or not mc.attributeQuery("ftf_source", node=place, exists=True):
+        mc.warning("FTF: %s is not a level placement" % node)
+        return []
+    sid = mc.getAttr(place + ".ftf_source")
+    same = [x for n, parts in _placements(top) for x in [n] + parts
+            if mc.getAttr(x + ".ftf_source") == sid]
+    mc.select(same, replace=True)
+    if len(same) == 1:
+        msg = "FTF Same: %s is unique, the only placement of its model" % sid
+    else:
+        msg = "FTF Same: %d placements share the model %s" % (len(same), sid)
+    _tell(msg)
+    return same
+
+
+def _tell(msg):
+    """Prints, and shows it in the viewport too, where it's seen."""
+    print(msg)
+    if _interactive():
+        mc.inViewMessage(assistMessage=msg, position="topCenter", fade=True, fadeStayTime=3000)
+
+
 def install_shelf_button():
-    """Adds an FTF button to the current shelf that runs build()."""
+    """Adds FTF, Edit, Back and Same buttons to the current shelf (replacing any
+    made before)."""
     import maya.mel as mel
     shelf = mel.eval("$s = $gShelfTopLevel")
     current = mc.tabLayout(shelf, q=True, selectTab=True)
     here = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
-    cmd = ("import sys\nif %r not in sys.path: sys.path.append(%r)\n"
-           "import ftf_level_import as ftf\nimport importlib; importlib.reload(ftf)\nftf.build()" % (here, here))
-    mc.shelfButton(parent=current, label="FTF", imageOverlayLabel="FTF",
-                   image="pythonFamily.png", annotation="Build an FTF level from its assets JSON",
-                   command=cmd, sourceType="python")
+    for b in mc.shelfLayout(current, q=True, childArray=True) or []:
+        if mc.shelfButton(b, exists=True) and "ftf_level_import" in (mc.shelfButton(b, q=True, command=True) or ""):
+            mc.deleteUI(b)
+    for label, call, note in SHELF:
+        cmd = ("import sys\nif %r not in sys.path: sys.path.append(%r)\n"
+               "import ftf_level_import as ftf\nimport importlib; importlib.reload(ftf)\nftf.%s" % (here, here, call))
+        mc.shelfButton(parent=current, label=label, imageOverlayLabel=label,
+                       image="pythonFamily.png", annotation=note,
+                       command=cmd, sourceType="python")
