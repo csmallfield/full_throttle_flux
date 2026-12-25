@@ -147,6 +147,7 @@ func _create_world_environment() -> void:
 	world_env.name = "FallbackWorldEnvironment"
 	world_env.environment = env
 	add_child(world_env)
+	PictureOutput.adapt(world_env)
 
 func _create_directional_light() -> void:
 	"""Create DirectionalLight3D matching original time_trial_01.tscn."""

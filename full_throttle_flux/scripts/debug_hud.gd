@@ -1,152 +1,99 @@
 extends CanvasLayer
 class_name DebugHUD
+## Live readout of the player's ship, for test builds. F2 or the Debug page of
+## the pause menu switches it on; each group has its own switch there. The
+## weather group is a separate panel, see EnvDebugOverlay.
 
-## Debug HUD showing real-time ship telemetry
-## Toggled with F2 (DebugKeys) or from the pause menu
+const GROUPS := {
+	"debug/frame_rate": "Frame rate", "debug/speed": "Speed", "debug/hover": "Hover",
+	"debug/track": "Track", "debug/handling": "Handling", "debug/input": "Input",
+	"debug/visuals": "Visuals", "debug/orientation": "Orientation",
+	"debug/position": "Position", "debug/respawn": "Respawn", "debug/weather": "Weather",
+}
 
-@export var ship: ShipController
+var ship: ShipController
+var _label: Label
+var _panel: PanelContainer
 
-var debug_label: Label
-var is_visible_debug := false
 
 func _ready() -> void:
-	# Create the debug label
-	debug_label = Label.new()
-	debug_label.name = "DebugLabel"
-	add_child(debug_label)
-	
-	# Style the debug label
-	debug_label.position = Vector2(20, 20)
-	debug_label.add_theme_font_size_override("font_size", 16)
-	debug_label.add_theme_color_override("font_color", Color.WHITE)
-	debug_label.add_theme_color_override("font_shadow_color", Color.BLACK)
-	debug_label.add_theme_constant_override("shadow_offset_x", 1)
-	debug_label.add_theme_constant_override("shadow_offset_y", 1)
-	
-	# Start hidden
-	debug_label.visible = is_visible_debug
-	DebugKeys.bind(KEY_F2, "Debug HUD", toggle_visibility,
-		func(): return "on" if is_visible_debug else "off", self)
+	_panel = PanelContainer.new()
+	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.add_theme_stylebox_override("panel", MenuStyle.pad(
+			MenuStyle.box(Color(MenuStyle.DARK, 0.75), 20), 24, 12, 24, 12))
+	ScreenFit.pin(_panel, Vector2(1, 0), Rect2(1860, 220, 0, 0))
+	_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	add_child(_panel)
+	_label = MenuStyle.label("", 20)
+	_panel.add_child(_label)
+	_show_or_hide()
+	Settings.changed.connect(func(key: String, _v: Variant) -> void:
+		if key.begins_with("debug/"):
+			_show_or_hide())
+	DebugKeys.bind(KEY_F2, "Debug readout", func() -> void: Settings.put("debug/on", not Settings.get_value("debug/on")),
+		func() -> String: return "on" if Settings.get_value("debug/on") else "off", self)
+
+
+func _show_or_hide() -> void:
+	_panel.visible = Settings.get_value("debug/on")
+
 
 func _process(_delta: float) -> void:
-	if not is_visible_debug or not debug_label.visible:
+	if not _panel.visible:
 		return
-	
-	if not ship:
-		debug_label.text = "NO SHIP ASSIGNED"
-		return
-	
-	var lines: Array[String] = []
-	
-	# === SPEED ===
-	var speed = ship.velocity.length()
-	var speed_ratio = speed / ship.max_speed * 100.0
-	lines.append("═══ SPEED ═══")
-	lines.append("Speed: %.1f / %.1f (%.0f%%)" % [speed, ship.max_speed, speed_ratio])
-	lines.append("Velocity: (%.1f, %.1f, %.1f)" % [ship.velocity.x, ship.velocity.y, ship.velocity.z])
-	lines.append("")
-	
-	# === HOVER / GROUND ===
-	lines.append("═══ HOVER ═══")
-	lines.append("Grounded: %s" % ("YES" if ship.is_grounded else "NO"))
-	lines.append("Ground Distance: %.2f" % ship.ground_distance)
-	lines.append("Target Height: %.2f" % ship._hover_height)
-	var height_error = ship._hover_height - ship.ground_distance
-	lines.append("Height Error: %+.2f" % height_error)
-	lines.append("Time Airborne: %.2fs" % ship.time_since_grounded)
-	lines.append("")
-	
-	# === TRACK ANGLE ===
-	var track_normal = ship.current_track_normal
-	var slope_angle = rad_to_deg(acos(clamp(track_normal.dot(Vector3.UP), -1.0, 1.0)))
-	lines.append("═══ TRACK ═══")
-	lines.append("Track Normal: (%.2f, %.2f, %.2f)" % [track_normal.x, track_normal.y, track_normal.z])
-	lines.append("Slope Angle: %.1f°" % slope_angle)
-	
-	# Calculate if going uphill or downhill
-	var ship_forward = -ship.global_transform.basis.z
-	var forward_flat = Vector3(ship_forward.x, 0, ship_forward.z)
-	if forward_flat.length() > 0.01:
-		forward_flat = forward_flat.normalized()
-	else:
-		forward_flat = Vector3.FORWARD
-	
-	# Get horizontal component of normal
-	var normal_horizontal = Vector3(track_normal.x, 0, track_normal.z)
-	
-	var slope_type = "FLAT"
-	if slope_angle > 2.0 and normal_horizontal.length() > 0.01:
-		normal_horizontal = normal_horizontal.normalized()
-		var slope_dot = forward_flat.dot(normal_horizontal)
-		if slope_dot < -0.3:
-			slope_type = "UPHILL"
-		elif slope_dot > 0.3:
-			slope_type = "DOWNHILL"
-		else:
-			slope_type = "BANKING"
-	lines.append("Slope Type: %s" % slope_type)
-	lines.append("")
-	
-	# === GRIP / HANDLING ===
-	lines.append("═══ HANDLING ═══")
-	lines.append("Base Grip: %.2f" % ship._grip)
-	lines.append("Current Grip: %.2f" % ship.current_grip)
-	var grip_ratio = ship.current_grip / ship._grip * 100.0
-	lines.append("Grip Ratio: %.0f%%" % grip_ratio)
-	lines.append("Airbraking: %s" % ("YES" if ship.is_airbraking else "NO"))
-	if ship.is_airbraking:
-		lines.append("  L: %.0f%%  R: %.0f%%" % [ship.airbrake_left * 100, ship.airbrake_right * 100])
-	lines.append("")
-	
-	# === INPUT ===
-	lines.append("═══ INPUT ═══")
-	lines.append("Throttle: %+.2f" % ship.throttle_input)
-	lines.append("Steering: %+.2f" % ship.steer_input)
-	lines.append("Pitch Input: %+.2f" % ship.pitch_input)
-	lines.append("")
-	
-	# === VISUAL STATE ===
-	lines.append("═══ VISUALS ═══")
-	lines.append("Visual Pitch: %+.1f°" % rad_to_deg(ship.visual_pitch))
-	lines.append("Visual Roll: %+.1f°" % rad_to_deg(ship.visual_roll))
-	lines.append("Accel Pitch: %+.1f°" % rad_to_deg(ship.visual_accel_pitch))
-	lines.append("")
-	
-	# === SHIP ORIENTATION ===
-	var ship_up = ship.global_transform.basis.y
-	var ship_fwd = -ship.global_transform.basis.z
-	lines.append("═══ ORIENTATION ═══")
-	lines.append("Ship Up: (%.2f, %.2f, %.2f)" % [ship_up.x, ship_up.y, ship_up.z])
-	lines.append("Ship Fwd: (%.2f, %.2f, %.2f)" % [ship_fwd.x, ship_fwd.y, ship_fwd.z])
-	
-	# Calculate actual pitch and roll of physics body
-	var body_pitch = rad_to_deg(asin(-ship_fwd.y))
-	var body_roll = rad_to_deg(asin(ship_up.x))
-	lines.append("Body Pitch: %+.1f°" % body_pitch)
-	lines.append("Body Roll: %+.1f°" % body_roll)
-	lines.append("")
-	
-	# === POSITION ===
-	var pos = ship.global_position
-	lines.append("═══ POSITION ═══")
-	lines.append("World Pos: (%.1f, %.1f, %.1f)" % [pos.x, pos.y, pos.z])
-	
-	# === RESPAWN ===
-	lines.append("")
-	lines.append("═══ RESPAWN ═══")
-	var safe_pos = ship.last_safe_position
-	lines.append("Safe Pos: (%.1f, %.1f, %.1f)" % [safe_pos.x, safe_pos.y, safe_pos.z])
-	lines.append("Y Threshold: %.1f" % ship.respawn_y_threshold)
-	
-	debug_label.text = "\n".join(lines)
+	var lines := PackedStringArray()
+	if Settings.get_value("debug/frame_rate"):
+		var fps := maxf(Engine.get_frames_per_second(), 1.0)
+		lines.append("%d fps, %.1f ms" % [fps, 1000.0 / fps])
+	if is_instance_valid(ship):
+		for key: String in GROUPS:
+			if Settings.get_value(key):
+				_add_group(key.get_slice("/", 1), lines)
+	_label.text = "\n".join(lines)
 
-func toggle_visibility() -> void:
-	is_visible_debug = not is_visible_debug
-	debug_label.visible = is_visible_debug
 
-func set_visibility(visible: bool) -> void:
-	is_visible_debug = visible
-	debug_label.visible = visible
+func _add_group(group: String, lines: PackedStringArray) -> void:
+	match group:
+		"speed":
+			var speed := ship.velocity.length()
+			lines.append("Speed %.1f of %.1f (%.0f%%)" % [speed, ship.max_speed, speed / ship.max_speed * 100.0])
+			lines.append("Velocity %s" % _v(ship.velocity))
+		"hover":
+			lines.append("Grounded %s, airborne %.2f s" % ["yes" if ship.is_grounded else "no", ship.time_since_grounded])
+			lines.append("Height %.2f, target %.2f, error %+.2f" % [
+				ship.ground_distance, ship._hover_height, ship._hover_height - ship.ground_distance])
+		"track":
+			var n := ship.current_track_normal
+			lines.append("Track normal %s" % _v(n))
+			lines.append("Slope %.1f°, %s" % [rad_to_deg(n.angle_to(Vector3.UP)), _slope_kind(n)])
+		"handling":
+			lines.append("Grip %.2f of %.2f (%.0f%%)" % [ship.current_grip, ship._grip, ship.current_grip / ship._grip * 100.0])
+			lines.append("Airbrakes left %.0f%%, right %.0f%%" % [ship.airbrake_left * 100.0, ship.airbrake_right * 100.0])
+		"input":
+			lines.append("Throttle %+.2f, steering %+.2f, pitch %+.2f" % [ship.throttle_input, ship.steer_input, ship.pitch_input])
+		"visuals":
+			lines.append("Model pitch %+.1f°, roll %+.1f°, accel %+.1f°" % [
+				rad_to_deg(ship.visual_pitch), rad_to_deg(ship.visual_roll), rad_to_deg(ship.visual_accel_pitch)])
+		"orientation":
+			var up := ship.global_transform.basis.y
+			var fwd := -ship.global_transform.basis.z
+			lines.append("Up %s, forward %s" % [_v(up), _v(fwd)])
+			lines.append("Body pitch %+.1f°, roll %+.1f°" % [rad_to_deg(asin(clampf(-fwd.y, -1, 1))), rad_to_deg(asin(clampf(up.x, -1, 1)))])
+		"position":
+			lines.append("Position %s" % _v(ship.global_position))
+		"respawn":
+			lines.append("Safe position %s, lowest %.1f" % [_v(ship.last_safe_position), ship.respawn_y_threshold])
 
-func is_showing() -> bool:
-	return is_visible_debug
+
+func _slope_kind(normal: Vector3) -> String:
+	var side := Vector3(normal.x, 0, normal.z)
+	var fwd := -ship.global_transform.basis.z
+	fwd.y = 0.0
+	if rad_to_deg(normal.angle_to(Vector3.UP)) <= 2.0 or side.length() < 0.01:
+		return "flat"
+	var along := fwd.normalized().dot(side.normalized())
+	return "uphill" if along < -0.3 else "downhill" if along > 0.3 else "banking"
+
+
+static func _v(v: Vector3) -> String:
+	return "(%.1f, %.1f, %.1f)" % [v.x, v.y, v.z]

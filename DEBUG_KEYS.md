@@ -15,13 +15,13 @@ the number row instead, with the same numbers.
 | Key | What | Saved? | Owner |
 |---|---|---|---|
 | F1 | This list, with current values | – | `DebugKeys` |
-| F2 | Debug HUD (ship telemetry); also in the pause menu | no | `debug_hud.gd` |
-| F3 | Environment readout + probe lines | no | `env_debug_overlay.gd` |
+| F2 | Debug readout; which groups it shows is chosen in the pause menu, Debug | `user://settings.cfg` | `debug_hud.gd` |
+| F3 | Environment readout + probe lines; also on the pause menu's Debug page | no | `env_debug_overlay.gd` |
 | F4 | Next weather, blended as mid-race | no | `env_debug_overlay.gd` |
 | Shift+F4 | Next weather, instantly | no | 〃 |
 | Ctrl+F4 | Previous weather, instantly | no | 〃 |
-| 5 | FX quality Low / Medium / High | `user://fx_settings.tres` | `graphics_settings.gd` |
-| 6 | Motion blur on / off | no | 〃 |
+| 5 | FX quality Low / Medium / High | `user://graphics.cfg` | `graphics_settings.gd` |
+| 6 | Motion blur on / off | `user://graphics.cfg` | 〃 |
 | Shift+6 | Motion blur debug view: off / velocity / neighbour max / distance | no | 〃 |
 | 7 | Anti-aliasing: MSAA 2x+SMAA (v36) / **MSAA 4x+SMAA** / TAA / FSR 2 native | `user://graphics.cfg` | 〃 |
 | Shift+7 | Road grid: **filtered (v37)** / v36 fixed-pixel lines | no | 〃 |
@@ -67,6 +67,7 @@ override the saved files but don't change them.
 | `FTF_SHADOWS` | 0–2 | Shadow quality, in key 8 order |
 | `FTF_FX` | 0–2 | FX quality, in key 5 order |
 | `FTF_BLUR` | 0 / 1 | Motion blur off / on |
+| `FTF_HDR` | 1 | Draw the HDR look on a normal screen, for tests (the screen itself stays in normal range) |
 | `FTF_SURFACE_TIER` | 0 / 1 | Track surface quality tier, in Shift+9 order |
 | `FTF_SCALE` | 0–3 | Render scale, in Shift+8 order (0 = native; `gfx_bench` pins this itself) |
 | `FTF_WEATHER` | preset file name, e.g. `rain_heavy` | Starting weather (`resources/weather/<name>.tres`) |
@@ -86,8 +87,9 @@ go back to the defaults.
 
 | File | Holds |
 |---|---|
-| `graphics.cfg` | AA mode, shadow quality |
-| `fx_settings.tres` | FX quality and LOD distances |
+| `graphics.cfg` | AA mode, shadow, surface and FX quality, render scale, window, brightness, HDR |
+| `settings.cfg` | Everything else on the settings pages, last ship and track, debug readout |
+| `controls.cfg` | Changed controls, per device |
 
 ## Adding a key
 

@@ -100,53 +100,15 @@ var player_finish_position: int = -1
 var player_takeover_ai: AIShipController
 
 # ============================================================================
-# UI INSTANCES
-# ============================================================================
-
-var race_hud: CanvasLayer
-var debug_hud: CanvasLayer
-var pause_menu: CanvasLayer
-var results_screen: CanvasLayer
-var now_playing_display: Node
-
-# ============================================================================
-# SCRIPTS (loaded once)
-# ============================================================================
-
-var hud_race_script: Script
-var debug_hud_script: Script
-var pause_menu_script: Script
-var results_screen_script: Script
-
-# ============================================================================
 # OVERRIDES
 # ============================================================================
 
 func get_mode_id() -> String:
 	return "race"
 
-func get_hud_config() -> Dictionary:
-	return {
-		"show_speedometer": true,
-		"show_lap_timer": true,
-		"show_lap_counter": true,
-		"show_countdown": true,
-		"show_position": true,  # Race-specific: show P1, P2, etc.
-		"total_racers": num_ai_opponents + 1
-	}
-
 # ============================================================================
 # SETUP
 # ============================================================================
-
-func _ready() -> void:
-	_load_ui_scripts()
-
-func _load_ui_scripts() -> void:
-	hud_race_script = load("res://scripts/hud_race.gd")
-	debug_hud_script = load("res://scripts/debug_hud.gd")
-	pause_menu_script = load("res://scripts/pause_menu.gd")
-	results_screen_script = load("res://scripts/results_screen.gd")
 
 func setup_race() -> void:
 	print("RaceMode: Setting up race with %d AI opponents..." % num_ai_opponents)
@@ -190,12 +152,9 @@ func setup_race() -> void:
 	# Setup camera (follows player)
 	_setup_camera()
 	
-	# Setup UI
-	_setup_race_hud()
-	_setup_debug_hud()
-	_setup_pause_menu()
-	_setup_results_screen()
-	_setup_now_playing()
+	_setup_hud()
+	hud.position_tracker = position_tracker
+	hud.total_racers = all_ships.size()
 	
 	# Connect signals
 	_connect_race_signals()
@@ -431,6 +390,8 @@ func _apply_ai_livery(ship: Node3D) -> void:
 		if _ai_liveries.is_empty():
 			return
 	rig.livery = _ai_liveries[ai_ships.size() % _ai_liveries.size()]
+	# What the results call this opponent.
+	ship.set_meta("racer_name", rig.livery.display_name)
 
 # ============================================================================
 # AI AVOIDANCE SETUP
@@ -519,89 +480,6 @@ func _on_position_changed(ship: Node3D, old_pos: int, new_pos: int) -> void:
 			if ai_controller.ship == ship:
 				ai_controller.update_race_position(new_pos, all_ships.size())
 				break
-
-# ============================================================================
-# UI SETUP
-# ============================================================================
-
-func _setup_race_hud() -> void:
-	# Remove parent's HUD if it loaded one
-	if hud_instance:
-		hud_instance.queue_free()
-		hud_instance = null
-	
-	# Create HUD CanvasLayer with script
-	race_hud = CanvasLayer.new()
-	race_hud.name = "HUD"
-	
-	if hud_race_script:
-		race_hud.set_script(hud_race_script)
-	
-	add_child(race_hud)
-	
-	# Connect to ship
-	if ship_instance and "ship" in race_hud:
-		race_hud.ship = ship_instance
-	
-	# Pass position tracker reference if HUD supports it
-	if "position_tracker" in race_hud:
-		race_hud.position_tracker = position_tracker
-	
-	# Pass race mode flag
-	if "is_race_mode" in race_hud:
-		race_hud.is_race_mode = true
-	
-	if "total_racers" in race_hud:
-		race_hud.total_racers = all_ships.size()
-	
-	print("RaceMode: Race HUD created")
-
-func _setup_debug_hud() -> void:
-	debug_hud = CanvasLayer.new()
-	debug_hud.name = "DebugHUD"
-	
-	if debug_hud_script:
-		debug_hud.set_script(debug_hud_script)
-	
-	add_child(debug_hud)
-	
-	if ship_instance and "ship" in debug_hud:
-		debug_hud.ship = ship_instance
-	
-	print("RaceMode: Debug HUD created")
-
-func _setup_pause_menu() -> void:
-	pause_menu = CanvasLayer.new()
-	pause_menu.name = "PauseMenu"
-	
-	if pause_menu_script:
-		pause_menu.set_script(pause_menu_script)
-	
-	add_child(pause_menu)
-	
-	if debug_hud and "debug_hud" in pause_menu:
-		pause_menu.debug_hud = debug_hud
-	
-	print("RaceMode: Pause menu created")
-
-func _setup_results_screen() -> void:
-	results_screen = CanvasLayer.new()
-	results_screen.name = "ResultsScreen"
-	
-	if results_screen_script:
-		results_screen.set_script(results_screen_script)
-	
-	add_child(results_screen)
-	
-	print("RaceMode: Results screen created")
-
-func _setup_now_playing() -> void:
-	var now_playing_path = "res://scenes/now_playing_display.tscn"
-	if ResourceLoader.exists(now_playing_path):
-		var scene = load(now_playing_path)
-		now_playing_display = scene.instantiate()
-		add_child(now_playing_display)
-		print("RaceMode: Now playing display created")
 
 # ============================================================================
 # SIGNAL CONNECTIONS
@@ -799,21 +677,6 @@ func _process(delta: float) -> void:
 			position_tracker.print_positions()
 
 # ============================================================================
-# INPUT
-# ============================================================================
-
-func _input(event: InputEvent) -> void:
-	if not is_race_active:
-		return
-	
-	# Handle pause
-	if event.is_action_pressed("ui_cancel"):
-		if RaceManager.is_racing() and pause_menu:
-			if pause_menu.has_method("show_pause"):
-				pause_menu.show_pause()
-			get_viewport().set_input_as_handled()
-
-# ============================================================================
 # CLEANUP
 # ============================================================================
 
@@ -842,18 +705,6 @@ func cleanup() -> void:
 			ship.queue_free()
 	ai_ships.clear()
 	all_ships.clear()
-	
-	# Cleanup UI
-	if race_hud:
-		race_hud.queue_free()
-	if debug_hud:
-		debug_hud.queue_free()
-	if pause_menu:
-		pause_menu.queue_free()
-	if results_screen:
-		results_screen.queue_free()
-	if now_playing_display:
-		now_playing_display.queue_free()
 	
 	# Cleanup position tracker
 	position_tracker = null

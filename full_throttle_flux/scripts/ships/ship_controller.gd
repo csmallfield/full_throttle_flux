@@ -590,6 +590,10 @@ static func _split_on_axis(v: Vector3, axis: Vector3) -> Array:
 # INPUT HANDLING
 # ============================================================================
 
+## Autoload "Controls". Fetched by path: tools started with -s compile this
+## script before autoloads have names.
+@onready var _controls: Node = get_node(^"/root/Controls")
+
 func _read_input() -> void:
 	# AI sets inputs directly, skip reading from hardware
 	if ai_controlled:
@@ -601,13 +605,14 @@ func _read_input() -> void:
 		pitch_input = 0.0
 		airbrake_left = 0.0
 		airbrake_right = 0.0
+		_controls.release_throttle()
 		return
 	
-	throttle_input = Input.get_action_strength("accelerate")
-	steer_input = Input.get_axis("steer_right", "steer_left")
-	pitch_input = Input.get_axis("pitch_down", "pitch_up")
-	airbrake_left = Input.get_action_strength("airbrake_left")
-	airbrake_right = Input.get_action_strength("airbrake_right")
+	throttle_input = _controls.throttle()
+	steer_input = _controls.strength("steer_left") - _controls.strength("steer_right")
+	pitch_input = _controls.strength("pitch_up") - _controls.strength("pitch_down")
+	airbrake_left = _controls.strength("airbrake_left")
+	airbrake_right = _controls.strength("airbrake_right")
 
 # ============================================================================
 # RESPAWN SYSTEM

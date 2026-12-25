@@ -69,6 +69,7 @@ func _ready() -> void:
 func _setup_audio() -> void:
 	_audio_player = AudioStreamPlayer3D.new()
 	_audio_player.name = "BoostSurgePlayer"
+	_audio_player.bus = &"SFX"
 	_audio_player.max_distance = 50.0
 	_audio_player.volume_db = boost_sound_volume
 	add_child(_audio_player)
@@ -131,16 +132,15 @@ func _on_body_entered(body: Node3D) -> void:
 
 func _play_boost_sound() -> void:
 	if _audio_player and _audio_player.stream:
-		# Apply global SFX volume offset
-		_audio_player.volume_db = boost_sound_volume + AudioManager.get_sfx_db_offset()
 		_audio_player.pitch_scale = randf_range(0.95, 1.05)
 		_audio_player.play()
 
 func _play_activation_effect() -> void:
 	# Flash the light brighter momentarily
 	if glow_light:
+		var peak := 1.3 if Settings.get_value("access/less_flashing") else 3.0
 		var tween = create_tween()
-		tween.tween_property(glow_light, "light_energy", glow_intensity * 3.0, 0.05)
+		tween.tween_property(glow_light, "light_energy", glow_intensity * peak, 0.05)
 		tween.tween_property(glow_light, "light_energy", glow_intensity, 0.2)
 
 func _update_chevron_material() -> void:

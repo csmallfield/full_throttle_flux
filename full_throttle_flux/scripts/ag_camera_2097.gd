@@ -761,7 +761,7 @@ func _apply_collision(ship_pos: Vector3, desired_pos: Vector3, delta: float) -> 
 
 ## Called by ShipController on wall and ship impacts.
 func apply_shake(intensity: float) -> void:
-	_shake_intensity = maxf(_shake_intensity, intensity)
+	_shake_intensity = maxf(_shake_intensity, intensity * Settings.get_value("access/shake") / 100.0)
 
 func _update_shake(delta: float) -> void:
 	if _shake_intensity <= 0.001:

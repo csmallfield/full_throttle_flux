@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Menu redesign</title>
+<meta name="claude:search" content="Design proposal for the Full Throttle Flux menus. It has a working prototype, mockups of every screen, answers on resolution, HDR, sound, controls, leaderboards and Mac and Linux, and the research behind them. The design is approved and being built.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Saira:wght@400..700&display=swap">
+<link rel="stylesheet" href="menus.css">
+<style>
+:root{--bg:#faf7fa;--fg:#1b1420;--mut:#62586a;--rule:#ddd5e0;--card:#fff;--ac:#c4124f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17111b;--fg:#f4eff6;--mut:#b5abbd;--rule:#3a2f43;--card:#211928;--ac:#ff6f9f}}
+:root[data-theme=dark]{--bg:#17111b;--fg:#f4eff6;--mut:#b5abbd;--rule:#3a2f43;--card:#211928;--ac:#ff6f9f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Saira,"Segoe UI",sans-serif}
+main{max-width:1160px;margin:0 auto;padding:40px 20px 96px}
+p,li{max-width:70ch}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font:400 clamp(25px,5.4vw,58px)/1.05 "BBH Bartle",Saira,sans-serif;margin:0 0 16px}
+h2{font-size:32px;font-weight:700;margin:72px 0 12px}
+h3{font-size:21px;font-weight:650;margin:32px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+a{color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.lead{font-size:20px;line-height:1.5}
+.mut{color:var(--mut);font-size:15px}
+.scroll{overflow-x:auto}
+nav.toc{display:flex;flex-wrap:wrap;gap:0 22px;white-space:nowrap;margin:28px 0 0;border-block:1px solid var(--rule)}
+nav.toc a{padding:12px 0;color:var(--fg);text-decoration:none;font-weight:600}
+nav.toc a:hover{color:var(--ac);text-decoration:underline}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
+.bar2 button{font:600 16px/1 Saira,"Segoe UI",sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--fg);background:transparent;color:var(--fg);border-radius:0 12px 12px;cursor:pointer}
+.bar2 button:hover,.bar2 button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+figure{margin:24px 0 30px}
+figure .scr{min-width:720px;border-radius:0 14px 14px}
+figcaption{font-size:15px;color:var(--mut);margin-top:10px;max-width:80ch}
+#play{min-width:0;cursor:default}
+#play:focus{outline:4px solid var(--ac);outline-offset:3px}
+table.t{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0 20px}
+table.t th,table.t td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--rule)}
+table.t th{font-weight:650}
+table.t.wide{min-width:680px}
+.dec{list-style-position:outside}
+.dec li{margin-bottom:14px}
+.ans{border-top:3px solid var(--ac);background:var(--card);padding:18px 22px 6px;margin:22px 0}
+.ans h3{margin-top:0}
+.look{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin:18px 0}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw span{display:block;width:104px;font-size:14px;line-height:1.35}
+.sw i{display:block;height:58px;border-radius:0 12px 12px;border:1px solid var(--rule);margin-bottom:6px}
+.flow{min-width:760px;display:block;width:100%;height:auto;font:600 17px Saira,"Segoe UI",sans-serif}
+.flow rect{fill:var(--card);stroke:var(--ac);stroke-width:2}
+.flow text{fill:var(--fg)}
+.flow path{fill:none;stroke:var(--mut);stroke-width:2}
+@media (max-width:700px){
+ main{padding-top:24px}h2{font-size:27px;margin-top:56px}
+ .stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+ table.t.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:650}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<h1>Full Throttle Flux menus</h1>
+<p class="lead">You can be racing three button presses after the main menu, and every screen uses the same four controls: up and down move, left and right change, A goes forward, B goes back. You approved this design on 25 December 2026, with driving assist left for later. The first two build steps are ready for you to try.</p>
+
+<div class="scr" id="play" tabindex="0" role="application" aria-label="Playable menu prototype. Arrow keys move, Enter selects, Escape goes back."></div>
+<div class="bar2">
+<button type="button" id="b-back">Back</button>
+<button type="button" id="b-intro">Show the intro</button>
+<button type="button" id="b-look" aria-pressed="false">Dark menus</button>
+</div>
+<p class="mut">Click the prototype, then use the arrow keys, Enter and Esc, or just the mouse. Start a race, press Esc to pause and Enter to finish. The dark button changes every mockup on this page. Times, names and ranks are made up; the ships, tracks and circuit shapes are from the game.</p>
+
+<nav class="toc" aria-label="Sections">
+<a href="#decide">Decisions</a><a href="#rules">Research</a><a href="#today">Today’s problems</a><a href="#flow">Flow</a><a href="#look">Look</a><a href="#race">Racing</a><a href="#settings">Settings</a><a href="#platforms">Mac and Linux</a><a href="#controls">Controls</a><a href="#boards">Leaderboards</a><a href="#ingame">In game</a><a href="#build">Build order</a><a href="#sources">Sources</a>
+</nav>
+
+<h2 id="decide">What you decided</h2>
+<ol class="dec">
+<li><b>White menu plates.</b> Dark stays as a player setting.</li>
+<li><b>Endless is a “Laps” choice inside Time trial,</b> next to 3 laps.</li>
+<li><b>Races get online boards too,</b> as well as Time trial.</li>
+<li><b>Times set with driving assist get their own boards.</b></li>
+<li><b>Boards per ship, plus an “All ships” board.</b></li>
+<li><b>Still pictures behind the menus first.</b> A live 3D ship appears only on ship select.</li>
+<li><b>Race boards are split by difficulty.</b></li>
+<li><b>Apple silicon Macs only.</b></li>
+</ol>
+<h3>New in this version</h3>
+<ul>
+<li><a href="#hdr">HDR</a>, on by default, with its own brightness page.</li>
+<li><a href="#platforms">What Mac and Linux need</a>, including Retina screens.</li>
+<li>A Mode row on the leaderboards, for the race boards.</li>
+<li>The Kestrel and the Tiburon by name. Ship select has a neutral background now, because the red Tiburon got lost on pink.</li>
+</ul>
+
+<h2 id="rules">What the research says</h2>
+<p>I read Microsoft’s Xbox Accessibility Guidelines, Steam’s documentation and Godot’s own docs, and looked at BallisticNG, Wipeout, F-Zero 99, Forza Motorsport and Trackmania. These are the rules that shaped the design.</p>
+<table class="t stack">
+<thead><tr><th style="width:36%">Rule</th><th>How the design uses it</th></tr></thead>
+<tbody>
+<tr><td>Everything works with single presses, on any device</td><td>No screen needs a mouse, a hold, a chord or a shoulder button. Lists wrap from bottom to top.</td></tr>
+<tr><td>Text at least 18 px on PC and 26 px on a TV, at 1080p; Steam Input asks for 24</td><td>Nothing in these mockups is under 26 px, and text can grow to 200%.</td></tr>
+<tr><td>Text contrast at least 4.5 to 1</td><td>The logo pink on white reaches only 4.3, so menus use a slightly deeper pink that reaches 5.0.</td></tr>
+<tr><td>Focus must be obvious without relying on a glow</td><td>The focused row is a solid pink bar with white text.</td></tr>
+<tr><td>Explain each option where it is chosen</td><td>A panel beside the list explains the focused setting. Reviews praise Forza Motorsport for this. One review criticises Wipeout Omega for offering race options with no explanation.</td></tr>
+<tr><td>Accessibility must be easy to find, and offered at first launch</td><td>It has its own group on the main settings page, plus a short first-launch panel. The same Wipeout review found Pilot Assist hidden away in a menu.</td></tr>
+<tr><td>Let players remap everything</td><td>Full remapping. F-Zero 99 was marked down for having none.</td></tr>
+<tr><td>Confirm only what can’t be undone</td><td>Settings save as you change them. Only quitting, resetting and erasing records ask first, and the safe answer is preselected.</td></tr>
+</tbody></table>
+
+<h2 id="today">What gets in the way today</h2>
+<ul>
+<li><b>B does not go back.</b> Only Esc and the Start button do, even though the controls popup says “Start / B”.</li>
+<li><b>Nothing is remembered.</b> Difficulty, track and ship start from the first item every time. A rematch from the main menu takes four selects and two moves.</li>
+<li><b>Initials can’t be entered with a controller.</b> They have to be typed.</li>
+<li><b>Results make you wait.</b> There are fixed pauses of 2 and 3 seconds before you can race again.</li>
+<li><b>Graphics settings have no menu.</b> They sit on debug keys, which release builds don’t have.</li>
+<li><b>Restart only appears in Time trial,</b> not in races.</li>
+<li><b>Pitch has no keyboard keys,</b> so some players can’t use it at all.</li>
+<li><b>Ultrawide screens get black bars,</b> because of the project’s current stretch setting.</li>
+</ul>
+
+<h2 id="flow">How the screens connect</h2>
+<div class="scroll"><svg class="flow" viewBox="0 0 1120 372" role="img" aria-label="Flow map. The main menu leads to ship, track, race and results. Results returns to the race, the track screen or the main menu. The main menu also leads to leaderboards and settings. Settings leads to advanced graphics, advanced sound, accessibility, controls and reset. Pause opens from the race and reaches the same controls page.">
+<path d="M150 62h50M330 62h50M510 62h50M690 62h50M85 90v220h115M85 200h115M625 90v82M330 310h50M690 200h50M805 34V14H625v20"/>
+<g><rect x="20" y="34" width="130" height="56"/><rect x="200" y="34" width="130" height="56"/><rect x="380" y="34" width="130" height="56"/><rect x="560" y="34" width="130" height="56"/><rect x="740" y="34" width="130" height="56"/><rect x="200" y="172" width="150" height="56"/><rect x="200" y="282" width="130" height="56"/><rect x="560" y="172" width="130" height="56"/><rect x="740" y="172" width="300" height="56"/><rect x="380" y="282" width="660" height="56"/></g>
+<g text-anchor="middle"><text x="85" y="68">Main menu</text><text x="265" y="68">Ship</text><text x="445" y="68">Track</text><text x="625" y="68">Race</text><text x="805" y="68">Results</text><text x="275" y="206">Leaderboards</text><text x="265" y="316">Settings</text><text x="625" y="206">Pause</text><text x="890" y="206">Graphics, sound, HUD, controls</text><text x="710" y="316">Advanced graphics, advanced sound, accessibility, controls, reset</text></g>
+</svg></div>
+<p>Ship and track open on whatever you used last, so a rematch is A, A, A. Every setting except controller tuning is at most two steps below the main menu.</p>
+
+<h2 id="look">The look</h2>
+<p>Everything comes from the logo: white plates, a thick pink border, one square corner at the top left and three rounded ones, and a checker strip. The game itself fills the background.</p>
+<div class="look">
+<div><h3>BBH Bartle</h3><p style="font:400 30px/1.1 'BBH Bartle',Saira,sans-serif;margin:0 0 10px">HAIRPIN ALLEY</p><p>Already in the repo. For titles only. It has capitals only and lacks some accented letters, so translated titles fall back to Saira.</p></div>
+<div><h3>Saira</h3><p style="font-size:30px;line-height:1.1;font-weight:600;margin:0 0 10px;font-variant-numeric:tabular-nums">Best lap 0:50.914</p><p>New, from Google Fonts. Open Font License, so it can ship in the game. Its digits can all be set to one width, which keeps running times from jittering.</p></div>
+<div><h3>Colours</h3><div class="sw"><span><i style="background:#e92067"></i>Logo pink, large areas</span><span><i style="background:#d9165b"></i>Menu pink, behind text</span><span><i style="background:#1b1420"></i>Ink</span><span><i style="background:#fff"></i>Plate</span></div></div>
+</div>
+<p>Audiowide, Alien Block and the barcode font stay for signs and decals in the game world.</p>
+
+<h2 id="race">Starting the game and racing</h2>
+<p>The intro plays once per launch, and any button skips it from the first frame. That press also tells the game which device you hold, so the button names on screen match it. On the very first launch, one small panel asks for difficulty, subtitles and text size, with “Start” already focused.</p>
+<figure><div class="scroll"><div class="scr" data-s="main"></div></div><figcaption>Main menu. “Send race data” appears only in test builds. The corner shows the button names for your device.</figcaption></figure>
+<figure><div class="scroll"><div class="scr" data-s="ship" data-v='{"ship":1}'></div></div><figcaption>Ship select. Left and right change ship from anywhere, and A moves on. A second row for liveries fits here later.</figcaption></figure>
+<figure><div class="scroll"><div class="scr" data-s="track" data-v='{"track":2,"ship":1}'></div></div><figcaption>Track select. A starts the race from either row. Difficulty is repeated here because this is where people want to change it. In Time trial the second row is Laps.</figcaption></figure>
+
+<h2 id="settings">Settings</h2>
+<p>This is your single page, in groups. Changes save at once and are kept between launches. I moved Reset to the very bottom and gave it its own page, so it can’t be hit by accident and can reset settings, controls or records separately.</p>
+<figure><div class="scroll"><div class="scr" data-s="settings" data-f="2"></div></div><figcaption>Settings, with Quality focused. The panel shows what the preset does.</figcaption></figure>
+<h3>HUD levels</h3>
+<ul><li><b>Standard:</b> everything shown today, except the frame rate counter, which moves to Debug.</li><li><b>Minimal:</b> position, lap and speed.</li><li><b>Off:</b> nothing, apart from the countdown and the wrong-way warning.</li></ul>
+<p>HUD text sits on small dark plates. Without them it disappears against lit windows on the night track.</p>
+<h3>Driving assist levels (later)</h3>
+<p>Not part of this stage. The row is in the menus, greyed out and marked “Coming later”. This is the plan for when it is built.</p>
+<ul><li><b>Low</b> nudges you off walls.</li><li><b>Medium</b> also steers gently towards the racing line.</li><li><b>Strong</b> also slows you for corners.</li></ul>
+<p>The lines already worked out for the computer-controlled ships can drive this.</p>
+<h3>Subtitles</h3>
+<p>The game has no speech yet, so for now this shows important sounds as text: countdown, final lap, wrong way, new record. It is on by default.</p>
+
+<h3>Advanced graphics</h3>
+<figure><div class="scroll"><div class="scr" data-s="graphics" data-f="5"></div></div><figcaption>Advanced graphics, with HDR focused. Changing a quality option sets the preset to Custom. HDR isn’t part of the presets, because it depends on the screen and not on the speed of the computer.</figcaption></figure>
+<div class="ans"><h3>Should auto-detect match the exact resolution or just the shape?</h3>
+<p><b>Exact resolution.</b> The standard on PC is a borderless full-screen window at the desktop’s own resolution, without ever switching the monitor’s mode. Speed is then controlled separately, by drawing the 3D scene at a lower resolution and scaling it up. Menus and the HUD stay sharp.</p>
+<p>Your game already scales the 3D scene this way, so the manual choice becomes “3D resolution”. I would also let the picture widen on 16:10, 21:9 and 32:9 screens instead of adding black bars.</p></div>
+<h3 id="hdr">HDR</h3>
+<p>HDR is on by default. Godot 4.7 uses it when the screen and the operating system both offer it, and falls back to the normal picture when they don’t. It also switches by itself when the window moves to another screen. The player’s Off always wins. The panel shows whether HDR is really running, because it is easy to have it turned off in the system settings without knowing.</p>
+<figure><div class="scroll"><div class="scr" data-s="picture" data-f="2"></div></div><figcaption>Brightness setup. The two HDR rows appear only while HDR is running. Both start on Automatic, which follows the system.</figcaption></figure>
+<table class="t stack"><thead><tr><th style="width:22%">System</th><th style="width:30%">HDR in Godot 4.7</th><th>Brightness rows we can offer</th></tr></thead><tbody>
+<tr><td>Windows 10 and 11</td><td>Yes, with Direct3D 12 only</td><td>White level and peak brightness</td></tr>
+<tr><td>Mac</td><td>Yes</td><td>Peak brightness. White level follows the Mac’s own brightness.</td></tr>
+<tr><td>Linux with Wayland</td><td>Yes. GNOME needs version 50 or later.</td><td>None. Both follow the system.</td></tr>
+<tr><td>Linux with X11</td><td>No</td><td>None, and the HDR row says why</td></tr></tbody></table>
+<p><b>Three things in the game block HDR today:</b></p>
+<ul>
+<li><b>The graphics driver on Windows.</b> The game uses Vulkan there. I tried a small test project on this PC, and Godot refused HDR with Vulkan. Windows would have to move to Direct3D 12, so speed and looks need checking again.</li>
+<li><b>The glow on Utopia, Swoopy and Hairpin Alley.</b> It uses the Soft Light mode, which only works for normal pictures. Another mode will change the look a little, also with HDR off, so you should compare them side by side.</li>
+<li><b>The colour handling on The Drop.</b> It uses Filmic, which has the same limit. The other three tracks already use AgX, which works with HDR.</li>
+</ul>
+<p>HDR is therefore a rendering job as well as a menu row. I would do it as its own step, with your approval of the new look. The screen on this PC doesn’t report HDR, so we will judge it on your 4K HDR Eizo monitor and your 4K HDR LG TV. They are a good pair, because players will use both kinds of screen.</p>
+<h3>What else I added to your list</h3>
+<p>Display mode, which screen to use, frame rate limit, VSync, brightness, road detail and motion blur. Two candidates for later are field of view and a player-facing frame rate counter.</p>
+<div class="scroll"><table class="t wide"><thead><tr><th>Preset</th><th>3D resolution</th><th>Anti-aliasing</th><th>Shadows</th><th>Effects</th><th>Road</th><th>Motion blur</th></tr></thead><tbody>
+<tr><td>Low</td><td>900 lines</td><td>MSAA 2x + SMAA</td><td>Low</td><td>Low</td><td>Low</td><td>Off</td></tr>
+<tr><td>Standard</td><td>1080 lines</td><td>MSAA 4x + SMAA</td><td>High</td><td>High</td><td>High</td><td>On</td></tr>
+<tr><td>High</td><td>Match screen</td><td>MSAA 4x + SMAA</td><td>Ultra</td><td>High</td><td>High</td><td>On</td></tr></tbody></table></div>
+<p class="mut">Standard is what the game does today, and is the default on every system. Low and High are starting points to check with the graphics benchmark.</p>
+
+<div class="ans"><h3>Do you need an advanced sound menu? Is an equaliser too much?</h3>
+<p><b>Yes to the menu, no to the equaliser.</b> Headphones, sound drivers and Windows already offer one, and it lets players break your mix. A loudness range setting solves the usual complaint, which is that quiet parts are too quiet and loud parts too loud.</p></div>
+<figure><div class="scroll"><div class="scr" data-s="sound" data-f="6"></div></div><figcaption>Advanced sound. A separate engine volume matters most in a racing game, because the engine never stops.</figcaption></figure>
+<figure><div class="scroll"><div class="scr" data-s="access" data-f="4"></div></div><figcaption>More accessibility. Automatic acceleration and toggles help players who can’t hold a button for a whole race.</figcaption></figure>
+
+<h2 id="platforms">Windows, Mac and Linux</h2>
+<p>The menus are the same everywhere. A row that can’t work on a system is left out, and the few differences are below.</p>
+<div class="ans"><h3>Are Retina screens a problem?</h3>
+<p><b>Not for sharpness, but they are for speed.</b> Godot already draws at a Retina screen’s full resolution, so menus and text will be sharp. The danger is the race itself: a 5K screen has seven times as many pixels as 1080p. The “3D resolution” setting covers this, as long as 1080 lines stays the default on Macs and “Match screen” is never chosen automatically.</p>
+<p>There is one thing to fix. The game never draws 3D below half the screen’s height, so “1080 lines” really means 1440 on a 5K screen, and “900 lines” means 1080 on a 4K one. Either that limit goes, or the menu shows the real number.</p></div>
+<h3>Mac</h3>
+<ul>
+<li><b>Signing.</b> macOS blocks games that Apple hasn’t checked, and Steam requires that check for new Mac games. It needs a paid Apple Developer account, which you plan to get before release. Signing can be done from Windows. Test builds on your own Mac can go without it, after a one-time security prompt.</li>
+<li><b>Which Macs.</b> Apple silicon only, with macOS 13 or later.</li>
+<li><b>The camera notch.</b> Newer MacBooks have one at the top centre, exactly where “Lap 2 of 3” sits. Godot can’t report it on a Mac, so it has to be checked on a real one, and the top of the HUD moved down if needed. The 14 and 16 inch M2 MacBook Pro have the notch, the 13 inch doesn’t.</li>
+<li><b>Full screen</b> opens in its own Mac desktop, which is normal there. Cmd+Q should quit, and key names should read Cmd and Option.</li>
+</ul>
+<h3>Linux</h3>
+<ul>
+<li><b>Two display systems.</b> Godot uses the older one, X11, unless told otherwise. HDR needs the newer one, Wayland, which Godot still calls work in progress. I would test with Wayland, falling back to X11, and only ship it that way if it holds up.</li>
+<li><b>Steam Deck.</b> Its screen is 1280 × 800, so the menus must also fit a slightly taller shape. Our smallest text comes out at about 17 px there, against Steam’s minimum of 9. Initials already work without a keyboard. Valve asks for at least 30 fps at that size, which needs a test on the Low preset.</li>
+</ul>
+<h3>Everywhere</h3>
+<ul>
+<li><b>Keys go by position, not letter.</b> Driving keys already do. The menu should then show the letter printed on the player’s own keyboard, so a French player sees Z where you see W.</li>
+<li><b>Graphics settings stay on each computer.</b> Controls, sound and difficulty can follow the player through Steam, but a Deck must not inherit a desktop’s graphics. Valve recommends the same. That means two settings files.</li>
+<li><b>VSync</b> falls back to On where Adaptive isn’t available, and the menu shows what is really in use.</li>
+</ul>
+<p>I can only run Windows here. Your M2 MacBook Pro covers the Mac tests: speed, controllers, sound output and the graphics effects. There is no Linux machine or Steam Deck to test on yet, so Linux stays unpromised until there is.</p>
+
+<h2 id="controls">Controls</h2>
+<p>There are two ways in. Most players change one or two entries in a list. Anyone with unusual hardware uses “Set up step by step”.</p>
+<figure><div class="scroll"><div class="scr" data-s="controls" data-f="5"></div></div><figcaption>Every action has two slots per device. Select a slot, press the new control, done. If it is already in use, the game offers to swap, use it for both, or cancel.</figcaption></figure>
+<figure><div class="scroll"><div class="scr" data-s="wizard"></div></div><figcaption>Step by step setup. The game names one action at a time and accepts whatever moves.</figcaption></figure>
+<h3>Why this covers any device</h3>
+<ul>
+<li><b>It listens to raw signals.</b> A device doesn’t need to look like an Xbox controller. An adaptive controller, joystick, pedal set, button box or wheel is just a set of buttons and axes.</li>
+<li><b>It measures the resting position first.</b> Many pedals rest at one end of their range instead of the middle, and would otherwise look permanently pressed.</li>
+<li><b>Buttons and axes are interchangeable.</b> You can steer with two switches or accelerate with a stick.</li>
+<li><b>All devices work together.</b> Someone can steer with a wheel and brake on a keyboard, or two people can share the driving.</li>
+<li><b>Each device keeps its own setup,</b> along with its own dead zone, sensitivity, inversion and vibration.</li>
+<li><b>You can’t lock yourself out.</b> The basic menu keys always work.</li>
+</ul>
+<p><b>Steering wheels:</b> steering and pedals should work through the same setup, but Godot’s docs call wheels less tested and say wheel force feedback isn’t implemented. I would promise wheel input only after trying a real one, and leave force feedback for later.</p>
+<p>On Steam, Steam Input adds a second layer of remapping on top.</p>
+
+<h2 id="boards">Leaderboards</h2>
+<p>The useful question is not “who is first?” but “who is just ahead of me, and by how much?”. So the board always shows your row, names the next rival with the gap, and has “Race this track” one press away.</p>
+<figure><div class="scroll"><div class="scr" data-s="boards" data-f="5" data-v='{"bwho":2,"bmode":2}'></div></div><figcaption>The “Around me” view of a race board, once Steam is connected. Until then the Players row offers only “This PC”.</figcaption></figure>
+<h3>What other games do</h3>
+<ul>
+<li><b>Wipeout HD and Omega</b> separate Time trial (three laps) from Speed lap (one lap), and the community boards also split by track and speed class. I couldn’t find a source that shows Omega’s own leaderboard screen, so I haven’t described it. If you own the game, screenshots would help.</li>
+<li><b>BallisticNG</b> splits boards by physics mode and ship category, and turns them off when a player modifies the game’s values.</li>
+<li><b>Forza</b> lets you pick a rival on the board and race their ghost.</li>
+<li><b>Trackmania</b> gives bronze, silver, gold and author medals, so there is a goal even with no one online.</li>
+</ul>
+<h3>Proposal</h3>
+<ul>
+<li>For each track there are two times: best lap and three-lap total. Endless laps count towards the Time trial best lap.</li>
+<li>The Mode row picks Time trial, Easy race, Medium race or Hard race. Race times depend on the other ships, so each difficulty is its own board. A lap set in a race stays off the Time trial board, because the slipstream makes it faster.</li>
+<li>Each can be filtered by ship and by assist on or off. That makes 192 boards for today’s four tracks and two ships, against Steam’s limit of 10,000.</li>
+<li>Players can be This PC, Friends, Around me or Everyone. The last three come with Steam.</li>
+<li>This PC uses initials. Online uses Steam names.</li>
+<li>Only personal bests are sent, because Steam limits how often a game can upload.</li>
+<li>When ship handling changes, online boards start a new season, so old times can’t become unbeatable. Changes to the computer-controlled ships do the same for the race boards.</li>
+<li>Today’s race records don’t say which difficulty they were set on, and records from before the renaming still show the ship’s old name. New records will store both properly. I would keep the old race records in a separate “Before update” list.</li>
+<li>Later: race a rival’s ghost straight from the board. The game already records your best laps, and Steam can attach a file to a score.</li>
+<li>Later: medals for each track.</li>
+</ul>
+
+<h2 id="ingame">Pause, results and debug</h2>
+<figure><div class="scroll"><div class="scr" data-s="pause"></div></div><figcaption>Pause covers only the left side, so you can see HUD and graphics changes as you make them.</figcaption></figure>
+<p>The pause button or B resumes, with a short 3, 2, 1 so you aren’t dropped into a corner. Restart works in every mode. The game also pauses by itself if the controller disconnects or you switch window. Controls opens the same page as in Settings.</p>
+<figure><div class="scroll"><div class="scr" data-s="initials"></div></div><figcaption>Initials are asked for only when you set a record, and start with the ones you used last. One press saves them.</figcaption></figure>
+<figure><div class="scroll"><div class="scr" data-s="results" data-x='{"saved":1}'></div></div><figcaption>Results appear at once, with “Race again” focused. “Next race” takes that place when tournaments exist.</figcaption></figure>
+<figure><div class="scroll"><div class="scr" data-s="debug" data-f="1" data-v='{"dbg":1}'></div></div><figcaption>Debug, in test builds only: one switch for everything, then one for each group.</figcaption></figure>
+
+<h2 id="build">Build order</h2>
+<p>Everything except “Test builds” and “Later” is now built on <code>feature/menu-foundation</code> and ready for you to test.</p>
+<ol>
+<li><b>Foundation:</b> saved settings (graphics separate from the rest), the shared look and rows, B as back, wide-screen support, and separate sound channels.</li>
+<li><b>Main menu, ship and track,</b> with your last choices remembered.</li>
+<li><b>Settings pages,</b> including both advanced pages and accessibility.</li>
+<li><b>HDR:</b> Direct3D 12 on Windows, the new glow, and The Drop’s colours. Built and measured on a normal screen. You still need to compare it on your HDR screens.</li>
+<li><b>Controls:</b> remapping, step by step setup and tuning.</li>
+<li><b>Pause, results, initials and debug.</b></li>
+<li><b>Local leaderboards</b> in the new layout.</li>
+<li><b>Test builds:</b> Mac on your M2 MacBook Pro, any time after step 1. Linux once there is a machine to try it on.</li>
+<li><b>Later:</b> driving assist, Steam boards, ghosts, medals, tournaments.</li>
+</ol>
+
+<h2 id="sources">Sources and gaps</h2>
+<ul>
+<li>Xbox Accessibility Guidelines: <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101">text</a>, and the linked pages on contrast, subtitles, input, navigation, focus, errors and motion. Microsoft marks these copies as archived, so check the current ones before release.</li>
+<li>Steam: <a href="https://partner.steamgames.com/doc/features/leaderboards">leaderboards</a>, <a href="https://partner.steamgames.com/doc/features/steam_controller/getting_started_for_devs">Steam Input</a>, <a href="https://partner.steamgames.com/doc/steamdeck/compat">Steam Deck</a>, <a href="https://partner.steamgames.com/doc/steamdeck/recommendations">Deck recommendations</a>, <a href="https://partner.steamgames.com/doc/store/application/platforms">Mac and Linux</a>.</li>
+<li>Godot: <a href="https://docs.godotengine.org/en/stable/tutorials/inputs/controllers_gamepads_joysticks.html">controllers</a>, <a href="https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html">multiple resolutions</a>, <a href="https://docs.godotengine.org/en/4.7/tutorials/rendering/hdr_output.html">HDR output</a>, <a href="https://docs.godotengine.org/en/4.7/classes/class_displayserver.html">screen functions</a>, <a href="https://docs.godotengine.org/en/4.7/tutorials/platform/linux/wayland_x11.html">Wayland and X11</a>, <a href="https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_macos.html">exporting for macOS</a>, <a href="https://docs.godotengine.org/en/4.7/about/system_requirements.html">system requirements</a>.</li>
+<li>BallisticNG: <a href="https://neognosis.games/2025/05/01/ballisticng-1-4-is-now-released/">1.4 release notes</a>, <a href="https://steamcommunity.com/app/473770/allnews/">update news</a>.</li>
+<li>Wipeout: <a href="https://www.outcyders.net/review/wipeout-omega-collection-review">Omega Collection review</a>, <a href="https://en.wikipedia.org/wiki/Wipeout_HD">Wipeout HD</a>.</li>
+<li><a href="https://waytoomany.games/2023/09/16/review-f-zero-99">F-Zero 99 review</a> and <a href="https://news.xbox.com/en-us/2023/04/27/forza-motorsport-accessibility-features-blind-driving/">Forza Motorsport accessibility</a>.</li>
+</ul>
+<p>Some points come from search summaries because the pages wouldn’t open: Steam’s upload limit, the Forza review and the rival ghosts. Wheels, adaptive controllers, HDR screens, Macs and Linux haven’t been tested with the game.</p>
+</main>
+<script src="menus.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll('[data-s]').forEach(el => {
+    const d = el.dataset, j = s => JSON.parse(s || '{}');
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', 'Mockup: ' + d.s);
+    el.innerHTML = draw(d.s, { f: +(d.f || 0), ...j(d.x) }, { ...V0(), ...j(d.v) });
+  });
+  const p = prototype($('play'), look => {
+    document.body.classList.toggle('dk', look === 1);
+    $('b-look').setAttribute('aria-pressed', look === 1);
+  });
+  $('b-back').onclick = p.back;
+  $('b-intro').onclick = p.intro;
+  $('b-look').onclick = () => p.look(document.body.classList.contains('dk') ? 0 : 1);
+}
+</script>
+</body>
+</html>
