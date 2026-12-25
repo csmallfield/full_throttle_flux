@@ -103,6 +103,7 @@ func _initialize() -> void:
 				cam.projection = Camera3D.PROJECTION_PERSPECTIVE
 			cam.look_at_from_position(pos, tgt, Vector3(0, 0, -1) if shot.get("ortho", false) else Vector3.UP)
 		cam.far = float(shot.get("far", 4000.0))
+		cam.h_offset = float(shot.get("h_offset", 0.0))   # metres; negative puts the ship right of centre
 		for i in range(int(shot.get("settle", 4))):
 			await process_frame
 		await RenderingServer.frame_post_draw

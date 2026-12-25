@@ -24,7 +24,7 @@ var camera_instance: Node3D
 ## Debug watch mode: F9 to spectate AI ships through the chase camera.
 ## Set false for release builds.
 @export var debug_spectator_enabled: bool = true
-var hud_instance: CanvasLayer
+var hud: HUDRace
 var starting_grid: StartingGrid
 var respawn_manager: TrackRespawnManager
 
@@ -40,7 +40,6 @@ var race_time := 0.0
 # ============================================================================
 
 @export var camera_scene: PackedScene
-@export var hud_scene: PackedScene
 
 # ============================================================================
 # VIRTUAL METHODS (override in subclasses)
@@ -49,14 +48,6 @@ var race_time := 0.0
 ## Return unique mode identifier
 func get_mode_id() -> String:
 	return "base"
-
-## Return HUD configuration for this mode
-func get_hud_config() -> Dictionary:
-	return {
-		"show_speedometer": true,
-		"show_lap_timer": true,
-		"show_lap_counter": true,
-	}
 
 ## Called when race countdown finishes
 func _on_race_start() -> void:
@@ -287,26 +278,21 @@ func _setup_spectator() -> void:
 # HUD SETUP
 # ============================================================================
 
+## Everything on screen in a race, the same for every mode: HUD, debug readout,
+## results, pause menu and the song display.
 func _setup_hud() -> void:
-	if hud_scene:
-		hud_instance = hud_scene.instantiate()
-		add_child(hud_instance)
-	else:
-		# Try to load default HUD
-		var hud_path = "res://scenes/hud_race.tscn"
-		if ResourceLoader.exists(hud_path):
-			var scene = load(hud_path)
-			hud_instance = scene.instantiate()
-			add_child(hud_instance)
-		else:
-			push_warning("ModeBase: HUD scene not found at %s" % hud_path)
-	
-	# Connect HUD to ship
-	if hud_instance and ship_instance:
-		if "ship" in hud_instance:
-			hud_instance.ship = ship_instance
-	
-	print("ModeBase: HUD setup complete")
+	hud = HUDRace.new()
+	hud.name = "HUD"
+	hud.ship = ship_instance
+	add_child(hud)
+	var debug := DebugHUD.new()
+	debug.name = "DebugHUD"
+	debug.ship = ship_instance as ShipController
+	add_child(debug)
+	add_child(ResultsScreen.new())
+	add_child(PauseMenu.new())
+	add_child(preload("res://scenes/now_playing_display.tscn").instantiate())
+
 
 # ============================================================================
 # RACE FLOW
@@ -373,13 +359,10 @@ func cleanup() -> void:
 		ship_instance.queue_free()
 	if camera_instance:
 		camera_instance.queue_free()
-	if hud_instance:
-		hud_instance.queue_free()
 	
 	track_instance = null
 	ship_instance = null
 	camera_instance = null
-	hud_instance = null
 	starting_grid = null
 
 

@@ -3,7 +3,7 @@ extends Node
 ## Central race management singleton
 ## Handles timing, lap tracking, leaderboards, and race state
 ## Supports Time Trial, Endless, and Race modes
-## Leaderboards are now per-track and per-mode
+## Leaderboards are per track and mode, race modes split by difficulty
 ## NOTE: Music is now handled by MusicPlaylistManager, not here
 
 # ============================================================================
@@ -66,7 +66,6 @@ var best_lap_time: float = INF
 var endless_all_lap_times: Array[float] = []
 
 # Pause tracking
-var total_paused_time: float = 0.0
 var pause_start_time: float = 0.0
 
 # ============================================================================
@@ -104,19 +103,18 @@ var ships_finished: int = 0
 # LEADERBOARD DATA
 # ============================================================================
 
-const LEADERBOARD_SIZE := 10
-const SAVE_PATH := "user://leaderboards_v2.json"
+## Board modes of a race, in the order of the difficulties. The fourth board mode
+## is "time_trial".
+const RACE_BOARDS: Array[String] = ["race_easy", "race_medium", "race_hard"]
 
-# Structure: { "track_id:mode": { "total_time": [...], "best_lap": [...] } }
-# Each entry: { "initials": String, "time": float, "ship": String }
-var leaderboards: Dictionary = {}
+var _records: RaceRecords
 
 # ============================================================================
 # INITIALIZATION
 # ============================================================================
 
 func _ready() -> void:
-	load_leaderboards()
+	_records = RaceRecords.new("user://leaderboards_v3.json")
 
 # ============================================================================
 # MODE CONTROL
@@ -213,7 +211,6 @@ func _start_race() -> void:
 	lap_times.clear()
 	endless_all_lap_times.clear()
 	best_lap_time = INF
-	total_paused_time = 0.0
 	pause_start_time = 0.0
 	
 	race_start_time = Time.get_ticks_msec() / 1000.0
@@ -240,7 +237,7 @@ func complete_lap(ship: Node3D = null) -> void:
 func _complete_lap_single_ship() -> void:
 	"""Original single-ship lap completion logic."""
 	var current_time = Time.get_ticks_msec() / 1000.0
-	var lap_time = (current_time - lap_start_time) - total_paused_time
+	var lap_time = current_time - lap_start_time
 	
 	if current_mode == RaceMode.ENDLESS:
 		# Endless mode: keep rolling window of 5 laps for display
@@ -262,12 +259,10 @@ func _complete_lap_single_ship() -> void:
 	current_lap += 1
 	
 	if current_mode == RaceMode.TIME_TRIAL and current_lap > total_laps:
-		_finish_race()
+		_finish_race(current_time)
 	else:
-		# Reset paused time for new lap
 		lap_start_time = current_time
-		total_paused_time = 0.0
-
+	
 func _complete_lap_for_ship(ship: Node3D) -> void:
 	"""Multi-ship lap completion for Race Mode."""
 	if ship not in ship_lap_counts:
@@ -339,10 +334,9 @@ func _ship_finishes_race(ship: Node3D, finish_time: float) -> void:
 		all_ships_finished.emit()
 		current_state = RaceState.FINISHED
 
-func _finish_race() -> void:
+func _finish_race(finish_time: float) -> void:
 	current_state = RaceState.FINISHED
-	var current_time = Time.get_ticks_msec() / 1000.0
-	current_race_time = (current_time - race_start_time) - total_paused_time
+	current_race_time = finish_time - race_start_time
 	
 	race_finished.emit(current_race_time, best_lap_time)
 
@@ -356,7 +350,7 @@ func finish_endless() -> void:
 	
 	current_state = RaceState.FINISHED
 	var current_time = Time.get_ticks_msec() / 1000.0
-	current_race_time = (current_time - race_start_time) - total_paused_time
+	current_race_time = current_time - race_start_time
 	
 	var completed_laps = endless_all_lap_times.size()
 	endless_finished.emit(completed_laps, current_race_time, best_lap_time)
@@ -370,7 +364,6 @@ func reset_race() -> void:
 	race_start_time = 0.0
 	lap_start_time = 0.0
 	current_race_time = 0.0
-	total_paused_time = 0.0
 	pause_start_time = 0.0
 	
 	# Reset multi-ship tracking
@@ -384,6 +377,24 @@ func reset_race() -> void:
 	finish_order.clear()
 	ships_finished = 0
 
+## The same race again, from the grid.
+func restart_race() -> void:
+	_drop_race()
+	get_tree().reload_current_scene()
+
+
+## Back to the main menu, without saving anything.
+func leave_race() -> void:
+	_drop_race()
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+
+func _drop_race() -> void:
+	get_tree().paused = false
+	reset_race()
+	MusicPlaylistManager.stop_music(false)
+
+
 func pause_race() -> void:
 	if current_state == RaceState.RACING:
 		current_state = RaceState.PAUSED
@@ -393,10 +404,15 @@ func pause_race() -> void:
 func resume_race() -> void:
 	if current_state == RaceState.PAUSED:
 		current_state = RaceState.RACING
-		var current_time = Time.get_ticks_msec() / 1000.0
-		var pause_duration = current_time - pause_start_time
-		total_paused_time += pause_duration
+		_shift_clock(Time.get_ticks_msec() / 1000.0 - pause_start_time)
 		get_tree().paused = false
+
+## Moves every running lap and the race itself forward, so a pause is in no time.
+func _shift_clock(by: float) -> void:
+	race_start_time += by
+	lap_start_time += by
+	for ship in ship_lap_start_times:
+		ship_lap_start_times[ship] += by
 
 # ============================================================================
 # TIMING QUERIES
@@ -405,19 +421,19 @@ func resume_race() -> void:
 func get_current_race_time() -> float:
 	if current_state == RaceState.RACING:
 		var current_time = Time.get_ticks_msec() / 1000.0
-		return (current_time - race_start_time) - total_paused_time
+		return current_time - race_start_time
 	elif current_state == RaceState.PAUSED:
 		# When paused, return time at moment of pause
-		return (pause_start_time - race_start_time) - total_paused_time
+		return pause_start_time - race_start_time
 	return current_race_time
 
 func get_current_lap_time() -> float:
 	if current_state == RaceState.RACING:
 		var current_time = Time.get_ticks_msec() / 1000.0
-		return (current_time - lap_start_time) - total_paused_time
+		return current_time - lap_start_time
 	elif current_state == RaceState.PAUSED:
 		# When paused, return time at moment of pause
-		return (pause_start_time - lap_start_time) - total_paused_time
+		return pause_start_time - lap_start_time
 	return 0.0
 
 func is_racing() -> bool:
@@ -477,216 +493,67 @@ func get_race_results() -> Array[Dictionary]:
 	return results
 
 # ============================================================================
-# LEADERBOARD KEY HELPERS
-# ============================================================================
-
-func _get_leaderboard_key(track_id: String, mode: String) -> String:
-	return "%s:%s" % [track_id, mode]
-
-func _get_current_leaderboard_key() -> String:
-	var track_id = GameManager.selected_track_profile.track_id if GameManager.selected_track_profile else "unknown"
-	var mode: String
-	match current_mode:
-		RaceMode.ENDLESS:
-			mode = "endless"
-		RaceMode.RACE:
-			mode = "race"
-		_:
-			mode = "time_trial"
-	return _get_leaderboard_key(track_id, mode)
-
-func _ensure_leaderboard_exists(key: String) -> void:
-	if not leaderboards.has(key):
-		leaderboards[key] = {
-			"total_time": [],
-			"best_lap": []
-		}
-
-func _get_current_ship_name() -> String:
-	if GameManager.selected_ship_profile:
-		return GameManager.selected_ship_profile.display_name
-	return "Unknown"
-
-# ============================================================================
 # LEADERBOARDS
 # ============================================================================
 
-func get_leaderboard(track_id: String, mode: String, category: String) -> Array:
-	"""Get a specific leaderboard. category is 'total_time' or 'best_lap'"""
-	var key = _get_leaderboard_key(track_id, mode)
-	if not leaderboards.has(key):
-		return []
-	if not leaderboards[key].has(category):
-		return []
-	return leaderboards[key][category]
+## The board mode of the current race: "time_trial", or one of RACE_BOARDS.
+func current_board_mode() -> String:
+	if is_race_mode():
+		return RACE_BOARDS[GameManager.selected_race_difficulty]
+	# A lap is a lap: endless laps count for the time trial best lap.
+	return "time_trial"
 
-func get_all_leaderboard_keys() -> Array[String]:
-	"""Get all track:mode combinations that have leaderboard data"""
-	var keys: Array[String] = []
-	for key in leaderboards.keys():
-		keys.append(key)
-	return keys
+## Up to 10 entries, fastest first, with initials, time, ship_id and ship (the
+## display name). `category` is "total_time" or "best_lap"; no `ship_id` means
+## all ships.
+func get_leaderboard(track_id: String, mode: String, category: String, ship_id := "") -> Array:
+	return _records.board(track_id, mode, category, ship_id).map(func(e: Dictionary) -> Dictionary:
+		return {
+			"initials": e.initials,
+			"time": e.time,
+			"ship_id": e.ship_id,
+			"ship": _ship_name(e.ship_id),
+		})
 
-func get_all_possible_leaderboard_combos() -> Array[Dictionary]:
-	"""Get all track/mode combinations from available tracks"""
-	var combos: Array[Dictionary] = []
-	for track in GameManager.available_tracks:
-		var supported_modes = track.get_supported_modes()
-		if "time_trial" in supported_modes:
-			combos.append({
-				"track_id": track.track_id,
-				"track_name": track.display_name,
-				"mode": "time_trial",
-				"mode_name": "Time Trial"
-			})
-		if "endless" in supported_modes:
-			combos.append({
-				"track_id": track.track_id,
-				"track_name": track.display_name,
-				"mode": "endless",
-				"mode_name": "Endless"
-			})
-		if "race" in supported_modes:
-			combos.append({
-				"track_id": track.track_id,
-				"track_name": track.display_name,
-				"mode": "race",
-				"mode_name": "Race"
-			})
-	return combos
-
+## Which boards the current race makes: qualified means the top 10 of the ship
+## that was used. The ranks are 0-based places among all ships, or -1.
 func check_leaderboard_qualification() -> Dictionary:
-	"""Returns which leaderboards the current race qualifies for"""
-	var result := {
-		"total_time_qualified": false,
-		"best_lap_qualified": false,
-		"total_time_rank": -1,
-		"best_lap_rank": -1
-	}
-	
-	var key = _get_current_leaderboard_key()
-	_ensure_leaderboard_exists(key)
-	
-	var total_time_board = leaderboards[key]["total_time"] as Array
-	var best_lap_board = leaderboards[key]["best_lap"] as Array
-	
-	# Time trial and race mode: check both total time and best lap
-	# Endless: only check best lap (and only if at least one lap completed)
-	if current_mode == RaceMode.TIME_TRIAL or current_mode == RaceMode.RACE:
-		# Check total time
-		if total_time_board.size() < LEADERBOARD_SIZE:
-			result.total_time_qualified = true
-			result.total_time_rank = _get_insert_position(total_time_board, current_race_time)
-		elif current_race_time < total_time_board[-1].time:
-			result.total_time_qualified = true
-			result.total_time_rank = _get_insert_position(total_time_board, current_race_time)
-	
-	# Check best lap (all modes, but endless needs at least one lap)
-	if current_mode == RaceMode.ENDLESS and endless_all_lap_times.is_empty():
-		return result
-	
-	if best_lap_board.size() < LEADERBOARD_SIZE:
-		result.best_lap_qualified = true
-		result.best_lap_rank = _get_insert_position(best_lap_board, best_lap_time)
-	elif best_lap_time < best_lap_board[-1].time:
-		result.best_lap_qualified = true
-		result.best_lap_rank = _get_insert_position(best_lap_board, best_lap_time)
-	
+	var track_id := GameManager.selected_track_profile.track_id
+	var ship_id := GameManager.selected_ship_profile.ship_id
+	var mode := current_board_mode()
+	var result := {}
+	for category: String in ["total_time", "best_lap"]:
+		var time := _record_time(category)
+		var qualified := _records.qualifies(track_id, mode, category, ship_id, time)
+		result[category + "_qualified"] = qualified
+		result[category + "_rank"] = _records.rank(track_id, mode, category, time) if qualified else -1
 	return result
 
-func _get_insert_position(leaderboard: Array, time: float) -> int:
-	for i in range(leaderboard.size()):
-		if time < leaderboard[i].time:
-			return i
-	return leaderboard.size()
-
 func add_to_leaderboard(initials: String, total_time_qualified: bool, best_lap_qualified: bool) -> void:
-	initials = initials.to_upper().substr(0, 3)
-	var ship_name = _get_current_ship_name()
-	var key = _get_current_leaderboard_key()
-	_ensure_leaderboard_exists(key)
-	
+	var track_id := GameManager.selected_track_profile.track_id
+	var ship_id := GameManager.selected_ship_profile.ship_id
+	initials = initials.strip_edges().to_upper().substr(0, 3)
 	if total_time_qualified:
-		var entry := {"initials": initials, "time": current_race_time, "ship": ship_name}
-		var board = leaderboards[key]["total_time"] as Array
-		var pos = _get_insert_position(board, current_race_time)
-		board.insert(pos, entry)
-		
-		if board.size() > LEADERBOARD_SIZE:
-			board.resize(LEADERBOARD_SIZE)
-	
+		_records.add(track_id, current_board_mode(), "total_time", ship_id, initials, _record_time("total_time"))
 	if best_lap_qualified:
-		var entry := {"initials": initials, "time": best_lap_time, "ship": ship_name}
-		var board = leaderboards[key]["best_lap"] as Array
-		var pos = _get_insert_position(board, best_lap_time)
-		board.insert(pos, entry)
-		
-		if board.size() > LEADERBOARD_SIZE:
-			board.resize(LEADERBOARD_SIZE)
-	
-	save_leaderboards()
+		_records.add(track_id, current_board_mode(), "best_lap", ship_id, initials, _record_time("best_lap"))
+	_records.save()
 
 func erase_all_leaderboards() -> void:
-	"""Nuclear option - clears ALL leaderboard data"""
-	leaderboards.clear()
-	save_leaderboards()
-	print("RaceManager: All leaderboards erased")
+	_records.erase_all()
 
-# ============================================================================
-# PERSISTENCE
-# ============================================================================
+## The current race's time for a category. INF, which never qualifies, when there
+## is none: endless has no total time.
+func _record_time(category: String) -> float:
+	if category == "best_lap":
+		return best_lap_time
+	return INF if is_endless_mode() else current_race_time
 
-func save_leaderboards() -> void:
-	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if file:
-		file.store_string(JSON.stringify(leaderboards, "\t"))
-		file.close()
-
-func load_leaderboards() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
-		leaderboards = {}
-		return
-	
-	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if not file:
-		leaderboards = {}
-		return
-	
-	var json_string = file.get_as_text()
-	file.close()
-	
-	var json = JSON.new()
-	var parse_result = json.parse(json_string)
-	
-	if parse_result != OK:
-		print("RaceManager: Error parsing leaderboards JSON")
-		leaderboards = {}
-		return
-	
-	leaderboards = json.data if json.data is Dictionary else {}
-
-# ============================================================================
-# LEGACY COMPATIBILITY - Remove these if not needed elsewhere
-# ============================================================================
-
-# These provide backwards compatibility if anything still references the old arrays
-var total_time_leaderboard: Array[Dictionary]:
-	get:
-		var key = _get_current_leaderboard_key()
-		_ensure_leaderboard_exists(key)
-		var result: Array[Dictionary] = []
-		for entry in leaderboards[key]["total_time"]:
-			result.append(entry)
-		return result
-
-var best_lap_leaderboard: Array[Dictionary]:
-	get:
-		var key = _get_current_leaderboard_key()
-		_ensure_leaderboard_exists(key)
-		var result: Array[Dictionary] = []
-		for entry in leaderboards[key]["best_lap"]:
-			result.append(entry)
-		return result
+func _ship_name(ship_id: String) -> String:
+	for ship in GameManager.available_ships:
+		if ship.ship_id == ship_id:
+			return ship.display_name
+	return ship_id
 
 # ============================================================================
 # UTILITIES
@@ -694,8 +561,5 @@ var best_lap_leaderboard: Array[Dictionary]:
 
 static func format_time(time_seconds: float) -> String:
 	"""Format time as MM:SS.mmm"""
-	var minutes = int(time_seconds / 60.0)
-	var seconds = int(time_seconds) % 60
-	var milliseconds = int((time_seconds - int(time_seconds)) * 1000)
-	
-	return "%02d:%02d.%03d" % [minutes, seconds, milliseconds]
+	var ms := roundi(time_seconds * 1000.0)
+	return "%02d:%02d.%03d" % [ms / 60000, ms / 1000 % 60, ms % 1000]

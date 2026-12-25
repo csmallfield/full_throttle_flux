@@ -116,6 +116,8 @@ func mark(pos: Vector3, normal: Vector3, dir: Vector3, mark_length: float, heat:
 
 ## Short orange flash at `pos` (hard hits).
 func flash(pos: Vector3, energy: float) -> void:
+	if Settings.get_value("access/less_flashing"):
+		energy *= 0.2
 	var l := flashes[_next_flash]
 	l.global_position = pos
 	l.light_energy = energy

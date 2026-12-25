@@ -10,9 +10,14 @@ Quick reference guide for all scripts in the project. Use Ctrl+F to search for s
 
 | Script | Class | Description | Path |
 |--------|-------|-------------|------|
+| `settings.gd` | `Settings` | Every saved setting: defaults, limits, loading and saving, a `changed` signal. First in the list, so the others can read it | `res://scripts/settings/settings.gd` |
+| `controls.gd` | `Controls` | Which key or control does what, per device; remapping, dead zones, hold/toggle/automatic throttle | `res://scripts/settings/controls.gd` |
+| `picture_output.gd` | `PictureOutput` | Brightness and HDR output | `res://scripts/rendering/picture_output.gd` |
+| `graphics_settings.gd` | `GraphicsSettings` | Graphics quality, presets, window, frame rate | `res://scripts/rendering/graphics_settings.gd` |
 | `game_manager.gd` | `GameManager` | Central manager for game state: selected ship, track, mode, race difficulty; discovers available profiles on startup | `res://scripts/autoload/game_manager.gd` |
-| `audio_manager.gd` | `AudioManager` | Global audio singleton: UI sounds, SFX, volume settings with persistence (0-2 linear scale); music handled by MusicPlaylistManager | `res://scripts/audio_manager.gd` |
+| `audio_manager.gd` | `AudioManager` | UI sounds, race sounds, bus volumes, output device, loudness range, mono; `captioned` signal for subtitles | `res://scripts/audio_manager.gd` |
 | `race_manager.gd` | `RaceManager` | Central race management singleton: timing, lap tracking, leaderboards (per-track, per-mode), race state, multi-ship coordination for race mode | `res://scripts/race_manager.gd` |
+| `race_records.gd` | `RaceRecords` | The best times on this PC: one list per track, mode and category, the best 10 per ship, saved as JSON | `res://scripts/race_records.gd` |
 | `music_playlist_manager.gd` | `MusicPlaylistManager` | Music system singleton: auto-discovery via manifest, shuffled playback, crossfading, context switching (menu/race), volume control | `res://scripts/music_playlist_manager.gd` |
 
 **Note:** Project configuration shows autoload paths - some scripts are in root `scripts/` folder, not `scripts/autoload/` subfolder.
@@ -86,7 +91,6 @@ Quick reference guide for all scripts in the project. Use Ctrl+F to search for s
 | Script | Class | Description | Path |
 |--------|-------|-------------|------|
 | `race_position_tracker.gd` | `RacePositionTracker` | Calculates real-time race positions based on lap progress and spline offset for all ships | `res://scripts/race/race_position_tracker.gd` |
-| `race_controller.gd` | `RaceController` | Coordinates race flow: countdown, ship locking, pause handling, music integration, "Now Playing" display | `res://scripts/race_controller.gd` |
 | `race_launcher.gd` | `RaceLauncher` | Entry point for race initialization: creates mode controllers, loads tracks, sets up fallback lighting/environment | `res://scripts/race_launcher.gd` |
 
 ---
@@ -108,20 +112,39 @@ Quick reference guide for all scripts in the project. Use Ctrl+F to search for s
 
 | Script | Class | Description | Path |
 |--------|-------|-------------|------|
-| `main_menu.gd` | `MainMenu` | Main menu navigation with mode selection (Time Trial/Endless/Race), leaderboard access, integrates NowPlayingDisplay for menu music | `res://scripts/main_menu.gd` |
-| `ship_select.gd` | `ShipSelect` | Ship selection screen with stat bars showing speed, thrust, grip, steering; displays description and manufacturer | `res://scripts/ui/ship_select.gd` |
-| `track_select.gd` | `TrackSelect` | Track selection screen displaying available tracks with difficulty rating, lap count, and description | `res://scripts/ui/track_select.gd` |
-| `difficulty_select.gd` | `DifficultySelect` | Race mode difficulty selection (Easy/Medium/Hard) affecting AI skill level for 7 opponents | `res://scripts/ui/difficulty_select.gd` |
-| `leaderboard_screen.gd` | `LeaderboardScreen` | Standalone leaderboard viewer: browse all track/mode combinations with left/right navigation, "Erase All Records" with confirmation | `res://scripts/leaderboard_screen.gd` |
-| `results_screen.gd` | `ResultsScreen` | **[COMPLETE]** Post-race results with stats, initials entry (persistent via static var), leaderboard display; handles Time Trial, Endless, and Race modes; state machine with input blocking (0.5s) to prevent accidental clicks; adapts layout per mode | `res://scripts/results_screen.gd` |
+| `main_menu.gd` | `MainMenu` | The main menu scene: intro once per launch, first-start questions, menu music. A `MenuHost` | `res://scripts/main_menu.gd` |
+| `results_screen.gd` | `ResultsScreen` | Opens the results page after a finish, over the race | `res://scripts/results_screen.gd` |
+
+Pages (`scripts/ui/pages/`), each a `MenuPage` that builds its rows in `_build()`:
+
+| Page | What |
+|------|------|
+| `intro_page.gd`, `welcome_page.gd` | Logo intro; text size, subtitles and difficulty on the first start |
+| `main_page.gd` | Race, Time trial, Leaderboards, Settings, Send race data, Quit |
+| `ship_page.gd` (+ `ship_stage.gd`), `track_page.gd` | Choose ship (live 3D model), track, difficulty, laps |
+| `leaderboard_page.gd` | Best times on this PC, by track, mode, time and ship; "Race this track" |
+| `settings_page.gd` | The main settings; `graphics_page.gd`, `picture_page.gd` (brightness, HDR), `sound_page.gd`, `music_page.gd`, `accessibility_page.gd`, `reset_page.gd` behind it |
+| `controls_page.gd`, `controls_wizard_page.gd`, `tuning_page.gd` | Remapping, step by step setup, dead zones and sensitivity |
+| `pause_page.gd`, `debug_page.gd` | Pause menu; which debug readouts show |
+| `results_page.gd` | Place, times, initials, race again |
+
+### Menu Kit (`scripts/ui/kit/`)
+
+| Script | Class | What |
+|--------|-------|------|
+| `menu_host.gd` | `MenuHost` | Stack of pages, back, dialogs (`ask()`), button prompts, which device is in use |
+| `menu_page.gd` | `MenuPage` | Base of every page: list with help panel, focus, redraw |
+| `menu_row.gd` | `MenuRow` | One row: action, link, choice, slider or control. `MenuRow.setting(text, key)` is all a new setting needs |
+| `menu_plate.gd`, `menu_style.gd`, `screen_fit.gd` | `MenuPlate`, `MenuStyle`, `ScreenFit` | Plate with header; colours, fonts, text size; pinning to screen edges on any shape |
+| `initials_entry.gd`, `live_bar.gd`, `hud_preview.gd` | | Three letters; moving input bar; HUD sketch |
 
 ### In-Game UI
 
 | Script | Class | Description | Path |
 |--------|-------|-------------|------|
-| `hud_race.gd` | `HUDRace` | In-race HUD with countdown, lap info, timing, speed gauge (arc dial with needle), FPS counter, and race position display; adapts to mode | `res://scripts/hud_race.gd` |
-| `debug_hud.gd` | `DebugHUD` | Developer debug overlay showing ship telemetry: speed, hover state, track angle, grip, input, visuals, orientation, position, respawn data | `res://scripts/debug_hud.gd` |
-| `pause_menu.gd` | `PauseMenu` | In-race pause menu with resume/restart/controls/quit; includes volume sliders (Music/SFX 0-200%), coordinates with MusicPlaylistManager; controls help popup | `res://scripts/pause_menu.gd` |
+| `hud_race.gd` | `HUDRace` | Lap, times, place, speed dial, countdown, wrong-way warning, subtitles. Levels: standard, minimal, off (`hud/level`) | `res://scripts/hud_race.gd` |
+| `debug_hud.gd` | `DebugHUD` | Debug readout in groups (`DebugHUD.GROUPS`), each switched on the Debug page; F2 = all | `res://scripts/debug_hud.gd` |
+| `pause_menu.gd` | `PauseMenu` | Pause button, automatic pause (lost controller, other window), 3-2-1 on resume, held quick restart, ending an endless session | `res://scripts/pause_menu.gd` |
 | `now_playing_display.gd` | `NowPlayingDisplay` | "Now Playing" overlay in lower-left showing track/artist with fade in/out; connects to MusicPlaylistManager signals | `res://scripts/now_playing_display.gd` |
 
 ---
@@ -272,40 +295,38 @@ Quick reference guide for all scripts in the project. Use Ctrl+F to search for s
 - `start_finish_line.gd` - Line crossing audio with SFX volume
 
 **Music Integration:**
-- `main_menu.gd` - Starts menu music, displays "Now Playing"
-- `race_controller.gd` - Starts race music on countdown GO
+- `main_menu.gd` - Starts menu music, shows song names after the intro
+- `mode_base.gd` - Starts race music on GO
 - `pause_menu.gd` - Pauses/resumes music
-- `leaderboard_screen.gd` - Continues menu music
 - `now_playing_display.gd` - Shows track info overlay
 - `results_screen.gd` - Music continues from race until return to menu
 
 **UI Navigation Flow:**
-- Main Menu → `difficulty_select.gd` (race mode only) → `track_select.gd` → `ship_select.gd` → `race_launcher.gd`
-- Main Menu → `leaderboard_screen.gd` (standalone viewer)
-- In-race: `hud_race.gd` displays speed, position, timing
-- Pause: `pause_menu.gd` with volume controls and controls help
-- Post-race: `results_screen.gd` with stats, initials entry, leaderboards
-- Debug: `debug_hud.gd` toggled from pause menu
+- Main page → `ship_page.gd` → `track_page.gd` → `race_launcher.gd`
+- Main page → `leaderboard_page.gd` → "Race this track" → ship page → track page
+- Main page → `settings_page.gd` → its sub-pages
+- In a race: `pause_menu.gd` opens `pause_page.gd`; after it, `results_screen.gd` opens `results_page.gd`
+
+**Adding a setting:**
+1. A line in `Settings.DEFAULTS`, and in `LIMITS` if it is a number
+2. A `MenuRow.setting(...)` or `MenuRow.on_off(...)` on a page
+3. The owner reads it with `Settings.get_value()` and listens to `Settings.changed`
 
 **Race Initialization:**
 - `race_launcher.gd` - Creates mode, loads track, sets up environment
 - Mode classes (`TimeTrialMode`, `EndlessMode`, `RaceMode`) - Setup ships, camera, HUD
-- `race_controller.gd` - Manages countdown and race flow
+- `mode_base.gd` - Countdown
 - `race_manager.gd` - Tracks timing, laps, positions
 
 **Post-Race Flow:**
-- `results_screen.gd` - Complete results handling
-  - State machine: SHOWING_STATS → ENTERING_INITIALS → SHOWING_LEADERBOARDS
-  - Endless mode: SHOWING_ENDLESS_SUMMARY variant
-  - Race mode: SHOWING_RACE_RESULTS with position display
-  - Input blocking prevents accidental clicks
-  - Persistent initials (static var remembers last entry)
-  - Adaptive layout per mode
+- `results_screen.gd` → `results_page.gd`: result, initials if a time makes the board, then race again / change track / quit
+- Buttons are ignored for the first 0.8 s, so a held accelerate doesn't skip anything
 
 **Leaderboards:**
-- `race_manager.gd` - Leaderboard storage (per-track, per-mode)
-- `leaderboard_screen.gd` - Browse/view all leaderboards
-- `results_screen.gd` - Post-race qualification, initials entry, display
+- `race_records.gd` - Leaderboard storage
+- `race_manager.gd` - Leaderboards of the current race: qualification, adding a time
+- `leaderboard_page.gd` - Browse the leaderboards
+- `results_page.gd` - Post-race qualification, initials entry, display
 
 **Track Elements:**
 - `starting_grid.gd` - Defines spawn positions (manual or procedural)
@@ -319,10 +340,9 @@ Quick reference guide for all scripts in the project. Use Ctrl+F to search for s
 - Apply to track surfaces for sci-fi aesthetic
 
 **Input Configuration:**
-- `project.godot` - Input mappings for keyboard and gamepad
-  - Racing: W/S (accel/brake), A/D (steer), Q/E (airbrakes)
-  - Gamepad: A (accel), B (brake), L2/R2 (airbrakes), Left Stick (steer)
-  - Menu: WASD/Arrows (navigate), Enter/A (select), ESC/Start (back/pause)
+- `controls.gd` - Default controls per device (`project.godot` holds the same ones for the editor), remapping, `user://controls.cfg`
+- `control_listener.gd` - Hears the next key, button or axis; `control_names.gd` - what it is called on that controller
+- Scripts read driving input with `Controls.strength(action)` and `Controls.throttle()`
 
 ---
 
@@ -350,7 +370,7 @@ Three-component architecture:
 ### Audio Architecture
 **Three-Layer System:**
 1. **AudioManager** (singleton): Global SFX, UI sounds, volume persistence
-   - Linear volume scale (0-2) converted to dB offsets
+   - Volumes in percent on the audio buses Music, Effects, Engine and Menu
    - Audio players pooled for efficiency (4 UI, 8 SFX)
 2. **MusicPlaylistManager** (singleton): Dynamic music with crossfading
    - Context-aware (menu vs race)
@@ -373,7 +393,7 @@ Three-component architecture:
 **Dual Singleton Architecture:**
 - **RaceManager**: Pure data/state (timing, laps, leaderboards, multi-ship tracking)
   - Supports single-ship modes (Time Trial, Endless) and multi-ship (Race)
-  - Per-track, per-mode leaderboards with separate total time and best lap categories
+  - Leaderboards per track and mode, stored by RaceRecords (see Leaderboard System)
   - Emits signals for race events (countdown, lap complete, race finish)
 - **RaceLauncher**: Initialization and setup (creates modes, loads tracks, lighting)
   - Entry point for all races
@@ -385,18 +405,22 @@ Three-component architecture:
 2. `race_launcher.gd` instantiated (either from menu or test scene)
 3. RaceLauncher creates appropriate Mode subclass (TimeTrialMode/EndlessMode/RaceMode)
 4. Mode calls `setup_race()` which loads track, spawns ships, sets up camera/HUD
-5. `race_controller.gd` manages countdown and coordinates with music system
+5. The mode runs the countdown and starts the race music
 6. RaceManager tracks all timing/lap data via signals
 
 ### HUD System
-- **HUDRace**: Main racing interface
-  - Speed displayed with custom `SpeedGauge` class (arc dial with needle animation)
-  - Adaptive display: shows race position only in race mode
-  - Mode indicators: RACE / ENDLESS / (none for time trial)
-  - Uses RichTextLabel with BBCode for lap time formatting
-- **DebugHUD**: Development telemetry overlay
-  - Toggled via pause menu
-  - Real-time ship physics data
+- **ModeBase._setup_hud()** builds the HUD, debug readout, results, pause menu and song display for every mode
+- **HUDRace** draws dark plates pinned to the screen edges; the place shows only in races. Text size, HUD level and subtitles follow the settings at once
+- **DebugHUD** groups: see `DebugHUD.GROUPS`
+
+### Time Keeping
+- `RaceManager` moves its start times forward by the length of each pause (`_shift_clock()`), so no time includes a pause
+
+### Brightness and HDR
+- **PictureOutput** asks for HDR only while the screen and system offer it (`graphics/hdr`, on by default)
+- While HDR runs, tracks whose glow mode or tonemapper only works in normal range get an HDR-capable one. The authored values stay untouched otherwise
+- Windows needs Direct3D 12 for HDR; Mac uses Metal; Linux needs Wayland
+- `FTF_HDR=1` draws the HDR look on a normal screen, for tests
 
 ### Camera System
 - **AGCamera2097**: WipEout 2097-style chase camera
@@ -407,13 +431,19 @@ Three-component architecture:
   - Ships reference camera for shake triggers
 
 ### Leaderboard System
-- **Structure**: `{ "track_id:mode": { "total_time": [...], "best_lap": [...] } }`
-- **Entry Format**: `{ "initials": String, "time": float, "ship": String }`
-- **Categories**:
-  - Time Trial & Race: Total time (3 laps) + Best lap
-  - Endless: Best lap only
-- **Storage**: `user://leaderboards_v2.json`
-- **Size**: Top 10 per category per track/mode combination
+- **RaceRecords** (`scripts/race_records.gd`) keeps and saves the times; RaceManager owns the one instance and is what other scripts call
+- **Modes**: `time_trial`, `race_easy`, `race_medium`, `race_hard`. Endless laps count for the time trial best lap; race laps never do
+- **Categories**: `best_lap` and `total_time` (3 laps)
+- **Size**: the best 10 per ship, so the board of one ship and the "All ships" board are both complete
+- **Storage**: `user://leaderboards_v3.json`, written beside the file and swapped. A damaged file is kept as `.bad`
+- **Structure**: `{ "track_id/mode/category": [entry, ...] }`, fastest first
+- **Entry**: `{ "initials", "time", "ship_id", "date" }`; the ship's display name is looked up when a board is read
+- **RaceManager API**:
+  - `current_board_mode()` - board mode of the current race
+  - `get_leaderboard(track_id, mode, category, ship_id := "")` - up to 10 entries with `initials`, `time`, `ship_id`, `ship`
+  - `check_leaderboard_qualification()` - qualified = top 10 of the ship used; ranks are 0-based among all ships, or -1
+  - `add_to_leaderboard(initials, total_time_qualified, best_lap_qualified)`
+  - `erase_all_leaderboards()`
 
 ### Starting Grid System
 - **StartingGrid** supports three formations:
@@ -440,21 +470,6 @@ Three-component architecture:
    - Set `use_custom_respawn_point = true`
    - Either set `custom_respawn_position/rotation_y` manually
    - Or assign a `respawn_marker` Marker3D for visual editing
-
-### Results Screen Flow
-**State Machine:**
-1. **SHOWING_STATS** (Time Trial) - Display race results for 3 seconds
-2. **SHOWING_RACE_RESULTS** (Race Mode) - Display position and stats
-3. **SHOWING_ENDLESS_SUMMARY** (Endless) - Show lap count, time, best lap
-4. **ENTERING_INITIALS** - If qualified, collect 3-letter initials (persistent via static var)
-5. **SHOWING_LEADERBOARDS** - Display final leaderboards with retry/quit navigation buttons
-
-**Features:**
-- Input blocking (0.5s) prevents accidental button clicks after state changes
-- Persistent initials (static var `last_entered_initials` remembers across sessions)
-- Adaptive layout per mode (Time Trial/Race show 2 columns, Endless shows 1)
-- Ship names included in leaderboard entries
-- Position-based title colors (gold/silver/bronze for top 3)
 
 ### Collision Layers
 - **Layer 1** - Ground/track
@@ -493,14 +508,6 @@ RaceManager maintains per-ship dictionaries:
 - `ship_best_laps` - Best lap time per ship
 - `ship_all_lap_times` - Array of all lap times per ship
 - `finish_order` - Array of ships in finish order
-
-### Speed Gauge System
-Custom `SpeedGauge` class (nested in HUDRace):
-- Draws 270-degree arc using CanvasItem API
-- Animated needle using lerp for smooth movement
-- Major tick marks every 100 units
-- Digital readout at gauge center
-- Configurable max speed and display multiplier
 
 ### Boost Pad System
 - Cooldown prevents rapid re-triggering (default 0.5s)
@@ -550,7 +557,7 @@ All sounds respect global SFX volume offset from AudioManager.
 **Race Context:**
 1. Ship selection → MusicPlaylistManager.fade_out_for_race()
 2. RaceLauncher creates race
-3. RaceController.countdown → "3, 2, 1, GO!"
+3. ModeBase countdown → "3, 2, 1, GO!"
 4. On "GO" → MusicPlaylistManager.start_race_music()
 5. Different shuffled queue for race tracks
 6. Pause menu pauses/resumes music
@@ -562,64 +569,44 @@ All sounds respect global SFX volume offset from AudioManager.
 - Volume tweening for smooth transitions
 
 ### Volume System
-**Linear Scale (User-facing):**
-- Range: 0.0 (mute) to 2.0 (loud)
-- 1.0 = normal/default
-- Saved to `user://audio_settings.json`
+**Percent (User-facing):**
+- Range: 0 (mute) to 100, 80 = the mix as it was made (default)
+- Saved by the `Settings` autoload in `user://settings.cfg`, section `audio`
 
-**Conversion:**
-- 0.0 → -80dB (effectively muted)
-- 0.0-1.0 → -40dB to 0dB (exponential curve)
-- 1.0-2.0 → 0dB to +10dB (perceived doubling)
-
-**Application:**
-- Music: base -12dB + offset from linear scale
-- SFX: base 0dB + offset from linear scale
-- Pause menu sliders control both (0-200% display)
+**Conversion:** `AudioManager.percent_to_db()`; 80 = 0 dB, 0 = silent. Each volume is a bus, so sounds need no code for it.
 
 ---
 
 ## Input Mapping
 
+Defaults; players can change all of them (Settings › Change controls).
+
 **Racing Controls:**
-- **Keyboard**: W (accel), S (brake), A/D (steer), Q/E (airbrakes)
-- **Gamepad**: A button (accel), B button (brake), Left Stick (steer), L2/R2 (airbrakes)
+- **Keyboard**: W (accel), S (brake), A/D (steer), Q/E (airbrakes), Esc (pause), hold R (restart)
+- **Gamepad**: A (accel), B (brake), Left Stick (steer, pitch), LT/RT (airbrakes), Menu (pause), hold View (restart)
+- Brake does nothing yet in Hold mode. In Toggle and Automatic it cuts the throttle
 
-**Menu Navigation:**
-- **Keyboard**: WASD/Arrow keys (navigate), Enter (select), ESC (back/pause)
-- **Gamepad**: D-Pad/Left Stick (navigate), A button (select), Start/B button (back/pause)
-
-**Additional Gamepad:**
-- Right Stick Y-axis mapped to pitch_up/pitch_down (unused in current implementation)
+**Menu Navigation** (always works, can't be remapped):
+- **Keyboard**: Arrow keys, Enter, Esc
+- **Gamepad**: D-Pad/Left Stick, A, B
 
 **Physics Engine:**
 - Jolt Physics (configured in project.godot)
 
 **Display:**
 - Resolution: 1920×1080
-- Fullscreen mode 4 (borderless window)
+- Full screen (borderless), aspect `expand`: wider and taller screens see more, never black bars
 - Canvas items stretch mode
 
 ---
 
 ## Project Configuration Notes
 
-**Autoload Paths (from project.godot):**
-```
-GameManager="*res://scripts/autoload/game_manager.gd"
-RaceManager="*res://scripts/race_manager.gd"
-AudioManager="*res://scripts/audio_manager.gd"
-MusicPlaylistManager="*res://scripts/music_playlist_manager.gd"
-```
-
-Note that RaceManager, AudioManager, and MusicPlaylistManager are in the root `scripts/` folder, not in `scripts/autoload/`.
-
 **Engine:**
-- Godot 4.5
+- Godot 4.7
 - Forward+ renderer
 - Jolt Physics enabled
-- MSAA 3D enabled (1x)
-- Screen-space AA enabled (FXAA)
+- Anti-aliasing, shadows and 3D resolution: GraphicsSettings
 
 ---
 
@@ -662,7 +649,6 @@ All referenced scripts have been documented! 🎉
 **Previously Missing - Now Documented:**
 - ✅ `start_finish_line.gd` - Complete lap detection with anti-cheat
 - ✅ `respawn_trigger.gd` - Out-of-bounds detection system
-- ✅ `results_screen.gd` - Post-race results with state machine
 
 **No Missing Scripts**: Every referenced script has been fully documented!
 
@@ -683,7 +669,7 @@ All referenced scripts have been documented! 🎉
 ---
 
 **Document Version:** 1.0 FINAL  
-**Last Updated:** 2026-01-23  
+**Last Updated:** 2026-12-25  
 **Status:** ✅ **COMPLETE - ALL SYSTEMS DOCUMENTED**  
 **Total Scripts:** 65+  
 **Batches:** 5 of 5 complete  

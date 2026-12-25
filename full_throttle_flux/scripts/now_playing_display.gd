@@ -14,32 +14,8 @@ class_name NowPlayingDisplay
 ## Fade out duration (seconds)
 @export var fade_out_time := 1.0
 
-@export_group("Position")
-## Margin from left edge of screen
-@export var margin_left := 20
-
-## Margin from bottom edge of screen
-@export var margin_bottom := 40
-
-@export_group("Appearance")
-## Font size for track name
-@export var track_name_size := 20
-
-## Font size for artist
-@export var artist_size := 16
-
-## Color for track name
-@export var track_name_color := Color(1.0, 1.0, 1.0, 1.0)
-
-## Color for artist name
-@export var artist_color := Color(0.7, 0.7, 0.7, 1.0)
-
-## Color for "NOW PLAYING" label
-@export var label_color := Color(0.3, 0.8, 1.0, 1.0)
-
 # UI Elements
-var _container: VBoxContainer
-var _now_playing_label: Label
+var _container: PanelContainer
 var _track_name_label: Label
 var _artist_label: Label
 
@@ -77,59 +53,20 @@ func _connect_signals() -> void:
 		print("NowPlayingDisplay: MusicPlaylistManager not found!")
 
 func _create_ui() -> void:
-	# Create a Control node to hold everything (needed for proper positioning in CanvasLayer)
-	var anchor_control = Control.new()
-	anchor_control.name = "AnchorControl"
-	anchor_control.set_anchors_preset(Control.PRESET_FULL_RECT)
-	anchor_control.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(anchor_control)
-	
-	# Create container positioned at bottom-left
-	_container = VBoxContainer.new()
-	_container.name = "NowPlayingContainer"
+	_container = PanelContainer.new()
 	_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	anchor_control.add_child(_container)
-	
-	# Position in lower-left - we'll set this after the viewport is ready
-	_container.add_theme_constant_override("separation", 2)
-	
-	# "NOW PLAYING" label
-	_now_playing_label = Label.new()
-	_now_playing_label.name = "NowPlayingLabel"
-	_now_playing_label.text = "♪ NOW PLAYING"
-	_now_playing_label.add_theme_font_size_override("font_size", 12)
-	_now_playing_label.add_theme_color_override("font_color", label_color)
-	_container.add_child(_now_playing_label)
-	
-	# Track name
-	_track_name_label = Label.new()
-	_track_name_label.name = "TrackNameLabel"
-	_track_name_label.text = "Track Name"
-	_track_name_label.add_theme_font_size_override("font_size", track_name_size)
-	_track_name_label.add_theme_color_override("font_color", track_name_color)
-	_track_name_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-	_track_name_label.add_theme_constant_override("shadow_offset_x", 1)
-	_track_name_label.add_theme_constant_override("shadow_offset_y", 1)
-	_container.add_child(_track_name_label)
-	
-	# Artist
-	_artist_label = Label.new()
-	_artist_label.name = "ArtistLabel"
-	_artist_label.text = "Artist"
-	_artist_label.add_theme_font_size_override("font_size", artist_size)
-	_artist_label.add_theme_color_override("font_color", artist_color)
-	_artist_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
-	_artist_label.add_theme_constant_override("shadow_offset_x", 1)
-	_artist_label.add_theme_constant_override("shadow_offset_y", 1)
-	_container.add_child(_artist_label)
-	
-	# Position after layout is calculated
-	call_deferred("_update_position")
-
-func _update_position() -> void:
-	var viewport_size = get_viewport().get_visible_rect().size
-	_container.position = Vector2(margin_left, viewport_size.y - margin_bottom - 80)
-	print("NowPlayingDisplay: Positioned at ", _container.position, " (viewport: ", viewport_size, ")")
+	_container.add_theme_stylebox_override("panel", MenuStyle.pad(
+			MenuStyle.box(Color(MenuStyle.DARK, 0.9), 20), 24, 8, 24, 8))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	_container.add_child(row)
+	_track_name_label = MenuStyle.label("", 27, 600)
+	row.add_child(_track_name_label)
+	_artist_label = MenuStyle.label("", 27, 500, Color(1, 1, 1, 0.75))
+	row.add_child(_artist_label)
+	ScreenFit.pin(_container, Vector2(0, 1), Rect2(60, 1050, 0, 0))
+	_container.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	add_child(_container)
 
 func _process(delta: float) -> void:
 	if _is_showing:
@@ -147,11 +84,14 @@ func _on_music_stopped() -> void:
 	_fade_out()
 
 func _show_track_info(track: MusicTrack) -> void:
+	if not Settings.get_value("audio/song_name"):
+		return
 	print("NowPlayingDisplay: Showing track - ", track.track_name, " by ", track.artist)
 	
 	# Update text
 	_track_name_label.text = track.track_name
 	_artist_label.text = track.artist
+	_artist_label.visible = track.artist != "" and track.artist != "Unknown Artist"
 	
 	# Reset timer
 	_display_timer = display_duration

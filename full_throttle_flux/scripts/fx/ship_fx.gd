@@ -108,12 +108,13 @@ func _process(delta: float) -> void:
 	# v38.1: no dust from a ship the camera can't see (behind it, in a chase
 	# view half the pack): puffs live about a second and drift little. The
 	# ribbons keep sampling so a trail is there when the ship comes into view.
-	if dust and (lod == FxSettings.Lod.FULL or cam == null or _on_screen(cam)):
+	var fx_on := FxSettings.active().quality != FxSettings.Quality.OFF
+	if dust and fx_on and (lod == FxSettings.Lod.FULL or cam == null or _on_screen(cam)):
 		var td := Time.get_ticks_usec()
 		dust.update(delta, _dust_lod() * float(FxSettings.active().pick(0.4, 0.7, 1.0)))
 		dust_usec += Time.get_ticks_usec() - td
 	if impacts:
-		impacts.sparks_enabled = lod != FxSettings.Lod.OFF
+		impacts.sparks_enabled = fx_on and lod != FxSettings.Lod.OFF
 	_layer_timer -= delta
 	if _layer_timer <= 0.0:
 		_tag_ship_layers()

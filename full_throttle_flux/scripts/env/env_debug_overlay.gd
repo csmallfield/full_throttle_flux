@@ -3,7 +3,7 @@ class_name EnvDebugOverlay
 ## Debug readout for the environment FX foundation (v35). Debug builds only;
 ## EnvironmentState adds it.
 ##
-##   F3         show / hide (hidden by default)
+##   F3         show / hide; also "Weather" on the pause menu's Debug page
 ##   F4         next weather, blended as it would be mid-race
 ##   Shift+F4   next weather, instantly
 ##   Ctrl+F4    previous weather, instantly
@@ -29,7 +29,11 @@ func _ready() -> void:
 	env = get_parent() as EnvironmentState
 	_build_ui()
 	_build_lines()
-	_set_shown(false)
+	var follow := func() -> void: _set_shown(Settings.get_value("debug/on") and Settings.get_value("debug/weather"))
+	follow.call()
+	Settings.changed.connect(func(key: String, _v: Variant) -> void:
+		if key in ["debug/on", "debug/weather"]:
+			follow.call())
 	var weather_name := func(): return env.weather.display_name if env and env.weather else "-"
 	DebugKeys.bind(KEY_F3, "Environment readout", func(): _set_shown(not visible), Callable(), self)
 	DebugKeys.bind(KEY_F4, "Weather next (blend)", func(): _cycle(1, false), weather_name, self)
@@ -39,11 +43,7 @@ func _ready() -> void:
 
 func _build_ui() -> void:
 	_panel = PanelContainer.new()
-	_panel.anchor_left = 1.0
-	_panel.anchor_right = 1.0
-	_panel.offset_left = -440.0
-	_panel.offset_right = -20.0
-	_panel.offset_top = 20.0
+	_panel.position = Vector2(60, 260)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.0, 0.0, 0.0, 0.55)
 	sb.set_content_margin_all(10.0)

@@ -3,7 +3,7 @@ extends Node
 ## Music Playlist Manager Singleton
 ## Handles auto-discovery of music tracks, shuffled playback, and crossfading
 ## Emits signals for UI updates (now playing display)
-## Volume is controlled via AudioManager.music_volume_linear
+## Plays on the Music channel; its volume is Settings "audio/music" (AudioManager)
 ##
 ## NOTE: Uses a MusicManifest resource instead of directory scanning
 ## because exported builds cannot iterate over res:// directories.
@@ -28,7 +28,7 @@ const MUSIC_MANIFEST_PATH := "res://music/music_manifest.tres"
 ## Time for crossfade between tracks (seconds)
 @export var crossfade_duration := 2.0
 
-## Base volume for music playback (dB) - modified by AudioManager
+## Mix level of the music (dB), before the Music channel's own volume
 var music_volume_db := -12.0
 
 ## Time to wait before starting next track after one ends
@@ -71,18 +71,21 @@ func _ready() -> void:
 	_create_audio_players()
 	_discover_tracks()
 	_build_playlists()
+	Settings.changed.connect(func(key: String, _value: Variant) -> void:
+		if key == "audio/songs_off":
+			_build_playlists())
 
 func _create_audio_players() -> void:
 	_player_a = AudioStreamPlayer.new()
 	_player_a.name = "MusicPlayerA"
-	_player_a.bus = "Master"
+	_player_a.bus = AudioManager.BUS_MUSIC
 	_player_a.volume_db = music_volume_db
 	_player_a.finished.connect(_on_track_finished)
 	add_child(_player_a)
 	
 	_player_b = AudioStreamPlayer.new()
 	_player_b.name = "MusicPlayerB"
-	_player_b.bus = "Master"
+	_player_b.bus = AudioManager.BUS_MUSIC
 	_player_b.volume_db = music_volume_db
 	_player_b.finished.connect(_on_track_finished)
 	add_child(_player_b)
@@ -143,11 +146,24 @@ func _discover_tracks_fallback() -> void:
 	dir.list_dir_end()
 	print("MusicPlaylistManager: Found %d valid tracks (fallback)" % _all_tracks.size())
 
+## Every song in the game, also the ones the player switched off.
+func all_songs() -> Array[MusicTrack]:
+	return _all_tracks
+
+
+## What the "audio/songs_off" setting stores for a song.
+static func song_id(track: MusicTrack) -> String:
+	return track.resource_path.get_file().get_basename()
+
+
 func _build_playlists() -> void:
 	_menu_tracks.clear()
 	_race_tracks.clear()
 	
+	var off: Array = Settings.get_value("audio/songs_off")
 	for track in _all_tracks:
+		if song_id(track) in off:
+			continue
 		if track.use_in_menu:
 			_menu_tracks.append(track)
 		if track.use_in_race:
@@ -357,27 +373,3 @@ func _on_track_finished() -> void:
 	else:
 		_is_playing = false
 		music_stopped.emit()
-
-# ============================================================================
-# VOLUME CONTROL
-# ============================================================================
-
-## Set the music volume in dB (called by AudioManager)
-func set_volume(volume_db: float) -> void:
-	music_volume_db = volume_db
-	
-	# Don't update player volumes if we're in a fade out
-	if _is_fading_out:
-		return
-	
-	# Check if players exist (may be called before _ready)
-	if not _player_a or not _player_b:
-		return
-	
-	# Update active player volume immediately if playing
-	if _is_playing and _active_player:
-		_active_player.volume_db = volume_db
-	
-	# Also update the inactive player in case it's used next
-	_player_a.volume_db = volume_db
-	_player_b.volume_db = volume_db

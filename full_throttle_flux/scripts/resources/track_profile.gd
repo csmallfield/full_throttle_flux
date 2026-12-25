@@ -24,6 +24,17 @@ class_name TrackProfile
 ## Thumbnail image for selection UI
 @export var thumbnail: Texture2D
 
+## Full-screen picture behind the track menu. A path, not a texture: the
+## profiles stay loaded for the whole game, the pictures shouldn't.
+@export_file("*.jpg", "*.png", "*.webp") var menu_picture: String = ""
+
+## Length of one lap in metres. Written by tools/menu/bake_track_info.gd.
+@export var length_m: float = 0.0
+
+## The circuit seen from above, 0-1 in both directions, for the menus.
+## Written by tools/menu/bake_track_info.gd.
+@export var outline: PackedVector2Array = PackedVector2Array()
+
 ## Track author/designer
 @export var author: String = "Unknown"
 
