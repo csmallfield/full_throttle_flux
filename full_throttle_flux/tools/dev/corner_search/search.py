@@ -15,12 +15,12 @@ def say(*a):
     s=' '.join(str(q) for q in a); print(s,flush=True); log.write(s+'\n'); log.flush()
 rng=np.random.default_rng(int(sys.argv[5]) if len(sys.argv)>5 else 1)
 W=20; pool=Pool(tr,path,W,tag); L=pool.L; ds=L/n; M=pool.marks
-lo=np.stack([b['corridor_min']-1.5]+[np.full(n,v) for v in (25,0,.4,20,3)]); hi=np.stack([b['corridor_max']+1.5]+[np.full(n,v) for v in (125,1,1.2,65,12)])
+lo=np.stack([b['corridor_min']-1.5]+[np.full(n,v) for v in (25,0,.4,20,3)]); hi=np.stack([b['corridor_max']+1.5]+[np.full(n,v) for v in (TOP+5,1,1.2,65,12)])
 lo[0]=np.minimum(lo[0],x[0]); hi[0]=np.maximum(hi[0],x[0])
 # segments: one per corner, cut at the fastest point between speed minima
 sm=np.convolve(np.r_[x[1],x[1],x[1]],np.ones(9)/9,'same')[n:2*n]; g=int(150/ds); mins=[]
 for i in np.argsort(sm):
-    if sm[i]>116: break
+    if sm[i]>TOP-4: break
     if all(min(abs(i-m),n-abs(i-m))>g for m in mins): mins.append(int(i))
 mins.sort(); cuts=[0]
 for a,c in zip(mins,mins[1:]):
@@ -36,7 +36,7 @@ def bump(c,h):
 STEP=np.array([1.2,6,.3,.12,8,1.5]); sig=np.ones(K); hist=[[] for _ in range(K)]
 def proposal(k):
     if hist[k] and rng.random()<.12: return hist[k][-1]*rng.uniform(.3,1.5)
-    a,c=segs[k]; d=np.zeros((6,n)); w=np.clip(121-x[1,a:c],1,None); w=w/w.sum()
+    a,c=segs[k]; d=np.zeros((6,n)); w=np.clip(TOP+1-x[1,a:c],1,None); w=w/w.sum()
     for _ in range(rng.integers(1,4)):
         ch=rng.choice(6,p=[.38,.32,.1,.08,.07,.05]); ce=a+rng.choice(c-a,p=w)-rng.exponential(35)/ds
         d[ch]+=bump(ce,np.exp(rng.uniform(np.log(18),np.log(130)))/ds)*rng.normal()*STEP[ch]*sig[k]

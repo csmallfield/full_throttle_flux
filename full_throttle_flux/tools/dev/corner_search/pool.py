@@ -2,7 +2,8 @@
 that drive batches of solo laps (worker.gd).
 
 Environment: GODOT (path to the Godot 4 console executable, required),
-CORNER_WORK (folder for intermediate results, default <temp>/ftf_corner).
+CORNER_WORK (folder for intermediate results, default <temp>/ftf_corner),
+CORNER_SHIP (ship id, default default_racer).
 """
 import os, re, shutil, struct, subprocess, sys, tempfile, time
 import numpy as np
@@ -16,14 +17,20 @@ if not os.path.isfile(G):
     sys.exit('Set GODOT to the Godot 4 console executable.')
 
 
-def line_path(track): return f'{P}/resources/ai_data/{track}_default_racer_trained_line.tres'
+SHIP = os.environ.get('CORNER_SHIP', 'default_racer')
+_m = re.search(r'^max_speed = ([\d.]+)', open(f'{P}/resources/ships/{SHIP}.tres').read(), re.M)
+TOP = float(_m[1]) if _m else 120.0    # flat out; the speed thresholds below are relative to it
+
+
+def line_path(track): return f'{P}/resources/ai_data/{track}_{SHIP}_trained_line.tres'
+LOW = getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0)   # the PC stays usable during a search
 def work(name): return f'{T}/{name}.npz'
 
 
 def godot(script, wait=300, **env):
     """Run one of the .gd files here to its end; returns what it printed."""
     r = subprocess.run([G, '--headless', '--fixed-fps', '60', '--path', P, '-s', HERE + '/boot.gd'],
-                       env=dict(os.environ, CS_SCRIPT=script, **env), capture_output=True, text=True,
+                       env=dict(os.environ, CS_SCRIPT=script, CS_SHIP=SHIP, **env), capture_output=True, text=True,
                        errors='replace', timeout=wait)
     return r.stdout
 
@@ -32,7 +39,7 @@ def limits(b, x):
     """Lowest and highest value of each channel; the line stays in its corridor."""
     n = x.shape[1]
     lo = np.stack([np.minimum(b['corridor_min'], x[0])] + [np.full(n, v) for v in (25, 0, .4, 20, 3)])
-    hi = np.stack([np.maximum(b['corridor_max'], x[0])] + [np.full(n, v) for v in (125, 1, 1.2, 65, 12)])
+    hi = np.stack([np.maximum(b['corridor_max'], x[0])] + [np.full(n, v) for v in (TOP + 5, 1, 1.2, 65, 12)])
     return lo, hi
 
 
@@ -45,8 +52,8 @@ class Pool:
     def __init__(s,track,line,n,tag):
         s.dir=f'{T}/{tag}_{int(time.time())}'; shutil.rmtree(s.dir,ignore_errors=True); os.makedirs(s.dir); s.n=n; s.p=[]
         for i in range(n):
-            e=dict(os.environ,CS_SCRIPT='worker.gd',CS_DIR=s.dir,CS_ID=f'w{i}',CS_TRACK=track,CS_LINE=line,FTF_FX='0')
-            s.p.append(subprocess.Popen([G,'--headless','--fixed-fps','60','--path',P,'-s',HERE+'/boot.gd'],env=e,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
+            e=dict(os.environ,CS_SCRIPT='worker.gd',CS_SHIP=SHIP,CS_DIR=s.dir,CS_ID=f'w{i}',CS_TRACK=track,CS_LINE=line,FTF_FX='0')
+            s.p.append(subprocess.Popen([G,'--headless','--fixed-fps','60','--path',P,'-s',HERE+'/boot.gd'],env=e,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=LOW))
         for i in range(n): s._wait(f'{s.dir}/w{i}.ready',i,180)
         time.sleep(.2); s.L=struct.unpack('f',open(f'{s.dir}/w0.ready','rb').read())[0]; s.marks=int(s.L/50)+1
     def _wait(s,p,i,lim):

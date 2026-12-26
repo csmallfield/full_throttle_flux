@@ -24,3 +24,5 @@ roll_from_slip = 34.0
 hover_pulse_amplitude = 0.1
 rumble_position_intensity = 0.0
 rumble_rotation_intensity = 0.1
+ai_medium_corner_grip = 250.0
+ai_easy_corner_grip = 150.0

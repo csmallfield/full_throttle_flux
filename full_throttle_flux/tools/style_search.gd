@@ -34,11 +34,10 @@ const TRACKS: Array[String] = [
 ## Every ship gets its own search: the fastest technique for one ship is not
 ## the fastest for another, and a class with more top speed shifts where the
 ## time is won.
-## Only ships that are real candidates for the game. fast_racer (now tiburon) was removed in
-## v17: it turned out not to be a genuine class difference (within 0.03s of
-## default_racer on circuit 3). Add ships back here once they are designed.
+## Only ships that are real candidates for the game.
 const SHIP_PROFILES: Array[String] = [
 	"res://resources/ships/default_racer.tres",
+	"res://resources/ships/tiburon.tres",
 ]
 
 const TIME_SCALE := 8.0
@@ -130,11 +129,17 @@ var _theoretical: float = 0.0
 
 func _ready() -> void:
 	# v33: --track=<substring> searches only the matching circuit(s).
+	# --ship=<ship id> searches only that ship.
 	var track_filter := ""
+	var ship_filter := ""
 	for arg in OS.get_cmdline_user_args() + OS.get_cmdline_args():
 		if arg.begins_with("--track="):
 			track_filter = arg.split("=")[1]
+		elif arg.begins_with("--ship="):
+			ship_filter = arg.split("=")[1]
 	for profile_path in SHIP_PROFILES:
+		if ship_filter != "" and profile_path.get_file().get_basename() != ship_filter:
+			continue
 		for track_path in TRACKS:
 			if track_filter != "" and not track_filter in track_path:
 				continue

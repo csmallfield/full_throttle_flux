@@ -14,7 +14,7 @@ def say(*a):
     s=' '.join(str(q) for q in a); print(s,flush=True); log.write(s+'\n'); log.flush()
 rng=np.random.default_rng(1); pool=Pool(tr,path,W,tag); ds=pool.L/n; M=pool.marks; PASS=4.6
 lo,hi=limits(b,x)
-sm=np.convolve(np.r_[x[1],x[1],x[1]],np.ones(9)/9,'same')[n:2*n]; slow=sm<116
+sm=np.convolve(np.r_[x[1],x[1],x[1]],np.ones(9)/9,'same')[n:2*n]; slow=sm<TOP-4
 Z=[]; i=0
 while i<n:
     if slow[i]:

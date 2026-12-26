@@ -28,6 +28,7 @@ const ROUTES := {"fork_lab": [-1, 0], "builder_lab": [-1, 0]}
 
 const SHIP_PROFILES: Array[String] = [
 	"res://resources/ships/default_racer.tres",
+	"res://resources/ships/tiburon.tres",
 ]
 
 ## Overridden by --max-iterations=N on the command line.
@@ -39,6 +40,9 @@ const SHIP_PROFILES: Array[String] = [
 ## v30: --track=<substring> trains only the matching scene(s), so one new track
 ## can be trained without overwriting the others' trained lines.
 var track_filter: String = ""
+
+## --ship=<ship id> trains only that ship.
+var ship_filter: String = ""
 
 ## v33: --fresh ignores any saved trained line and starts from a fresh bake.
 var fresh: bool = false
@@ -61,6 +65,8 @@ func _parse_args() -> void:
 			time_scale = float(arg.split("=")[1])
 		elif arg.begins_with("--track="):
 			track_filter = arg.split("=")[1]
+		elif arg.begins_with("--ship="):
+			ship_filter = arg.split("=")[1]
 		elif arg == "--fresh":
 			fresh = true
 
@@ -69,6 +75,8 @@ func _run_all() -> void:
 		if track_filter != "" and not track_filter in track_path:
 			continue
 		for profile_path in SHIP_PROFILES:
+			if ship_filter != "" and profile_path.get_file().get_basename() != ship_filter:
+				continue
 			var tid := track_path.get_file().get_basename()
 			if ROUTES.has(tid):
 				for r in ROUTES[tid]:

@@ -1,5 +1,5 @@
 extends Node
-## Two jobs for the Python side, chosen by CS_JOB. Env: CS_TRACK, CS_OUT.
+## Two jobs for the Python side, chosen by CS_JOB. Env: CS_TRACK, CS_SHIP, CS_OUT.
 ##   geometry  CS_N samples of the road frame: centre and unit-right, float32
 ##   export    CS_IN (6 x n float32), CS_LAP and optionally CS_ALT (alternates,
 ##             json) into a trained-line resource
@@ -26,7 +26,7 @@ func _geometry(h: TrackSplineHelper) -> void:
 	FileAccess.open(OS.get_environment("CS_OUT"), FileAccess.WRITE).store_buffer(a.to_byte_array())
 
 func _export(h: TrackSplineHelper, id: String) -> void:
-	var prof: ShipProfile = load("res://resources/ships/default_racer.tres")
+	var prof: ShipProfile = load("res://resources/ships/%s.tres" % OS.get_environment("CS_SHIP"))
 	var line: BakedRacingLine = load(AILineTrainer.trained_path(id, prof.ship_id)).duplicate(true)
 	var raw := FileAccess.get_file_as_bytes(OS.get_environment("CS_IN")).to_float32_array()
 	var n := line.sample_count
@@ -43,6 +43,7 @@ func _export(h: TrackSplineHelper, id: String) -> void:
 	var old := line.curvatures
 	line.curvatures = b._compute_curvatures(pts, seg, ups, b._zone_weights(h, n))
 	line.precise_tracking = true
+	line.careful_spots = PackedFloat32Array()   # belong to the old line; run spots.py again
 	line.is_trained = true
 	line.trained_lap_time = float(OS.get_environment("CS_LAP"))
 	line.profile_hash = prof.handling_hash()
