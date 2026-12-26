@@ -163,6 +163,11 @@ func variant_line(i: int) -> BakedRacingLine:
 # CAUTIOUS CORNERING (easier opponents)
 # ============================================================================
 
+## Bends where a cautious driver has to arrive slower than the grip limit says,
+## because keeping off the walls tightens them: start (m), length (m), speed,
+## one triple after the other. Found by tools/dev/corner_search/spots.py.
+@export var careful_spots: PackedFloat32Array = PackedFloat32Array()
+
 ## Cornering limit this copy was made with (see eased()), 0 = as trained.
 var corner_grip: float = 0.0
 
@@ -230,6 +235,11 @@ func _ease(speeds: PackedFloat32Array, grip: float) -> PackedFloat32Array:
 	for i in n:
 		out[i] = minf(out[i], sqrt(grip / maxf(total / (2 * reach + 1), 0.0001)))
 		total += curvatures[(i + reach + 1) % n] - curvatures[posmod(i - reach, n)]
+	for s in range(0, careful_spots.size() - 2, 3):
+		var first := int(careful_spots[s] / ds)
+		for k in int(careful_spots[s + 1] / ds) + 1:
+			var j := (first + k) % n
+			out[j] = minf(out[j], careful_spots[s + 2])
 	# Slow down before the bend, not in it. Twice round, so it also holds
 	# across the start line.
 	for j in range(2 * n - 1, -1, -1):

@@ -304,6 +304,20 @@ class_name ShipProfile
 @export var slope_gravity_factor: float = 0.8
 
 # ============================================================================
+# AI DIFFICULTY
+# ============================================================================
+
+@export_group("AI Difficulty")
+
+## Most lateral acceleration (m/s^2) AI pilots of this ship allow themselves in
+## bends. This is what separates the levels: easier opponents are flat out on
+## the straights but careful in the bends, like people. Hard drives the trained
+## line's own speeds. Each ship has its own values, tuned after its Hard lines
+## are final (docs/AI_TRAINING_REGIMEN.md).
+@export var ai_medium_corner_grip: float = 154.0
+@export var ai_easy_corner_grip: float = 98.5
+
+# ============================================================================
 # CAMERA SHAKE PARAMETERS
 # ============================================================================
 
@@ -372,6 +386,8 @@ class_name ShipProfile
 const NON_HANDLING_PROPERTIES := [
 	"ship_id", "display_name", "description", "manufacturer", "thumbnail",
 	"ship_scene", "recordable", "steer_slide",
+	# AI opponents only
+	"ai_medium_corner_grip", "ai_easy_corner_grip",
 	# visual rotation (mesh only)
 	"roll_max_angle", "roll_from_yaw_rate", "roll_from_slip", "roll_from_input",
 	"roll_frequency", "roll_damping_ratio", "visual_yaw_from_slip", "visual_yaw_max",

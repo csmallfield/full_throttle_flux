@@ -1,8 +1,10 @@
 extends Node
 ## Evaluation server for the corner search: drives batches of solo AI ships,
 ## each on its own racing line, and reports 50 m split times and wall ticks.
-## Env: CS_DIR (exchange folder), CS_ID (worker), CS_TRACK, CS_LINE.
+## Env: CS_DIR (exchange folder), CS_ID (worker), CS_TRACK, CS_LINE,
+## CS_SHIP.
 ## Job  <id>.job : int32 count, then per run float32 skill + 6 arrays of n.
+## Whole thousands in the skill are a corner grip limit (Medium, Easy): 154000.95.
 ## Reply <id>.res: per run float32 ok, then 3 arrays of MARKS (time, speed, wall ticks).
 const LEAD := 700.0
 const MARK := 50.0
@@ -14,7 +16,7 @@ var L: float
 var marks: int
 
 func _ready() -> void:
-	profile = load("res://resources/ships/default_racer.tres")
+	profile = load("res://resources/ships/%s.tres" % OS.get_environment("CS_SHIP"))
 	track = load("res://scenes/tracks/%s.tscn" % OS.get_environment("CS_TRACK")).instantiate()
 	add_child(track)
 	for i in 90: await get_tree().physics_frame
@@ -78,7 +80,7 @@ func _drive(runs: Array) -> Array:
 		s.reset_physics_interpolation()
 		s.velocity = -s.global_basis.z * 0.9 * line.get_speed_at(o0)
 		var ai := AIShipController.new()
-		ai.ship = s; ai.skill_level = r[0]; ai.avoidance_enabled = false
+		ai.ship = s; ai.skill_level = fmod(r[0], 1000.0); ai.corner_grip = floorf(r[0] / 1000.0); ai.avoidance_enabled = false
 		add_child(ai)
 		ai.prefer_trained_line = false
 		ai.initialize(track, line)

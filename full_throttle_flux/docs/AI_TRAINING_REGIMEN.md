@@ -72,6 +72,8 @@ python straighten.py test_circuit_6_live r t
 python export.py     test_circuit_6_live t ../../../resources/ai_data/test_circuit_6_live_default_racer_trained_line.tres
 ```
 
+Set `CORNER_SHIP=<ship id>` for any ship but the Kestrel. Start from the Kestrel's line with its flat-out parts raised to the new top speed if that beats the ship's own trained line: for the Tiburon it did on three circuits of four.
+
 What to know:
 
 - **Score many skill levels.** Skill scales the line and the speeds, so a line tuned at four fixed levels brushed walls at the levels in between. `search.py` uses eight and moves them every round.
@@ -84,7 +86,11 @@ What to know:
 1. Create the `.tres` under `resources/ships/`. Set `ship_id` — it keys the output filename.
 2. Add its path to `SHIP_PROFILES` at the top of `tools/style_search.gd` and `tools/train_ai_lines.gd`.
 3. Run style search, then trainer.
-4. Check the reported lap times against other ships in the same class.
+4. Run the corner search (`CORNER_SHIP`), then lock Hard.
+5. Tune its own Medium and Easy, see [Difficulty levels](#difficulty-levels).
+6. Check races with `ai_race_probe` (`PROBE_SHIP=<ship id>`), at all three levels.
+
+Both tools take `--ship=<ship id>` and `--track=<part of the name>`. If one has printed its result but does not exit, the result is saved and it can be stopped; the Tiburon's style search did that on every circuit.
 
 **Check the profile is coherent before training.** `max_speed` is authoritative (a soft limiter enforces it), so `thrust_power` now governs how quickly the ship reaches top speed rather than what top speed is. A profile whose thrust can never reach its `max_speed` will train fine and feel wrong — `fast_racer` originally declared `max_speed = 600` against a real equilibrium of ~186, so its `speed_ratio` never passed 0.31 and it had almost no FOV or roll response at all.
 
@@ -168,29 +174,30 @@ Recorded, so nobody re-derives them.
 | 6 | 57.27s | 64.30s |
 | 7 | 58.20s | 62.54s |
 
-`tiburon` (all-rounder Starling; called `fast_racer` when these were measured, with the old model):
+`tiburon`, same circuits and method (solo laps at skill 1.0):
 
-| circuit | lap | notes |
-|---|---|---|
-| 3 | 51.42s | best single style; assembly refused |
-| 5 | 71.48s | assembled |
-| 6 | 65.47s | assembled |
-| 7 | pending | |
+| circuit | Hard | before the corner search | against `default_racer` |
+|---|---|---|---|
+| 3 | 41.25s | 43.73s | -14% |
+| 5 | 56.32s | 61.92s | -15% |
+| 6 | 50.30s | 56.12s | -12% |
+| 7 | 49.37s | 54.13s | -15% |
 
 ### Difficulty levels
 
-Hard drives the lines as trained and should be as fast as possible. Medium is set so its fastest ship matches the best human flying lap on Utopia (circuit 3, 52.78s), and Easy is the same step below Medium again (about 58.3s). When Hard gets faster, re-tune the other two afterwards.
+AI opponents always fly the same ship as the player (`RaceMode.ai_ship_profile`).
 
-The levels differ in `RaceMode.medium_corner_grip` / `easy_corner_grip`: the most lateral acceleration a ship allows itself in bends (`BakedRacingLine.eased()`). Recorded laps showed that people are flat out on the straights like Hard and lose the time in the bends, while lowering `skill_level` slows the straights too and makes ships clip walls. More grip is faster: on Utopia about 0.05 to 0.09s a lap per unit at Medium and 0.18s at Easy. The same values are used on every track.
+Hard drives the lines as trained and should be as fast as possible. For the Kestrel, Medium is set so its fastest ship matches the best human flying lap on Utopia (circuit 3, 52.78s), and Easy is the same step below Medium again (about 58.3s). When Hard gets faster, re-tune the other two afterwards.
 
-### A balance result worth knowing
+Every ship has its own Medium and Easy, measured from its own Hard and not matched to another ship. There are no human laps in the Tiburon yet, so it takes the Kestrel's steps on Utopia: Medium 10.5% slower than Hard (45.6s, best Medium pilot), Easy 22% (50.4s, best Easy pilot).
 
-On circuit 3 the two ships are within **0.03s of each other** (51.42s vs 51.45s) despite `tiburon` (then `fast_racer`) carrying `max_speed` 142 against 120 and `thrust_power` 90 against 65. Circuit 3 is corner-limited rather than top-speed-limited, so an entire speed class buys nothing there.
+The levels differ in `ShipProfile.ai_medium_corner_grip` / `ai_easy_corner_grip` (Kestrel 154 / 98.5, Tiburon 250 / 150): the most lateral acceleration a ship allows itself in bends (`BakedRacingLine.eased()`). Recorded laps showed that people are flat out on the straights like Hard and lose the time in the bends, while lowering `skill_level` slows the straights too and makes ships clip walls. More grip is faster: on Utopia about 0.05 to 0.09s a lap per unit at Medium and 0.18s at Easy. The same values are used on every track. `levels.py` in the corner search folder sweeps them.
 
-Circuit 5 is only marginally better: 71.48s against 71.70s, 0.3%.
+Cautious pilots also stay 5m off the walls, which tightens some bends more than the grip limit knows. The Tiburon crashed in one S-bend on Swoopy on every Medium lap because of that. `spots.py <track> <medium grip> <easy grip>` finds such bends and stores a short, lower speed limit for each in the line (`BakedRacingLine.careful_spots`). Hard ignores them. Run it after every export, because exporting clears them. Things that did not help: a smaller distance to the walls, other steering gains, a stricter limit at high speed, averaging the curvature over a shorter distance.
 
-If a Starling is meant to feel meaningfully quicker than a Sparrow, either the class needs to differ in more than top speed and thrust, or the tracks need longer straights for that advantage to express. This is the sort of thing to settle before designing seven more ships, and it is now a measurement rather than a judgement call.
+### Ship classes
 
+Before the corner search the two ships were within 0.03s of each other on circuit 3, and it looked as if an entire speed class bought nothing there. That was a limit of the training, not of the ships: with searched lines the Tiburon is 12 to 15% faster than the Kestrel on every circuit.
 
 ---
 

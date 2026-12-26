@@ -30,9 +30,9 @@ class_name RaceMode
 enum Difficulty { EASY, MEDIUM, HARD }
 @export var difficulty: Difficulty = Difficulty.MEDIUM
 
-## The ship AI opponents fly, whatever the player picked: its model, handling and
-## trained lines belong together. Tiburon can go here once it has trained lines.
-@export var ai_ship_profile: ShipProfile = preload("res://resources/ships/default_racer.tres")
+## The ship AI opponents fly: always the player's, so the field is evenly matched.
+var ai_ship_profile: ShipProfile:
+	get: return GameManager.get_selected_ship()
 
 @export_group("AI Skill Ranges")
 
@@ -45,15 +45,6 @@ enum Difficulty { EASY, MEDIUM, HARD }
 ## Skill range for Hard difficulty (top AI now runs the full computed
 ## profile -- skill no longer acts as an artificial speed governor)
 @export var hard_skill_range := Vector2(0.78, 1.0)
-
-## Most lateral acceleration (m/s^2) the AI allows itself in bends. This is
-## what separates the levels: easier opponents are flat out on the straights
-## but careful in the bends, like people. 0 = the racing line's own speeds
-## (Hard). Medium is set so its fastest ship matches the best human lap on
-## Utopia; Easy is the same step below Medium again.
-@export var easy_corner_grip: float = 98.5
-@export var medium_corner_grip: float = 154.0
-@export var hard_corner_grip: float = 0.0
 
 ## How far each AI's pace may drift from its skill, re-rolled every lap.
 @export_range(0.0, 0.5) var ai_form_range: float = 0.10
@@ -336,13 +327,14 @@ func _deal_ai_skills() -> Array[float]:
 	skills.shuffle()
 	return skills
 
+## How carefully the AI takes bends (ShipProfile, per ship). 0 = as trained.
 func _ai_corner_grip() -> float:
 	match difficulty:
 		Difficulty.EASY:
-			return easy_corner_grip
+			return ai_ship_profile.ai_easy_corner_grip
 		Difficulty.MEDIUM:
-			return medium_corner_grip
-	return hard_corner_grip
+			return ai_ship_profile.ai_medium_corner_grip
+	return 0.0
 
 func _calculate_ai_skill(ai_index: int) -> float:
 	"""Skill number `ai_index` of the field, from the top of the range down."""

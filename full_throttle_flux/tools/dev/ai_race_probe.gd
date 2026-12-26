@@ -11,6 +11,8 @@ extends Node
 ##      PROBE_MAGNET (optional magnet override 0..1 for every zone, or only
 ##      the zone named PROBE_MAGNET_ZONE), PROBE_SEED (default 1234),
 ##      PROBE_DIFFICULTY (0 easy, 1 medium = default, 2 hard),
+##      PROBE_SHIP (ship id everyone flies, default the Kestrel),
+##      PROBE_GRIP (corner grip override for the level, see ShipProfile),
 ##      PROBE_SPIKES=1 (graph tracks: log every tick a ship is over 135 u/s),
 ##      PROBE_SHOVE=1 (graph tracks: once per lap per AI, shove it sideways
 ##      toward the OTHER route as the roads split, as contact would; =2 puts
@@ -83,6 +85,8 @@ func _ready() -> void:
 		track_id = "loop_lab"
 	gm.select_track_by_id(track_id)
 	gm.selected_mode = "race"
+	if OS.get_environment("PROBE_SHIP") != "":
+		gm.select_ship_by_id(OS.get_environment("PROBE_SHIP"))
 	if OS.get_environment("PROBE_DIFFICULTY") != "":
 		gm.select_race_difficulty(int(OS.get_environment("PROBE_DIFFICULTY")))
 	var seconds := OS.get_environment("PROBE_SECONDS").to_float()
@@ -94,6 +98,11 @@ func _ready() -> void:
 	seed(int(OS.get_environment("PROBE_SEED")) if OS.get_environment("PROBE_SEED") != "" else 1234)
 	var launcher: Node = load("res://scenes/race_launcher.tscn").instantiate()
 	root.add_child(launcher)
+	# Ships spawn later, once the track is loaded.
+	if OS.get_environment("PROBE_GRIP") != "":
+		var p: ShipProfile = launcher.current_mode.ai_ship_profile
+		p.ai_medium_corner_grip = OS.get_environment("PROBE_GRIP").to_float()
+		p.ai_easy_corner_grip = p.ai_medium_corner_grip
 	
 	# Wait for the race to start; the whole field exists by then.
 	var rm = root.get_node("RaceManager")
