@@ -137,9 +137,10 @@ class_name AGCamera2097
 ## How far ahead along the track to look, in seconds at the current speed...
 @export var track_look_time := 0.35
 
-## ...clamped to this range, metres.
+## ...clamped to this range, metres. The top end only matters above 157 m/s
+## (565 km/h): the Sabre needs it, slower ships never reach it.
 @export var track_look_min := 15.0
-@export var track_look_max := 55.0
+@export var track_look_max := 100.0
 
 ## The look-ahead fades out when the ship is further than this from the
 ## centre line (a fork's other branch, a big jump, off the road), metres.

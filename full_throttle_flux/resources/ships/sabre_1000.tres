@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="ShipProfile" format=3]
+
+[ext_resource type="Script" uid="uid://c6tw7wvs5p0n1" path="res://scripts/resources/ship_profile.gd" id="1_nr1hc"]
+[ext_resource type="PackedScene" path="res://scenes/ships/sabre_1000.tscn" id="2_ship"]
+
+[resource]
+script = ExtResource("1_nr1hc")
+ship_id = "sabre_1000"
+display_name = "Sabre 1000"
+description = "A test version of the Sabre that reaches 1000 km/h."
+manufacturer = "Flux Industries"
+ship_scene = ExtResource("2_ship")
+max_speed = 277.8
+thrust_power = 215.0
+air_drag = 0.297
+grip = 12.0
+steer_curve_power = 2.0
+lateral_scrub = 0.7
+airbrake_drag = 0.93
+airbrake_lateral_scrub = 1.6
+hover_height = 2.75
+hover_stiffness = 600.0
+roll_from_slip = 34.0
+hover_pulse_amplitude = 0.1
+rumble_position_intensity = 0.0
+rumble_rotation_intensity = 0.1
+ai_medium_corner_grip = 750.0
+ai_easy_corner_grip = 450.0
+steer_speed = 2.4
+airbrake_turn_rate = 1.8
+airbrake_grip = 3.0
+dual_airbrake_drag = 0.06
+hover_damping = 26.0
+hover_force_max = 900.0
+track_normal_smoothing = 30.0
+track_align_speed = 27.0
+accel_pitch_full_accel = 145.0
+roll_from_yaw_rate = 11.0

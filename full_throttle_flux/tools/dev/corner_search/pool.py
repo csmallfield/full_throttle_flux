@@ -20,6 +20,7 @@ if not os.path.isfile(G):
 SHIP = os.environ.get('CORNER_SHIP', 'default_racer')
 _m = re.search(r'^max_speed = ([\d.]+)', open(f'{P}/resources/ships/{SHIP}.tres').read(), re.M)
 TOP = float(_m[1]) if _m else 120.0    # flat out; the speed thresholds below are relative to it
+LOOK = max(65.0, .46 * TOP)            # longest steering lookahead (m); a faster ship needs more
 
 
 def line_path(track): return f'{P}/resources/ai_data/{track}_{SHIP}_trained_line.tres'
@@ -39,7 +40,7 @@ def limits(b, x):
     """Lowest and highest value of each channel; the line stays in its corridor."""
     n = x.shape[1]
     lo = np.stack([np.minimum(b['corridor_min'], x[0])] + [np.full(n, v) for v in (25, 0, .4, 20, 3)])
-    hi = np.stack([np.maximum(b['corridor_max'], x[0])] + [np.full(n, v) for v in (TOP + 5, 1, 1.2, 65, 12)])
+    hi = np.stack([np.maximum(b['corridor_max'], x[0])] + [np.full(n, v) for v in (TOP + 5, 1, 1.2, LOOK, 12)])
     return lo, hi
 
 

@@ -38,6 +38,7 @@ const TRACKS: Array[String] = [
 const SHIP_PROFILES: Array[String] = [
 	"res://resources/ships/default_racer.tres",
 	"res://resources/ships/tiburon.tres",
+	"res://resources/ships/sabre.tres",
 ]
 
 const TIME_SCALE := 8.0

@@ -29,6 +29,7 @@ const ROUTES := {"fork_lab": [-1, 0], "builder_lab": [-1, 0]}
 const SHIP_PROFILES: Array[String] = [
 	"res://resources/ships/default_racer.tres",
 	"res://resources/ships/tiburon.tres",
+	"res://resources/ships/sabre.tres",
 ]
 
 ## Overridden by --max-iterations=N on the command line.

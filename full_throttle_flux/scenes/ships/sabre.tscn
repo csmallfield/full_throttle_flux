@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ships/tiburon.tscn" id="1_tiburon"]
+[ext_resource type="Resource" path="res://resources/ships/liveries/sabre_factory.tres" id="2_livery"]
+
+[node name="Sabre" instance=ExtResource("1_tiburon")]
+
+[node name="Model" parent="ShipMesh" index="0"]
+livery = ExtResource("2_livery")

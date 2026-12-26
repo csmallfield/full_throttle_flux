@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ships/sabre.tscn" id="1_sabre"]
+
+[node name="Sabre1000" instance=ExtResource("1_sabre")]

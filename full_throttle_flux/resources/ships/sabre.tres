@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="ShipProfile" format=3]
+
+[ext_resource type="Script" uid="uid://c6tw7wvs5p0n1" path="res://scripts/resources/ship_profile.gd" id="1_nr1hc"]
+[ext_resource type="PackedScene" path="res://scenes/ships/sabre.tscn" id="2_ship"]
+
+[resource]
+script = ExtResource("1_nr1hc")
+ship_id = "sabre"
+display_name = "Sabre"
+description = "An experimental ship for experts. Learn the track before you go flat out."
+manufacturer = "Flux Industries"
+ship_scene = ExtResource("2_ship")
+max_speed = 222.2
+thrust_power = 170.0
+air_drag = 0.297
+grip = 9.0
+steer_curve_power = 2.0
+lateral_scrub = 0.7
+airbrake_drag = 0.93
+airbrake_lateral_scrub = 1.6
+hover_height = 2.75
+hover_stiffness = 400.0
+roll_from_slip = 34.0
+hover_pulse_amplitude = 0.1
+rumble_position_intensity = 0.0
+rumble_rotation_intensity = 0.1
+ai_medium_corner_grip = 600.0
+ai_easy_corner_grip = 360.0
+steer_speed = 2.0
+airbrake_turn_rate = 1.5
+airbrake_grip = 2.5
+dual_airbrake_drag = 0.1
+hover_damping = 20.0
+hover_force_max = 600.0
+track_normal_smoothing = 24.0
+track_align_speed = 22.0
+accel_pitch_full_accel = 115.0
+roll_from_yaw_rate = 11.0

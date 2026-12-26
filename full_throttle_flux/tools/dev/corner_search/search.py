@@ -15,7 +15,7 @@ def say(*a):
     s=' '.join(str(q) for q in a); print(s,flush=True); log.write(s+'\n'); log.flush()
 rng=np.random.default_rng(int(sys.argv[5]) if len(sys.argv)>5 else 1)
 W=20; pool=Pool(tr,path,W,tag); L=pool.L; ds=L/n; M=pool.marks
-lo=np.stack([b['corridor_min']-1.5]+[np.full(n,v) for v in (25,0,.4,20,3)]); hi=np.stack([b['corridor_max']+1.5]+[np.full(n,v) for v in (TOP+5,1,1.2,65,12)])
+lo=np.stack([b['corridor_min']-1.5]+[np.full(n,v) for v in (25,0,.4,20,3)]); hi=np.stack([b['corridor_max']+1.5]+[np.full(n,v) for v in (TOP+5,1,1.2,LOOK,12)])
 lo[0]=np.minimum(lo[0],x[0]); hi[0]=np.maximum(hi[0],x[0])
 # segments: one per corner, cut at the fastest point between speed minima
 sm=np.convolve(np.r_[x[1],x[1],x[1]],np.ones(9)/9,'same')[n:2*n]; g=int(150/ds); mins=[]
