@@ -47,6 +47,15 @@ class_name AGCamera2097
 ##   * Boost lag: the chase distance grows with the speed above max_speed, so
 ##     the ship surges away on a pad and the camera reels it back in.
 
+##
+## v39 -- three views (Settings "view/camera", the change_view control): this
+## chase view, a closer and lower one, and one from the ship's nose. Close is the
+## same camera with other distances, so the two blend; the nose is a cut. The
+## player's field of view (Settings "view/fov") widens the lens and moves the
+## chase camera in, see _lens and _dolly.
+
+enum View { STANDARD, CLOSE, NOSE }
+
 ## Reference to the ship being followed. Must be set for the camera to run.
 @export var ship: ShipController
 
@@ -87,6 +96,44 @@ class_name AGCamera2097
 ## v30: multiplies yaw_follow_rate and up_follow_rate inside magnetic zones
 ## (blended by the ship's magnet weight). 1 = no change.
 @export var magnetic_follow_boost := 1.8
+
+# ============================================================================
+# CLOSE VIEW
+# ============================================================================
+
+@export_group("Close View")
+
+## As in Frame, Aim and Boost Lag, for the close view. The aim is lower, which
+## keeps the ship above the speedometer.
+@export var close_height := 1.75
+@export var close_distance := 6.8
+@export var close_speed_distance := 1.7
+@export var close_speed_height := 0.2
+@export var close_aim_height := -0.3
+@export var close_boost_lag_distance := 3.5
+
+## Seconds to move between the standard and the close view.
+@export var view_blend_time := 0.35
+
+# ============================================================================
+# NOSE VIEW
+# ============================================================================
+
+@export_group("Nose View")
+
+## Where the camera sits, in the ship's own frame. Inside the front of the
+## hull, so the hull keeps it out of the walls.
+@export var nose_offset := Vector3(0.0, 0.75, -3.6)
+
+## How quickly the view follows the ship's heading and the road (per second).
+## High = locked to the ship; it only has to take the hover tremble out.
+@export var nose_follow_rate := 22.0
+
+## As track_look_weight. Low, so the view points where the ship does.
+@export_range(0.0, 1.0) var nose_track_look := 0.25
+
+## Fraction of the ship's visual roll the view takes over.
+@export_range(0.0, 1.0) var nose_roll := 0.35
 
 # ============================================================================
 # AIM
@@ -224,8 +271,20 @@ class_name AGCamera2097
 
 @export_group("Field of View")
 
-## FOV at rest.
+## FOV at rest, top to bottom, with the player's setting in the middle.
 @export var base_fov := 74.0
+
+## How far the camera moves in for a wider lens (out for a longer one). 1 keeps
+## the ship exactly as big as in the standard lens, but puts the engines in the
+## player's face; 0 leaves the camera where it is.
+@export_range(0.0, 1.0) var fov_dolly := 0.65
+
+## From the middle of the ship to its tail, metres. The camera moves towards the
+## tail and not the middle, because the tail is what fills the picture.
+@export var fov_dolly_tail := 4.4
+
+## It doesn't go lower than this for a wide lens, or the ship hides the road.
+@export var fov_dolly_min_height := 1.7
 
 ## Extra FOV at max speed. Deliberately modest: the drama comes from the
 ## acceleration kick below, not from a constantly moving lens.
@@ -328,11 +387,26 @@ var _intro_time := 0.0
 var _intro_active := false
 var _intro_consumed := false
 var _boost_lag := 0.0
+var _view := View.STANDARD
+## 0 = standard, 1 = close, and how far the blend is.
+var _close := 0.0
+var _aim_dir := Vector3.FORWARD
+## How much wider the player's lens is than base_fov, as a factor on the
+## picture's half height at distance 1; 1 = the standard lens.
+var _lens := 1.0
+var _dolly := 1.0
+var _ship_drawn_at := Vector3.ZERO
+## The ship that is hidden because we look out of its nose.
+var _nose_ship: ShipController = null
+## Ears stay behind the ship in the nose view, so the mix doesn't change.
+var _ears: AudioListener3D
 
 # v35 track look-ahead: the track's centre lines (MainSpline, plus each fork
 # branch) resampled every TRACK_STEP m in world space, and where along them
 # the ship was last frame.
 const TRACK_STEP := 2.0
+## Widest lens, degrees from side to side at 16:9.
+const FOV_LIMIT := 179.0
 var _track_searched := false
 ## [{pts, ups, closed, rejoin, idx}] -- rejoin = main distance at a branch's
 ## end (-1 on the main line), idx = nearest sample last frame (-1 = unknown).
@@ -403,11 +477,167 @@ func _ready() -> void:
 	# v37.1: the ships are physics-interpolated; the camera is not, since it
 	# already moves every rendered frame (following the interpolated ship).
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	_ears = AudioListener3D.new()
+	_ears.top_level = true
+	_ears.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(_ears)
+	_ears.clear_current()   # the first one in a scene switches itself on
+	_view = Settings.get_value("view/camera")
+	_close = 1.0 if _view == View.CLOSE else 0.0
+	_read_lens()
+	Settings.changed.connect(_on_setting_changed)
 	_fov_current = base_fov
-	fov = base_fov
+	fov = _through_lens(base_fov)
 
 func _exit_tree() -> void:
 	MotionBlurEffect.speed_ratio = -1.0   # nothing drives the fade any more
+	_hide_ship(null)
+
+# ============================================================================
+# VIEW AND LENS
+# ============================================================================
+
+## Not _input: the AI spectator uses the same button, and takes it first.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("change_view") and not event.is_echo() \
+			and (RaceManager.is_racing() or RaceManager.is_countdown()):
+		Settings.put("view/camera", wrapi(_view + 1, 0, View.size()))
+		get_viewport().set_input_as_handled()
+
+func _on_setting_changed(key: String, _value: Variant) -> void:
+	if key == "view/camera":
+		_change_view(Settings.get_value(key))
+	elif key == "view/fov":
+		_read_lens()
+	else:
+		return
+	# Behind the pause menu nothing moves by itself; show the change at once.
+	if _initialised and not can_process() and is_instance_valid(ship):
+		_close = 1.0 if _view == View.CLOSE else 0.0
+		_repose()
+
+func _change_view(to: View) -> void:
+	if to == _view:
+		return
+	var cut := _view == View.NOSE or to == View.NOSE
+	_view = to
+	if cut:
+		_close = 1.0 if to == View.CLOSE else 0.0
+		# During the intro the view starts when the camera has arrived.
+		if _initialised and not _intro_active and can_process() and is_instance_valid(ship):
+			_repose()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED and _initialised:
+		_settle_paused()
+
+## When the game pauses, the ship is still drawn moving on to its last physics
+## tick, 2 m at full speed. Go along, so it doesn't jump away from the camera.
+func _settle_paused() -> void:
+	for i in 4:
+		await get_tree().process_frame
+		if not is_inside_tree() or can_process() or not is_instance_valid(ship):
+			return
+		var step := _ship_xform().origin - _ship_drawn_at
+		_ship_drawn_at += step
+		_cam_position += step
+		_aim_point += step
+		global_position += step
+		_ears.global_position += step
+
+## Puts the camera where it would be right now: a cut to another view, or a
+## change while paused. Keeps the zoom and distance of the moment.
+func _repose() -> void:
+	MotionBlurEffect.notify_camera_cut()
+	fov = _through_lens(_fov_current)
+	if _intro_active:
+		return
+	var ship_xf := _ship_xform()
+	_ship_drawn_at = ship_xf.origin
+	if _view == View.NOSE:
+		_cam_forward = -ship_xf.basis.z
+		_cam_up = ship_xf.basis.y
+		_bank = nose_roll * ship.visual_roll
+		_place_nose(ship_xf)
+		return
+	_hide_ship(null)
+	_bank = 0.0
+	var pos: Vector3 = ship_xf.origin
+	_cam_position = pos + _build_basis() * _offset(ship.get_speed_ratio())
+	_collision_distance = 0.0
+	if collision_enabled:
+		_cam_position = _apply_collision(pos, _cam_position, INF)
+	_aim_point = pos + _aim_dir * look_distance + ship_xf.basis.y * _aim_height()
+	global_position = _cam_position
+	_apply_look()
+
+## The slider position (0..100) in degrees from side to side on a 16:9 screen.
+## 50 is the standard lens. Gentle around the middle, wild at the far right.
+static func fov_degrees(slider: int) -> float:
+	const MIDDLE := 106.5
+	if slider <= 50:
+		return lerpf(90.0, MIDDLE, slider / 50.0)
+	return lerpf(MIDDLE, 180.0, pow((slider - 50) / 50.0, 1.5))
+
+func _read_lens() -> void:
+	var slider: int = Settings.get_value("view/fov")
+	_lens = 1.0
+	if slider != 50:
+		# A flat picture can't reach 180; it stops a little before.
+		var half := deg_to_rad(minf(fov_degrees(slider), FOV_LIMIT) * 0.5)
+		_lens = tan(half) / (16.0 / 9.0) / tan(deg_to_rad(base_fov * 0.5))
+	_dolly = lerpf(1.0, 1.0 / _lens, fov_dolly)
+
+## `standard` degrees as the player's lens shows them. Working on the size of
+## the picture and not on the angle keeps a boost just as strong in every lens.
+func _through_lens(standard: float) -> float:
+	return rad_to_deg(2.0 * atan(tan(deg_to_rad(standard * 0.5)) * _lens))
+
+## Where the chase camera sits, in its own frame, at a speed ratio.
+func _offset(ratio: float) -> Vector3:
+	var e := smoothstep(0.0, 1.0, _close)
+	var y := lerpf(base_height + speed_height * ratio, close_height + close_speed_height * ratio, e)
+	var z := lerpf(base_distance + speed_distance * ratio + _boost_lag,
+			close_distance + close_speed_distance * ratio + _boost_lag * close_boost_lag_distance / maxf(boost_lag_distance, 0.01), e)
+	return Vector3(_swing, maxf(y * _dolly, minf(y, fov_dolly_min_height)),
+			fov_dolly_tail + (z - fov_dolly_tail) * _dolly)
+
+func _aim_height() -> float:
+	return lerpf(aim_height, close_aim_height, smoothstep(0.0, 1.0, _close))
+
+## Takes `target` out of this camera's picture and puts the last one back.
+func _hide_ship(target: ShipController) -> void:
+	if target == _nose_ship:
+		return
+	if is_instance_valid(_nose_ship):
+		_nose_ship.remove_from_group(ShipFx.NOSE_VIEW)
+		ShipFx.tag_ship(_nose_ship)
+	_nose_ship = target
+	if target:
+		target.add_to_group(ShipFx.NOSE_VIEW)
+		ShipFx.tag_ship(target)
+		_ears.make_current()
+	else:
+		_ears.clear_current()
+	cull_mask = 0xFFFFF & ~FxImpacts.NOSE_SHIP_LAYER if target else 0xFFFFF
+
+func _process_nose(ship_xf: Transform3D, delta: float) -> void:
+	var forward: Vector3 = -ship_xf.basis.z
+	var track_dir := _track_look_dir(ship_xf.origin, forward)
+	var want := nose_track_look if track_dir != Vector3.ZERO else 0.0
+	_track_weight = lerpf(_track_weight, want, _w(4.0, delta))
+	if track_dir != Vector3.ZERO:
+		forward = ShipController.slerp_safe(forward, track_dir, _track_weight).normalized()
+	_turn_frame(forward, ship_xf.basis.y, _w(nose_follow_rate, delta), _w(nose_follow_rate, delta))
+	_bank = lerpf(_bank, nose_roll * ship.visual_roll, _w(nose_follow_rate, delta))
+	_place_nose(ship_xf)
+
+func _place_nose(ship_xf: Transform3D) -> void:
+	_hide_ship(ship)
+	var frame := _build_basis().rotated(-_cam_forward, _bank)
+	global_transform = Transform3D(frame, ship_xf * nose_offset + _shake_offset())
+	_ears.global_transform = Transform3D(frame, ship_xf.origin
+			+ _build_basis() * Vector3(0.0, base_height, base_distance + speed_distance * ship.get_speed_ratio()))
 
 ## v37.1: where the ship is drawn this frame. The ship moves only on physics
 ## ticks; reading its raw transform here at render rate, while the velocity
@@ -432,11 +662,19 @@ func _process(delta: float) -> void:
 	# when the ship sits on the grid)
 	MotionBlurEffect.speed_ratio = ship.get_speed_ratio()
 	
+	_close = move_toward(_close, 1.0 if _view == View.CLOSE else 0.0, delta / maxf(view_blend_time, 0.01))
 	if _intro_active:
 		_process_intro(delta)
 		return
 	
 	var ship_xf := _ship_xform()
+	_ship_drawn_at = ship_xf.origin
+	if _view == View.NOSE:
+		_process_nose(ship_xf, delta)
+		_update_shake(delta)
+		_update_fov(ship.get_speed_ratio(), delta)
+		return
+	_hide_ship(null)
 	var ship_pos: Vector3 = ship_xf.origin
 	var ship_forward: Vector3 = -ship_xf.basis.z
 	var ship_up: Vector3 = ship_xf.basis.y
@@ -471,8 +709,11 @@ func _update_frame(ship_forward: Vector3, ship_up: Vector3, delta: float) -> voi
 	# v30: tighter frame follow inside magnetic zones (loops pitch the ship
 	# ~100 deg/s; at the flat-track rates the camera trails it by ~30 deg).
 	var boost: float = lerpf(1.0, magnetic_follow_boost, ship.magnet_weight)
-	_cam_forward = _slerp_unit(_cam_forward, ship_forward, _w(yaw_follow_rate * boost, delta))
-	_cam_up = _slerp_unit(_cam_up, ship_up, _w(up_follow_rate * boost, delta))
+	_turn_frame(ship_forward, ship_up, _w(yaw_follow_rate * boost, delta), _w(up_follow_rate * boost, delta))
+
+func _turn_frame(to_forward: Vector3, to_up: Vector3, forward_weight: float, up_weight: float) -> void:
+	_cam_forward = _slerp_unit(_cam_forward, to_forward, forward_weight)
+	_cam_up = _slerp_unit(_cam_up, to_up, up_weight)
 	
 	# Re-orthogonalise. Note this never falls back to Vector3.UP, so the
 	# camera survives banked, vertical and inverted track.
@@ -492,13 +733,9 @@ func _build_basis() -> Basis:
 	return Basis(right, _cam_up, -_cam_forward)
 
 func _desired_position(ship_pos: Vector3, frame: Basis, ratio: float, delta: float) -> Vector3:
-	var swing := _update_swing(ratio, delta)
-	var offset := Vector3(
-		swing,
-		base_height + speed_height * ratio,
-		base_distance + speed_distance * ratio + _update_boost_lag(delta)
-	)
-	return ship_pos + frame * offset
+	_update_swing(ratio, delta)
+	_update_boost_lag(delta)
+	return ship_pos + frame * _offset(ratio)
 
 # ============================================================================
 # LATERAL SWING
@@ -545,7 +782,8 @@ func _update_aim(ship_pos: Vector3, ship_forward: Vector3, ship_up: Vector3, del
 	if _track_weight > 0.001 and track_dir != Vector3.ZERO:
 		aim_dir = ShipController.slerp_safe(aim_dir, track_dir, _track_weight).normalized()
 
-	var target := ship_pos + aim_dir * look_distance + ship_up * aim_height
+	_aim_dir = aim_dir
+	var target := ship_pos + aim_dir * look_distance + ship_up * _aim_height()
 	_aim_point += ship.velocity * delta * aim_feedforward
 	_aim_point = _aim_point.lerp(target, _w(aim_follow_rate, delta))
 
@@ -710,7 +948,7 @@ func _update_fov(ratio: float, delta: float) -> void:
 	target += boost_fov_kick * _fov_kick
 	
 	_fov_current = lerpf(_fov_current, target, _w(fov_follow_rate, delta))
-	fov = clampf(_fov_current, fov_min, fov_max)
+	fov = _through_lens(clampf(_fov_current, fov_min, fov_max))
 
 ## v35: extra chase distance while the ship runs above max_speed on a boost.
 ## Follows the speed excess, so it surges out on the pad and eases back in as
@@ -799,11 +1037,13 @@ func _chase_pose() -> Array:
 	_cam_forward = ship_forward
 	_cam_up = ship_up
 	var frame := _build_basis()
-	var pos: Vector3 = _ship_xform().origin + frame * Vector3(0.0, base_height, base_distance)
-	var aim: Vector3 = _ship_xform().origin + ship_forward * look_distance + ship_up * aim_height
+	_aim_dir = ship_forward
+	var pos: Vector3 = _ship_xform().origin + frame * _offset(0.0)
+	var aim: Vector3 = _ship_xform().origin + ship_forward * look_distance + ship_up * _aim_height()
 	return [pos, aim, frame]
 
 func _process_intro(delta: float) -> void:
+	_ship_drawn_at = _ship_xform().origin
 	_intro_time += delta
 	var t: float = clampf(_intro_time / maxf(intro_duration, 0.01), 0.0, 1.0)
 	
@@ -822,7 +1062,7 @@ func _process_intro(delta: float) -> void:
 	_cam_position = start_pos.lerp(end_pos, e)
 	_aim_point = _ship_xform().origin.lerp(end_aim, e)
 	_fov_current = lerpf(base_fov + 8.0, base_fov, e)
-	fov = _fov_current
+	fov = _through_lens(_fov_current)
 	
 	global_position = _cam_position
 	_apply_look()
@@ -830,6 +1070,8 @@ func _process_intro(delta: float) -> void:
 	if t >= 1.0:
 		_intro_active = false
 		_collision_distance = _cam_position.distance_to(_ship_xform().origin)
+		if _view == View.NOSE:
+			_repose()
 
 ## Restart the cinematic entry (e.g. at the start of a countdown).
 func begin_intro(duration: float = -1.0) -> void:
@@ -840,12 +1082,16 @@ func begin_intro(duration: float = -1.0) -> void:
 	_intro_time = 0.0
 	_intro_active = true
 	_intro_consumed = true
+	_hide_ship(null)
 	_swing = 0.0
+	_boost_lag = 0.0
 	_bank = 0.0
 	_shake_intensity = 0.0
 
 func _snap_to_ship() -> void:
 	MotionBlurEffect.notify_camera_cut()
+	_swing = 0.0
+	_boost_lag = 0.0
 	var pose: Array = _chase_pose()
 	_cam_position = pose[0]
 	# v2.1: this used to omit the `ship_up * aim_height` term that _update_aim()
@@ -853,18 +1099,18 @@ func _snap_to_ship() -> void:
 	# the aim spring then had to chase out.
 	_aim_point = pose[1]
 	_collision_distance = _cam_position.distance_to(_ship_xform().origin)
-	_swing = 0.0
 	_bank = 0.0
-	_boost_lag = 0.0
 	_reset_track_search()
 	_fov_current = base_fov
-	fov = base_fov
+	fov = _through_lens(base_fov)
 	global_position = _cam_position
 	_apply_look()
 	_initialised = true
 	
 	if intro_enabled and not _intro_consumed:
 		begin_intro()
+	elif _view == View.NOSE:
+		_place_nose(_ship_xform())
 
 ## Re-snap after a respawn or teleport so the camera does not sweep across
 ## the level.

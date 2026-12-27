@@ -19,6 +19,8 @@ const DEFAULT_PROFILE := "res://resources/fx/default_ship_fx.tres"
 const MAT_ENERGY := "res://resources/fx/trail_energy.tres"
 const MAT_AIR := "res://resources/fx/trail_air.tres"
 const BIND_RETRY := 1.0
+## Group of the ship whose nose the player looks out of; see tag_ship().
+const NOSE_VIEW := &"nose_view"
 ## Smoothing rate (per second) for intensities, so throttle blips don't strobe.
 const RESPONSE := 10.0
 ## Share of the boost look at full slipstream.
@@ -298,15 +300,21 @@ func _make_socket(socket_name: String, offset: Vector3) -> Node3D:
 ## the visual pool can swap the mesh in mid-race.
 func _tag_ship_layers() -> void:
 	_layer_timer = 1.0
-	_tag_layers(ship)
+	tag_ship(ship)
 
 
-func _tag_layers(n: Node) -> void:
+## A ship in the group NOSE_VIEW goes on a layer of its own, which the camera in
+## its nose leaves out: the ship is gone from that picture, its shadow stays.
+static func tag_ship(p_ship: Node3D) -> void:
+	_tag_layers(p_ship, FxImpacts.NOSE_SHIP_LAYER if p_ship.is_in_group(NOSE_VIEW) else FxImpacts.SHIP_RENDER_LAYER)
+
+
+static func _tag_layers(n: Node, layer: int) -> void:
 	for c in n.get_children():
 		if c is VisualInstance3D and not c is Decal and not c is Light3D \
 				and not c is GPUParticles3D:
-			(c as VisualInstance3D).layers = FxImpacts.SHIP_RENDER_LAYER
-		_tag_layers(c)
+			(c as VisualInstance3D).layers = layer
+		_tag_layers(c, layer)
 
 
 ## The ship, or a few metres around it, is in the camera's view.
