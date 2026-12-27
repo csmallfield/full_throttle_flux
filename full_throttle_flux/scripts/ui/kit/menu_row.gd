@@ -40,6 +40,7 @@ var _value_width := 430.0
 var _group_width := 0.0
 var _separator := false
 var _button := false
+var _shown_as := Callable()
 var _on_accept := Callable()
 var _on_change := Callable()
 
@@ -119,6 +120,12 @@ func with_help(text: String) -> MenuRow:
 
 func with_extra(make: Callable) -> MenuRow:
 	help_extra = make
+	return self
+
+
+## For a slider: what to write for a value, instead of the bare number.
+func shown_as(text_of: Callable) -> MenuRow:
+	_shown_as = text_of
 	return self
 
 
@@ -321,7 +328,10 @@ func _refresh() -> void:
 	for l in _arrows:
 		l.add_theme_color_override("font_color", Color.WHITE if on else MenuStyle.colour(&"accent"))
 	if _value_label:
-		_value_label.text = str(value) if kind == Kind.SLIDER else (options[value] if value < options.size() else "")
+		if kind != Kind.SLIDER:
+			_value_label.text = options[value] if value < options.size() else ""
+		else:
+			_value_label.text = _shown_as.call(value) if _shown_as.is_valid() else str(value)
 	if _bar:
 		_bar.queue_redraw()
 	for i in _chips.size():
