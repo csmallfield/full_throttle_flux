@@ -527,6 +527,11 @@ On **default_racer**, from a fresh bake:
 Retrain whenever you rebuild after changing the geometry: the trained line
 is tied to the road it was driven on.
 
+### Cameras for the cinematic mode
+
+When track and scenery are done, find the camera spots: see
+[CINEMATIC_MODE.md](CINEMATIC_MODE.md).
+
 ---
 
 ## 7. The four circuits keep their offset

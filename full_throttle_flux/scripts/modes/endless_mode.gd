@@ -89,9 +89,10 @@ func _on_endless_finished(total_laps: int, total_time: float, best_lap: float) -
 	print("EndlessMode: Session ended! Laps: %d, Total: %.3f, Best lap: %.3f" % [total_laps, total_time, best_lap])
 	is_race_active = false
 	
-	# Lock ship
+	# Lock ship, and let an AI fly it on
 	if ship_instance and ship_instance.has_method("lock_controls"):
 		ship_instance.lock_controls()
+	_finish_flying()
 	
 	# Play finish sound
 	AudioManager.play_race_finish()

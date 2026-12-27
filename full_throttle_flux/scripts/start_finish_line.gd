@@ -52,6 +52,7 @@ func _ready() -> void:
 	# Connect to race manager
 	RaceManager.race_started.connect(_on_race_started)
 	RaceManager.race_finished.connect(_on_race_finished)
+	RaceManager.endless_finished.connect(func(_n: int, total: float, best: float) -> void: _on_race_finished(total, best))
 	
 	# Connect area signals
 	body_entered.connect(_on_body_entered)
@@ -90,8 +91,11 @@ func _on_race_started() -> void:
 	if debug_enabled:
 		print("StartFinishLine: Race started, state reset")
 
+## The player is done, and an AI flies their ship on: its laps don't count. In a
+## race the others are still on their way and need their times.
 func _on_race_finished(_total_time: float, _best_lap: float) -> void:
-	_race_started = false
+	if not RaceManager.is_race_mode():
+		_race_started = false
 
 func _get_ship_state(ship: Node3D) -> Dictionary:
 	"""Get or create per-ship state for race mode."""
@@ -121,6 +125,8 @@ func _on_body_entered(body: Node3D) -> void:
 
 func _handle_ship_entry_race_mode(ship: ShipController) -> void:
 	"""Handle ship entry in multi-ship race mode."""
+	if RaceManager.has_ship_finished(ship):
+		return
 	var state = _get_ship_state(ship)
 	
 	# Prevent processing if ship is already considered "inside"

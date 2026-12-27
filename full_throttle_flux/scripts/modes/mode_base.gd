@@ -25,6 +25,9 @@ var camera_instance: Node3D
 ## Set false for release builds.
 @export var debug_spectator_enabled: bool = true
 var hud: HUDRace
+var director: CinematicDirector
+## Flies the player's ship once they have finished.
+var player_takeover_ai: AIShipController
 var starting_grid: StartingGrid
 var respawn_manager: TrackRespawnManager
 
@@ -243,6 +246,7 @@ func _setup_camera() -> void:
 			ship_instance.camera = camera_instance
 	
 	_setup_spectator()
+	_setup_director()
 	_setup_recorder()
 	
 	print("ModeBase: Camera setup complete")
@@ -273,6 +277,54 @@ func _setup_spectator() -> void:
 	spectator.set_script(script)
 	add_child(spectator)
 	spectator.camera = camera_instance
+
+## Films the race after the finish.
+func _setup_director() -> void:
+	if not (ship_instance is ShipController) or track_instance == null:
+		return
+	director = CinematicDirector.new()
+	director.name = "CinematicDirector"
+	director.track = track_instance
+	director.player = ship_instance
+	director.spectator = get_node_or_null("AISpectator")
+	add_child(director)
+
+## The player has finished: an AI flies their ship on and the cameras take over.
+func _finish_flying() -> void:
+	_hand_player_to_ai()
+	if player_takeover_ai and director:
+		director.start()
+
+## Attach an AI to the player's ship. `line` is only used without a trained one.
+func _hand_player_to_ai(line: BakedRacingLine = null, avoidance := false) -> void:
+	if player_takeover_ai != null or not (ship_instance is ShipController):
+		return
+	
+	# Stop recording first: everything from here is the AI driving, and it
+	# must never be filed as a player lap.
+	var recorder := get_node_or_null("LapRecorder")
+	if recorder and recorder.has_method("stop"):
+		recorder.stop()
+	
+	player_takeover_ai = AIShipController.new()
+	player_takeover_ai.name = "AIController_PlayerTakeover"
+	player_takeover_ai.ship = ship_instance
+	player_takeover_ai.skill_level = 1.0
+	player_takeover_ai.debug_draw_enabled = false
+	player_takeover_ai.avoidance_enabled = avoidance
+	ship_instance.add_child(player_takeover_ai)
+	player_takeover_ai.initialize(track_instance, line)
+	
+	if not player_takeover_ai.is_initialized:
+		push_warning("%s: player takeover AI failed to initialize" % name)
+		player_takeover_ai.queue_free()
+		player_takeover_ai = null
+		return
+	
+	# Only now stop reading the pad: _read_input() returns early on this.
+	ship_instance.ai_controlled = true
+	player_takeover_ai.ai_active = true
+	print("%s: player ship handed over to AI" % name)
 
 # ============================================================================
 # HUD SETUP
@@ -353,6 +405,14 @@ func _process(delta: float) -> void:
 
 func cleanup() -> void:
 	"""Clean up mode resources before switching."""
+	# Release the takeover AI and give control back, in case the ship outlives
+	# the mode (restart without respawning).
+	if is_instance_valid(player_takeover_ai):
+		player_takeover_ai.ai_active = false
+		player_takeover_ai.queue_free()
+	player_takeover_ai = null
+	if is_instance_valid(ship_instance) and ship_instance is ShipController:
+		ship_instance.ai_controlled = false
 	if track_instance:
 		track_instance.queue_free()
 	if ship_instance:

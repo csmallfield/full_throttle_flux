@@ -29,7 +29,7 @@ func back() -> void:
 
 
 ## [control, what it does], shown at the bottom right. Controls: "move",
-## "accept", "back", "clear".
+## "accept", "back", "clear", "view", "sides".
 func prompts() -> Array:
 	return [["move", "Move"], ["accept", "Select"], ["back", "Back"]]
 

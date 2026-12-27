@@ -107,9 +107,10 @@ func _on_race_manager_finished(total_time: float, best_lap: float) -> void:
 	print("TimeTrialMode: Race finished! Total: %.3f, Best lap: %.3f" % [total_time, best_lap])
 	is_race_active = false
 	
-	# Lock ship
+	# Lock ship, and let an AI fly it on
 	if ship_instance and ship_instance.has_method("lock_controls"):
 		ship_instance.lock_controls()
+	_finish_flying()
 	
 	# Play finish sound
 	AudioManager.play_race_finish()

@@ -87,9 +87,6 @@ var player_finish_position: int = -1
 ## by an AI controller so the field stays in motion behind the results.
 @export var keep_flying_after_finish: bool = true
 
-## AI controller created for the player's ship at the finish, if any.
-var player_takeover_ai: AIShipController
-
 # ============================================================================
 # OVERRIDES
 # ============================================================================
@@ -581,41 +578,15 @@ func _on_race_manager_finished(total_time: float, best_lap: float) -> void:
 	if ship_instance and ship_instance.has_method("lock_controls"):
 		ship_instance.lock_controls()
 	if keep_flying_after_finish:
-		_hand_player_to_ai()
+		_finish_flying()
 	
 	# Play finish sound
 	AudioManager.play_race_finish()
 
-## Attach an AI to the player's ship once they have finished.
-func _hand_player_to_ai() -> void:
-	if player_takeover_ai != null or not (ship_instance is ShipController):
+func _hand_player_to_ai(_line: BakedRacingLine = null, _avoidance := false) -> void:
+	super(baked_racing_line, ai_avoidance_enabled)
+	if player_takeover_ai == null:
 		return
-	
-	# Stop recording first: everything from here is the AI driving, and it
-	# must never be filed as a player lap.
-	var recorder := get_node_or_null("LapRecorder")
-	if recorder and recorder.has_method("stop"):
-		recorder.stop()
-	
-	player_takeover_ai = AIShipController.new()
-	player_takeover_ai.name = "AIController_PlayerTakeover"
-	player_takeover_ai.ship = ship_instance
-	player_takeover_ai.skill_level = 1.0
-	player_takeover_ai.debug_draw_enabled = false
-	player_takeover_ai.avoidance_enabled = ai_avoidance_enabled
-	ship_instance.add_child(player_takeover_ai)
-	player_takeover_ai.initialize(track_instance, baked_racing_line)
-	
-	if not player_takeover_ai.is_initialized:
-		push_warning("RaceMode: player takeover AI failed to initialize")
-		player_takeover_ai.queue_free()
-		player_takeover_ai = null
-		return
-	
-	# Only now stop reading the pad: _read_input() returns early on this.
-	ship_instance.ai_controlled = true
-	player_takeover_ai.ai_active = true
-	
 	# Everyone avoids everyone, including the newly AI-driven player ship.
 	var field: Array[ShipController] = []
 	for s in all_ships:
@@ -624,7 +595,6 @@ func _hand_player_to_ai() -> void:
 	for c in ai_controllers:
 		c.set_race_ships(field)
 	player_takeover_ai.set_race_ships(field)
-	print("RaceMode: player ship handed over to AI for the cool-down")
 
 func _on_all_ships_finished() -> void:
 	"""Handle all ships completing the race."""
@@ -681,15 +651,6 @@ func cleanup() -> void:
 		if is_instance_valid(controller):
 			controller.queue_free()
 	ai_controllers.clear()
-	
-	# Release the player's takeover AI and give control back, in case the
-	# ship outlives the mode (restart without respawning).
-	if is_instance_valid(player_takeover_ai):
-		player_takeover_ai.ai_active = false
-		player_takeover_ai.queue_free()
-	player_takeover_ai = null
-	if is_instance_valid(ship_instance) and ship_instance is ShipController:
-		ship_instance.ai_controlled = false
 	
 	# Cleanup AI ships
 	for ship in ai_ships:
