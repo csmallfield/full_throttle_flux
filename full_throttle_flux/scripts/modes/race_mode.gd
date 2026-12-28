@@ -605,8 +605,8 @@ func _on_all_ships_finished() -> void:
 		for controller in ai_controllers:
 			controller.ai_active = false
 	
-	# Fade out music
-	MusicPlaylistManager.stop_music(true)
+	# The song plays on to its end
+	MusicPlaylistManager.finish_song()
 	
 	# Get final results
 	var results = RaceManager.get_race_results()

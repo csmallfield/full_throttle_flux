@@ -115,8 +115,8 @@ func _on_race_manager_finished(total_time: float, best_lap: float) -> void:
 	# Play finish sound
 	AudioManager.play_race_finish()
 	
-	# Fade out music
-	MusicPlaylistManager.stop_music(true)
+	# The song plays on to its end
+	MusicPlaylistManager.finish_song()
 	
 	# Results are handled by ResultsScreen listening to RaceManager
 	

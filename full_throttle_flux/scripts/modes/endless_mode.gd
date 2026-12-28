@@ -97,8 +97,8 @@ func _on_endless_finished(total_laps: int, total_time: float, best_lap: float) -
 	# Play finish sound
 	AudioManager.play_race_finish()
 	
-	# Fade out music
-	MusicPlaylistManager.stop_music(true)
+	# The song plays on to its end
+	MusicPlaylistManager.finish_song()
 	
 	# Results are handled by ResultsScreen listening to RaceManager
 	
