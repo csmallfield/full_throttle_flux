@@ -16,3 +16,5 @@ nozzle_pitch_from_steer = 3.0
 metadata/fx_profile = ExtResource("4_fx")
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
+editor_description = "Nose 2 degrees up: the wedge nose slopes down and made the ship look tilted. tiburon_fx.tres holds the matching positions."
+transform = Transform3D(1, 0, 0, 0, 0.999391, -0.034899, 0, 0.034899, 0.999391, 0, 0, 0)

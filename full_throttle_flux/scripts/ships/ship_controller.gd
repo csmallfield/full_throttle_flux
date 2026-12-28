@@ -96,6 +96,10 @@ var is_airbraking := false
 const AIRBORNE_VERTICAL_RETAIN := 0.74
 ## How far above the origin _road_above_origin() looks; the hull's top is at 1.3.
 const BOTTOMED_PROBE_HEIGHT := 1.2
+## How fast the drawn hull takes up what the flying body lags behind the road's
+## slope (1/s), and the most it takes up.
+const ROAD_PITCH_RATE := 10.0
+const ROAD_PITCH_MAX := deg_to_rad(12.0)
 
 # Visual state (applied to mesh, not physics)
 var visual_pitch := 0.0
@@ -103,11 +107,13 @@ var visual_roll := 0.0
 var visual_roll_velocity := 0.0
 var visual_yaw := 0.0
 var visual_accel_pitch := 0.0
+var visual_road_pitch := 0.0   ## levels the drawn hull with the road, see _update_visuals
 
 # Measured motion state (drives the aesthetic rotations)
 var measured_yaw_rate := 0.0   ## rad/s about the ship's own up axis, + = left
 var slip_angle := 0.0          ## rad between velocity and facing, + = vel left
 var longitudinal_accel := 0.0  ## u/s^2 along facing, for the camera FOV kick and accel pitch
+var _road_up := Vector3.ZERO   ## the road's own normal this tick, zero in the air
 var _prev_forward := Vector3.FORWARD
 var _prev_forward_speed := 0.0
 
@@ -683,6 +689,8 @@ func respawn(custom_position: Vector3 = Vector3.ZERO, custom_rotation: Basis = B
 	visual_roll_velocity = 0.0
 	visual_yaw = 0.0
 	visual_accel_pitch = 0.0
+	visual_road_pitch = 0.0
+	_road_up = Vector3.ZERO
 	measured_yaw_rate = 0.0
 	slip_angle = 0.0
 	longitudinal_accel = 0.0
@@ -801,6 +809,7 @@ func _try_magnetic_contact() -> bool:
 	time_since_grounded = 0.0
 	ground_distance = maxf(_mag.height, 0.0)
 	magnet_contact_recovered = true
+	_road_up = _mag.surface_up
 	var dt: float = get_physics_process_delta_time()
 	smoothed_track_normal = smoothed_track_normal.lerp(
 			_mag.surface_up, _smooth(_normal_smoothing_rate(), dt)).normalized()
@@ -861,6 +870,7 @@ func _flight_air_drag() -> float:
 # ============================================================================
 
 func _update_ground_detection() -> void:
+	_road_up = Vector3.ZERO
 	if not hover_ray:
 		is_grounded = false
 		return
@@ -872,6 +882,7 @@ func _update_ground_detection() -> void:
 		is_grounded = true
 		time_since_grounded = 0.0
 		ground_distance = -global_position.distance_to(sunk.position)
+		_road_up = sunk.normal
 		smoothed_track_normal = smoothed_track_normal.lerp(sunk.normal,
 				_smooth(_normal_smoothing_rate(), get_physics_process_delta_time())).normalized()
 		current_track_normal = smoothed_track_normal
@@ -896,6 +907,7 @@ func _update_ground_detection() -> void:
 		ground_distance = global_position.distance_to(hover_ray.get_collision_point())
 		
 		var new_normal = hover_ray.get_collision_normal()
+		_road_up = new_normal
 		var dt: float = get_physics_process_delta_time()
 		smoothed_track_normal = smoothed_track_normal.lerp(
 				new_normal, _smooth(_normal_smoothing_rate(), dt)).normalized()
@@ -1502,7 +1514,17 @@ func _update_visuals(delta: float) -> void:
 			* clampf(longitudinal_accel / maxf(_accel_pitch_full_accel, 0.01), -1.0, 1.0)
 	visual_accel_pitch = lerpf(visual_accel_pitch, target_accel_pitch, _smooth(6.0, delta))
 	
-	var total_pitch = visual_pitch + visual_accel_pitch
+	# --- road pitch: the hull lies along the road ---
+	# The flying body follows the road's slope with a delay. In a banked turn the
+	# delay always points the nose down, by up to 10 degrees. Only the drawn hull
+	# is levelled: the body steers the hover and grip the AI was trained with.
+	var target_road_pitch := 0.0
+	if _road_up != Vector3.ZERO:
+		var local_up := global_transform.basis.inverse() * _road_up
+		target_road_pitch = clampf(atan2(local_up.z, local_up.y), -ROAD_PITCH_MAX, ROAD_PITCH_MAX)
+	visual_road_pitch = lerpf(visual_road_pitch, target_road_pitch, _smooth(ROAD_PITCH_RATE, delta))
+
+	var total_pitch = visual_pitch + visual_accel_pitch + visual_road_pitch
 	
 	if _hover_animation_enabled:
 		_apply_hover_animation(delta)
@@ -1550,7 +1572,7 @@ func _apply_hover_animation(delta: float) -> void:
 	# Combine all effects
 	ship_mesh.position = Vector3(0, vertical_offset, 0) + rumble_offset
 	
-	var total_pitch = visual_pitch + visual_accel_pitch
+	var total_pitch = visual_pitch + visual_accel_pitch + visual_road_pitch
 	var total_yaw = visual_yaw + yaw_wobble + rumble_rotation.y
 	var total_roll = visual_roll + roll_wobble + rumble_rotation.z
 	
