@@ -62,6 +62,9 @@ var _is_playing := false
 # Track if we're in a fade out (to prevent volume updates during fade)
 var _is_fading_out := false
 
+# The song that plays is the last one, see finish_song()
+var _last_song := false
+
 # ============================================================================
 # INITIALIZATION
 # ============================================================================
@@ -254,6 +257,10 @@ func continue_to_menu_music() -> void:
 	if track:
 		_play_track(track, true)
 
+## Plays the current song to its end, then stays silent (after a race)
+func finish_song() -> void:
+	_last_song = true
+
 ## Fade out and stop all music
 func stop_music(fade_out := true) -> void:
 	if not _is_playing:
@@ -342,6 +349,7 @@ func _play_track(track: MusicTrack, crossfade := true) -> void:
 	
 	_active_player = new_player
 	_current_track = track
+	_last_song = false
 	_is_playing = true
 	
 	print("MusicPlaylistManager: Emitting track_started signal for: ", track.track_name)
@@ -352,10 +360,18 @@ func _on_track_finished() -> void:
 	if not _is_playing:
 		return
 	
+	if _last_song:
+		_is_playing = false
+		music_stopped.emit()
+		return
+
 	# Small delay before next track
 	await get_tree().create_timer(track_gap).timeout
 	
 	# Check we're still supposed to be playing
+	if _last_song:
+		_is_playing = false
+		music_stopped.emit()
 	if not _is_playing:
 		return
 	

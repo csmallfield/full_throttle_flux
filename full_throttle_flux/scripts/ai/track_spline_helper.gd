@@ -219,6 +219,20 @@ func world_to_spline_offset(world_position: Vector3) -> float:
 	var loc := graph.locate(world_position, (main[0] as float) * total_length)
 	return (loc.main_distance as float) / total_length
 
+## Metres along the main spline of the point beside `world_position`, without the
+## steps of about 15 m that world_to_spline_offset() moves in. For things that must
+## move as smoothly as the ship; the AI is trained with the other one.
+func smooth_distance(world_position: Vector3) -> float:
+	var d := world_to_spline_offset(world_position) * total_length
+	for i in 6:
+		var here := spline_offset_to_world(d / total_length)
+		var ahead := spline_offset_to_world((d + 1.0) / total_length) - spline_offset_to_world((d - 1.0) / total_length)
+		var off := (world_position - here).dot(ahead.normalized())
+		d += clampf(off, -10.0, 10.0)
+		if absf(off) < 0.01:
+			break
+	return fposmod(d, total_length)
+
 ## [offset 0-1, squared distance] of the closest MainSpline point.
 func _main_closest(world_position: Vector3) -> Array:
 	# Find closest cached point

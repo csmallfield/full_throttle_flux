@@ -20,6 +20,8 @@ const SCUFF_ALBEDO := "res://assets/fx/scuff_albedo.png"
 const SCUFF_EMISSION := "res://assets/fx/scuff_emission.png"
 ## Render layer for ship meshes (layer 19): decals skip it.
 const SHIP_RENDER_LAYER := 1 << 18
+## The ship the player sees out of (nose view): its camera leaves this layer out.
+const NOSE_SHIP_LAYER := 1 << 17
 const FLAGS := GPUParticles3D.EMIT_FLAG_POSITION | GPUParticles3D.EMIT_FLAG_VELOCITY
 const HUGE_AABB := AABB(Vector3(-20000, -2000, -20000), Vector3(40000, 4000, 40000))
 
@@ -213,7 +215,7 @@ func _build_marks() -> void:
 		d.albedo_mix = 1.0
 		# Not on ships; and fade where the surface turns away from the wall
 		# so a mark low on the wall doesn't smear onto the road.
-		d.cull_mask = 0xFFFFF & ~SHIP_RENDER_LAYER
+		d.cull_mask = 0xFFFFF & ~(SHIP_RENDER_LAYER | NOSE_SHIP_LAYER)
 		d.normal_fade = 0.5
 		d.upper_fade = 0.2
 		d.lower_fade = 0.2

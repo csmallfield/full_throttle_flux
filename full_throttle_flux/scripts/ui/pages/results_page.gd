@@ -72,6 +72,8 @@ func _build() -> void:
 			MenuRow.action("Change track", _change_track),
 			MenuRow.action("Quit to menu", RaceManager.leave_race),
 		]
+		if CinematicDirector.of(host.get_tree()):
+			list.insert(1, MenuRow.action("Watch", _watch))
 		var area := plate.add_area()
 		if _saved_as != "":
 			var note_ := MenuStyle.label("Record saved as %s." % _saved_as, 30, 500, MenuStyle.colour(&"soft"))
@@ -137,6 +139,10 @@ func _stop_asking() -> void:
 	(func() -> void:
 		refresh()
 		host._show_prompts()).call_deferred()
+
+
+func _watch() -> void:
+	host.open(WatchPage.new(CinematicDirector.of(get_tree())))
 
 
 func _change_track() -> void:

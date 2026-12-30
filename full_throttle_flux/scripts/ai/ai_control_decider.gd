@@ -58,8 +58,11 @@ var slip_compensation_min_speed: float = 12.0
 ## steering fraction the baked line's curvature requires at this speed.
 var steer_feedforward_gain: float = 1.0
 
-## Maximum steering rate of change per second (prevents oscillation)
-var max_steer_rate: float = 30.0
+## How fast the stick may move, per second: 18 is full left to full right in 0.11 s.
+## Halves the quick back-and-forth twitches of a higher value at no cost in wall
+## hits or lap time. Lower is calmer still, but the ships start running into
+## walls: 14 on the odd bend, 10 all over, even with lines trained for it.
+var max_steer_rate: float = 18.0
 
 # ============================================================================
 # TUNING PARAMETERS - SPEED TRACKING

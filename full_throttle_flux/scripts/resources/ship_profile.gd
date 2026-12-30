@@ -315,7 +315,7 @@ class_name ShipProfile
 ## line's own speeds. Each ship has its own values, tuned after its Hard lines
 ## are final (docs/AI_TRAINING_REGIMEN.md).
 @export var ai_medium_corner_grip: float = 154.0
-@export var ai_easy_corner_grip: float = 98.5
+@export var ai_easy_corner_grip: float = 96.0
 
 # ============================================================================
 # CAMERA SHAKE PARAMETERS

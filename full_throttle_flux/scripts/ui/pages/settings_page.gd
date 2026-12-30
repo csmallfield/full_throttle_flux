@@ -5,6 +5,7 @@ extends MenuPage
 ## (GraphicsSettings, AudioManager, HUDRace and so on).
 
 const HUD_LEVELS: Array[String] = ["Standard", "Minimal", "Off"]
+const VIEWS: Array[String] = ["Standard", "Close", "Nose"]
 
 
 func _build() -> void:
@@ -13,6 +14,10 @@ func _build() -> void:
 				.with_help("How fast the other ships are. You can also change this on the track screen."),
 		MenuRow.setting("HUD", "hud/level", HUD_LEVELS).with_group("").with_extra(HudPreview.new)
 				.with_help("How much is on screen while you race. The countdown and the wrong way warning always show."),
+		MenuRow.setting("View", "view/camera", VIEWS).with_group("")
+				.with_help("Where you see the race from: behind the ship, closer and lower behind it, or from its nose. You can also change it while racing; see Change controls."),
+		fov_row().with_group("")
+				.with_help("How much you see to the sides. The middle is the view the game is made for. Wider feels faster and makes everything ahead smaller. The far right is just for fun."),
 		quality_row().with_group("Graphics").separated().with_extra(_preset_facts)
 				.with_help("Standard is the look the game is tuned for. Low is for older PCs. High adds sharper shadows and full resolution."),
 		MenuRow.link("Advanced graphics", func() -> void: host.open(GraphicsPage.new())).with_group("")
@@ -32,7 +37,7 @@ func _build() -> void:
 				.with_help("Change any control on any keyboard, controller, wheel or pedals."),
 		MenuRow.link("Reset", func() -> void: host.open(ResetPage.new())).with_group(" ").separated()
 				.with_help("Choose what to reset: settings, controls or records. Nothing is erased until you confirm."),
-	], 60)
+	], 54)
 
 
 ## The quality presets. "Custom" is only offered while it is the case. Also used
@@ -45,6 +50,12 @@ static func quality_row() -> MenuRow:
 		GraphicsSettings.use_preset(i)
 		row.options.resize(GraphicsSettings.CUSTOM)
 	return row
+
+
+## In degrees from side to side on a 16:9 screen. Also used by the pause menu.
+static func fov_row() -> MenuRow:
+	return MenuRow.setting("Field of view", "view/fov").shown_as(
+			func(v: int) -> String: return "%d°" % AGCamera2097.fov_degrees(v))
 
 
 static func assist_row() -> MenuRow:

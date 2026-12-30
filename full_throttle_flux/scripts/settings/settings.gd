@@ -45,6 +45,11 @@ const DEFAULTS := {
 	# HUDRace.Level: standard, minimal, off.
 	"hud/level": 0,
 	"hud/captions": true,
+	# AGCamera2097.View: standard, close, nose.
+	"view/camera": 0,
+	# Position on the slider; 50 = the view as it was made, see
+	# AGCamera2097.fov_degrees().
+	"view/fov": 50,
 	"access/shake": 100,
 	"access/less_flashing": false,
 	"game/difficulty": 1,
@@ -103,6 +108,8 @@ const LIMITS := {
 	"audio/range": [0, 2],
 	"look/text_size": [100, 200],
 	"hud/level": [0, 2],
+	"view/camera": [0, 2],
+	"view/fov": [0, 100],
 	"access/shake": [0, 100],
 	"game/difficulty": [0, 2],
 	"graphics/brightness": [0, 100],

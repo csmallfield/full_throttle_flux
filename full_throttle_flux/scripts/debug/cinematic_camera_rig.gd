@@ -3,9 +3,10 @@ class_name CinematicCameraRig
 
 ## Cinematic camera director, ported from the MotorRig chase_camera_rig.
 ##
-## Thirteen cameras, every one updated every physics tick whether or not it is
-## on screen, so switching never jumps and a camera you come back to has been
-## tracking the whole time.
+## Every camera is updated every physics tick whether or not it is on screen,
+## so switching never jumps and a camera you come back to has been tracking the
+## whole time. CinematicDirector cuts between them after a race; AISpectator
+## (F9) steps through them by hand.
 ##
 ##   cockpit    rigid mount at the nose, looking ahead
 ##   heli       high overhead follow, slow heading lag, looking down with lead
@@ -43,10 +44,10 @@ class_name CinematicCameraRig
 ## On tracks with magnetic zones (MagneticTrack) every camera is handled by
 ## what it physically is, not by rotating the whole rig:
 ##
-##   MOUNTED on the ship -- cockpit, flank, bumper, tail, fisheye,
-##     fisheye_rear. Already in the ship's own frame; they roll and loop with
+##   MOUNTED on the ship -- cockpit, flank, bumper, tail, fisheye_*.
+##     Already in the ship's own frame; they roll and loop with
 ##     it. Unchanged.
-##   RIDING the track -- front, side, lowchase, skim, drone, overtake, orbit,
+##   RIDING the track -- front, side, lowchase, skim*, drone, overtake, orbit,
 ##     vertigo, crashzoom, kamikaze. Camera ships flying the course with the
 ##     racer. Inside a zone their offsets, "up" and ground clearance follow
 ##     the ROAD (the ship's up) instead of world Y, so they go round the loop
@@ -62,6 +63,15 @@ class_name CinematicCameraRig
 ##
 ## On tracks without zones none of this runs and every camera is
 ## bit-identical to before (verified with tools/dev/cine_rig_probe.gd).
+##
+## DISTANCES AND LENSES (cinematic mode, second pass)
+## ---------------------------------------------------------------------------
+## * All distances are for the Kestrel, 7.3 m long, and grow with a ship's hull.
+## * Lenses are vertical angles; on a 16:9 screen the picture is far wider (60 is 92
+##   across). They never follow the player's own field of view setting.
+## * Riding cameras stay in the free space around the road (_fit). Where a wall
+##   leaves no room beside the ship they go up and look down on it.
+## * "take" is the camera for shots found for one place of a track (TrackCameras).
 ##
 ## FORKS AND JUMPS (v32)
 ## ---------------------------------------------------------------------------
@@ -89,15 +99,21 @@ const CAMERA_NAMES: PackedStringArray = [
 	"crane", "drone", "lowchase", "pan", "tail", "orbit",
 	# Wilder set: near-misses, overshoot, lens violence, losing the subject.
 	"handheld", "overtake", "kamikaze", "vertigo", "roadkill",
-	"helilost", "whip", "crashzoom", "skim", "crossing", "fisheye",
-	"fisheye_rear",
+	"helilost", "whip", "crashzoom", "skim", "skim_right", "skim_left",
+	"skim_high", "crossing", "fisheye_deck", "fisheye_left", "fisheye_right",
+	"fisheye_top", "fisheye_rear_deck", "fisheye_rear_left",
+	"fisheye_rear_right", "fisheye_rear_top",
+	# The checked spots beside this track (TrackCameras).
+	"fixed",
+	# A shot made for one place of this track, see play(). Not in the cycle.
+	"take",
 ]
 
 ## Track surface (layer 1) and walls (layer 3), matching AGCamera2097.
 @export_flags_3d_physics var ground_mask: int = 5
 
 ## Reference hull length the framing was authored for.
-@export var reference_length: float = 5.0
+@export var reference_length: float = 7.3
 
 ## Reference top speed the plant distances were authored for.
 @export var reference_speed: float = 120.0
@@ -152,7 +168,7 @@ const CAMERA_NAMES: PackedStringArray = [
 ## Handheld shake amplitude, in metres at reference hull size.
 @export var handheld_shake: float = 0.11
 ## Seconds for one overtake pass: behind, alongside, ahead, and back.
-@export var overtake_period: float = 7.0
+@export var overtake_period: float = 8.0
 ## Length of one kamikaze take, seconds. Contact lands in the middle.
 @export var kamikaze_take_seconds: float = 4.6
 ## Camera speed as a fraction of the ship's, flying the other way.
@@ -173,7 +189,18 @@ const CAMERA_NAMES: PackedStringArray = [
 @export var crossing_clearance: float = 9.0
 ## Multiplier on how far the fisheye mounts stand off the hull. 1.0 is the
 ## v25 framing; higher gives the ship more room in frame.
-@export var fisheye_standoff: float = 1.2
+@export var fisheye_standoff: float = 1.0
+
+## Seconds for a fisheye or skim camera to drift from one end of its little move
+## to the other. They never stand still and never swing.
+@export var drift_seconds: float = 14.0
+
+@export_group("Fixed spots")
+## Height of the picture at the ship, in hull scales: small = tight shot.
+@export var fixed_frame_tight: float = 9.0
+@export var fixed_frame_wide: float = 17.0
+@export var fixed_fov_min: float = 7.0
+@export var fixed_fov_max: float = 58.0
 
 @export_group("Orbit")
 ## The orbit ramps between these rates rather than turning at a constant
@@ -267,8 +294,25 @@ var _space: PhysicsDirectSpaceState3D
 ## along the track rather than straight through the walls beside a corner.
 ## AISpectator supplies this from the AI's own spline helper.
 var spline: TrackSplineHelper
+## The checked spots beside this track, for the "fixed" camera. May be null.
+var spots: TrackCameras
 
-var _body := Vector3(1.6, 1.2, 5.0)
+# When each camera's take began (rig clock), and the angle or spot it was given.
+var _take_from := {}
+var _take_pick := {}
+var _take_side := {}
+# Cameras that start a new take this tick: placed, not eased, to their pose.
+var _fresh := {}
+var _jumped := {}
+# The shot the "take" camera is showing.
+var _playing := {}
+var _over_ship := 0.0   ## how much kamikaze is lifted to clear the ship, and wants to be
+var _over_want := 0.0
+var _homing := 0.0
+# How much of its way out from the ship each riding camera has, 0..1.
+var _reach := {}
+
+var _body := Vector3(3.8, 1.2, 7.3)
 var _vel := Vector3.ZERO
 
 # v30: per-tick frames. See the header. Outside magnetic zones the ride frame
@@ -299,6 +343,21 @@ var _fov_tick := PackedFloat32Array()
 const CUT_REACH := 3.0
 const CUT_MARGIN := 3.0
 const CUT_TURN := 0.6
+
+## Half the height of the picture at the ship for these cameras, and how far the
+## kamikaze camera misses it by, in metres (x hull scale).
+const ROADKILL_HALF := 4.5
+const WHIP_HALF := 4.5
+const KAMIKAZE_HALF := 4.5
+const KAMIKAZE_MISS := 3.6
+## How far the ship goes while kamikaze looks ahead for bumps, and how fast it
+## evens them out (1/s).
+const BUMP_AHEAD := 14.0
+const BUMP_RATE := 14.0
+## A panning camera follows the ship a moment late, so it aims this many seconds ahead.
+const PAN_LEAD := 0.055
+## Riding cameras keep this far from walls and ceilings.
+const WALL_GAP := 0.9
 
 func _ready() -> void:
 	top_level = true
@@ -336,6 +395,7 @@ func follow(ship: ShipController) -> void:
 
 func snap() -> void:
 	_state.clear()
+	_take_from.clear()
 	if _target:
 		_update(0.0, true)
 		# A cut: don't draw the cameras sliding from where they were.
@@ -343,6 +403,88 @@ func snap() -> void:
 			cameras[i].reset_physics_interpolation()
 			_fov_tick[i] = cameras[i].fov
 			_fov_prev[i] = _fov_tick[i]
+
+## Begins a new take on `names`: timed moves run from their start, planted
+## cameras plant again from where the ship is now. For just before a cut to one of
+## them; never on the camera that is on screen.
+## `side` 1 or -1 sets the side of the road, 0 leaves it to chance.
+func start_takes(names: Array, side := 0) -> void:
+	if _target == null:
+		return
+	for n: String in names:
+		_take_from[n] = _state.get("clock", 0.0)
+		_take_pick[n] = randi() % 1000
+		_take_side[n] = side if side != 0 else [1, -1].pick_random()
+		if n in ["side", "overtake"]:
+			_take_side[n] = _roomier_side()
+		elif n in ["trackside", "crane", "pan", "handheld", "roadkill", "whip", "crossing", "kamikaze", "fixed"]:
+			_state[n] = {"side": float(_take_side[n]), "last": _state.get(n, {}).get("last", -1)}
+		_fresh[n] = true
+	_update(0.0, false)
+	for n: String in names:
+		var i := CAMERA_NAMES.find(n)
+		cameras[i].reset_physics_interpolation()
+		_fov_tick[i] = cameras[i].fov
+		_fov_prev[i] = _fov_tick[i]
+
+
+## Shows one of the shots of TrackCameras on the "take" camera.
+func play(take: Dictionary) -> void:
+	_playing = take
+	_homing = take.get("lateral", 0.0)
+	start_takes(["take"])
+
+
+## The side of the ship with more room for a camera over the next few hundred metres.
+func _roomier_side() -> int:
+	var d := ship_distance()
+	if spots == null or spots.room.is_empty() or not on_main_lap() or d < 0.0:
+		return [1, -1].pick_random()
+	var lateral := spline.calculate_lateral_offset(_target.global_position, d / spline.total_length, true)
+	var left := INF
+	var right := INF
+	for i in 10:
+		var free := spots.room_at(d + i * 40.0)
+		left = minf(left, free.x)
+		right = minf(right, free.y)
+	return 1 if right - lateral > left + lateral else -1
+
+
+## The camera cut by itself this tick: a planted one moved on, or the ship was
+## put back on the track.
+func jumped(n: String) -> bool:
+	return _jumped.has(n)
+
+
+func camera(n: String) -> Camera3D:
+	return _cams[n]
+
+
+func select(n: String) -> void:
+	select_index(CAMERA_NAMES.find(n))
+
+
+## Where ship_distance() was last asked for, and its answer.
+var _asked_at := Vector3.INF
+var _asked_distance := 0.0
+
+
+## The followed ship's distance along the lap in metres, -1 without a track.
+func ship_distance() -> float:
+	if _target == null or spline == null or not spline.is_valid:
+		return -1.0
+	var at := _target.global_position
+	if at != _asked_at:
+		_asked_at = at
+		_asked_distance = spline.smooth_distance(at) if on_main_lap() \
+				else spline.world_to_spline_offset(at) * spline.total_length
+	return _asked_distance
+
+
+## The spots and measurements belong to the main lap, not to a fork's branch.
+func on_main_lap() -> bool:
+	return _graph == null or _route == -1
+
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_target):
@@ -371,6 +513,7 @@ func _process(_delta: float) -> void:
 ## of sliding it there over one tick. Moves further than the ship plus a
 ## margin, or turns faster than CUT_TURN, count.
 func _reset_cuts(dt: float) -> void:
+	_jumped.clear()
 	var reach := _target.velocity.length() * dt * CUT_REACH + CUT_MARGIN * _size_scale()
 	for i in cameras.size():
 		var now := cameras[i].global_transform
@@ -379,6 +522,7 @@ func _reset_cuts(dt: float) -> void:
 		if was.origin.distance_to(now.origin) > reach or turn > CUT_TURN:
 			cameras[i].reset_physics_interpolation()
 			_fov_prev[i] = _fov_tick[i]
+			_jumped[CAMERA_NAMES[i]] = true
 
 # ============================================================================
 # CYCLE
@@ -388,7 +532,7 @@ func cycle(step: int) -> void:
 	if cameras.is_empty():
 		return
 	var i := cameras.find(active_camera)
-	select_index(wrapi(i + step, 0, cameras.size()))
+	select_index(wrapi(i + step, 0, cameras.size() - 1))   # all but "take"
 
 func select_index(i: int) -> void:
 	if i < 0 or i >= cameras.size():
@@ -412,7 +556,7 @@ func release() -> void:
 ## One factor from the hull's own size scales every distance and height, so a
 ## longer ship is framed further out.
 func _size_scale() -> float:
-	return clampf(maxf(_body.z, _body.y * 2.2) / reference_length, 0.8, 3.0)
+	return clampf(maxf(_body.z, _body.y * 2.2) / reference_length, 0.6, 3.0)
 
 ## And one from its top speed, so plants stay ahead of a faster ship.
 func _speed_scale() -> float:
@@ -474,42 +618,43 @@ func _update(dt: float, snap_now: bool) -> void:
 	
 	# cockpit: rigid at the nose, looking ahead
 	_rigid("cockpit", f, Vector3(0.0, _body.y * 0.35, -_body.z * 0.20),
-			Vector3(0.0, _body.y * 0.30, -_body.z * 0.5 - 40.0), 78.0)
+			Vector3(0.0, _body.y * 0.30, -_body.z * 0.5 - 40.0), 66.0)
 	
 	# heli: WITNESS. High and behind, slow heading, looking down with lead.
 	# A helicopter can't loop: near a zone it moves out to the side and
 	# tracks the ship from there (see _heli_zone).
 	var hf := _smooth_dir("heli_dir", fw, 1.0, dt, snap_now)
 	var heli_lead: Vector3 = fwd if _w <= 0.0 else -f.basis.z
-	var heli_target := _clear_ground(p + Vector3.UP * (28.0 * k) - hf * (18.0 * k * sp), 10.0)
-	var heli_fov := 35.0
+	var heli_target := _clear_ground(p + Vector3.UP * (17.0 * k) - hf * (15.0 * k * sp), 8.0)
+	heli_target = _under_roof(heli_target)
+	var heli_fov := 40.0
 	if not _zones.is_empty():
-		var hz := _heli_zone("heli", heli_target, 28.0 * k, 0.0)
+		var hz := _heli_zone("heli", heli_target, 17.0 * k, 0.0)
 		heli_target = hz[0]
-		heli_fov = lerpf(35.0, clampf(rad_to_deg(2.0 * atan(9.0 * k
+		heli_fov = lerpf(40.0, clampf(rad_to_deg(2.0 * atan(9.0 * k
 				/ maxf(_cams["heli"].global_position.distance_to(p), 1.0))), 12.0, 35.0), hz[1])
-	_place("heli", heli_target, p + heli_lead * (8.0 * sp), 2.5, 6.0, heli_fov, dt, snap_now)
+	_place("heli", heli_target, p + heli_lead * (3.0 * sp), 2.5, 6.0, heli_fov, dt, snap_now)
 	
 	# --- RIDING: camera ships flying the course; road frame in zones ---------
 	
 	# front: tracking ahead, looking back
 	var ff := _smooth_dir("front_dir", rf, 3.0, dt, snap_now, ru)
-	_place("front", _clear_ride(p + ff * (11.0 * k) + ru * (1.6 * k), 0.8),
-			p + ru * (0.5 * k), 6.0, 10.0, 50.0, dt, snap_now, true, -1.0, true)
+	_place("front", _clear_ride(p + ff * (9.0 * k) + ru * (1.7 * k), 0.8),
+			p + ru * (0.5 * k), 9.0, 12.0, 50.0, dt, snap_now, true, -1.0, true)
 	
 	# side: Russian arm alongside, slight lead
 	var sf := _smooth_dir("side_dir", rf, 3.0, dt, snap_now, ru)
-	_place("side", _clear_ride(p - sf.cross(ru).normalized() * (7.5 * k)
-			+ ru * (1.3 * k) + sf * 1.5, 0.7),
-			p + ru * (0.5 * k), 5.0, 10.0, 42.0, dt, snap_now, true, -1.0, true)
+	_place("side", _clear_ride(p + sf.cross(ru).normalized() * (6.2 * k * float(_take_side.get("side", -1)))
+			+ ru * (1.1 * k) + sf * (1.2 * k), 0.7),
+			p + ru * (0.5 * k), 8.0, 12.0, 50.0, dt, snap_now, true, -1.0, true)
 	
 	# flank: rigid low on the left side, looking forward along the hull
 	_rigid("flank", f, Vector3(-_body.x * 0.9, -_body.y * 0.1, _body.z * 0.15),
-			Vector3(-_body.x * 0.3, -_body.y * 0.1, -_body.z * 0.5 - 6.0), 70.0)
+			Vector3(-_body.x * 0.3, -_body.y * 0.1, -_body.z * 0.5 - 6.0), 62.0)
 	
 	# bumper: rigid on the nose, looking ahead
 	_rigid("bumper", f, Vector3(0.0, -_body.y * 0.25, -_body.z * 0.5 - 0.1),
-			Vector3(0.0, -_body.y * 0.25, -_body.z * 0.5 - 25.0), 75.0)
+			Vector3(0.0, -_body.y * 0.25, -_body.z * 0.5 - 25.0), 66.0)
 	
 	# --- WITNESSES: world cameras; watch zones from outside ------------------
 	
@@ -623,14 +768,14 @@ func _update(dt: float, snap_now: bool) -> void:
 	# up in zones, so the swing stays correct upside down.
 	var turn := clampf(-_target.measured_yaw_rate * 0.9, -1.0, 1.0)
 	var bob: float = float(_state.get("orbit_ang", 0.0)) * 0.6
-	_place("drone", _clear_ride(p - rf * (9.0 * k) + rs * (6.0 * turn * k)
-			+ ru * (3.8 * k + 0.8 * sin(bob)), 1.4),
-			p + rf * 5.0, 3.0, 4.0, 55.0, dt, snap_now, true, -1.0, true)
+	_place("drone", _clear_ride(p - rf * (8.0 * k) + rs * (4.0 * turn * k)
+			+ ru * (2.6 * k + 0.5 * sin(bob)), 1.4),
+			p + rf * 3.0, 4.0, 6.0, 55.0, dt, snap_now, true, -1.0, true)
 	
 	# lowchase: RIDING. Low, close, long lens
 	var lf := _smooth_dir("low_dir", rf, 2.0, dt, snap_now, ru)
-	_place("lowchase", _clear_ride(p - lf * (8.5 * k) + ru * (0.6 * k), 0.5),
-			p + ru * (0.6 * k), 8.0, 7.0, 34.0, dt, snap_now, true, 0.5, true)
+	_place("lowchase", _clear_ride(p - lf * (8.0 * k) + ru * (0.7 * k), 0.5),
+			p + ru * (0.6 * k), 9.0, 9.0, 38.0, dt, snap_now, true, 0.5, true)
 	
 	# pan: WITNESS. Locked-off tripod. Only pans and tilts until the ship is
 	# too far. If a zone is coming up it sets up well back from the zone's
@@ -661,7 +806,7 @@ func _update(dt: float, snap_now: bool) -> void:
 	
 	# tail: rigid at the back, looking forward along the hull
 	_rigid("tail", f, Vector3(_body.x * 0.55, _body.y * 0.2, _body.z * 0.5),
-			Vector3(0.0, 0.0, -_body.z * 0.5 - 4.0), 68.0)
+			Vector3(0.0, 0.0, -_body.z * 0.5 - 4.0), 62.0)
 	
 	# orbit: circles the ship on a speed ramp, easing between a slow drift and
 	# a fast sweep rather than turning at one constant rate.
@@ -679,14 +824,18 @@ func _update(dt: float, snap_now: bool) -> void:
 	# instead of flipping when the road passes vertical.
 	var orbit_off: Vector3
 	if _zones.is_empty():
-		orbit_off = Vector3(cos(ang), 0.0, sin(ang)) * (11.0 * k)
+		orbit_off = Vector3(cos(ang), 0.0, sin(ang)) * (8.0 * k)
 	else:
 		var ox: Vector3 = (_state.get("orbit_x", Vector3.RIGHT) as Vector3).slide(ru)
 		ox = ox.normalized() if ox.length_squared() > 1e-6 else rs
 		_state["orbit_x"] = ox
-		orbit_off = ox * (cos(ang) * 11.0 * k) + ox.cross(ru) * (sin(ang) * 11.0 * k)
-	_place("orbit", _clear_ride(p + orbit_off + ru * (3.0 * k), 1.0),
-			p + ru * (0.5 * k), 8.0, 12.0, 50.0, dt, snap_now, true, -1.0, true)
+		orbit_off = ox * (cos(ang) * 8.0 * k) + ox.cross(ru) * (sin(ang) * 8.0 * k)
+	_place("orbit", _clear_ride(p + orbit_off + ru * (2.2 * k), 1.0),
+			p + ru * (0.5 * k), 10.0, 14.0, 50.0, dt, snap_now, true, -1.0, true)
+	_fixed(dt, snap_now, k, p)
+	if not _playing.is_empty():
+		_take(dt, snap_now, k, p)
+	_fresh.clear()
 
 # ============================================================================
 # WILD CAMERAS
@@ -743,15 +892,15 @@ func _update_wild(dt: float, snap_now: bool, k: float, sp: float, p: Vector3,
 			sin(clock * 2.3 + 1.1) + 0.3 * sin(clock * 6.1),
 			sin(clock * 1.7 + 2.2)) * (handheld_shake * k)
 	_look("handheld", hplant + shake, _spring("hh_aim", up_pt, 1.6, 0.45, dt, snap_now),
-			9.0, snap_now, 82.0, dt)
+			9.0, snap_now, _frame(5.0 * k, hplant.distance_to(p), 16.0, 55.0), dt)
 
 	# overtake: RIDING. Comes up from behind, draws level, pulls ahead, drops back.
-	var oph: float = fposmod(clock / maxf(overtake_period, 0.5), 1.0)
+	var oph: float = fposmod(_take_time("overtake") / maxf(overtake_period, 0.5), 1.0)
 	var tri: float = 1.0 - absf(oph * 2.0 - 1.0)
 	var ease_t := tri * tri * (3.0 - 2.0 * tri)
-	_place("overtake", _clear_ride(p + rf * lerpf(-34.0 * k, 46.0 * k, ease_t)
-			+ rs * (7.5 * k) + ru * (1.3 * k), 0.8),
-			up_r, 7.0, 8.0, lerpf(34.0, 62.0, tri), dt, snap_now, true, -1.0, true)
+	_place("overtake", _clear_ride(p + rf * lerpf(-11.0 * k, 13.0 * k, ease_t)
+			+ rs * (5.6 * k * float(_take_side.get("overtake", 1))) + ru * (1.2 * k), 0.8),
+			up_r, 9.0, 11.0, lerpf(42.0, 58.0, tri), dt, snap_now, true, -1.0, true)
 
 	# kamikaze: RIDING the track backwards. Flown along the SPLINE against
 	# the race direction, so it follows the track through corners instead of
@@ -763,13 +912,14 @@ func _update_wild(dt: float, snap_now: bool, k: float, sp: float, p: Vector3,
 	# vertigo: RIDING. Dolly and zoom opposed, so the ship holds its size
 	# while the track behind stretches and compresses. Each take approaches
 	# from a different angle -- back, front, side, three-quarter, overhead.
-	var vtake: int = int(clock / maxf(vertigo_period, 1.0))
-	var vph: float = fposmod(clock / maxf(vertigo_period, 1.0), 1.0)
+	var vclock := _take_time("vertigo")
+	var vtake: int = int(vclock / maxf(vertigo_period, 1.0)) + int(_take_pick.get("vertigo", 0))
+	var vph: float = fposmod(vclock / maxf(vertigo_period, 1.0), 1.0)
 	var vramp := 0.5 - 0.5 * cos(vph * TAU)
-	var vdist := lerpf(10.0 * k, 38.0 * k, vramp)
+	var vdist := lerpf(6.5 * k, 17.0 * k, vramp)
 	var vdir := _angle_for(vtake, rf, rs, false, ru)
-	var vfov := clampf(rad_to_deg(2.0 * atan(4.6 * k / maxf(vdist, 1.0))), 11.0, 96.0)
-	_place("vertigo", _clear_ride(p + vdir * vdist + ru * (1.9 * k), 0.8),
+	var vfov := clampf(rad_to_deg(2.0 * atan(3.4 * k / maxf(vdist, 1.0))), 11.0, 75.0)
+	_place("vertigo", _clear_ride(p + vdir * vdist + ru * (1.4 * k), 0.8),
 			up_r, 9.0, 9.0, vfov, dt, snap_now, true, -1.0, true)
 
 	# roadkill: FIXED TO THE TRACK. ON the surface and near the racing line,
@@ -800,30 +950,32 @@ func _update_wild(dt: float, snap_now: bool, k: float, sp: float, p: Vector3,
 	# the point -- without them it read as a continuous pulse. Frontal and
 	# three-quarter angles, which is where a zoom punch has something to
 	# push into.
-	var czph: float = fposmod(clock / maxf(crashzoom_period, 1.0), 1.0)
+	var czclock := _take_time("crashzoom")
+	var czph: float = fposmod(czclock / maxf(crashzoom_period, 1.0), 1.0)
 	var czfov: float
 	if czph < 0.07:
-		czfov = lerpf(72.0, 24.0, ease(czph / 0.07, 0.35))
+		czfov = lerpf(62.0, 30.0, ease(czph / 0.07, 0.35))
 	elif czph < 0.45:
-		czfov = 24.0
+		czfov = 30.0
 	elif czph < 0.56:
-		czfov = lerpf(24.0, 72.0, ease((czph - 0.45) / 0.11, 0.35))
+		czfov = lerpf(30.0, 62.0, ease((czph - 0.45) / 0.11, 0.35))
 	else:
-		czfov = 72.0
-	var czdir := _angle_for(int(clock / maxf(crashzoom_period, 1.0)), rf, rs, true, ru)
-	_place("crashzoom", _clear_ride(p + czdir * (12.0 * k) + ru * (2.0 * k), 1.0),
+		czfov = 62.0
+	var czdir := _angle_for(int(czclock / maxf(crashzoom_period, 1.0))
+			+ int(_take_pick.get("crashzoom", 0)), rf, rs, true, ru)
+	_place("crashzoom", _clear_ride(p + czdir * (9.0 * k) + ru * (1.5 * k), 1.0),
 			up_r, 6.0, 7.0, czfov, dt, snap_now, true, -1.0, true)
 
 	# skim: RIDING. AHEAD of the ship looking back, a hand's width off the
-	# road, sliding between four positions rather than cutting. In a zone
-	# "the road" is the loop's or roll's surface, so it skims round with it.
-	var soff := _blend_offsets(clock, 4.5, [
-			rf * (7.0 * k) + ru * (0.45 * k),
-			rf * (9.0 * k) + rs * (3.2 * k) + ru * (1.2 * k),
-			rf * (9.0 * k) - rs * (3.2 * k) + ru * (1.2 * k),
-			rf * (6.0 * k) + ru * (3.2 * k)])
-	_place("skim", _clear_ride(p + soff, 0.30), up_r, 10.0, 11.0, 90.0, dt,
-			snap_now, true, 0.30, true)
+	# road. Four cameras, each drifting slowly around its own spot. In a zone
+	# "the road" is the loop's or roll's surface, so they skim round with it.
+	for e: Array in [
+			["skim", rf * 6.4 + ru * 0.4, rs * 1.3],
+			["skim_right", rf * 5.6 + rs * 2.8 + ru * 0.8, rf * 1.2 - rs * 0.4],
+			["skim_left", rf * 5.6 - rs * 2.8 + ru * 0.8, rf * 1.2 + rs * 0.4],
+			["skim_high", rf * 6.0 + ru * 2.2, rs * 1.5 + ru * 0.4]]:
+		_place(e[0], _clear_ride(p + (e[1] + e[2] * _drift(e[0])) * k, 0.30), up_r, 12.0, 14.0,
+				66.0, dt, snap_now, true, 0.30, true)
 
 	# crossing: WITNESS -- a cable cam at its own constant speed. Sometimes
 	# it meets the ship, sometimes it misses. Covering a zone, the cable is
@@ -832,38 +984,160 @@ func _update_wild(dt: float, snap_now: bool, k: float, sp: float, p: Vector3,
 	# of a roll.
 	_crossing(dt, snap_now, k, sp, p, fw, sw, speed, up_pt)
 
-	# fisheye: hard-mounted on the nose looking BACK down the hull, on the
-	# widest lens in the rig. Slides between four mounts -- on the deck
-	# looking up, both three-quarters, and above looking down -- so the hull
-	# swings through frame instead of cutting.
+	# fisheye: hard-mounted around the nose looking BACK down the hull, on the
+	# widest lens in the rig (120 degrees across), and the same four behind the tail looking
+	# forward: on the deck looking up, both three-quarters, and above looking
+	# down. Each is a camera of its own that drifts slowly for the whole shot.
 	var f := _target.global_transform
 	var g := fisheye_standoff
-	var mount := _blend_offsets(clock, 6.5, [
-			Vector3(0.0, -_body.y * 0.45, -_body.z * 0.50 - 1.5 * g),
-			Vector3(-_body.x * 1.60 * g, -_body.y * 0.15, -_body.z * 0.42 - 0.9 * g),
-			Vector3(_body.x * 1.60 * g, -_body.y * 0.15, -_body.z * 0.42 - 0.9 * g),
-			Vector3(0.0, _body.y * 1.50 * g, -_body.z * 0.40 - 0.9 * g)])
-	var aim := _blend_offsets(clock, 6.5, [
-			Vector3(0.0, _body.y * 1.10, _body.z * 0.60),
-			Vector3(_body.x * 0.20, _body.y * 0.35, _body.z * 0.60),
-			Vector3(-_body.x * 0.20, _body.y * 0.35, _body.z * 0.60),
-			Vector3(0.0, -_body.y * 0.30, _body.z * 0.60)])
-	_rigid("fisheye", f, mount, aim, 118.0)
+	for e: Array in [
+			# [name, mount, aim, drift of the mount], in hull sizes at the nose
+			["deck", Vector3(0.0, -0.45, 0.0), Vector3(0.0, 0.90, 0.0), Vector3(0.45, 0.10, 0.0), 1.1],
+			["left", Vector3(-0.92 * g, -0.10, 0.12), Vector3(0.20, 0.35, 0.0), Vector3(0.10, 0.40, 0.08), 0.7],
+			["right", Vector3(0.92 * g, -0.10, 0.12), Vector3(-0.20, 0.35, 0.0), Vector3(-0.10, 0.40, 0.08), 0.7],
+			["top", Vector3(0.0, 1.45 * g, 0.12), Vector3(0.0, -0.20, 0.0), Vector3(0.50, -0.20, 0.0), 0.6]]:
+		for rear: bool in [false, true]:
+			var n: String = ("fisheye_rear_" if rear else "fisheye_") + e[0]
+			var end := 1.0 if rear else -1.0
+			var at: Vector3 = e[1] + e[3] * _drift(n)
+			_rigid(n, f, Vector3(at.x * _body.x, at.y * _body.y,
+					end * ((0.50 - at.z) * _body.z + float(e[4]) * g)),
+					Vector3(e[2].x * _body.x, e[2].y * _body.y, -end * 0.60 * _body.z), 88.0)
 
-	# fisheye_rear: the same idea mounted behind the tail, looking forward up
-	# the hull. Offset by half a cycle so the two are never on the same mount
-	# at the same time.
-	var rmount := _blend_offsets(clock + 1.75, 6.5, [
-			Vector3(0.0, -_body.y * 0.45, _body.z * 0.50 + 1.5 * g),
-			Vector3(_body.x * 1.60 * g, -_body.y * 0.15, _body.z * 0.42 + 0.9 * g),
-			Vector3(-_body.x * 1.60 * g, -_body.y * 0.15, _body.z * 0.42 + 0.9 * g),
-			Vector3(0.0, _body.y * 1.50 * g, _body.z * 0.40 + 0.9 * g)])
-	var raim := _blend_offsets(clock + 1.75, 6.5, [
-			Vector3(0.0, _body.y * 1.10, -_body.z * 0.60),
-			Vector3(-_body.x * 0.20, _body.y * 0.35, -_body.z * 0.60),
-			Vector3(_body.x * 0.20, _body.y * 0.35, -_body.z * 0.60),
-			Vector3(0.0, -_body.y * 0.30, -_body.z * 0.60)])
-	_rigid("fisheye_rear", f, rmount, raim, 118.0)
+
+## Seconds since this camera's take began.
+func _take_time(n: String) -> float:
+	return float(_state.get("clock", 0.0)) - float(_take_from.get(n, 0.0))
+
+
+## -1..1 and back, slowly. A take starts part of the way in and already moving, so
+## a normal shot is one even move in one direction.
+func _drift(n: String) -> float:
+	return sin(PI * (_take_time(n) / drift_seconds - 0.35))
+
+
+## fixed: WITNESS. A tripod at one of the spots checked for this track. It pans and
+## zooms with the ship and moves on when the ship leaves its stretch.
+func _fixed(dt: float, snap_now: bool, k: float, p: Vector3) -> void:
+	var st: Dictionary = _state.get("fixed", {})
+	var spot: int = st.get("spot", -1)
+	if spots == null or spots.positions.is_empty() or not on_main_lap():
+		_cams["fixed"].global_transform = _cams["pan"].global_transform
+		_cams["fixed"].fov = _cams["pan"].fov
+		return
+	var d := ship_distance()
+	var cut := spot < 0 or spots.metres_left(spot, d) < 0.0
+	if cut:
+		spot = spots.pick(d, maxf(_vel.length(), 40.0) * 6.0, int(st.get("last", -1)))
+		if spot < 0 and st.has("frame"):
+			cut = false   # nothing covers this stretch: stay until something does
+		else:
+			st = {"spot": spot, "last": maxi(spot, 0), "frame": randf_range(fixed_frame_tight, fixed_frame_wide)}
+			_state["fixed"] = st
+		spot = int(st.last)
+	var pos: Vector3 = spots.positions[spot]
+	var fov := clampf(rad_to_deg(2.0 * atan(float(st.frame) * 0.5 * k / maxf(pos.distance_to(p), 1.0))),
+			fixed_fov_min, fixed_fov_max)
+	if not cut and not snap_now and not _fresh.has("fixed"):
+		fov = lerpf(_cams["fixed"].fov, fov, 1.0 - exp(-5.0 * dt))
+	_look("fixed", pos, p + Vector3.UP * (0.5 * k) + _vel * PAN_LEAD, 16.0, snap_now or cut, fov, dt)
+
+
+## The shot of play(): a camera at a place that was found for it on this track.
+func _take(dt: float, snap_now: bool, k: float, p: Vector3) -> void:
+	var take := _playing
+	var fresh: bool = snap_now or _fresh.has("take")
+	var gone := spots.gone(take, ship_distance())
+	var aim := p + Vector3.UP * (0.5 * k)
+	if take.camera == "kamikaze" and gone < take.meet:
+		# It aims at the ship, to miss it by a hand's width.
+		var here := ship_distance() / spline.total_length
+		var want: float = spline.calculate_lateral_offset(p, here, true) + take.side * KAMIKAZE_MISS * k
+		var free := spots.room_at(take.from + take.meet)
+		want = clampf(want, -free.x + 1.5, free.y - 1.5)
+		_homing = want if fresh else move_toward(_homing, want, 7.0 * dt)
+	var at := take.duplicate()
+	at["lateral"] = _homing
+	var pos := spots.place(at, gone, spline, _space, ground_mask)
+	if take.camera == "kamikaze":
+		pos = _over_bumps(take, gone, pos, dt, fresh)
+	var far := pos.distance_to(p)
+	if take.camera == "kamikaze":
+		# Squeezed between ship and wall it goes over the ship instead of through it.
+		if fresh:
+			_over_ship = 0.0
+			_over_want = 0.0
+		if gone < take.meet:
+			var miss := absf(_homing - spline.calculate_lateral_offset(p, ship_distance() / spline.total_length, true))
+			var need := KAMIKAZE_MISS * k
+			_over_want = sqrt(maxf(need * need - miss * miss, 0.0)) * smoothstep(120.0, 15.0, far)
+		_over_ship = lerpf(_over_ship, _over_want, 1.0 - exp(-9.0 * dt))
+		pos.y += _over_ship
+	var sharp := 16.0
+	var fov := 50.0
+	match take.camera:
+		"roadkill":
+			var near := clampf(1.0 - far / (50.0 * k), 0.0, 1.0)
+			sharp = lerpf(4.0, 18.0, near * near)
+			fov = _frame(ROADKILL_HALF * k, far, 18.0, 76.0)
+		"whip":
+			sharp = lerpf(7.0, 26.0, pow(clampf(1.0 - far / (70.0 * k), 0.0, 1.0), 3.0))
+			fov = _frame(WHIP_HALF * k, far, 16.0, 60.0)
+		"kamikaze":
+			sharp = 14.0
+			fov = _frame(KAMIKAZE_HALF * k, far, 18.0, 64.0)
+		"handheld":
+			var clock: float = _state.get("clock", 0.0)
+			pos += Vector3(sin(clock * 3.1) + 0.4 * sin(clock * 7.9), sin(clock * 2.3 + 1.1) + 0.3 * sin(clock * 6.1),
+					sin(clock * 1.7 + 2.2)) * (handheld_shake * k)
+			aim = _spring("take_aim", aim + _vel * 0.13, 1.8, 0.5, dt, fresh)
+			sharp = 14.0
+			fov = _frame(5.0 * k, far, 10.0, 52.0)
+		"fixed":
+			if fresh:
+				_state["take_frame"] = randf_range(fixed_frame_tight, fixed_frame_wide)
+			aim += _vel * PAN_LEAD
+			fov = _frame(float(_state.take_frame) * 0.5 * k, far, fixed_fov_min, fixed_fov_max)
+		_:
+			aim += _vel * PAN_LEAD
+			fov = _frame(5.5 * k, far, 10.0, 52.0)
+	if not fresh:
+		fov = lerpf(_cams["take"].fov, fov, 1.0 - exp(-14.0 * dt))
+	_look("take", pos, aim, sharp, fresh, fov, dt)
+
+
+## Kamikaze races over the road: it glides over bumps and kerbs instead of
+## following each one. It looks a little ahead so it rises in time.
+func _over_bumps(take: Dictionary, gone: float, pos: Vector3, dt: float, fresh: bool) -> Vector3:
+	var off := spots.kamikaze_at(take, gone) / spline.total_length
+	var middle := spline.spline_offset_to_world(off)
+	var side := spline.spline_offset_to_world_with_lateral(off, 1.0, true) - middle
+	var up := spline.get_up_at_offset(off, true).normalized()
+	var next := take.duplicate()
+	next["lateral"] = _homing
+	var ahead := gone + BUMP_AHEAD
+	var there := spots.kamikaze_at(take, ahead) / spline.total_length
+	var next_height := (spots.place(next, ahead, spline, _space, ground_mask)
+			- spline.spline_offset_to_world(there)).dot(spline.get_up_at_offset(there, true).normalized())
+	var height := maxf((pos - middle).dot(up), next_height)
+	# Smoothed twice, so neither the height nor its speed jumps.
+	var w := 1.0 - exp(-BUMP_RATE * dt)
+	var now: Array = [side, up, height]
+	if not fresh and _state.has("bumps"):
+		for pass_nr in 2:
+			var old: Array = _state.bumps[pass_nr]
+			for i in 3:
+				now[i] = lerp(old[i], now[i], w)
+			_state.bumps[pass_nr] = now.duplicate()
+	else:
+		_state["bumps"] = [now.duplicate(), now.duplicate()]
+	return middle + (now[0] as Vector3).normalized() * _homing + (now[1] as Vector3).normalized() * float(now[2])
+
+
+## The lens that shows `half` metres above and below the ship.
+func _frame(half: float, far: float, least: float, most: float) -> float:
+	return clampf(rad_to_deg(2.0 * atan(half / maxf(far, 1.0))), least, most)
+
 
 ## Cycles an approach direction per take: back, front, side, three-quarter,
 ## overhead. `frontal` drops the rear angles, for moves that need something
@@ -876,19 +1150,6 @@ func _angle_for(take: int, fwd: Vector3, side_dir: Vector3, frontal: bool = fals
 		options = [-fwd, fwd, side_dir, (-fwd + side_dir).normalized(),
 				(fwd - side_dir).normalized(), up * 0.9 + fwd * 0.3]
 	return (options[posmod(take, options.size())] as Vector3).normalized()
-
-## Hold each offset for `hold` seconds, then slide to the next over the last
-## quarter of it. Transitions, never cuts.
-func _blend_offsets(clock: float, hold: float, offsets: Array) -> Vector3:
-	var n := offsets.size()
-	var idx := int(clock / hold)
-	var ph: float = fposmod(clock / hold, 1.0)
-	var a: Vector3 = offsets[posmod(idx, n)]
-	if ph < 0.75:
-		return a
-	var b: Vector3 = offsets[posmod(idx + 1, n)]
-	var t: float = (ph - 0.75) / 0.25
-	return a.lerp(b, t * t * (3.0 - 2.0 * t))
 
 ## Fly the kamikaze camera backwards along the spline into the oncoming ship.
 func _kamikaze(dt: float, snap_now: bool, k: float, p: Vector3, fwd: Vector3,
@@ -948,7 +1209,8 @@ func _kamikaze(dt: float, snap_now: bool, k: float, p: Vector3, fwd: Vector3,
 	st["t"] = t
 	_state["kamikaze"] = st
 	var aim := up_pt if kup == Vector3.UP else _target.global_position + _ru * (0.5 * k)
-	_look("kamikaze", pos, aim, 10.0, snap_now or t < dt * 1.5, 66.0, dt, kup)
+	_look("kamikaze", pos, aim, 10.0, snap_now or t < dt * 1.5,
+			_frame(KAMIKAZE_HALF * k, pos.distance_to(p), 26.0, 64.0), dt, kup)
 
 ## Pull a point back toward the track centreline if it has strayed too far.
 func _clamp_to_track(pos: Vector3, max_lateral: float) -> Vector3:
@@ -1023,7 +1285,8 @@ func _update_frames(f: Transform3D, fwd: Vector3, side_dir: Vector3, snap_now: b
 	_sw = side_dir if _fw == fwd else _fw.cross(Vector3.UP).normalized()
 	_ship_d = -1.0
 	if not _zones.is_empty():
-		_ship_d = spline.world_to_spline_offset(f.origin) * spline.total_length
+		_ship_d = spline.smooth_distance(f.origin) if on_main_lap() \
+				else spline.world_to_spline_offset(f.origin) * spline.total_length
 	# The road's rotation since last tick (pitch through a loop, roll through
 	# a roll; yaw excluded) and where the ship was, for _place.
 	_ride_rot = Quaternion.IDENTITY
@@ -1329,7 +1592,7 @@ func _roadkill(dt: float, snap_now: bool, k: float, sp: float, p: Vector3, fw: V
 	var rup2: Vector3 = rk.get("up", Vector3.UP)
 	var rnear: float = clampf(1.0 - rplant.distance_to(p) / (55.0 * k), 0.0, 1.0)
 	var aim := p + Vector3.UP * (0.35 * k) if rup2 == Vector3.UP else p + _ru * (0.35 * k)
-	_look("roadkill", rplant, aim, lerpf(2.5, 16.0, rnear * rnear), snap_now, 96.0, dt, rup2)
+	_look("roadkill", rplant, aim, lerpf(2.5, 16.0, rnear * rnear), snap_now, _frame(ROADKILL_HALF * k, rplant.distance_to(p), 30.0, 76.0), dt, rup2)
 
 ## whip: see _update_wild. Outside zones this is the original code.
 func _whip(dt: float, snap_now: bool, k: float, sp: float, p: Vector3, fw: Vector3, sw: Vector3,
@@ -1364,7 +1627,7 @@ func _whip(dt: float, snap_now: bool, k: float, sp: float, p: Vector3, fw: Vecto
 	var wup2: Vector3 = wh.get("up", Vector3.UP)
 	var wnear: float = clampf(1.0 - wplant.distance_to(p) / (70.0 * k), 0.0, 1.0)
 	var aim := up_pt if wup2 == Vector3.UP else p + _ru * (0.5 * k)
-	_look("whip", wplant, aim, lerpf(1.4, 26.0, pow(wnear, 3.0)), snap_now, 74.0, dt, wup2)
+	_look("whip", wplant, aim, lerpf(1.4, 26.0, pow(wnear, 3.0)), snap_now, _frame(WHIP_HALF * k, wplant.distance_to(p), 24.0, 60.0), dt, wup2)
 
 ## crossing: see _update_wild. Outside zones this is the original code.
 func _crossing(dt: float, snap_now: bool, k: float, sp: float, p: Vector3,
@@ -1460,6 +1723,7 @@ func _place(n: String, target: Vector3, look_at_pt: Vector3, pos_sharp: float,
 	var cam: Camera3D = _cams[n]
 	var pos := target
 	var carried := ride and _w > 0.0
+	snap_now = snap_now or _fresh.has(n)
 	if not snap_now:
 		var from: Vector3
 		if carried:
@@ -1472,11 +1736,63 @@ func _place(n: String, target: Vector3, look_at_pt: Vector3, pos_sharp: float,
 		else:
 			from = cam.global_position + (_vel * dt if follows_ship else Vector3.ZERO)
 		pos = from.lerp(target, 1.0 - exp(-pos_sharp * dt))
+	if ride:
+		pos = _fit(n, pos, target.distance_to(_target.global_position), dt, snap_now)
 	if clear_after >= 0.0:
 		pos = _clear_ride(pos, clear_after) if ride else _clear_ground(pos, clear_after)
 	elif carried:
 		pos = _clear_ride(pos, 0.5)
 	_look(n, pos, look_at_pt, rot_sharp, snap_now, fov, dt, _ru if ride else Vector3.UP)
+
+## Keeps a riding camera between the walls and under the ceiling. What that takes from
+## its distance to the ship it gets back in height: with a wall right beside the ship
+## it looks down from above. Then nothing solid may be between the two.
+func _fit(n: String, pos: Vector3, far: float, dt: float, snap_now: bool) -> Vector3:
+	var p := _target.global_position
+	if spots != null and not spots.room.is_empty() and on_main_lap():
+		var ahead := (pos - p).dot(_rf)
+		var d := ship_distance() + ahead
+		var off := fposmod(d / spline.total_length, 1.0)
+		var up := spline.get_up_at_offset(off, true).normalized()
+		var right := spline.get_tangent_at_offset(off).cross(up).normalized()
+		var centre := spline.spline_offset_to_world(off)
+		var free := spots.room_at(d)
+		var along := pos - centre
+		var x := along.dot(right)
+		var y := along.dot(up) - spots.road_at(d)
+		var fitted := clampf(x, minf(-free.x + WALL_GAP, 0.0), maxf(free.y - WALL_GAP, 0.0))
+		if fitted != x:
+			pos += right * (fitted - x)
+			var flat := pos - p
+			var height := flat.dot(up)
+			var out := (flat - up * height).length_squared()
+			var lift := maxf(sqrt(maxf(far * far - out, 0.0)) - height, 0.0)
+			pos += up * lift
+			y += lift
+		if y > free.z - WALL_GAP:
+			pos -= up * (y - maxf(free.z - WALL_GAP, 0.6))
+	var from := p + _ru * (0.6 * _size_scale())
+	var hit := _space.intersect_ray(PhysicsRayQueryParameters3D.create(from, pos, ground_mask))
+	var reach := 1.0
+	if hit:
+		reach = clampf((from.distance_to(hit.position) - 0.5) / maxf(from.distance_to(pos), 0.1), 0.2, 1.0)
+	var was: float = _reach.get(n, 1.0)
+	reach = reach if snap_now or reach < was else minf(was + dt * 0.8, reach)
+	_reach[n] = reach
+	return from.lerp(pos, reach)
+
+
+## Lowers a helicopter that would be over a roof.
+func _under_roof(pos: Vector3) -> Vector3:
+	if spots == null or spots.room.is_empty() or not on_main_lap():
+		return pos
+	var p := _target.global_position
+	var least := INF
+	var d := ship_distance()
+	for i in 14:
+		least = minf(least, spots.room_at(d - 60.0 + i * 12.0).z)
+	return pos if least > 35.0 else Vector3(pos.x, minf(pos.y, p.y + maxf(least - 2.5, 3.0)), pos.z)
+
 
 ## v30: `up_hint` is the camera's up: world UP for everything outside zones
 ## (unchanged path), the road up for riding and track-fixed cameras in them.
@@ -1492,7 +1808,7 @@ func _look(n: String, pos: Vector3, look_at_pt: Vector3, rot_sharp: float,
 	else:
 		up = up_hint if absf(dir.normalized().dot(up_hint)) < 0.99 else _rf
 	var want := Basis.looking_at(dir, up)
-	var b := want if snap_now else cam.global_basis.orthonormalized().slerp(
+	var b := want if snap_now or _fresh.has(n) else cam.global_basis.orthonormalized().slerp(
 			want, 1.0 - exp(-rot_sharp * dt))
 	cam.global_transform = Transform3D(b, pos)
 	cam.fov = fov
@@ -1500,6 +1816,9 @@ func _look(n: String, pos: Vector3, look_at_pt: Vector3, rot_sharp: float,
 ## Rigid mount in the ship's own frame, so it inherits roll and pitch.
 func _rigid(n: String, f: Transform3D, local_pos: Vector3, local_look: Vector3, fov: float) -> void:
 	var cam: Camera3D = _cams[n]
+	if _target is ShipController:
+		# The drawn hull lies along the road, the body lags behind it.
+		f = f * Transform3D(Basis(Vector3.RIGHT, (_target as ShipController).visual_road_pitch), Vector3.ZERO)
 	var pos := f * local_pos
 	var dir := (f * local_look) - pos
 	if dir.length_squared() < 1e-6:

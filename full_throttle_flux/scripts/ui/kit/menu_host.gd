@@ -20,6 +20,7 @@ var over_game := false
 var _stack: Array[MenuPage] = []
 var _prompt_bar: PanelContainer
 var _prompt_row: HBoxContainer
+var _prompt_fade: Tween
 var _dialog: Control
 var _dialog_rows: Array[MenuRow] = []
 var _dialog_cancel := Callable()
@@ -210,6 +211,9 @@ func _build_prompt_bar() -> void:
 func _show_prompts() -> void:
 	if _prompt_row == null or current() == null:
 		return
+	if _prompt_fade:
+		_prompt_fade.kill()
+	_prompt_bar.modulate.a = 1.0
 	for c in _prompt_row.get_children():
 		_prompt_row.remove_child(c)
 		c.queue_free()
@@ -225,12 +229,26 @@ func _show_prompts() -> void:
 	_prompt_bar.visible = _prompt_row.get_child_count() > 0
 
 
-## What "accept", "back", "clear" or "move" is called on the device in use.
+## Shows the button names, then fades them out after `seconds`.
+func fade_prompts(seconds: float) -> void:
+	_show_prompts()
+	_prompt_fade = create_tween()
+	_prompt_fade.tween_interval(seconds)
+	_prompt_fade.tween_property(_prompt_bar, "modulate:a", 0.0, 0.6)
+
+
+## What "accept", "back", "clear", "move", "view" or "sides" is called on the device in use.
 static func control_name(control: String) -> String:
 	if control == "any":
 		return "Any button" if using_pad else "Any key"
+	if control == "view":
+		var on := Controls.device_of(_device) if using_pad else Controls.KEYBOARD
+		return Controls.binding_name(on, Controls.binding(on, "change_view", 0))
+	if control == "sides" and using_pad:
+		var pad := Controls.pad_name(_device)
+		return "%s / %s" % [ControlNames.button(JOY_BUTTON_LEFT_SHOULDER, pad), ControlNames.button(JOY_BUTTON_RIGHT_SHOULDER, pad)]
 	if not using_pad:
-		return {"accept": "Enter", "back": "Esc", "clear": "Delete", "move": "Arrows"}[control]
+		return {"sides": "Left / Right", "accept": "Enter", "back": "Esc", "clear": "Delete", "move": "Arrows"}[control]
 	if control == "move":
 		return "D-pad"
 	var button: JoyButton = {"accept": JOY_BUTTON_A, "back": JOY_BUTTON_B, "clear": JOY_BUTTON_X}[control]

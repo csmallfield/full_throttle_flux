@@ -13,7 +13,7 @@ lo,hi=limits(b,x)
 D=[np.clip(x+d,lo,hi)-x for d in z['d']]; S=[tuple(map(int,s)) for s in z['slots']]
 SK=[1.0]+[round(.25+.05*i,3) for i in range(15)]; m=len(SK); pool=Pool(tr,path,20,'swap')
 def ev(cs):
-    ok,t,v,w=pool.run([(s,c) for c in cs for s in SK]); lap=np.where(ok,t[:,-1],200).reshape(-1,m); wl=w.sum(1).reshape(-1,m); return .3*lap[:,0]+.7*lap[:,1:].mean(1)+.02*wl.sum(1)*8/m,lap,wl
+    ok,t,v,w=pool.run(with_error(cs,SK)); lap=np.where(ok,t[:,-1],200).reshape(-1,m); wl=w.sum(1).reshape(-1,m); return .3*lap[:,0]+.7*lap[:,1:].mean(1)+.02*wl.sum(1)*8/m,lap,wl
 f,l,w=ev([x]+[x+d for d in D]); print('main: top %.3f mean %.3f walls %d'%(l[0,0],l[0].mean(),w[0].sum()))
 for i,s in enumerate(S): print('zone %d %s: top %+.3f mean %+.3f walls %+d sep %.1f'%(s[0],'R' if s[1]>0 else 'L',l[i+1,0]-l[0,0],(l[i+1]-l[0]).mean(),w[i+1].sum()-w[0].sum(),z['sep'][i]))
 zones=sorted({s[0] for s in S}); opts=[[None]+[i for i,s in enumerate(S) if s[0]==k and f[i+1]<f[0]+.05] for k in zones]

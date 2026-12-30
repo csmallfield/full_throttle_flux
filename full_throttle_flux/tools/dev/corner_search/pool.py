@@ -22,6 +22,13 @@ _m = re.search(r'^max_speed = ([\d.]+)', open(f'{P}/resources/ships/{SHIP}.tres'
 TOP = float(_m[1]) if _m else 120.0    # flat out; the speed thresholds below are relative to it
 
 
+def grip(level):
+    """Corner grip limit of a level ('medium', 'easy') of the ship, whole."""
+    m = re.search(r'^ai_%s_corner_grip = ([\d.]+)' % level, open(f'{P}/resources/ships/{SHIP}.tres').read(), re.M) \
+        or re.search(r'ai_%s_corner_grip\s*(?::\s*float)?\s*:?=\s*([\d.]+)' % level, open(f'{P}/scripts/resources/ship_profile.gd', encoding='utf-8').read())
+    return int(float(m[1]))
+
+
 def line_path(track): return f'{P}/resources/ai_data/{track}_{SHIP}_trained_line.tres'
 LOW = getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0)   # the PC stays usable during a search
 def work(name): return f'{T}/{name}.npz'
@@ -43,6 +50,14 @@ def limits(b, x):
     return lo, hi
 
 
+OFF=1.0   # metres a line is moved to either side to see whether it leaves room for error
+def moved(c,o):
+    y=c.copy(); y[0]+=o; return y
+def with_error(lines,skills):
+    """Runs for every line at every skill, in turn on it, right of it and left of it, some with a tow."""
+    return [(s,moved(c,OFF*(0,1,-1)[i%3]),(0,0,1,.5)[i%4]) for c in lines for i,s in enumerate(skills)]
+
+
 KEYS=['lateral_offsets','target_speeds','style_airbrake','style_reserve','style_lookahead','style_sensitivity']
 def load_line(path):
     s=open(path).read()
@@ -62,11 +77,11 @@ class Pool:
             if s.p[i].poll() is not None: raise RuntimeError(f'worker {i} died, code {s.p[i].poll()}, {s.dir}')
             if time.time()-t>lim: raise RuntimeError(f'worker {i} timeout')
             time.sleep(.01)
-    def run(s,runs):  # [(skill, 6xN array)] -> ok[], t[], v[], w[]
+    def run(s,runs):  # [(skill, 6xN array[, tow])] -> ok[], t[], v[], w[]
         idx=[list(range(i,len(runs),s.n)) for i in range(s.n)]
         for i,ix in enumerate(idx):
             if not ix: continue
-            b=struct.pack('i',len(ix))+b''.join(struct.pack('f',runs[j][0])+runs[j][1].astype(np.float32).tobytes() for j in ix)
+            b=struct.pack('i',len(ix))+b''.join(struct.pack('ff',runs[j][0],runs[j][2] if len(runs[j])>2 else 0.)+runs[j][1].astype(np.float32).tobytes() for j in ix)
             open(f'{s.dir}/w{i}.jt','wb').write(b); os.replace(f'{s.dir}/w{i}.jt',f'{s.dir}/w{i}.job')
         out=np.zeros((len(runs),1+3*s.marks),np.float32)
         for i,ix in enumerate(idx):

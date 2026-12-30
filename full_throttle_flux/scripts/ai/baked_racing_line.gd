@@ -110,6 +110,31 @@ func get_style_sensitivity_at(offset: float) -> float:
 @export var corridor_max: PackedFloat32Array = PackedFloat32Array()
 
 # ============================================================================
+# DRIVEN PATH
+# ============================================================================
+#
+# The line is what the ship is told to aim at. The trained lines count on it
+# sliding, so in corners the ship itself runs metres beside them, by the same
+# amount every lap. Whoever plans to drive beside another ship has to start from
+# the path, not from the line. Recorded by tools/dev/corner_search/driven.gd.
+
+## Lateral of the ship on the trained line, per sample. Empty = not recorded.
+@export var driven: PackedFloat32Array = PackedFloat32Array()
+## The same for the slower levels: cornering limit (see eased()) -> path.
+@export var driven_eased: Dictionary = {}
+
+func get_driven_at(offset: float) -> float:
+	return _interp(driven if driven.size() == sample_count else lateral_offsets, offset)
+
+## The path on another line that runs beside this one.
+func _driven_beside(laterals: PackedFloat32Array) -> PackedFloat32Array:
+	var out := driven.duplicate()
+	if out.size() == sample_count:
+		for i in sample_count:
+			out[i] += laterals[i] - lateral_offsets[i]
+	return out
+
+# ============================================================================
 # ALTERNATE LINES
 # ============================================================================
 #
@@ -156,6 +181,7 @@ func variant_line(i: int) -> BakedRacingLine:
 		for k in length:
 			values[(variant_starts[i] + k) % sample_count] += deltas[c * length + k]
 		line.set(VARIANT_CHANNELS[c], values)
+	line.driven = _driven_beside(line.lateral_offsets)
 	_variant_lines[i] = line
 	return line
 
@@ -191,9 +217,11 @@ func eased(grip: float) -> BakedRacingLine:
 	line.corner_grip = grip
 	line.target_speeds = _ease(target_speeds, grip)
 	line.lateral_offsets = _keep_room(lateral_offsets)
+	line.driven = driven_eased.get(grip, PackedFloat32Array())
 	for i in line.variant_count():
 		# From the trained speeds: the alternates store differences to those.
 		line._variant_lines[i] = _eased_variant(i, grip)
+		line._variant_lines[i].driven = line._driven_beside(line._variant_lines[i].lateral_offsets)
 	return line
 
 func _eased_variant(i: int, grip: float) -> BakedRacingLine:

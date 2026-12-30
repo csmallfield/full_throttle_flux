@@ -3,7 +3,7 @@ extends MenuPage
 ## Everything that can be put back or erased. Each asks first, with the safe
 ## answer selected.
 
-const SETTINGS: Array[String] = ["audio/", "look/", "hud/", "access/", "graphics/", "game/difficulty"]
+const SETTINGS: Array[String] = ["audio/", "look/", "hud/", "view/", "access/", "graphics/", "game/difficulty"]
 
 
 func _build() -> void:

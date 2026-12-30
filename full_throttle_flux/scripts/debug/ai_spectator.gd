@@ -216,9 +216,12 @@ func _cycle_camera(step: int) -> void:
 		# the corridor, sitting on the racing surface, flying the kamikaze camera
 		# along the spline through corners.
 		_rig.spline = _helper
+		if _helper and _helper.track_path:
+			_rig.spots = TrackCameras.for_track(AILineTrainer.track_id_for(_helper.track_path.owner), _helper)
 		if _index < _ships.size():
 			_rig.follow(_ships[_index])
-	_cam_index = wrapi(_cam_index + step, 0, _rig.cameras.size() + 1)
+	# The last camera of the rig is for the director only.
+	_cam_index = wrapi(_cam_index + step, 0, _rig.cameras.size())
 	_apply_camera()
 	print("AISpectator: camera -> %s" % camera_label())
 

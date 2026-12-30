@@ -22,9 +22,9 @@ signal changed
 const FILE := "user://controls.cfg"
 const KEYBOARD := "keyboard"
 const ACTIONS: Array[String] = ["accelerate", "brake", "steer_left", "steer_right",
-	"airbrake_left", "airbrake_right", "pitch_up", "pitch_down", "pause", "quick_restart"]
+	"airbrake_left", "airbrake_right", "pitch_up", "pitch_down", "change_view", "pause", "quick_restart"]
 const ACTION_NAMES: Array[String] = ["Accelerate", "Brake", "Steer left", "Steer right",
-	"Airbrake left", "Airbrake right", "Pitch up", "Pitch down", "Pause", "Quick restart"]
+	"Airbrake left", "Airbrake right", "Pitch up", "Pitch down", "Change view", "Pause", "Quick restart"]
 const SLOTS := 2
 
 ## Per device. Percent, except the switch. 20 is the dead zone the game was
@@ -33,7 +33,10 @@ const TUNING := {"steer_start": 20, "steer_sensitivity": 50, "pedal_start": 20, 
 
 const STICK_ACTIONS: Array[String] = ["steer_left", "steer_right", "pitch_up", "pitch_down"]
 ## Actions the game takes from events. An axis can stand in for a button here.
-const EVENT_ACTIONS: Array[String] = ["pause", "quick_restart"]
+const EVENT_ACTIONS: Array[String] = ["change_view", "pause", "quick_restart"]
+## Added after players had setups of their own: the default control is left out
+## on a device that already uses it for something else.
+const LATER_ACTIONS: Array[String] = ["change_view"]
 const PRESS_AT := 0.5
 const RELEASE_AT := 0.4
 
@@ -508,6 +511,13 @@ func _load_setup(device: String) -> Dictionary:
 				and saved.all(func(b: Variant) -> bool: return b is String and _is_valid(device, b)) \
 				and not (action == "pause" and saved.count("") == SLOTS):
 			setup[action] = saved.duplicate()
+	for action in LATER_ACTIONS:
+		if _file.has_section_key(_section(device), action):
+			continue
+		for slot in SLOTS:
+			for other in ACTIONS:
+				if other != action and setup[other].any(same_control.bind(setup[action][slot])):
+					setup[action][slot] = ""
 	for key: String in TUNING:
 		var saved: Variant = _file.get_value(_section(device), key, setup[key])
 		if typeof(saved) == typeof(TUNING[key]):

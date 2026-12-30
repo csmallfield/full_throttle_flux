@@ -25,6 +25,8 @@ func _build() -> void:
 		MenuRow.action("Restart", RaceManager.restart_race),
 		SettingsPage.quality_row(),
 		MenuRow.setting("HUD", "hud/level", SettingsPage.HUD_LEVELS),
+		MenuRow.setting("View", "view/camera", SettingsPage.VIEWS),
+		SettingsPage.fov_row(),
 		MenuRow.setting("Music", "audio/music"),
 		MenuRow.setting("Sound effects", "audio/effects"),
 	]
@@ -35,7 +37,7 @@ func _build() -> void:
 		list.append(MenuRow.action("Finish and see results", _menu.finish_endless))
 	else:
 		list.append(MenuRow.action("Quit to menu", _ask_quit))
-	build_side_list("Paused", "", list, 72)
+	build_side_list("Paused", "", list, 64)
 
 
 func _ask_quit() -> void:
