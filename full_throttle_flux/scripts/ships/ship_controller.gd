@@ -1222,10 +1222,31 @@ func _apply_speed_limit(delta: float) -> void:
 # TRACK ALIGNMENT
 # ============================================================================
 
+## In a banked turn the road's normal swings round with the ship. The two
+## smoothings after it ran 0.2 s late, and late in a banked turn is always nose
+## down. Turning the smoothed normal and the ship's own up with its heading
+## leaves only the changes of the bank itself to be smoothed.
+func _turn_with_road() -> void:
+	if magnet_weight > 0.0:
+		return
+	var was := _prev_forward.slide(Vector3.UP)
+	var is_now := (-global_transform.basis.z).slide(Vector3.UP)
+	if was.length_squared() < 0.01 or is_now.length_squared() < 0.01:
+		return
+	var turned := was.signed_angle_to(is_now, Vector3.UP)
+	if absf(turned) < 0.00001 or absf(turned) > 0.2:
+		return
+	smoothed_track_normal = smoothed_track_normal.rotated(Vector3.UP, turned)
+	current_track_normal = smoothed_track_normal
+	var up := global_transform.basis.y.rotated(Vector3.UP, turned)
+	var right := (-global_transform.basis.z).cross(up).normalized()
+	global_transform.basis = Basis(right, up, -up.cross(right)).orthonormalized()
+
 func _align_to_track(delta: float) -> void:
 	if not is_grounded:
 		return
 	
+	_turn_with_road()
 	var current_up = global_transform.basis.y
 	var target_up = current_track_normal
 	var align_rate: float = _track_align_speed

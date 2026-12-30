@@ -145,6 +145,16 @@ var respect_profile_max_speed: bool = false
 ## aimed lateral (metres, +right); the speed cap bounds the suggested speed.
 var lateral_bias: float = 0.0
 var speed_cap: float = INF
+## Where the road ends on both sides, for driving beside the line. Set by
+## AIContactStrategy.
+var corridor: TrackCorridor = null
+## Metres a ship beside its path keeps from the usable edge. The path itself may
+## run closer.
+var bias_room: float = 2.0
+## Knocked off its path by more than astray_from metres, the ship gives up this
+## share of its speed per metre: the trained corner speeds hold on the path only.
+var astray_from: float = 2.5
+var astray_lift: float = 0.02
 ## Extra speed the slipstream allows right now (u/s). Used only on straights,
 ## so corner speeds stay as trained.
 var tow_speed: float = 0.0
@@ -534,6 +544,7 @@ func _get_baked_target(lookahead: float, ship_speed: float, max_speed: float) ->
 	var line_factor: float = lerpf(skill_line_factor_min, 1.0, skill_level)
 	var lateral: float = baked_line.get_lateral_at(target_offset) * line_factor + lateral_bias
 
+	var astray: float = 0.0   # metres the ship is from where it should be running
 	# Crosstrack feedback: cancel pure-pursuit corner-cutting by shifting the
 	# aim point opposite the current lateral tracking error.
 	if crosstrack_gain > 0.0:
@@ -543,6 +554,8 @@ func _get_baked_target(lookahead: float, ship_speed: float, max_speed: float) ->
 		var correction: float = clampf((desired_now - actual_now) * crosstrack_gain,
 			-crosstrack_max_correction, crosstrack_max_correction)
 		lateral += correction
+		if baked_line.driven.size() == baked_line.sample_count:
+			astray = absf(actual_now - path_lateral_at(current_spline_offset) - lateral_bias)
 
 	# Tilted frame: baked laterals live in the banked track plane
 	var world_pos: Vector3 = spline_helper.spline_offset_to_world_with_lateral(target_offset, lateral, true)
@@ -554,6 +567,13 @@ func _get_baked_target(lookahead: float, ship_speed: float, max_speed: float) ->
 	var wanted_speed: float = raw_speed * speed_margin
 	if tow_speed > 0.0 and raw_speed >= max_speed * 0.985 and _straight_ahead():
 		wanted_speed += tow_speed
+	if absf(lateral_bias) > 0.5:
+		# Beside the line on the inside of a bend the radius is that much smaller.
+		var bend: float = signed_line_curvature(target_offset, line_factor)
+		var inward: float = -lateral_bias * signf(bend)
+		wanted_speed *= 1.0 - clampf(absf(bend) * inward, 0.0, 0.3)
+	if astray > astray_from:
+		wanted_speed *= 1.0 - minf((astray - astray_from) * astray_lift, 0.2)
 	free_speed = wanted_speed
 	var target_speed: float = minf(wanted_speed, speed_cap)
 
@@ -578,6 +598,29 @@ func _get_baked_target(lookahead: float, ship_speed: float, max_speed: float) ->
 # ============================================================================
 # SIGNED CURVATURE OF THE BAKED LINE
 # ============================================================================
+
+## Where the ship itself runs when it follows its line undisturbed.
+func path_lateral_at(offset: float) -> float:
+	return baked_line.get_driven_at(offset) if has_baked_line() else 0.0
+
+## How far the ship may be beside its path at `from`, left (x, negative) and
+## right (y): the path sweeps from wall to wall, so what fits now may not fit in
+## a second. Room that shrinks later counts less, by what moving back at `rate`
+## m/s gives up until then.
+func room_beside(from: float, speed: float, rate: float) -> Vector2:
+	var room := Vector2(-INF, INF)
+	if corridor == null:
+		return room
+	var length: float = maxf(spline_helper.total_length, 1.0)
+	for i in 10:
+		var time: float = i * 0.2
+		var o: float = fposmod(from + time * speed / length, 1.0)
+		var path: float = path_lateral_at(o)
+		var lim := corridor.limits(o)
+		var spare: float = rate * maxf(time - 0.5, 0.0)
+		room.x = maxf(room.x, minf(lim.x + bias_room - path, 0.0) - spare)
+		room.y = minf(room.y, maxf(lim.y - bias_room - path, 0.0) + spare)
+	return room
 
 ## No bend sharper than tow_max_curvature on the line within tow_look metres.
 func _straight_ahead() -> bool:

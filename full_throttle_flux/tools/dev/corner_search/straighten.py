@@ -28,13 +28,13 @@ def tow(y):
     runs=np.diff(np.flatnonzero(np.diff(np.r_[0,t.astype(int),0])))[::2]; return 100*t.mean(),int(runs.max()*ds) if len(runs) else 0
 
 base=np.stack([b[k] for k in KEYS]); print('game line now: tow %.0f%% longest %d m'%tow(base),flush=True)
-FULL=[1.0]+[round(.25+.05*i,3) for i in range(15)]; pool=Pool(tr,path,20,'smooth'); rng=np.random.default_rng(5)
+FULL=[1.0]+[round(.6+.025*i,3) for i in range(15)]; pool=Pool(tr,path,20,'smooth'); rng=np.random.default_rng(5)
 def ev(Y,sk):
-    ok,t,v,w=pool.run([(s,y) for y in Y for s in sk]); lap=np.where(ok,t[:,-1],200).reshape(-1,len(sk)); wl=w.sum(1).reshape(-1,len(sk)); return .3*lap[:,0]+.7*lap[:,1:].mean(1)+.16*wl.mean(1),lap,wl
+    ok,t,v,w=pool.run(with_error(Y,sk)); lap=np.where(ok,t[:,-1],200).reshape(-1,len(sk)); wl=w.sum(1).reshape(-1,len(sk)); return .3*lap[:,0]+.7*lap[:,1:].mean(1)+.16*wl.mean(1),lap,wl
 def rough(y): return float(np.clip(np.abs(A@y[0]+c0)/ds**2-.003,0,None)[y[1]>=TOP*.985].sum())
 y=x.copy(); f0,l0,w0=ev([y],FULL); start=f0[0]; print('start top %.3f mean %.3f walls %d tow %.0f%% longest %d m'%(l0[0,0],l0[0].mean(),w0[0].sum(),*tow(y)),flush=True)
 for it in range(7):
-    half=[14,22,35,14,22,50,16][it]; L=[25,40,60,40,60,60,30][it]; sk=[1.0]+[float(rng.uniform(a,a+.2)) for a in (.7,.5,.3)]
+    half=[14,22,35,14,22,50,16][it]; L=[25,40,60,40,60,60,30][it]; sk=[1.0]+[float(rng.uniform(a,a+.2)) for a in (.78,.7,.6)]
     cs=[int(c) for c in np.arange(rng.integers(half),n,half) if y[1,int(c)]>=TOP-8]; Y=[piece(y,c,half,L) for c in cs]; keep=[(c,q) for c,q in zip(cs,Y) if rough(q)<rough(y)-.002]
     if not keep: continue
     f,l,w=ev([y]+[q for c,q in keep],sk); d=f[1:]-f[0]; order=[q for q in np.argsort(d) if d[q]<.012]

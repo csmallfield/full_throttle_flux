@@ -70,6 +70,9 @@ python alternates.py test_circuit_6_live s 40 a
 python routes.py     test_circuit_6_live a r
 python straighten.py test_circuit_6_live r t
 python export.py     test_circuit_6_live t ../../../resources/ai_data/test_circuit_6_live_default_racer_trained_line.tres
+python spots.py      test_circuit_6_live 154 96      # the ship's Medium and Easy grip
+CS_SCRIPT=driven.gd CS_TRACK=test_circuit_6_live CS_SHIP=default_racer CS_LINE=res://resources/ai_data/test_circuit_6_live_default_racer_trained_line.tres \
+  godot --headless --fixed-fps 60 --path <project> -s res://tools/dev/corner_search/boot.gd
 ```
 
 Set `CORNER_SHIP=<ship id>` for any ship but the Kestrel. Start from the Kestrel's line with its flat-out parts raised to the new top speed if that beats the ship's own trained line: for the Tiburon it did on three circuits of four.
@@ -79,6 +82,9 @@ What to know:
 - **Score many skill levels.** Skill scales the line and the speeds, so a line tuned at four fixed levels brushed walls at the levels in between. `search.py` uses eight and moves them every round.
 - **`precise_tracking`.** These lines are driven with the exact lap position (the spline helper's own moves in steps of up to 14 m) and without the automatic lookahead cut. Older lines are tuned around both and get slower without them, so it is set per line.
 - **Alternate lines** (`variant_*` in `BakedRacingLine`) are second ways through a braking zone, a pass-width beside the main one. `AIContactStrategy` picks between them when attacking, covering, or after a knock.
+- **Leave room for error.** Ships in a race are rarely exactly on the line and arrive faster behind another ship. Lines are therefore also scored a metre to either side and with a slipstream on the straights (`with_error()` in `pool.py`), and wall touches count against them. Lines tuned on clean solo laps alone were faster on paper and hit walls in races.
+- **The driven path.** Ships do not run exactly on the trained line. `driven.gd` records where they really go at each level (`BakedRacingLine.driven`, `driven_eased`). Run it last, after any change to the line, the grips, the careful spots or the steering.
+- **One stubborn corner** can be worked on alone with `corners.py`, then continue with export, spots and driven.
 - **Races differ from solo laps.** With 90% of the lap flat out there is little speed difference left, so these lines produce fewer lead changes. Check wall touches and respawns with `ai_race_probe`.
 
 ## Adding a new ship
@@ -89,6 +95,7 @@ What to know:
 4. Run the corner search (`CORNER_SHIP`), then lock Hard.
 5. Tune its own Medium and Easy, see [Difficulty levels](#difficulty-levels).
 6. Check races with `ai_race_probe` (`PROBE_SHIP=<ship id>`), at all three levels.
+7. Run the fairness check, `tools/dev/ai_parity_boot.gd` (`PARITY_SHIP`, `PARITY_TRACK`). An AI ship and a player ship get the same inputs and must fly the same path: the AI may only be better by skill.
 
 Both tools take `--ship=<ship id>` and `--track=<part of the name>`. If one has printed its result but does not exit, the result is saved and it can be stopped; the Tiburon's style search did that on every circuit.
 
@@ -153,6 +160,10 @@ Recorded, so nobody re-derives them.
 
 ---
 
+**A stronger limit on how fast the AI moves the stick.** `AIControlDecider.max_steer_rate` is 18 per second, which halves the quick back-and-forth twitches of the old 30 at no cost. At 14 ships started to run into walls on The Drop, and at 10 everywhere (1.5 wall hits a lap in Hard races instead of 1.2). Retraining the lines for 10, or allowing faster steering near walls, did not fix that. The bigger sudden swings are not caused by the stick speed: they stay the same at 18.
+
+---
+
 ## Diagnostics worth knowing
 
 **The simulation is deterministic.** Two runs of the same style produced identical lap times to four decimal places. This is what makes the whole search cheap — one lap per style, no repeats. If you ever add per-frame randomness to the AI (skill jitter, avoidance noise), every style needs repeat runs and the compute budget multiplies.
@@ -165,33 +176,30 @@ Recorded, so nobody re-derives them.
 
 ## Current results
 
-`default_racer`, the four gameworthy circuits (corner search, December 2026; solo laps from `ai_lap_probe`):
+Solo laps on the four gameworthy circuits (December 2026, seconds). Hard and Medium at skill 1.0, Easy at 0.95: the fastest pilot of each level on their best form.
 
-| circuit | lap | before the corner search |
-|---|---|---|
-| 3 | 48.05s | 50.46s |
-| 5 | 66.22s | 70.96s |
-| 6 | 57.27s | 64.30s |
-| 7 | 58.20s | 62.54s |
+| circuit | ship | Hard | Medium | Easy | before the corner search |
+|---|---|---|---|---|---|
+| 3 | `default_racer` | 47.5 | 52.8 | 58.4 | 50.5 |
+| 5 | `default_racer` | 65.6 | 72.7 | 79.6 | 71.0 |
+| 6 | `default_racer` | 56.8 | 66.2 | 72.8 | 64.3 |
+| 7 | `default_racer` | 57.8 | 65.0 | 69.5 | 62.5 |
+| 3 | `tiburon` | 40.9 | 44.9 | 49.0 | 43.7 |
+| 5 | `tiburon` | 56.1 | 63.8 | 70.0 | 61.9 |
+| 6 | `tiburon` | 49.7 | 56.7 | 62.8 | 56.1 |
+| 7 | `tiburon` | 49.3 | 55.3 | 59.6 | 54.1 |
 
-`tiburon`, same circuits and method (solo laps at skill 1.0):
-
-| circuit | Hard | before the corner search | against `default_racer` |
-|---|---|---|---|
-| 3 | 41.25s | 43.73s | -14% |
-| 5 | 56.32s | 61.92s | -15% |
-| 6 | 50.30s | 56.12s | -12% |
-| 7 | 49.37s | 54.13s | -15% |
+Wall hits per lap in races, all eight ship and track pairs averaged: Hard about 1.15, Medium 0.34, Easy 0.10. Much of that is ships pushing each other, which is fine.
 
 ### Difficulty levels
 
 AI opponents always fly the same ship as the player (`RaceMode.ai_ship_profile`).
 
-Hard drives the lines as trained and should be as fast as possible. For the Kestrel, Medium is set so its fastest ship matches the best human flying lap on Utopia (circuit 3, 52.78s), and Easy is the same step below Medium again (about 58.3s). When Hard gets faster, re-tune the other two afterwards.
+Hard drives the lines as trained and should be as fast as possible. For the Kestrel, Medium is set so its fastest ship matches the best human flying lap on Utopia (circuit 3, 52.78s), and Easy is the same step below Medium again (about 58.4s). When Hard gets faster, re-tune the other two afterwards.
 
-Every ship has its own Medium and Easy, measured from its own Hard and not matched to another ship. There are no human laps in the Tiburon yet, so it takes the Kestrel's steps on Utopia: Medium 10.5% slower than Hard (45.6s, best Medium pilot), Easy 22% (50.4s, best Easy pilot).
+Every ship has its own Medium and Easy, measured from its own Hard and not matched to another ship. There are no human laps in the Tiburon yet, so it has the same average gap to Hard over the four circuits as the Kestrel: about 13% on Medium and 23% on Easy. Matching the gap on Utopia alone made it easier than the Kestrel on circuits 5 and 7.
 
-The levels differ in `ShipProfile.ai_medium_corner_grip` / `ai_easy_corner_grip` (Kestrel 154 / 98.5, Tiburon 250 / 150): the most lateral acceleration a ship allows itself in bends (`BakedRacingLine.eased()`). Recorded laps showed that people are flat out on the straights like Hard and lose the time in the bends, while lowering `skill_level` slows the straights too and makes ships clip walls. More grip is faster: on Utopia about 0.05 to 0.09s a lap per unit at Medium and 0.18s at Easy. The same values are used on every track. `levels.py` in the corner search folder sweeps them.
+The levels differ in `ShipProfile.ai_medium_corner_grip` / `ai_easy_corner_grip` (Kestrel 154 / 96, Tiburon 218 / 135; whole numbers only, the tools need that): the most lateral acceleration a ship allows itself in bends (`BakedRacingLine.eased()`). Recorded laps showed that people are flat out on the straights like Hard and lose the time in the bends, while lowering `skill_level` slows the straights too and makes ships clip walls. More grip is faster: on Utopia about 0.05 to 0.09s a lap per unit at Medium and 0.18s at Easy. The same values are used on every track. `levels.py` in the corner search folder sweeps them.
 
 Cautious pilots also stay 5m off the walls, which tightens some bends more than the grip limit knows. The Tiburon crashed in one S-bend on Swoopy on every Medium lap because of that. `spots.py <track> <medium grip> <easy grip>` finds such bends and stores a short, lower speed limit for each in the line (`BakedRacingLine.careful_spots`). Hard ignores them. Run it after every export, because exporting clears them. Things that did not help: a smaller distance to the walls, other steering gains, a stricter limit at high speed, averaging the curvature over a shorter distance.
 

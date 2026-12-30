@@ -425,10 +425,12 @@ func _apply_skill() -> void:
 
 func _apply_controls(controls: Dictionary) -> void:
 	"""Apply calculated controls to the ship."""
-	ship.throttle_input = controls.throttle
-	ship.steer_input = controls.steer
-	ship.airbrake_left = controls.airbrake_left
-	ship.airbrake_right = controls.airbrake_right
+	# The player's four inputs in the player's range, and nothing else: an AI
+	# ship can do what the player's can, no more (tools/dev/ai_parity_check.gd).
+	ship.throttle_input = clampf(controls.throttle, 0.0, 1.0)
+	ship.steer_input = clampf(controls.steer, -1.0, 1.0)
+	ship.airbrake_left = clampf(controls.airbrake_left, 0.0, 1.0)
+	ship.airbrake_right = clampf(controls.airbrake_right, 0.0, 1.0)
 	
 	# Braking is executed through the airbrake channels: the decider merges
 	# its brake command into BOTH airbrakes (dual airbrakes are the only real
