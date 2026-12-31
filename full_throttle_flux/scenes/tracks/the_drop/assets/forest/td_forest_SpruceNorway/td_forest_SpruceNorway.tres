@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DropTree" format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceNorway/td_forest_SpruceNorway_near.res" id="1_tpovr"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceNorway/td_forest_SpruceNorway_mid.res" id="2_1exdg"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceNorway/td_forest_SpruceNorway_wide.res" id="3_r7nnt"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceNorway/td_forest_SpruceNorway_far.res" id="4_jiv0k"]
+[ext_resource type="Script" path="res://scenes/tracks/the_drop/assets/forest/shared/drop_tree.gd" id="5_ukujt"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceNorway/td_forest_SpruceNorway_shadow_near.res" id="6_g82i6"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceNorway/td_forest_SpruceNorway_shadow_far.res" id="7_kaf3q"]
+
+[resource]
+script = ExtResource("5_ukujt")
+height = 28.26
+radius = 3.78
+looks = Array[Mesh]([ExtResource("1_tpovr"), ExtResource("2_1exdg"), ExtResource("3_r7nnt"), ExtResource("4_jiv0k")])
+ends = PackedFloat32Array(63, 137, 210)
+shadows = Array[Mesh]([ExtResource("6_g82i6"), ExtResource("7_kaf3q")])
+shadow_ends = PackedFloat32Array(220, 1700)

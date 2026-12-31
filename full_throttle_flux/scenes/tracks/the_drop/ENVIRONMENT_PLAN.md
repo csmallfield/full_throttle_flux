@@ -11,6 +11,7 @@ Approved by the user on 2026-12-31. A lead session runs one subagent per phase, 
 
 5. **Blockout approved 2026-12-31**, with the tower at (1255, 450, 350). It stays hidden from the bottom of the drop, because the track's own walls are in the way and the track doesn't change.
 6. The walls hide most of the ground beside the road, so effort goes into tall trees near the track, cliffs and distant mountains. The ground right beside the road stays simple.
+7. Trees approved 2026-12-31: Norway spruce, Engelmann spruce, lodgepole pine and black spruce are the main forest. The dead pine is dropped; bare rock and thinning spruces suit the summit better.
 
 ## Fixed facts
 
@@ -98,3 +99,72 @@ To change the land, edit `land_config.json` (hand-placed heights, streams, raise
 - 4: the sea is a plain plane in `the_drop_land.tscn`; the recipe has no water block yet. Waves must stay under about 0.9 m at the foot of the drop.
 - 5: weather is `resources/weather/snow_the_drop.tres`, used by `resources/track_fx/the_drop_environment.tres`. It sets no height fog, on purpose: that is placed
   from the road's mean height (about 280 m) and would fill the valley. The other weathers on the list are the shared ones and weren't looked at here.
+
+### Phase 2: trees
+
+**What is there.** Five conifers in `assets/forest/`, in a test scene only: nothing is planted. Scripts and rebuilding: `tools/the_drop/trees/README.md`.
+Each `<id>.tres` (`DropTree`) is what a forest needs, `<id>.tscn` is a single tree to place by hand.
+
+| id (`td_forest_`) | Plant Factory preset | Height | Width | Triangles near / mid / wide / flat | Shadow near / far | Hands on at |
+|---|---|---|---|---|---|---|
+| SpruceNorway | Picea abies, Forest 1 mat 100 | 28.3 m | 7.6 m | 3404 / 1416 / 626 / 2 | 936 / 136 | 63, 137, 210 m |
+| SpruceEngelmann | Picea engelmannii, Forest 1 mat 100 | 26.4 m | 7.1 m | 3008 / 1170 / 550 / 2 | 668 / 116 | 62, 134, 206 m |
+| PineLodgepole | Pinus contorta latifolia forest, Branchy 1 mat 100 | 20.1 m | 6.1 m | 2122 / 904 / 398 / 2 | 560 / 84 | 54, 117, 179 m |
+| SpruceBlack | Picea mariana, Boreal mat 100 | 16.5 m | 2.9 m | 2520 / 1400 / 690 / 2 | 816 / 144 | 49, 106, 163 m |
+| SpruceArctic (small, not approved yet) | Picea mariana, Arctic mat 75 | 5.9 m | 3.2 m | 2458 / 1210 / 286 / 2 | 280 / 64 | 45, 80, 115 m |
+
+The originals are scaled 1.1-1.45 times. Five 1024 px textures a tree (color and data for the meshes; color, data and snow for the flat picture), one material
+a version. Near shadows are cast to 220 m, far ones to 1,700 m.
+
+**How they are made.** Every bough of the original keeps its place, length, droop and curve, and is drawn with pictures of about 15 real boughs of
+the same tree. The small spruce is seen closer, so its two nearer versions are made of side twigs instead: each bough is cut into twigs about 0.3 m
+long, drawn with pictures of 14 real ones. Each tree changes version by its own distance, over 26 m and spread by up to 24 m, so a stand never
+changes in a line.
+
+**The flat picture** has 16 directions and 3 heights. It keeps how white each spot is at four snow amounts (one averaged amount turned whole crowns an
+even grey), how deep each bough lies, so the crown shades itself, and shows one direction at a time (two at once blur the boughs). Its brightness,
+snow and contrast are set against the last mesh at the distance where one follows the other. Averages over the five trees, sun in front, at the side
+and behind, snow 0.15, 0.5 and 0.85 (`test_trees.gd` match, `match_far.py`; 1.00 is the same as the mesh):
+
+| | Colour off by (of 255) | Contrast | Boughs against gaps, up the crown | Snow share off by | Size |
+|---|---|---|---|---|---|
+| Before | 12.5 | 0.59 | 0.27 | 4.5 points | 0.81 |
+| Now | 6.2 | 0.79 | 0.79 | 1.5 points | 0.94 |
+
+**Snow.** Wanted amount = the material's `snow_amount` + the tree's own amount + 0.12 x the weather's frost (`env_frost`, 0.4 in this level's light snow).
+`snow_amount` is 0.55, black spruce 0.46, small spruce 0.40 (`SNOW_OF` in `build_trees.gd`). It lands on what is open to the sky, in the weather's own snow
+colour, at every distance. About 0.15 is nearly bare, 0.85 heavily loaded. The trees don't use the shared weather surface code, so nothing whitens them twice.
+
+**Wind.** It follows the weather's `env_wind`: the trunk leans and boughs bob on the two nearest versions. `wind_amount` 0 in a material turns it off.
+
+**Frame time** (RTX 3080, 1080p, 3,000 trees of the five kinds in the mix below, vsync off). The first run had six kinds, with the dead pine:
+
+| View | Trees hidden | Shown | Without their shadows | Shown, first run | Draw calls and triangles | Shadow draw calls and triangles |
+|---|---|---|---|---|---|---|
+| Start of the stand | 1.90 ms | 4.00 ms | 3.68 ms | 3.94 ms | 533, 2.14 M | 393, 2.40 M |
+| In the middle | 1.90 ms | 4.42 ms | 3.78 ms | 4.30 ms | 365, 2.40 M | 604, 4.69 M |
+| From outside | 1.90 ms | 2.20 ms | 2.09 ms | 2.26 ms | 379, 0.16 M | 261, 0.84 M |
+| From above | 1.84 ms | 2.21 ms | 2.10 ms | 2.27 ms | 379, 0.17 M | 275, 0.98 M |
+
+**Known faults.**
+
+- Flat pictures still have about a fifth less contrast than the meshes they follow, most with the sun behind or with little snow. The black spruce's
+  is a seventh narrower.
+- Their finer detail also flickers more from frame to frame than before: by 11-26 % in brightness; against their own contrast about as before,
+  the lodgepole 0.18 instead of 0.14. Measured on single trees at 236-275 m. Not judged in a moving picture.
+- Version changes: 4-5 % contrast in the worst single frame for the two big spruces and the lodgepole, 9-10 % for the black and small spruce. That is as before.
+- The small spruce's snow lies in sharper, whiter strokes than its needles when seen from a few metres, and its last mesh is ragged if looked at closer than
+  it is used (80 m). The lodgepole's tufts are slightly leaf-like up close.
+- Soft shadows show a dot pattern. That is the game's own shadow filter: the plain test figure has it too.
+- Only looked at in this level's light snow. The other weathers weren't tried.
+
+**For phase 5.**
+
+- Add a `DropForest` node and call `plant(tree, places, snow)` once for each kind while the track loads. `places` are transforms in the node's space with a uniform
+  scale and a turn about y only: a tilted tree would break the flat picture. The test stand uses scales of 0.8-1.15 and any turn.
+- `snow` is one number a tree, added to the amounts above: raise it with height, and vary it a little from tree to tree (0.12 either way in the test).
+- `drop_land.gd` doesn't draw scatter, so the forest has to go through this node. `far_end` stops drawing trees beyond a distance (0: never).
+- Keep trunks at least 31 m from the centreline plus the crown's half width (up to 3.8 m, times scale). There is no collision.
+- Mix used in the test: Norway 27 %, Engelmann 35 %, lodgepole 13 %, black 17 %, small 8 %. Toward the summit: fewer tall ones, more black and small
+  spruce, then bare rock.
+- Set the trunk foot slightly into the ground on slopes: it ends flat, at the tree's origin for the spruces and about 0.4 m below it for the lodgepole.
