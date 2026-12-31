@@ -11,7 +11,7 @@ Approved by the user on 2026-12-31. A lead session runs one subagent per phase, 
 
 5. **Blockout approved 2026-12-31**, with the tower at (1255, 450, 350). It stays hidden from the bottom of the drop, because the track's own walls are in the way and the track doesn't change.
 6. The walls hide most of the ground beside the road, so effort goes into tall trees near the track, cliffs and distant mountains. The ground right beside the road stays simple.
-7. Trees approved 2026-12-31: Norway spruce, Engelmann spruce, lodgepole pine and black spruce are the main forest. The dead pine is dropped; bare rock and thinning spruces suit the summit better.
+7. Trees approved 2026-12-31: Norway spruce, Engelmann spruce, lodgepole pine and black spruce are the main forest. The dead pine is dropped; bare rock and thinning spruces suit the summit better. The small spruce was approved the same day, after its rebuild, for young trees and near the summit.
 
 ## Fixed facts
 
@@ -111,7 +111,7 @@ Each `<id>.tres` (`DropTree`) is what a forest needs, `<id>.tscn` is a single tr
 | SpruceEngelmann | Picea engelmannii, Forest 1 mat 100 | 26.4 m | 7.1 m | 3008 / 1170 / 550 / 2 | 668 / 116 | 62, 134, 206 m |
 | PineLodgepole | Pinus contorta latifolia forest, Branchy 1 mat 100 | 20.1 m | 6.1 m | 2122 / 904 / 398 / 2 | 560 / 84 | 54, 117, 179 m |
 | SpruceBlack | Picea mariana, Boreal mat 100 | 16.5 m | 2.9 m | 2520 / 1400 / 690 / 2 | 816 / 144 | 49, 106, 163 m |
-| SpruceArctic (small, not approved yet) | Picea mariana, Arctic mat 75 | 5.9 m | 3.2 m | 2458 / 1210 / 286 / 2 | 280 / 64 | 45, 80, 115 m |
+| SpruceArctic (small) | Picea mariana, Arctic mat 75 | 5.9 m | 3.2 m | 2458 / 1210 / 286 / 2 | 280 / 64 | 45, 80, 115 m |
 
 The originals are scaled 1.1-1.45 times. Five 1024 px textures a tree (color and data for the meshes; color, data and snow for the flat picture), one material
 a version. Near shadows are cast to 220 m, far ones to 1,700 m.

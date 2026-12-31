@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DropTree" format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceArctic/td_forest_SpruceArctic_near.res" id="1_lb2sn"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceArctic/td_forest_SpruceArctic_mid.res" id="2_csoe1"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceArctic/td_forest_SpruceArctic_wide.res" id="3_76h8q"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceArctic/td_forest_SpruceArctic_far.res" id="4_onmfp"]
+[ext_resource type="Script" path="res://scenes/tracks/the_drop/assets/forest/shared/drop_tree.gd" id="5_hg78w"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceArctic/td_forest_SpruceArctic_shadow_near.res" id="6_27a4g"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceArctic/td_forest_SpruceArctic_shadow_far.res" id="7_hyw31"]
+
+[resource]
+script = ExtResource("5_hg78w")
+height = 5.86
+radius = 1.621
+looks = Array[Mesh]([ExtResource("1_lb2sn"), ExtResource("2_csoe1"), ExtResource("3_76h8q"), ExtResource("4_onmfp")])
+ends = PackedFloat32Array(45, 80, 115)
+shadows = Array[Mesh]([ExtResource("6_27a4g"), ExtResource("7_hyw31")])
+shadow_ends = PackedFloat32Array(220, 1700)
