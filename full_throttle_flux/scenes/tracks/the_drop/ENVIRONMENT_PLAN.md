@@ -53,10 +53,12 @@ Each phase adds what the next one needs to know here.
 1. `godot --path . -s res://tools/the_drop/sample_track.gd` writes `track_samples.json`. Only when the track changes. Needs a window.
 2. `python tools/the_drop/make_land.py` shapes the heights from the samples and `land_config.json` into
    `recipes/the_drop/fields/`, and paints `land/textures/map_shape.png` and `far_shape.png`. About 2.5 minutes, same input gives the same bytes.
-   Needs numpy, scipy, numba and Pillow. `--preview DIR` draws maps (matplotlib), `--far-only` tries the mountains without saving. It prints the raised stretches; `land_report.json` has the gap under the road every 10 m of lap.
+   Needs numpy, scipy, numba and Pillow. `--preview DIR` draws maps (matplotlib), `--far-only` tries the mountains without saving, `--keep FILE.npz` and `--from FILE.npz` skip the slow first part while trying rock and shore. It prints the raised stretches; `land_report.json` has the gap under the road every 10 m of lap.
 3. `godot --headless --path . --import`, for the two pictures. Then `godot --headless --path . -s res://tools/the_drop/bake_land.gd` bakes the recipe into
    `land/drop_land_map.res` (8 MB) and `land/drop_far_land.scn` (3 MB); `-- far` bakes only the second. An exported build never bakes.
-4. Check: `tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_7_live.tscn DropCity`,
+4. The sea and its ice (phase 4), because they follow the shore: `python tools/the_drop/make_sea.py`, then
+   `godot --headless --path . -s res://tools/the_drop/bake_sea.gd`, then the wave check (`sea_clearance.gd` and `sea_clearance.py`, see phase 4).
+5. Check: `tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_7_live.tscn DropCity`,
    `tools/the_drop/tower_view.gd` (where the tower shows), `tools/the_drop/shots.gd -- <outdir>` (pictures, weather on).
 
 To change the land, edit `land_config.json` (hand-placed heights, streams, raised stretches, cliffs, ridge sizes), not the baked files.
@@ -79,7 +81,7 @@ To change the land, edit `land_config.json` (hand-placed heights, streams, raise
   `land_config.json` ("tower"), because the ground is shaped to its oval: change both.
 - It was first placed right behind the hairpin at (1235, 424, 232). There the walls of the road itself hid it on the whole climb. 118 m further
   south and 26 m higher it clears them.
-- Raised stretches, as of phase 3: over water at 1,980-2,040 (18 m), creeks at 2,210-2,340 (up to 32 m) and 2,610-2,710 (31 m), a hollow at 4,250-4,310 (15 m), the
+- Raised stretches, as of phase 4: over water at 1,980-2,040 (18 m), creeks at 2,210-2,340 (up to 32 m) and 2,610-2,710 (31 m), a hollow at 4,250-4,300 (15 m), the
   north valley at 6,420-6,490 (16 m). Elsewhere the ground is mostly under 4 m below the envelope (median 0.8 m).
 
 **Known faults.**
@@ -88,7 +90,6 @@ To change the land, edit `land_config.json` (hand-placed heights, streams, raise
 - Walls hide the ground close to the road on most of the lap, so what the player sees is what stands higher than the walls or lies far off.
 - The rim of the tower's own hill shows as a line from behind (phase 6).
 - Light snow draws faint blocky patches as well as flakes. They come from the shared far-snow shader, not from this level.
-- The sun's patch on the plain sea is too strong. (Soft rock edges and plain cuts: see phase 3.)
 - The sky is greyer than the concept's deep blue.
 
 **For the next phases.**
@@ -96,7 +97,7 @@ To change the land, edit `land_config.json` (hand-placed heights, streams, raise
 - 2-3: the layers in `recipes/the_drop/layers.json` (snow, rock, ice) are only data for scatter rules since phase 3; `bake_land.gd` keeps one splat plane, enough for
   four layers. More layers means keeping the second. `drop_land.gd` doesn't place scatter: the baked map can hold it, but something has to draw it.
   Things on the ground must stay out of the envelope too.
-- 4: the sea is a plain plane in `the_drop_land.tscn`; the recipe has no water block yet. Waves must stay under about 0.9 m at the foot of the drop.
+- 4: done. The recipe still has no water block: the sea has its own steps (phase 4).
 - 5: weather is `resources/weather/snow_the_drop.tres`, used by `resources/track_fx/the_drop_environment.tres`. It sets no height fog, on purpose: that is placed
   from the road's mean height (about 280 m) and would fill the valley. The other weathers on the list are the shared ones and weren't looked at here.
 
@@ -172,7 +173,7 @@ colour, at every distance. About 0.15 is nearly bare, 0.85 heavily loaded. The t
 ### Phase 3: ground
 
 **What is there.** `DropLand` draws the core map (`Ground`, 3 km) and the mountains (`FarLand`, 18.4 km) with one shader,
-`land/drop_ground.gdshaderinc`. `drop_ground.tres` and `far_land.tres` hold their sizes and looks. `land/shore_ice.tres` is a plain ice material for phase 4.
+`land/drop_ground.gdshaderinc`. `drop_ground.tres` and `far_land.tres` hold their sizes and looks.
 
 **Making it again.** The land: the steps under phase 1. The textures: `python tools/the_drop/ground/render_textures.py [snow] [rock] [ice]`,
 then `--import`. It needs Substance Designer 11. Snow and ice are graphs of our own (scripts in `tools/the_drop/ground/`, `.sbs` and `.sbsar` in
@@ -181,19 +182,19 @@ then `--import`. It needs Substance Designer 11. Snow and ice are graphs of our 
 **How the look is decided.** `make_land.py` paints `textures/map_shape.png` (1 m a texel) and `far_shape.png` (9 m): the ground's normal, how open
 it is to the sky, and how bare it is. Every mesh distance reads the same picture, so they shade alike.
 
-- Rock: from about 41 degrees (`rock.bare_degrees`). Projected from two sides, never from above, in layers that dip like the ledges in the land.
+- Rock: from about 41 degrees (`rock.bare_degrees`). Projected from two sides, in layers that dip like the ledges in the land, and from above where the ground is
+  gentler than about 45 degrees (since phase 4: the dip could cancel the slope there and pull the picture out into streaks).
   Tiles of 10 and 58 m. The rock's own relief moves the edge of the snow, so it follows ledges and cracks.
 - Snow: everything else, turned to the wind (40 degrees, as the weather). Tiles of 9 and 43 m, patches of crust and loose snow at 137 and 460 m.
-- Shore: wet stone up to about 2 m above the sea, ice from 0.3 to about 5 m on ground flatter than about 40 degrees.
+- Shore: wet stone up to about 2 m above the sea where it's steep or right at the water, snow drifts over it on gentle ground, ice from 0.3 to about 5 m on snow
+  flatter than about 40 degrees.
 - The small tiles fade out between 170 and 420 m, and the snow's edge softens with the ground a pixel covers. Both are against sparkle.
 - The shader ignores the weather's frost, so nothing is whitened twice. Wetness darkens the rock.
 
-**Shape.** Steep ground gets beds 8-18 m thick, jointed blocks and gullies, all cut downwards. A bluff of about 5 m runs along the sea, and open snow has wind
+**Shape.** Steep ground gets buttresses, gullies, beds and jointed blocks, all cut downwards. Since phase 4 their thickness, depth, dip and length differ from
+place to place, with plain faces between. A bluff of about 5 m runs along the sea, and open snow has wind
 drifts. The mountains are cut by simulated rivers and reach 1,947 m. There are **no separate outcrop or cliff meshes**: the height field was judged enough
 at race speed.
-
-**For phase 4 (water).** The sea plane is unchanged at -66.2. The waterline follows the 2 m height grid, so it is angular from close up: surf, an ice foot or
-floes should cover it. `shore_ice.tres` is mapped in world space (8 m a tile), so on a drifting floe the pattern would slide: turn `uv1_world_triplanar` off there.
 
 **For phase 5 (forest and rocks).** Read `land/drop_land_map.res` (`StreamedMap`): `height_at(x, z)` for the height, and `splat[0]` for the layers, four bytes a
 sample every 2 m in the order snow, rock, ice, unused. Rock there is what the shader draws, before ledges move its edge. Slope: the red and green of `map_shape.png`.
@@ -219,9 +220,7 @@ with it, so the ground costs about 0.67 ms. Of that the shader is about 0.2, its
 
 **Known faults.**
 
-- From the sea, the big cliff beside the plunge looks a little too regular: its ledges and gullies repeat almost as a grid.
 - The cut at 3,500 is still the plainest face: the clearance ceiling limits its shape.
-- Close to the shore (about 5 m) steep gullies show a hard crease, ice is stretched down their sides and wet rock looks smeared.
 - A thin, very even line of snow runs along a ledge on the cliff at 4,900.
 - Small snow patches on rock are near a pixel in size at 150-300 m. In still frames they hold together, but against a 4K reference the error didn't improve with the
   softer edge. Nobody has judged it in motion.
@@ -229,3 +228,84 @@ with it, so the ground costs about 0.67 ms. Of that the shader is about 0.2, its
 - The shadows on the far mountains are painted in for the sun at 232 / 25 degrees (`sun_azimuth`, `sun_elevation` in `land_config.json`). If phase 8 moves
   the sun, change those and make the land again.
 - Only looked at in this level's light snow.
+
+### Phase 4: water
+
+**What is there.** `Sea` and `Ice` in `land/the_drop_land.tscn` replace the plain plane. Everything is in `land/sea/`. Nothing has collision, and no ship asks for a height.
+
+- `Sea` (`drop_sea.gd`) runs the world builder's waves: 4 tiles of 36 waves each, drawn by a small compute shader, on its ring mesh that follows the camera.
+  It repeats after 4,096 s. `drop_sea.gdshader` is the world builder's solid water (no transparency, so MSAA and motion vectors work) with our own last step:
+  the hill and mountains mirrored from a picture made beforehand, the low road mirrored and the water dark under it, foam at the shore, wind lanes that break up the sun's glitter.
+- `Ice` (`drop_ice.scn`, 36 meshes, 122,639 triangles): an ice foot along 4.8 km of shore and 1,519 floes from 0.3 to 69 m wide, 24 of them over 15 m.
+
+**Making it again** (after any change to the land near the shore; step 4 under phase 1):
+
+1. `python tools/the_drop/make_sea.py` (`--preview DIR` draws a plan) writes to `.godot/the_drop_sea/`, which isn't kept. Also needs contourpy and shapely. Settings: "sea" and "ice" in `land_config.json`.
+2. `godot --headless --path . -s res://tools/the_drop/bake_sea.gd` writes `drop_sea_map.res` (7.0 MB) and `drop_ice.scn` (1.8 MB).
+3. `godot --path . -s res://tools/the_drop/sea_clearance.gd` (needs a window), then `python tools/the_drop/sea_clearance.py`. It must say PASS.
+
+**Waves against the road.** The lowest road or wall point is 0.97 m over the sea's level, near (-502, 1293). The check takes the real road and wall meshes, every
+metre under them, the whole 4,096 s in steps of 1/8 s, 16 wind directions at the strongest sea, and adds the shore's own waves at their highest at the same moment.
+
+| | Least gap | Highest water under the road |
+|---|---|---|
+| Worst wind (blowing toward 292.5 degrees), strongest sea | 0.365 m | 0.61 m (0.64 m in another wind) |
+| This level's usual weather | 0.527 m | 0.49 m |
+
+The check's copy of the waves matched the game's own numbers to 0.0000 m in 680 places. The sea's strength runs from 0.38 to 0.45 (`strength`, for winds of 1-12 m/s), and
+`calm` lowers it round the road. **Raising `strength`, `swell_m` or `wind_mps`, or lowering `calm`, needs the check again.** `calm` 0.35 failed.
+
+**Weather.** Wind strength is followed in small steps. A new direction is taken at once, when the wind has settled, because it turns every wave. That was only tried
+with this level's weather, whose wind doesn't turn.
+
+**Ice.** The foot is a shelf 0.3-1.6 m high that reaches 1-5.5 m out. It is missing on steep rock and more often where the sea comes in from far. Floes are packed within about
+95 m of the shore in some bays, loose ones and 15 large ones lie farther out. All keep 44 m from the middle of the road where that is low, and out of the envelope. Each floe rides the
+waves at its own middle; it doesn't drift. Small ones aren't drawn beyond 900 m.
+
+**Changes to the copied addon** (both do nothing for other users of it):
+
+- `water/water_body.gdshaderinc`: the define `WATER_OWN`. A shader that sets it supplies `water_own()`, the last step above, and the water then never cuts itself away over dry ground.
+- `water/sea_waves.gd`: `_init()` may get no map.
+
+**For phase 5.** Trees and boulders near the shore: start them above about 3 m over the sea, or behind the ice foot (up to 7 m inland of the waterline). Boulders at the bare gaps in the foot
+would look right, but they would need foam of their own. New large rocks or trees do not appear in the sea's mirror picture. `make_sea.py` (`mirrored`) could paint a forest into it.
+
+**For phase 8.**
+
+- The sea takes the sun's colour and strength, the sky's strength and the fog from the level's own `Sun` and `WorldEnvironment` twice a second. Its colour is `deep_color` in `drop_sea.tres`.
+- `sky_share` in `drop_sea.gd` is the colour of the sky's light on mirrored land. Set it again if the sky changes. The mirror picture has the shadows of the sun at 232 / 25 degrees painted in, like the mountains.
+- The middle of the sun's streak is pure white from the crest. A dimmer or higher sun, or more roughness (`rough` in `water_own`), softens it.
+- Weathers with rain, or winds near 12 m/s, weren't looked at.
+
+**Checks.** Clearance: 640 meshes, 0 intrusions. Tower view: about as in phase 3 (places where it's clear 676 instead of 674, shown 240 instead of 239, small shifts both ways). A full race with 8 ships ran without errors or warnings in the log.
+Flicker: 64 frames in a row at race speed without snowfall, against the same frames in 4K (brightness, of 255; the road surface in the same frames for comparison):
+
+| | Horizon | Glitter | Dark sea | Road |
+|---|---|---|---|---|
+| Average error | 0.35 | 0.99 | 0.51 | 1.21 |
+| Change of the error from frame to frame | 0.51 | 1.26 | 0.68 | 1.55 |
+
+**Frame time** (RTX 3080, 1080p, GPU). Fixed cameras without ships, four rounds in alternating order, what the sea and ice add:
+
+| Camera | Sea | Ice |
+|---|---|---|
+| Crest 1,120 / 1,250 | +0.44 / +0.60 ms | +0.06 / +0.08 ms |
+| Plunge 1,600 | +0.58 | +0.08 |
+| Foot 1,900 / 1,960 | +0.55 / +0.38 | +0.05 / +0.05 |
+| Just after, 2,100 | +0.08 | +0.05 |
+| Summit 5,700, start, inland 3,500 | +0.01 to +0.05 | up to +0.03 |
+| Low over the water, from outside the road | +0.54 | +0.09 |
+
+In races of 30 s, water shown against hidden, in alternating order: 4.73, 3.86, 4.72 and 3.98 ms against 3.66, 3.99, 3.64 and 3.89 ms. That is 0.53 ms on average, from -0.13 to +1.08, so the fixed cameras say more.
+The single frames of 0.3-2.6 s in these runs came from the test: Godot's output went to a file, and the race mode's printing of positions then stalls. With the output sent to nul the longest frame in 60 s was 12.0 ms (Utopia 13.7). Always bench that way, with `RB_OUT`.
+
+**Load, memory and size.** The sea is ready in 26-133 ms, slowest right after a shader change. Nothing is baked in the game. The whole land with the sea takes 73 MB of textures and 113 MB of buffers in video memory, was 50 and 107 MB. `land/sea/` is 8.8 MB.
+
+**Known faults.**
+
+- At the very foot of the drop (1,900-2,050) the race camera sees road walls and little water. The sea is seen best from 1,100 to 1,800. From outside the road the water is close under it.
+- The mirrored road is a plain grey shape without its lights or ships.
+- The ice foot's edge is an even band from some angles, and where it is missing the wet rock is a thin straight strip.
+- There is no foam at the road itself, because the water never touches it.
+- Contour-like rock lines run over the snow on some gentle slopes near the shore.
+- Light snowfall draws faint blocky patches over the dark sea, more visible than on snow. They come from the shared far-snow shader.

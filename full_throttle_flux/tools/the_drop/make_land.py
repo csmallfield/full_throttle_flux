@@ -1,6 +1,8 @@
 """Step 2 of The Drop's land: shapes the heights round the track.
 
-    python make_land.py [--preview DIR] [--far-only]      (--far-only: try the mountains, saves nothing)
+    python make_land.py [--preview DIR] [--far-only] [--keep FILE.npz | --from FILE.npz]
+        --far-only: try the mountains, saves nothing. --keep saves the land as it is before step 8, --from starts there: a
+        quick way to try the rock and the shore.
 
 Reads  track_samples.json (sample_track.gd) and land_config.json, both beside this file.
 Writes res://recipes/the_drop/fields/terrain.r16 + .json   heights for the core map, 2 m apart, in the
@@ -24,8 +26,8 @@ How it works, in order:
   6. Fit. What the weather moved near the road is put back by a soft correction.
   7. Clearance. A ceiling that stays below the clearance envelope (check_clearance.gd's box) everywhere, with a
      natural slope up from its edge. It is worked out from the road itself, not stamped cell by cell, so its edge is smooth.
-  8. Rock. Steep ground gets beds (ledges and risers), jointed blocks and gullies. They only ever cut down, so the faces
-     that the ceiling cuts beside the road get them too.
+  8. Rock. Steep ground gets gullies, thick and thin beds (ledges and faces) and jointed blocks, each in some places and
+     not in others. They only ever cut down, so the faces that the ceiling cuts beside the road get them too.
   9. Shore and drifts. A low broken bluff along the sea, and wind drifts on the open snow.
 
 LAND_MAPS: red and green the ground's normal (x and z), blue how open the ground lies to the sky (1) or how deep in a
@@ -337,19 +339,63 @@ def blocks(X, Z, wave, seed):
     return val, edge
 
 
-def beds(X, Z, H, low, high, tread, seed):
-    """Layers of rock `low` to `high` metres thick, dipping a little and gently folded. Returns how far the ground must
-    come down (0 or less) for each layer to stand as a ledge and a riser; every layer fades in and out along the face."""
-    level = H + 0.085 * X - 0.05 * Z + fbm(X, Z, 420.0, 3, 0.5, seed) * 26 + fbm(X, Z, 60.0, 3, 0.5, seed + 1) * 3.0
+def folds(X, Z):
+    """How far the rock's layers are lifted or sunk at a place, metres: a dip that swings from cliff to cliff.
+    drop_ground.gdshaderinc has the same sum (folds), so the texture's layers lie along the ledges."""
+    return (0.10 * X - 0.05 * Z + 21.0 * np.sin(0.0071 * X + 0.0043 * Z + 0.8) + 13.0 * np.sin(-0.0052 * X + 0.0105 * Z + 2.1)
+            + 2.5 * np.sin(0.0213 * X + 0.0171 * Z + 4.0))
+
+
+def beds(X, Z, H, low, high, ledge, seed, faults=0.0, length=190.0):
+    """Layers of rock. Most of a cliff is thick plain beds; between them lie packs of thinner ones, `low` to `high` metres.
+    Returns how far the ground must come down (0 or less) for each to stand as a ledge, at most `ledge` metres high, under a
+    steeper face. Few ledges are strong, and each one comes and goes along the cliff (length: over how many metres)."""
+    level = H + folds(X, Z) + fbm(X, Z, 60.0, 3, 0.5, seed + 1) * 3.0
+    if faults:      # the layers don't line up across a fault
+        wx, wz = fbm(X, Z, 170.0, 3, 0.5, seed + 3) * 90, fbm(X, Z, 170.0, 3, 0.5, seed + 4) * 90
+        level += blocks(X + wx, Z + wz, 300.0, seed + 5)[0] * faults
     random = np.random.RandomState(seed)
-    edges = np.cumsum(random.uniform(low, high, int(2600 / low))) - 700.0
+    edges = [-900.0]
+    while edges[-1] < 1500.0:
+        if random.uniform() < 0.45:
+            edges.append(edges[-1] + random.uniform(1.6, 4.2) * high)
+        else:
+            for _ in range(random.randint(2, 6)):
+                edges.append(edges[-1] + random.uniform(low, high))
+    edges = np.array(edges)
     k = np.clip(np.searchsorted(edges, level.ravel()).reshape(level.shape), 1, len(edges) - 1)
     thick = edges[k] - edges[k - 1]
     f = np.clip((level - edges[k - 1]) / thick, 0, 1)
-    part = random.uniform(0.5, 0.72, len(edges))[k]
+    part = np.minimum(random.uniform(0.25, 0.62, len(edges))[k], random.uniform(0.35, 1.0, len(edges))[k] * ledge / thick)
+    strong = np.where(random.uniform(size=len(edges)) < 0.4, random.uniform(0.6, 1.0, len(edges)), random.uniform(0.0, 0.3, len(edges)))[k]
+    tread = 0.12
     step = np.where(f < part, f * tread, part * tread + (f - part) * (1 - part * tread) / (1 - part))
-    here = np.clip(0.8 + 1.0 * fbm(X + k * 131.0, Z - k * 77.0, 110.0, 3, 0.55, seed + 2), 0.3, 1)
-    return thick * (step - f) * here
+    here = smoothstep(-0.16, 0.24, fbm(X + k * 131.0, Z - k * 77.0, length, 3, 0.55, seed + 2))
+    return thick * (step - f) * here * strong
+
+
+@njit
+def down_the_slope(F, gx, gz, cell, reach):
+    """F averaged along the line water would take, `reach` metres each way: marks that run down a face, not across it."""
+    n = F.shape[0]
+    out = np.zeros(F.shape)
+    steps = int(reach / cell / 1.5)
+    for j in range(n):
+        for i in range(n):
+            s, w = F[j, i], 1.0
+            for way in (-1.0, 1.0):
+                x, z = float(i), float(j)
+                for k in range(steps):
+                    a, b = int(x + 0.5), int(z + 0.5)
+                    x += gx[b, a] * way * 1.5
+                    z += gz[b, a] * way * 1.5
+                    if x < 1 or z < 1 or x > n - 2 or z > n - 2:
+                        break
+                    q = 1.0 - (k + 1.0) / (steps + 1.0)
+                    s += F[int(z + 0.5), int(x + 0.5)] * q
+                    w += q
+            out[j, i] = s / w
+    return out
 
 
 # --- the track -----------------------------------------------------------------------------------------------
@@ -466,35 +512,53 @@ def far_land(far, ridges):
 
 
 def rock_forms(X, Z, H, where):
-    """Ledges, risers, jointed blocks and gullies on steep ground. Only ever lowers it."""
+    """Buttresses, gullies, ledges and jointed blocks on steep ground. Only ever lowers it. No size or spacing is the same
+    all over: plain faces, deep gullies and layered stretches take turns along a cliff."""
     rc = CFG["rock"]
     steep = slope_of(H, CELL, 5.0)
     bare = smoothstep(rc["from_slope"], rc["full_slope"], steep + 0.22 * fbm(X, Z, 75.0, 3, 0.5, SEED + 47)) * where * smoothstep(SEA - 12, SEA + 4, H)
-    bend = fbm(X, Z, 34.0, 3, 0.5, SEED + 53) * 9.0
-    big, big_joint = blocks(X + bend, Z - bend, 34.0, SEED + 59)
-    small, joint = blocks(X - bend * 0.6, Z + bend * 0.6, 13.0, SEED + 61)
-    down = -(big * rc["block_m"] * np.minimum(big_joint * 1.6, 1.0) + small * rc["block_m"] * 0.4 * np.minimum(joint * 1.6, 1.0))
-    down -= (1 - smoothstep(0.0, 0.30, big_joint)) * rc["block_m"] * 0.55
-    ribs = ridged(X + bend * 2.5, Z - bend * 2.5, 95.0, 4, 0.5, SEED + 67)
-    down += (ribs - 1.0) * rc["gully_m"]
+    # which way is down, from a face's broad shape
+    gz, gx = np.gradient(ndi.gaussian_filter(H, 9.0), CELL)
+    g = np.maximum(np.hypot(gx, gz), 1e-6)
+    gx, gz = gx / g, gz / g
+    plain = smoothstep(-0.22, 0.18, fbm(X, Z, 330.0, 3, 0.5, SEED + 53))            # 0: a plain face
+    layered = smoothstep(-0.15, 0.25, fbm(X, Z, 420.0, 3, 0.5, SEED + 57))
+    warp = fbm(X, Z, 130.0, 3, 0.5, SEED + 59) * 40
+    def cuts(wave, seed, reach, sharp):
+        """1 in the bed of a gully, 0 on the ribs between."""
+        f = down_the_slope(fbm(X + warp, Z - warp, wave, 3, 0.5, seed), gx, gz, CELL, reach)
+        return np.clip(1 - np.abs(f) * sharp / np.maximum(np.std(f), 1e-6), 0, 1) ** 1.4
+    deep = cuts(300.0, SEED + 61, 90.0, 1.5) * np.clip(0.55 + 1.3 * fbm(X, Z, 380.0, 2, 0.5, SEED + 63), 0.1, 1.0)
+    fine = cuts(95.0, SEED + 67, 45.0, 1.7) * plain * np.clip(0.5 + 1.5 * fbm(X, Z, 210.0, 2, 0.5, SEED + 69), 0.0, 1.0)
+    broad = down_the_slope(fbm(X, Z, 170.0, 3, 0.5, SEED + 71), gx, gz, CELL, 60.0)       # swells and bays between them
+    down = -deep * rc["gully_m"] * 2.0 - fine * rc["gully_m"] * 0.75 - np.clip(0.35 - broad * 1.4, 0, 1) * rc["gully_m"] * 0.9
+    bend = fbm(X, Z, 34.0, 3, 0.5, SEED + 73) * 12.0
+    big, big_joint = blocks(X * 0.8 + bend, Z - bend, 47.0, SEED + 77)
+    small, joint = blocks(X - bend * 0.7, Z * 0.75 + bend * 0.7, 17.0, SEED + 79)
+    down -= (big ** 2 * rc["block_m"] * np.minimum(big_joint * 1.2, 1.0) * plain
+             + small ** 2 * rc["block_m"] * 0.4 * np.minimum(joint * 1.3, 1.0) * layered * plain)
     H1 = H + down * bare
-    H1 = droplets(H1, bare * 0.9 + 0.02, CELL, rc["drops"], SEED + 71, 2.0, 0.3, 0.15, 60)
+    H1 = droplets(H1, bare * 0.8 * (0.25 + 0.75 * plain) + 0.02, CELL, rc["drops"], SEED + 81, 2.0, 0.3, 0.15, 60)
     H1 = np.minimum(H1, H + 1.5)
-    H1 += beds(X, Z, H1, rc["bed_m"][0], rc["bed_m"][1], 0.08, SEED + 73) * bare
-    H1 += beds(X, Z, H1, rc["bed_m"][0] * 0.35, rc["bed_m"][1] * 0.3, 0.35, SEED + 79) * bare * 0.8
+    H1 += beds(X, Z, H1, rc["bed_m"][0], rc["bed_m"][1], rc["ledge_m"], SEED + 83, 34.0) * bare * (0.35 + 0.65 * layered)
+    H1 += beds(X, Z, H1, rc["bed_m"][0] * 0.4, rc["bed_m"][1] * 0.35, 2.4, SEED + 85, 34.0, 90.0) * bare * layered * 0.7
     H1 = slump(H1, CELL, np.full(H.shape, rc["steepest"]), 3)
     H1 = np.minimum(H1, ndi.rank_filter(H1, -3, 3) + 0.5)       # no single points standing up as spikes
     return np.where(where > 0, np.where(bare > 0, H1, np.minimum(H1, H)), H)
 
 
 def shore(X, Z, H, where):
-    """A low bluff of rock and ice along the sea, broken into points and coves."""
+    """A low bluff of rock and ice along the sea, broken into points and coves. Rounded: the mesh has a point every 2 m, and
+    a joint or a step narrower than that shows as a crease."""
     sc = CFG["shore"]
-    H = H + fbm(X, Z, 62.0, 4, 0.55, SEED + 83) * sc["coves_m"] * where * smoothstep(SEA - 14, SEA - 3, H) * (1 - smoothstep(SEA + 6, SEA + 26, H))
-    broken = np.clip(0.55 + 1.3 * fbm(X, Z, 120.0, 3, 0.5, SEED + 89), 0.0, 1.0)
-    up = smoothstep(SEA - 0.4, SEA + 1.0, H) * (1 - smoothstep(SEA + 2, SEA + 16, H))
-    val, joint = blocks(X + fbm(X, Z, 20.0, 2, 0.5, SEED + 97) * 6, Z, 11.0, SEED + 101)
-    return H + up * broken * where * sc["bluff_m"] * (0.55 + 0.45 * val) * (0.7 + 0.3 * smoothstep(0.05, 0.4, joint))
+    H = H + fbm(X, Z, 62.0, 4, 0.5, SEED + 87) * sc["coves_m"] * where * smoothstep(SEA - 14, SEA - 3, H) * (1 - smoothstep(SEA + 6, SEA + 26, H))
+    broken = np.clip(0.5 + 1.5 * fbm(X, Z, 120.0, 3, 0.5, SEED + 89), 0.0, 1.0)
+    up = smoothstep(SEA - 0.8, SEA + 1.8, H) * (1 - smoothstep(SEA + 2, SEA + 16, H))
+    H = H + up * broken * where * sc["bluff_m"] * np.clip(0.75 + 1.1 * fbm(X, Z, 24.0, 2, 0.45, SEED + 97), 0.2, 1.3)
+    low = (1 - smoothstep(SEA + 9, SEA + 20, H)) * where
+    soft = slump(H, CELL, np.full(H.shape, sc["steepest"]), 14)
+    soft = soft * 0.4 + ndi.gaussian_filter(soft, 0.9) * 0.6
+    return H + (np.minimum(soft, H + 1.0) - H) * low
 
 
 def drifts(X, Z, H, where):
@@ -546,10 +610,13 @@ def core_map(H, lone):
     bare = bareness(X, Z, F, 1.0, 1.5, 10.0, SEED + 113) * lone
     rock = smoothstep(0.42, 0.62, bare)
     # finer than the mesh: thin beds and joints on rock, sastrugi on snow
-    fine = beds(X, Z, F, 1.6, 4.0, 0.3, SEED + 127) * 0.75
-    bend = fbm(X, Z, 12.0, 3, 0.5, SEED + 131) * 3.0
-    val, joint = blocks(X + bend, Z - bend, 5.5, SEED + 137)
-    fine -= val * 0.9 * np.minimum(joint * 2.0, 1.0) + (1 - smoothstep(0.0, 0.35, joint)) * 0.6
+    plain = smoothstep(-0.22, 0.18, fbm(X, Z, 330.0, 3, 0.5, SEED + 53))       # as rock_forms
+    layered = smoothstep(-0.15, 0.25, fbm(X, Z, 420.0, 3, 0.5, SEED + 57))
+    inland = smoothstep(SEA + 2, SEA + 12, F)
+    fine = beds(X, Z, F, 1.4, 4.0, 1.6, SEED + 127, 34.0, 60.0) * (0.3 + 0.6 * layered)
+    bend = fbm(X, Z, 14.0, 3, 0.5, SEED + 131) * 4.0
+    val, joint = blocks(X + bend, Z - bend, 7.5, SEED + 137)
+    fine -= (val ** 2 * 1.0 * np.minimum(joint * 1.3, 1.0) + (1 - smoothstep(0.0, 0.35, joint)) * 0.35) * (0.25 + 0.75 * plain) * (0.3 + 0.7 * inland)
     a = np.radians(CFG["drifts"]["wind_degrees"])
     along, over = X * np.sin(a) - Z * np.cos(a), X * np.cos(a) + Z * np.sin(a)
     where = np.clip(0.5 + 1.6 * fbm(X, Z, 210.0, 3, 0.5, SEED + 139), 0, 1)
@@ -597,8 +664,9 @@ def far_map(far_h, H):
     bare = bareness(X, Z, F, cell, 10.0, 45.0, SEED + 113)
     rock = smoothstep(0.42, 0.62, bare)
     bend = fbm(X, Z, 160.0, 3, 0.5, SEED + 151) * 50
-    val, joint = blocks(X + bend, Z - bend, 62.0, SEED + 157)
-    F2 = F + (beds(X, Z, F, 22.0, 60.0, 0.3, SEED + 163) * 0.7 - val * 14 * np.minimum(joint * 1.6, 1.0)) * rock
+    val, joint = blocks(X + bend, Z - bend, 140.0, SEED + 157)
+    layered = smoothstep(-0.05, 0.35, fbm(X, Z, 1500.0, 3, 0.5, SEED + 159))
+    F2 = F + (beds(X, Z, F, 30.0, 80.0, 24.0, SEED + 163, 60.0, 700.0) * layered - val ** 2 * 12 * np.minimum(joint, 1.0)) * rock
     gz, gx = np.gradient(F2, cell)
     l = 1.0 / np.sqrt(gx * gx + gz * gz + 1)
     sun = ndi.gaussian_filter(sunlit(F, cell, SUN[0], SUN[1], 3500.0), 0.6)
@@ -607,6 +675,9 @@ def far_map(far_h, H):
 
 
 def main():
+    if "--from" in sys.argv:      # to try the rock and the shore: what --keep saved
+        kept = np.load(sys.argv[sys.argv.index("--from") + 1])
+        return finish(Track(), kept["H"], kept["far_h"], kept["road2"], kept["top"])
     preview = sys.argv[sys.argv.index("--preview") + 1] if "--preview" in sys.argv else None
     track = Track()
     d, c, r, u = track.fine(4.0)
@@ -673,8 +744,9 @@ def main():
     gz, gx = np.gradient(ndi.gaussian_filter(H, 6), work)
     face = smoothstep(0.45, 1.0, np.hypot(gx, gz)) * smoothstep(*CFG["buttress"]["road_m"], road)
     bend = fbm(X, Z, 240.0, 3, 0.5, SEED + 23) * 70
-    ribs = ridged(X + bend, Z - bend, CFG["buttress"]["wave_m"], 5, 0.55, SEED + 29) - 0.4
-    H += ribs * CFG["buttress"]["amplitude_m"] * face * smoothstep(SEA - 15, SEA + 40, H)
+    ribs = ridged(X + bend, Z - bend, CFG["buttress"]["wave_m"], 5, 0.5, SEED + 29) - 0.4
+    bold = np.clip(0.75 + 1.3 * fbm(X, Z, 520.0, 2, 0.5, SEED + 31), 0.2, 1.35)      # some stand far out, some hardly
+    H += ribs * bold * CFG["buttress"]["amplitude_m"] * face * smoothstep(SEA - 15, SEA + 40, H)
 
     # smaller lumps everywhere on land, a little even near the road
     lumps = fbm(X, Z, 170.0, 4, 0.5, SEED + 7)
@@ -758,7 +830,7 @@ def main():
     rise = np.full((n2, n2), float(CFG["cut_slope"]))
     for x0, z0, reach, slope in CFG["cliffs"]:
         rise = np.maximum(rise, CFG["cut_slope"] + (slope - CFG["cut_slope"]) * (1 - smoothstep(reach * 0.6, reach, np.hypot(X2 - x0, Z2 - z0))))
-    rise *= 1 + 0.3 * fbm(X2, Z2, 120.0, 3, 0.5, SEED + 19) + 0.35 * fbm(X2, Z2, 38.0, 3, 0.5, SEED + 37)
+    rise *= 1 + 0.45 * fbm(X2, Z2, 260.0, 3, 0.5, SEED + 19) + 0.3 * fbm(X2, Z2, 85.0, 3, 0.5, SEED + 37)
     top = ceiling(n2, SIZE, CELL, cf, rf, uf, HALF_W + 5.0, H_BOT - CFG["clear_margin_m"], rise, 74.0)
     top = np.minimum(top, cone(top.copy(), rise * CELL))
 
@@ -769,6 +841,16 @@ def main():
         return np.where(top < 1e5, np.minimum(np.minimum(H, top), np.where(road2 > 34, soft_min, np.minimum(H, top))), H)
 
     H = under_top(H)
+    if "--keep" in sys.argv:
+        np.savez(sys.argv[sys.argv.index("--keep") + 1], H=H, far_h=far_h, road2=road2, top=top)
+    finish(track, H, far_h, road2, top)
+
+
+def finish(track, H, far_h, road2, top):
+    """Steps 8 and 9, and everything that is written."""
+    preview = sys.argv[sys.argv.index("--preview") + 1] if "--preview" in sys.argv else None
+    tower = CFG["tower"]
+    _, X2, Z2 = grid(SIZE, CELL)
 
     # 8. rock
     lone = smoothstep(tower["half_m"][0] * 1.05, tower["half_m"][0] * 1.7, np.hypot(X2 - tower["x"], Z2 - tower["z"]))

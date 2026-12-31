@@ -111,7 +111,9 @@ var _wind_weights := PackedFloat32Array()
 var _swell_weights := PackedFloat32Array()
 
 
-func _init(map: StreamedMap) -> void:
+func _init(map: StreamedMap = null) -> void:
+	if map == null:      # (Full Throttle Flux) one that gets its places and shelter ready made: see drop_sea_waves.gd
+		return
 	var water := map.water
 	level = WaterSurfaces.sea_level(map)
 	_corner = water.corner

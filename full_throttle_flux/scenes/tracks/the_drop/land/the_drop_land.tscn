@@ -4,18 +4,11 @@
 [ext_resource type="Resource" path="res://scenes/tracks/the_drop/land/drop_land_map.res" id="2_map"]
 [ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/land/drop_far_land.scn" id="3_far"]
 [ext_resource type="Material" path="res://scenes/tracks/the_drop/land/drop_ground.tres" id="4_look"]
-
-[sub_resource type="StandardMaterial3D" id="Sea"]
-resource_name = "sea_blockout"
-albedo_color = Color(0.03, 0.09, 0.13, 1)
-metallic_specular = 0.3
-roughness = 0.3
-
-[sub_resource type="PlaneMesh" id="SeaPlane"]
-material = SubResource("Sea")
-size = Vector2(64000, 64000)
-subdivide_width = 23
-subdivide_depth = 23
+[ext_resource type="Script" path="res://scenes/tracks/the_drop/land/sea/drop_sea.gd" id="5_sea"]
+[ext_resource type="Resource" path="res://scenes/tracks/the_drop/land/sea/drop_sea_map.res" id="6_seamap"]
+[ext_resource type="Material" path="res://scenes/tracks/the_drop/land/sea/drop_sea.tres" id="7_sealook"]
+[ext_resource type="Material" path="res://scenes/tracks/the_drop/land/sea/drop_floe.tres" id="8_floe"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/land/sea/drop_ice.scn" id="9_ice"]
 
 [node name="DropLand" type="Node3D"]
 
@@ -26,8 +19,10 @@ material = ExtResource("4_look")
 
 [node name="FarLand" parent="." instance=ExtResource("3_far")]
 
-[node name="Sea" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 284, -66.2, 608)
-cast_shadow = 0
-gi_mode = 0
-mesh = SubResource("SeaPlane")
+[node name="Sea" type="Node3D" parent="."]
+script = ExtResource("5_sea")
+map = ExtResource("6_seamap")
+material = ExtResource("7_sealook")
+floes = ExtResource("8_floe")
+
+[node name="Ice" parent="." instance=ExtResource("9_ice")]

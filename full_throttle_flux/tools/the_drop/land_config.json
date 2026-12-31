@@ -16,7 +16,7 @@
 
 	"ridges": {"wave_m": 620, "amplitude_m": 105, "middle": 0.42, "warp_m": 130, "warp_wave_m": 700,
 		"full_at_m": 260, "road_m": [40, 240]},
-	"buttress": {"wave_m": 210, "amplitude_m": 62, "road_m": [36, 120]},
+	"buttress": {"wave_m": 340, "amplitude_m": 74, "road_m": [36, 120]},
 	"lumps_m": 9, "bumps_m": 0.5,
 	"weather": {"drops": 260000, "capacity": 2.0, "erode": 0.35, "deposit": 0.2, "life": 130, "crag_m": 15,
 		"steepest_rock": 1.5, "steepest_snow": 0.95, "snow_smooth_m": 9},
@@ -24,14 +24,19 @@
 	"about_mountains": "The far land. rise: how fast it lifts against how fast rivers cut it, near the lap and far off (relief is about ten times this, in metres); talus: the steepest flank, rise per metre; years: how long rivers work on each grid (48, 24, 12 m).",
 	"mountains": {"rise": [34, 92], "from_m": [700, 4200], "talus": [1.05, 1.7], "years": [26, 5, 1.6], "joins_m": 1100},
 
-	"about_rock": "Rock shows from about bare_degrees. Shapes: from_slope..full_slope (rise per metre) is where they come in; bed_m: thinnest and thickest layer; block_m, gully_m: how deep they cut.",
-	"rock": {"bare_degrees": 41, "from_slope": 0.68, "full_slope": 1.0, "bed_m": [8, 18], "block_m": 7.0, "gully_m": 9.0, "drops": 350000, "steepest": 4.0},
-	"shore": {"bluff_m": 5.0, "coves_m": 4.5},
+	"about_rock": "Rock shows from about bare_degrees. Shapes: from_slope..full_slope (rise per metre) is where they come in; bed_m: thinnest and thickest layer of a pack (plain beds between packs are up to four times that); ledge_m: the highest ledge; block_m, gully_m: how deep they cut.",
+	"rock": {"bare_degrees": 41, "from_slope": 0.68, "full_slope": 1.0, "bed_m": [6, 15], "ledge_m": 9.0, "block_m": 7.0, "gully_m": 9.0, "drops": 350000, "steepest": 4.0},
+	"shore": {"bluff_m": 5.0, "coves_m": 4.5, "steepest": 1.3},
 	"about_drifts": "wind_degrees: where the wind blows to, 0 = north (-z), 90 = east. As the weather's own wind.",
 	"drifts": {"wind_degrees": 40, "big_m": 1.5, "small_m": 0.35},
 
 	"about_tower": "Where td_summit_Tower stands (its own z = 0 at y) and how it's turned; half_m: its oval of hill. The layout must say the same.",
 	"tower": {"x": 1255, "y": 450, "z": 350, "yaw_degrees": 108, "half_m": [156, 124], "blend": 2.2, "quiet_m": [170, 420]},
+
+	"about_sea": "make_sea.py. step_m: the sea map's points. calm: how much of the open water upwind is taken away round the road's low stretch (and half as much of the coast's own waves), calm_m: over how many metres. sea_clearance.py says whether it's enough. mirror_px: the picture of the land that the sea mirrors.",
+	"sea": {"step_m": 4, "calm": 0.55, "calm_m": 120, "mirror_px": 1024},
+	"about_ice": "foot_step_m: the ice foot's points along the shore. pack_m: about how far out packed plates reach. road_m: how far floes stay from the middle of the road where it's low. square_m: the squares the meshes are cut into. small_m: floes of a smaller radius are left out far off.",
+	"ice": {"foot_step_m": 1.25, "pack_m": 95, "road_m": 44, "square_m": 512, "small_m": 1.7},
 
 	"about_cliffs": "[x, z, reach, slope]: where the ground may rise steeper than cut_slope from the edge of the clearance envelope.",
 	"cliffs": [[-505, 720, 340, 1.6], [370, 690, 230, 2.0], [180, 530, 200, 1.7]],

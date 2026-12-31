@@ -7,6 +7,9 @@
 //                 vectors and none of its own screen-space reflections, so it traces its own (trace_on).
 //   without it    solid: drawn with the ground, so it gets motion vectors and the engine's reflections, but
 //                 nothing shows through it and its edge is a hard line.
+//   WATER_OWN     (Full Throttle Flux) solid water with a last word from the shader that includes this: it defines the function
+//                 water_own before the include, which gets what's known of the place and may change colour, roughness, light
+//                 and what's mirrored. Such a sea has no dry places on its map (land covers it), so it never discards.
 //
 // What a vertex carries (WaterSurfaces writes it):
 //   VERTEX    the water's level, metres (tilted where a channel runs down)
@@ -498,9 +501,11 @@ void fragment() {
 	float open = open_m;
 	vec4 place = vec4(100.0, 100.0, 0.0, 0.0);
 	if (is_sea) {
+#ifndef WATER_OWN
 		if (texture(sea_map, (at.xz - sea_at.xy) / sea_at.z).r < -4.0) {
 			discard;   // dry ground below the sea's level, or another water's bed
 		}
+#endif
 		place = sea_place(at_rest);
 	}
 	float away = length(VERTEX);
@@ -850,5 +855,16 @@ void fragment() {
 	}
 #else
 	ALBEDO = mix(body, white_color, foam);
+#ifdef WATER_OWN
+	vec3 own_color = ALBEDO;
+	vec3 own_light = vec3(0.0);
+	vec4 own_mirror = vec4(0.0);
+	float own_rough = ROUGHNESS;
+	water_own(at, at_rest, up_m, place, look, n_lean, slope, rest, away, sea_beat, own_color, own_light, own_mirror, own_rough);
+	ALBEDO = own_color;
+	EMISSION = own_light;
+	RADIANCE = own_mirror;
+	ROUGHNESS = own_rough;
+#endif
 #endif
 }

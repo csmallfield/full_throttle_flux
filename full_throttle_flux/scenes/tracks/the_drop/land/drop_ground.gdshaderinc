@@ -5,9 +5,9 @@
 // 1 m, how open it lies to the sky, and how bare it is. So every mesh distance shades the same, and the edge between snow and
 // rock can follow ledges and cracks: the rock texture's own relief moves it (`rock_edge`).
 //
-// Rock is projected from two sides, never from above, with its layers dipping like the ledges in the land (beds() in
-// make_land.py). Each material is drawn at two sizes; the small one is left out where it would be finer than a pixel.
-// Most samples on one pixel: 1 map + 6 snow + 8 rock + 2 ice. Most of the ground takes 7 or 9.
+// Rock is projected from two sides, with its layers dipping like the ledges in the land (folds() in make_land.py), and from above
+// where the ground is gentle: layers seen from the side would be pulled out into swirls there. Each material is drawn at two sizes; the small one is left out where it would be finer than a pixel.
+// Most samples on one pixel: 1 map + 6 snow + 12 rock + 2 ice. Most of the ground takes 7 or 9.
 //
 // Nothing here reads the weather's frost: this ground is white already. Wetness only darkens the rock.
 
@@ -56,8 +56,15 @@ vec3 bent(vec4 data, vec3 along, vec3 up, float strength) {
 	return along * t.x + up * t.y;
 }
 
-// Both side projections of the rock at one size: colour and height, roughness and occlusion, and how far it bends the normal.
-void rock_at(vec3 p, vec3 dx, vec3 dy, float tile, vec2 side, float strength, out vec4 color, out vec2 ra, out vec3 bend) {
+// As folds() in make_land.py: how far the layers are lifted at a place.
+float folds(vec2 q) {
+	return 0.10 * q.x - 0.05 * q.y + 21.0 * sin(0.0071 * q.x + 0.0043 * q.y + 0.8) + 13.0 * sin(-0.0052 * q.x + 0.0105 * q.y + 2.1)
+			+ 2.5 * sin(0.0213 * q.x + 0.0171 * q.y + 4.0);
+}
+
+// The projections of the rock at one size: colour and height, roughness and occlusion, and how far it bends the normal.
+// side: how much of the one along x, the one along z, and the one from above.
+void rock_at(vec3 p, vec3 dx, vec3 dy, float tile, vec3 side, float strength, out vec4 color, out vec2 ra, out vec3 bend) {
 	p /= tile;
 	dx /= tile;
 	dy /= tile;
@@ -75,6 +82,12 @@ void rock_at(vec3 p, vec3 dx, vec3 dy, float tile, vec2 side, float strength, ou
 		color += textureGrad(rock_color, vec2(p.x + 0.37, -p.y), vec2(dx.x, -dx.y), vec2(dy.x, -dy.y)) * side.y;
 		ra += d.zw * side.y;
 		bend += bent(d, vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0), strength) * side.y;
+	}
+	if (side.z > 0.01) {
+		vec4 d = textureGrad(rock_data, p.xz + 0.61, dx.xz, dy.xz);
+		color += textureGrad(rock_color, p.xz + 0.61, dx.xz, dy.xz) * side.z;
+		ra += d.zw * side.z;
+		bend += bent(d, vec3(1.0, 0.0, 0.0), vec3(0.0, 0.0, -1.0), strength) * side.z;
 	}
 }
 
@@ -97,7 +110,10 @@ void fragment() {
 	// how bare: -1 deep snow .. 1 bare rock, before the rock's own relief is known
 	float bare = (shape.a - 0.5) * 2.0;
 	float washed = shore * (1.0 - smoothstep(0.9, 2.6, high + (patch_a - 0.5) * 2.4));
-	bare = max(bare, mix(-1.0, 0.9, washed));
+	// snow drifts lie on gentle ground just over the waves' reach, behind the ice foot
+	float drift = shore * smoothstep(0.55, 0.75, n.y) * smoothstep(0.35, 0.75, high) * (1.0 - smoothstep(1.7, 3.0, high + (patch_a - 0.5) * 3.0));
+	washed *= 1.0 - drift;
+	bare = max(mix(bare, min(bare, -0.55), drift), mix(-1.0, 0.9, washed));
 
 	vec3 color = vec3(0.0);
 	float rough = 0.0;
@@ -105,24 +121,27 @@ void fragment() {
 	vec3 normal = n;
 	float rock = 0.0;
 	if (bare > -0.75) {
-		vec2 side = abs(n.xz) + 0.001;
+		vec3 side = vec3(abs(n.xz) + 0.001, 0.0);
 		side = side * side * side;
 		side /= side.x + side.y;
+		float top = smoothstep(mix(0.62, 0.38, washed), mix(0.82, 0.62, washed), n.y);
+		side = vec3(side.xy * (1.0 - top), top);
 		vec3 p = at;
-		p.y += 0.085 * at.x - 0.05 * at.z + (patch_b - 0.5) * 9.0;      // the layers' dip and fold
-		dx.y += 0.085 * dx.x - 0.05 * dx.z;
-		dy.y += 0.085 * dy.x - 0.05 * dy.z;
+		p.y += folds(q) + (patch_b - 0.5) * 6.0;
+		vec2 dip = vec2(folds(q + dx.xz), folds(q + dy.xz)) - folds(q);
+		vec3 dpx = dx + vec3(0.0, dip.x, 0.0);
+		vec3 dpy = dy + vec3(0.0, dip.y, 0.0);
 		vec4 c;
 		vec2 ra;
 		vec3 bend;
-		rock_at(p, dx, dy, rock_tile_m.y, side, rock_relief.y, c, ra, bend);
+		rock_at(p, dpx, dpy, rock_tile_m.y, side, rock_relief.y, c, ra, bend);
 		vec3 tone = c.rgb;
 		float relief = c.a;
 		if (small > 0.01) {
 			vec4 c2;
 			vec2 ra2;
 			vec3 bend2;
-			rock_at(p, dx, dy, rock_tile_m.x, side, rock_relief.x * small, c2, ra2, bend2);
+			rock_at(p, dpx, dpy, rock_tile_m.x, side, rock_relief.x * small, c2, ra2, bend2);
 			tone = mix(tone, sqrt(tone * c2.rgb) * 1.05, 0.75 * small);
 			relief = mix(relief, relief * 0.55 + c2.a * 0.45, small);
 			ra = mix(ra, vec2(ra2.x, ra.y * ra2.y), small);
@@ -131,7 +150,8 @@ void fragment() {
 		vec3 rn = normalize(n + bend);
 		// ledges that face up hold snow, faces and proud edges lose it
 		float move = (relief - 0.5) * 1.0 - (rn.y - n.y) * 2.6;
-		move *= move > 0.0 ? smoothstep(-0.35, 0.15, bare) : 1.0;        // but cracks don't draw lines across open snow
+		// but cracks don't draw lines across open snow, and a sheer face holds only a little snow on its ledges
+		move *= move > 0.0 ? smoothstep(-0.35, 0.15, bare) : 1.0 - 0.5 * smoothstep(0.3, 0.8, bare);
 		float edge = bare * 1.35 + rock_edge * move;
 		// softer the more ground a pixel covers, or ledges smaller than a pixel would sparkle and crawl
 		float soft = 0.10 + min(sqrt(length(dx) * length(dy)) * edge_blur * 10.0 / rock_tile_m.x, 0.4);
@@ -176,19 +196,24 @@ void fragment() {
 	// the shore: stone that waves keep wet, and ice where spray and slush freeze onto gentle ground above it
 	float spec = mix(0.28, 0.35, rock);
 	if (shore > 0.0 && high < 9.0) {
-		float wet = 1.0 - smoothstep(0.5, 2.2, high + (patch_a - 0.5) * 1.6);
-		color *= mix(1.0, 0.5, wet * rock);
-		rough = mix(rough, 0.28, wet * rock);
+		float wet = 1.0 - smoothstep(0.4, 1.9, high + (patch_a - 0.5) * 1.6);
+		color *= mix(1.0, 0.42, wet * rock);
+		rough = mix(rough, clamp(rough * 0.62, 0.32, 0.6), wet * rock);
 		spec = mix(spec, 0.5, wet);
-		vec4 c = textureGrad(ice_color, q / 8.0, dx.xz / 8.0, dy.xz / 8.0);
-		vec4 d = textureGrad(ice_data, q / 8.0, dx.xz / 8.0, dy.xz / 8.0);
-		float line = high + (patch_a - 0.5) * 5.0 + (c.a - 0.5) * 1.2;
-		float ice = smoothstep(0.3, 0.6, line) * (1.0 - smoothstep(4.0, 5.2, line)) * smoothstep(0.72, 0.78, n.y + (c.a - 0.5) * 0.35);
-		color = mix(color, c.rgb, ice);
-		rough = mix(rough, max(d.z, 0.25), ice);
-		ao = mix(ao, d.w, ice);
-		normal = normalize(mix(normal, normalize(n + bent(d, vec3(1.0, 0.0, 0.0), vec3(0.0, 0.0, -1.0), 0.8)), ice));
-		rock *= 1.0 - ice;
+		// projected from above, so only where the ground is gentle: on a slope it would be pulled out into streaks
+		float flat_here = smoothstep(0.74, 0.86, n.y);
+		if (flat_here > 0.0) {
+			vec4 c = textureGrad(ice_color, q / 8.0, dx.xz / 8.0, dy.xz / 8.0);
+			vec4 d = textureGrad(ice_data, q / 8.0, dx.xz / 8.0, dy.xz / 8.0);
+			float line = high + (patch_a - 0.5) * 5.0 + (c.a - 0.5) * 1.2;
+			float ice = smoothstep(0.3, 0.6, line) * (1.0 - smoothstep(3.2, 4.8, line)) * smoothstep(0.3, 0.6, flat_here * 0.8 + (c.a - 0.5) * 0.6);
+			ice *= 1.0 - rock;
+			color = mix(color, c.rgb, ice);
+			rough = mix(rough, max(d.z, 0.3), ice);
+			ao = mix(ao, d.w, ice);
+			normal = normalize(mix(normal, normalize(n + bent(d, vec3(1.0, 0.0, 0.0), vec3(0.0, 0.0, -1.0), 0.8)), ice));
+			rock *= 1.0 - ice;
+		}
 	}
 
 	float open_sky = shape.b;
