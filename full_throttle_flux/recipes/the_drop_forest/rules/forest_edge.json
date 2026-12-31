@@ -1,0 +1,100 @@
+{
+ "about": "Young trees along the edges: small spruces and low Norway and Engelmann spruces, in patches, stepping down from the tall trees to the snow. As edge_sapling.json.",
+ "id": "forest.edge",
+ "layer": "dependent",
+ "cell_m": 8,
+ "assets": {
+  "spruce_small": 3,
+  "spruce_engelmann": 0.7,
+  "spruce_norway": 0.5,
+  "spruce_black": 0.6
+ },
+ "density_per_100m2": 4.5,
+ "density_by": [
+  {
+   "of": "edge_m",
+   "smoothstep": [
+    -20,
+    -2
+   ]
+  },
+  {
+   "of": "edge_m",
+   "smoothstep": [
+    4,
+    14
+   ],
+   "invert": true
+  },
+  {
+   "of": "cover",
+   "smoothstep": [
+    0.02,
+    0.3
+   ],
+   "floor": 0.18
+  }
+ ],
+ "spacing_m": 2.0,
+ "filters": {
+  "edge_m": [
+   -20,
+   14
+  ],
+  "room_m": [
+   2,
+   60
+  ],
+  "view_m": [
+   4,
+   60
+  ],
+  "growth": [
+   0.12,
+   1
+  ],
+  "bare": [
+   0,
+   0.4
+  ],
+  "slope_degrees": [
+   0,
+   38
+  ],
+  "height_m": [
+   -61,
+   1000
+  ],
+  "influence": {
+   "rock": [
+    0,
+    0.05
+   ],
+   "trunk": [
+    0,
+    0.4
+   ],
+   "under": [
+    0,
+    0.4
+   ],
+   "tall": [
+    0,
+    0.3
+   ]
+  }
+ },
+ "scale": {
+  "min": 0.3,
+  "max": 1.35,
+  "curve": 1.5
+ },
+ "sink_m": 0.4,
+ "emits": [
+  {
+   "tag": "young",
+   "radius_m": 1.6,
+   "strength": 1
+  }
+ ]
+}

@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/rock_data.png" id="6"]
 [ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/ice_color.png" id="7"]
 [ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/ice_data.png" id="8"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/far_forest.png" id="9"]
 
 [resource]
 shader = ExtResource("1")
@@ -19,6 +20,8 @@ shader_parameter/rock_data = ExtResource("6")
 shader_parameter/ice_color = ExtResource("7")
 shader_parameter/ice_data = ExtResource("8")
 shader_parameter/map_size = 18432.0
+shader_parameter/forest_map = ExtResource("9")
+shader_parameter/forest_paint = 1.0
 shader_parameter/snow_tile_m = Vector2(70, 310)
 shader_parameter/snow_patch_m = Vector2(640, 2300)
 shader_parameter/rock_tile_m = Vector2(80, 270)

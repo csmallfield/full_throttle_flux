@@ -36,7 +36,7 @@ void vertex() {
 	vec3 base = MODEL_MATRIX[3].xyz;
 	float s = length(MODEL_MATRIX[1].xyz);
 	vec3 middle = base + MODEL_MATRIX[1].xyz * tree_height * 0.5;
-	of_tree = vec2(td_snow_wanted(INSTANCE_CUSTOM.x), td_share(base, MAIN_CAM_INV_VIEW_MATRIX[3].xyz));
+	of_tree = vec2(td_snow_wanted(INSTANCE_CUSTOM.x), td_share(base, MAIN_CAM_INV_VIEW_MATRIX[3].xyz, length(MODEL_MATRIX[1].xyz)));
 	shade = 0.86 + 0.28 * td_hash(floor(base.zx * 8.0));
 	vec3 eye = CAMERA_POSITION_WORLD - middle;
 	float flat_d = max(length(eye.xz), 1e-4);

@@ -1,0 +1,19 @@
+{
+"about": "Where The Drop's forest and rocks may stand: read by make_forest.py, which turns it into fields for the rules in recipes/the_drop_forest. Metres and degrees.",
+"seed": 53,
+"px_m": 4,
+"about_room": "Nothing may come nearer to the clearance envelope than margin_m. plan_m: kept clear on the ground either side of the road's middle, whatever the height (supports, phase 6). top_m: heights looked at over the ground.",
+"room": {"plan_m": 34, "margin_m": 1.5, "top_m": 34},
+"about_growth": "How well trees grow, 1 to 0, falls between these heights; exposure moves it by up to exposed_m either way. wind_degrees as drifts in land_config.json. salt_m: over the sea, below it nothing grows.",
+"growth": {"full_m": 285, "none_m": 440, "exposed_m": 75, "salt_m": [3.5, 16], "steep": [31, 42]},
+"about_stands": "wave_m: how large stands and clearings are. share: about how much of the good ground is closed forest. meadows: share of it that is open again, in clearings about a third of meadow_m wide, wherever the forest is. chutes: bare lines down steep gullies.",
+"stands": {"wave_m": [300, 105, 38, 640], "share": 0.6, "meadow_m": 150, "meadows": 0.13, "sheltered": 0.42, "north": 0.12, "chutes": 0.8},
+"about_track": "Tall trees beside the road: near_m where they're wanted (from the road's middle), gaps between groups along the lap. tall_m: full-grown ones, where the ground is no more than tall_drop_m under the road. more: [from, to, how much] by lap metre, 1 the usual.",
+"track": {"near_m": [36, 88], "tall_m": [36, 76], "tall_drop_m": 30, "gap_wave_m": 210, "share": 0.72, "more": [[2050, 2960, 1.25], [3650, 4500, 1.2], [6150, 7100, 1.15], [0, 640, 1.1], [5250, 6050, 0.35], [1090, 1330, 0.6]]},
+"about_views": "Rays from the race camera that trees must stay under. tower: skip the lowest of the heights that show (eight, 32 m apart), half_m the tower's half width there. sea: lap metres and the part of the picture (0 the middle, 1 the edge). near_m: closer to the camera than this, trees may pass in front in near_share of the lap: groups that rush past.",
+"views": {"skip": 1, "half_m": 17, "crown_m": 2.5, "near_m": 110, "near_share": 0.1, "sea_from": 1060, "sea_to": 1840, "sea_x": [-0.5, 0.8]},
+"about_far": "The land beyond the core map: heights as in growth. more: added to the wish for forest there. bog: how much less of it on the flat valley floors, which are bogs and frozen lakes in summer. Trees stand singly, as flat pictures, out to ring_m from the middle, thinning out over the last fade_m; further on the forest is painted on the ground.",
+"far": {"full_m": 150, "none_m": 360, "exposed_m": 80, "more": -0.2, "bog": 0.9, "ring_m": 2700, "fade_m": 500, "spacing_m": 7.2},
+"about_kinds": "Groups of one kind: wave_m how large, sharp how pure, more: added to the score of Norway, Engelmann, lodgepole and black.",
+"kinds": {"wave_m": 230, "sharp": 5.0, "more": [0.0, -0.1, 0.12, 0.1]}
+}

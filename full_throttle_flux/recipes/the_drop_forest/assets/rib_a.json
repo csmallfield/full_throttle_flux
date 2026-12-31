@@ -1,0 +1,15 @@
+{
+ "about": "A rib of harder beds in a steep face (tools/the_drop/forest/make_rocks.gd). Look only.",
+ "mesh": "res://scenes/tracks/the_drop/assets/rocks/td_rock_rib_a_near.res",
+ "lods": false,
+ "far_color": [
+  0.15,
+  0.15,
+  0.16
+ ],
+ "footprint_radius_m": 6,
+ "blocks_walking": false,
+ "tags": [
+  "rock"
+ ]
+}

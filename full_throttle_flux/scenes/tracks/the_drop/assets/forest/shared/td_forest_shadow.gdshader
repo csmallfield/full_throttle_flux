@@ -5,7 +5,7 @@ render_mode cull_disabled, unshaded;
 #include "td_forest.gdshaderinc"
 
 void vertex() {
-	if (td_share(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz) < 0.5) {
+	if (td_share(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz, length(MODEL_MATRIX[1].xyz)) < 0.5) {
 		VERTEX = vec3(0.0);
 	}
 }

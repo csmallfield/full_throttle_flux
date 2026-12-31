@@ -19,7 +19,7 @@ Approved by the user on 2026-12-31. A lead session runs one subagent per phase, 
 - Spline bounds x -519..1087, z -71..1287. No stretch passes over another (nearest other stretch is over 40 m away in plan), so a heightfield works.
 - Lowest road point about y -39 at (-487, 1267), lap metre 1,940. Start straight y 320. Summit y 437.
 - The road is banked and offset from the spline (`groundGeo`'s own transform, `road_xf`), so measure undersides from the real meshes, not the spline.
-- Clearance: nothing inside ±31 m sideways of the centreline, 2 m below to 19 m above, in the road's banked frame (`tools/utopia/check_clearance.gd`).
+- Clearance: nothing inside ±31 m sideways of the centreline, 2 m below to 19 m above, in the road's banked frame (`tools/utopia/check_clearance.gd`; it can't see the forest and rocks, which have their own check: `tools/the_drop/forest/check_forest.gd`).
 - Terrain, trees and water must not collide with ships or change physics.
 - Tower game package: `asset_experiments/building_03/game/export/summit_tower/` (git-ignored; copy, never edit there). Its base includes an oval of snowy hill, 304 x 252 m at the rim, origin at the footprint's middle at z = 0.
 - World builder: `D:\01_github\01_godot\worldbuilder`, read-only. Copy what is needed into this project. No class names clash (40 there, 169 here).
@@ -159,16 +159,8 @@ colour, at every distance. About 0.15 is nearly bare, 0.85 heavily loaded. The t
 - Soft shadows show a dot pattern. That is the game's own shadow filter: the plain test figure has it too.
 - Only looked at in this level's light snow. The other weathers weren't tried.
 
-**For phase 5.**
-
-- Add a `DropForest` node and call `plant(tree, places, snow)` once for each kind while the track loads. `places` are transforms in the node's space with a uniform
-  scale and a turn about y only: a tilted tree would break the flat picture. The test stand uses scales of 0.8-1.15 and any turn.
-- `snow` is one number a tree, added to the amounts above: raise it with height, and vary it a little from tree to tree (0.12 either way in the test).
-- `drop_land.gd` doesn't draw scatter, so the forest has to go through this node. `far_end` stops drawing trees beyond a distance (0: never).
-- Keep trunks at least 31 m from the centreline plus the crown's half width (up to 3.8 m, times scale). There is no collision.
-- Mix used in the test: Norway 27 %, Engelmann 35 %, lodgepole 13 %, black 17 %, small 8 %. Toward the summit: fewer tall ones, more black and small
-  spruce, then bare rock.
-- Set the trunk foot slightly into the ground on slopes: it ends flat, at the tree's origin for the spruces and about 0.4 m below it for the lodgepole.
+**Planting.** Phase 5 rewrote `DropForest`: on the level it draws from a baked map of places, see there. `plant(tree, places, snow)` is still there for the test stand only.
+A tree needs a uniform scale and a turn about y only: a tilted tree would break the flat picture. There is no collision.
 
 ### Phase 3: ground
 
@@ -196,9 +188,8 @@ place to place, with plain faces between. A bluff of about 5 m runs along the se
 drifts. The mountains are cut by simulated rivers and reach 1,947 m. There are **no separate outcrop or cliff meshes**: the height field was judged enough
 at race speed.
 
-**For phase 5 (forest and rocks).** Read `land/drop_land_map.res` (`StreamedMap`): `height_at(x, z)` for the height, and `splat[0]` for the layers, four bytes a
+**Reading the land from a script.** Read `land/drop_land_map.res` (`StreamedMap`): `height_at(x, z)` for the height, and `splat[0]` for the layers, four bytes a
 sample every 2 m in the order snow, rock, ice, unused. Rock there is what the shader draws, before ledges move its edge. Slope: the red and green of `map_shape.png`.
-Boulders and outcrops would help most on the plain cut at 3,500 and at the foot of the cliffs.
 
 **For phase 6 (tower hill).** Give the hill in the tower's package `drop_ground.tres`. It works from world position, but takes the normal and
 bareness from `map_shape.png`, so the hill must follow the core map's ground or it will be shaded as if it did. Not tried.
@@ -220,7 +211,7 @@ with it, so the ground costs about 0.67 ms. Of that the shader is about 0.2, its
 
 **Known faults.**
 
-- The cut at 3,500 is still the plainest face: the clearance ceiling limits its shape.
+- The cut at 3,500 was the plainest face: the clearance ceiling limits its shape. Phase 5 broke it up with ledges and trees at its foot.
 - A thin, very even line of snow runs along a ledge on the cliff at 4,900.
 - Small snow patches on rock are near a pixel in size at 150-300 m. In still frames they hold together, but against a 4K reference the error didn't improve with the
   softer edge. Nobody has judged it in motion.
@@ -267,8 +258,7 @@ waves at its own middle; it doesn't drift. Small ones aren't drawn beyond 900 m.
 - `water/water_body.gdshaderinc`: the define `WATER_OWN`. A shader that sets it supplies `water_own()`, the last step above, and the water then never cuts itself away over dry ground.
 - `water/sea_waves.gd`: `_init()` may get no map.
 
-**For phase 5.** Trees and boulders near the shore: start them above about 3 m over the sea, or behind the ice foot (up to 7 m inland of the waterline). Boulders at the bare gaps in the foot
-would look right, but they would need foam of their own. New large rocks or trees do not appear in the sea's mirror picture. `make_sea.py` (`mirrored`) could paint a forest into it.
+**The mirror picture.** New large rocks or trees do not appear in the sea's mirror picture. `make_sea.py` (`mirrored`) could paint a forest into it. Phase 5 didn't.
 
 **For phase 8.**
 
@@ -309,3 +299,97 @@ The single frames of 0.3-2.6 s in these runs came from the test: Godot's output 
 - There is no foam at the road itself, because the water never touches it.
 - Contour-like rock lines run over the snow on some gentle slopes near the shore.
 - Light snowfall draws faint blocky patches over the dark sea, more visible than on snow. They come from the shared far-snow shader.
+
+### Phase 5: forest and rocks
+
+**What is there.** 178,969 trees and 16,169 rocks, drawn by the `Forest` node in `the_drop_city.tscn`. Positions are baked; nothing is worked out in the game.
+
+| Trees | | Rocks | |
+|---|---|---|---|
+| Engelmann spruce | 56,063 | Boulders (3 shapes) | 6,599 |
+| Norway spruce | 45,912 | Scree (2) | 6,642 |
+| Small spruce | 43,346 | Ribs on steep faces (3) | 2,177 |
+| Lodgepole pine | 17,921 | Outcrops on gentle ground (3) | 751 |
+| Black spruce | 15,727 | | |
+
+31,592 of the trees stand on the land beyond the core map, out to 2,700 m, as flat pictures. Further on the forest is painted on the ground (`land/textures/far_forest.png`).
+Exact counts: `tools/the_drop/forest/forest_report.json`.
+
+**How trees are placed.** Fields made by `make_forest.py` (settings: `tools/the_drop/forest/forest_config.json`) feed the world builder's rule engine (`recipes/the_drop_forest/rules/`):
+
+- `forest_stand` closed forest on good, sheltered ground; `forest_under` smaller trees in it; `forest_edge` young ones along its edges; `forest_island`, `forest_family` and `forest_lone` in the open;
+  `forest_line` stunted ones at the tree line; `forest_tall` full-grown trees 36-76 m from the road's middle, where the ground is at most 30 m under it.
+- Growth falls from full at y 285 to nothing at y 440, 75 m lower on windy ground. None on slopes over 31-42 degrees, on ice or lower than y -61.5. Kinds stand in groups of one kind. Snow on a tree rises with height and exposure.
+- **A rule can't read a tag that it emits itself.** The engine stops with a loop error.
+
+**How rocks are placed.** Boulders and scree are the world builder's stone shapes, ribs and outcrops are own, bedded like the cliffs. `bake_forest.gd` presses each one into the ground (`_bed_in`) and leaves out those that don't fit.
+Snow lies on top and drifts against the foot, by the ground's height and slope that each rock carries. The ground is darker under trees (`map_forest.png`). The land's shape wasn't changed.
+
+**Rebuild,** in this order, from the project folder (steps 1-5 only if the land or the sea changed):
+
+1. `tools/the_drop/make_land.py`, `bake_land.gd`, `sample_track.gd`, `make_sea.py`, `bake_sea.gd`
+2. `tower_view.gd -- 10 save=res://tools/the_drop/view_samples.json`: the views to keep free
+3. `tools/the_drop/forest/make_rocks.gd` (headless): the rock meshes
+4. `python tools/the_drop/forest/make_forest.py`: the fields, about half a minute. It needs `.godot/the_drop_sea/`, which `make_sea.py` leaves
+5. `tools/the_drop/forest/bake_forest.gd` (headless): the places, about a minute. Then `--import`
+6. The checks: `check_forest.gd`, `check_clearance.gd`, `tower_view.gd -- 10`
+
+`recipes/the_drop_forest/fields/` (17 MB) is made by step 4, isn't needed by the game and is not in git (`.gitignore`).
+
+**Clearance: 0 intrusions.** `check_clearance.gd` only looks at `MeshInstance3D` and counts 640 meshes, as in phase 4: **it doesn't see the forest at all.** `check_forest.gd` tests the real triangles of the nearest
+version of every tree and rock near the road (18,490 and 1,067) against the envelope, and once more with 0.6 m for swaying: 0 both times. It also puts one tree in the road and must find it. Without that,
+a first version reported 0 because Jolt had run out of bodies (10,240 at most), so it now works in batches.
+
+**Views.** The bake keeps trees out of the rays in `view_samples.json`, except groups within 110 m of the camera on a tenth of the lap.
+
+- Tower, `tower_view.gd` every 10 m, eight heights each, in the picture and in the clear: 1,228 without trees, 1,157 with them (94 %). It is hidden completely only at 3,950 and 4,150-4,180.
+- Sea from the race camera, 1,050-1,900: 99.4 % of the rays that reach it pass the trees.
+
+**Drawing.** `DropForest` uses rendering server instances without nodes, by squares, in three sorts (`DropForestMap`): near the road and seen from it, all versions; deep or hidden behind the walls, the last two; far, only the flat one.
+The size of the squares is a balance. **On D3D12 every MultiMesh takes at least 64 KB of video memory:** 19,500 small squares took about 1.3 GB, 4,900 large ones 0.4 GB but 1.2 ms more. Now it is 9,028.
+A smaller tree changes version nearer, at the same size in the picture (`td_share` in `td_forest.gdshaderinc`); a tree of full size looks as approved.
+
+**Quality settings,** followed at once: Low effects bring the versions nearer (x 0.7). Shadows of distant trees end at 380 m on Low and High; only Ultra draws them all, which nobody could tell apart in pictures.
+
+**Frame time** (RTX 3080, 1080p, GPU, the game's default High shadows). **This machine's saved settings have shadows on Low**, so set `FTF_SHADOWS=1` for any bench or picture. Which setting the
+earlier phases' times were taken on wasn't noted; probably Low too.
+
+| | Without | With forest and rocks | Difference |
+|---|---|---|---|
+| Races of 45 s, four pairs in alternating order | 4.26, 4.24, 4.32, 4.30 ms | 6.62, 7.24, 6.22, 6.37 ms | +2.3 ms on average (1.9 to 3.0) |
+| The same on Low shadows, before the squares were made larger | 3.86, 4.26, 4.00, 3.96 | 5.64, 5.92, 5.83, 5.68 | +1.7 |
+| 13 fixed cameras, average | 3.89 | 6.17 | +2.3 (of that 0.7 shadows) |
+| Densest, 6,000 | 3.96 | 8.01 | +4.1, the worst |
+| 6,300 / 6,900 / start | 4.11 / 3.77 / 3.86 | 7.39 / 7.53 / 6.86 | +3.3 / +3.8 / +3.0 |
+| Crest 1,120 | 4.06 | 4.64 | +0.6 |
+| Foot 1,900 | 3.93 | 4.03 | +0.1 |
+| Summit 5,700 | 4.10 | 4.96 | +0.9 |
+
+The goal was +2 on average and +3 at worst, so this is over it. Drawing takes about 1.1 ms more on the processor in a race. No frame in the pairs was longer than 14 ms. A full race has one frame of 42-44 ms, with the forest hidden too.
+To save more, look at rocks (about 0.5 ms), then at the third version of the trees.
+
+**Loading, memory, size.** Loading takes about 0.9 s longer: 0.48 s for the places file and 0.42 s to build. Video memory: +635 MB. On disk: about 10 MB for the game, and 17 MB of fields.
+
+**For phase 6 (tower and supports).**
+
+- Raised stretches that need supports: 1,980-2,040, 2,210-2,340, 2,610-2,710, 4,250-4,300 and 6,420-6,490. The nearest trunk stands 32.6 m from the road's middle and the nearest rock 31.9 m, and few are nearer than 34 m. Wider footings: raise `room.plan_m` and bake again.
+- The tower's surroundings are bare on purpose: only stunted trees reach near it. If the tower's own hill replaces the ground, trees and rocks on it keep the old height. Bake again after the land's height map has changed,
+  or keep the forest out there with the `room` field.
+- New buildings aren't known to `tower_view.gd` or the forest.
+
+**For phase 7.** Nothing stands over the walls or above the road up to 19 m. Tall trees show over both walls at the start straight, 600-900, 6,000-6,300 and 6,900: high equipment there would hide them.
+
+**For phase 8.**
+
+- The trees' flat pictures and shadows on the ground follow the sun. The dark snow under trees (`forest_shade`, `forest_dark`) and the painted far forest don't, and are toned for this light.
+- Fog helps the change from flat trees to painted forest at 2,200-2,700 m. With thinner fog, look at `far_shore_n` again.
+- Only looked at in this level's light snow.
+
+**Known faults.**
+
+- Distant trees look paler and smoother than near ones. The change is gradual; no single tree was seen to jump in 64 frames in a row at 5,960, 2,560 and 4,980.
+- Few or no tall trees at 2,000-2,600 on the right, 3,200-4,600 on the left, and at 3,900 and 5,400: the ground lies 22-37 m under the road there, or it is the bare ridge.
+- The painted far forest is patchy from the air, and has no height.
+- Rocks are coarse from less than about 5 m. No race camera comes that near.
+- About half of the 857 shore boulders lie partly or wholly under water. They have no foam of their own.
+- The sea's mirror picture has no forest in it.

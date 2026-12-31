@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DropTree" format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/rocks/td_rock_boulder_a_near.res" id="1_bvp3x"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/rocks/td_rock_boulder_a_far.res" id="2_0lya3"]
+[ext_resource type="Script" path="res://scenes/tracks/the_drop/assets/forest/shared/drop_tree.gd" id="3_l50n0"]
+
+[resource]
+script = ExtResource("3_l50n0")
+height = 0.6542744
+radius = 1.2853638
+looks = Array[Mesh]([ExtResource("1_bvp3x"), ExtResource("2_0lya3")])
+ends = PackedFloat32Array(60)
+end = 700.0
+shadows = Array[Mesh]([ExtResource("2_0lya3")])
+shadow_ends = PackedFloat32Array(220)
+slack = 0.0

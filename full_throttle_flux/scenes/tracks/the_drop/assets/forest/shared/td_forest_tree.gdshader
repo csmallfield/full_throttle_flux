@@ -20,7 +20,7 @@ void vertex() {
 	float seed = fract(COLOR.a * 2.0);
 	crown = (MODELVIEW_MATRIX * vec4(normalize(vec3(VERTEX.x, 0.30 * length(VERTEX.xz) + 0.05, VERTEX.z)), 0.0)).xyz;
 	VERTEX = td_wind(VERTEX, COLOR.b, seed, MODEL_MATRIX, TIME);
-	of_tree = vec2(td_snow_wanted(INSTANCE_CUSTOM.x), td_share(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz));
+	of_tree = vec2(td_snow_wanted(INSTANCE_CUSTOM.x), td_share(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz, length(MODEL_MATRIX[1].xyz)));
 	shade = 0.86 + 0.28 * td_hash(floor(MODEL_MATRIX[3].zx * 8.0));
 	if (of_tree.y <= 0.0) {
 		VERTEX = vec3(0.0);

@@ -7,7 +7,7 @@
 //
 // Rock is projected from two sides, with its layers dipping like the ledges in the land (folds() in make_land.py), and from above
 // where the ground is gentle: layers seen from the side would be pulled out into swirls there. Each material is drawn at two sizes; the small one is left out where it would be finer than a pixel.
-// Most samples on one pixel: 1 map + 6 snow + 12 rock + 2 ice. Most of the ground takes 7 or 9.
+// Most samples on one pixel: 2 maps + 6 snow + 12 rock + 2 ice (and 2 for painted forest). Most of the ground takes 7 or 9.
 //
 // Nothing here reads the weather's frost: this ground is white already. Wetness only darkens the rock.
 
@@ -38,6 +38,15 @@ uniform vec2 rock_relief = vec2(1.1, 0.9);     // strength of the rock's normals
 uniform vec2 snow_relief = vec2(0.7, 0.75);
 uniform float edge_blur = 1.0;
 uniform float rock_edge = 1.0;                 // how far ledges and cracks move the edge of the snow
+
+group_uniforms forest;
+// tools/the_drop/forest: near the track how much of the sky the trees standing there take from the ground, on the far land how closed
+// the forest is
+uniform sampler2D forest_map : filter_linear_mipmap_anisotropic, repeat_disable, hint_default_black;
+uniform float forest_shade = 0.0;              // how dark the snow under the trees gets
+uniform float forest_paint = 0.0;              // 1: draw the forest itself, for land too far away for trees
+uniform vec3 forest_dark : source_color = vec3(0.13, 0.19, 0.17);
+uniform vec3 forest_snow : source_color = vec3(0.62, 0.68, 0.70);
 
 group_uniforms sea;
 uniform float sea_level = -66.2;
@@ -221,6 +230,23 @@ void fragment() {
 	color *= 1.0 - 0.3 * env_wetness * rock;
 	// small bumps average out with distance; the highlight they spread has to widen instead
 	rough = mix(rough, max(rough, 0.8), smoothstep(120.0, 700.0, dist) * (1.0 - step(high, 2.5) * shore));
+
+	float wood = texture(forest_map, at.xz / map_size + 0.5).r;
+	color *= mix(vec3(1.0), mix(vec3(0.62, 0.66, 0.70), vec3(0.5, 0.5, 0.52), rock), wood * forest_shade);
+	ao *= 1.0 - 0.55 * wood * forest_shade;
+	if (forest_paint > 0.0 && wood > 0.01) {
+		// crowns: dark gaps and snowy tops, as clumps of a few trees; edges break up along them
+		vec2 a = q / 61.0;
+		vec2 b = vec2(q.y, -q.x) / 173.0;
+		float crowns = textureGrad(rock_data, a, dx.xz / 61.0, dy.xz / 61.0).x;
+		float clumps = textureGrad(rock_color, b, vec2(dx.z, -dx.x) / 173.0, vec2(dy.z, -dy.x) / 173.0).a;
+		float closed = smoothstep(0.34, 0.72, wood + (clumps - 0.5) * 1.1 + (crowns - 0.5) * 0.5) * forest_paint;
+		vec3 trees = mix(forest_dark, forest_snow, clamp(0.14 + 1.1 * (crowns - 0.5) + 0.5 * (clumps - 0.5) + 0.25 * smoothstep(80.0, 340.0, at.y), 0.0, 0.75));
+		color = mix(color, trees, closed * 0.94);
+		normal = normalize(mix(normal, n, closed));
+		rough = mix(rough, 0.95, closed);
+		spec *= 1.0 - 0.8 * closed;
+	}
 
 	ALBEDO = color;
 	ROUGHNESS = rough;

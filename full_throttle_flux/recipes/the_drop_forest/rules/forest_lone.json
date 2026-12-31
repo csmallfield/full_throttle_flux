@@ -1,0 +1,107 @@
+{
+ "about": "Trees that seeded themselves out in the open, one here and there: the start of a group (forest.family).",
+ "id": "forest.lone",
+ "layer": "dependent",
+ "cell_m": 32,
+ "assets": {
+  "spruce_engelmann": 1.2,
+  "spruce_black": 0.8,
+  "spruce_norway": 0.6,
+  "spruce_small": 1.4,
+  "pine_lodgepole": 0.5
+ },
+ "assets_by": {
+  "spruce_norway": [
+   {
+    "of": "growth",
+    "smoothstep": [
+     0.4,
+     0.9
+    ]
+   }
+  ],
+  "pine_lodgepole": [
+   {
+    "of": "growth",
+    "smoothstep": [
+     0.4,
+     0.9
+    ]
+   }
+  ]
+ },
+ "density_per_100m2": 0.11,
+ "spacing_m": 13,
+ "filters": {
+  "edge_m": [
+   -64,
+   -9
+  ],
+  "room_m": [
+   3.2,
+   60
+  ],
+  "view_m": [
+   9,
+   60
+  ],
+  "growth": [
+   0.1,
+   1
+  ],
+  "bare": [
+   0,
+   0.4
+  ],
+  "slope_degrees": [
+   0,
+   38
+  ],
+  "height_m": [
+   -60,
+   1000
+  ],
+  "influence": {
+   "rock": [
+    0,
+    0.05
+   ],
+   "trunk": [
+    0,
+    0.1
+   ],
+   "young": [
+    0,
+    0.1
+   ],
+   "tall": [
+    0,
+    0.3
+   ]
+  }
+ },
+ "scale": {
+  "min": 0.4,
+  "max": 1.0,
+  "curve": 1.2
+ },
+ "scale_by": [
+  {
+   "of": "growth",
+   "smoothstep": [
+    0.1,
+    0.7
+   ],
+   "low": 0.4,
+   "high": 1.0
+  }
+ ],
+ "sink_m": 0.4,
+ "emits": [
+  {
+   "tag": "lone",
+   "radius_m": 1.6,
+   "strength": 1
+  }
+ ]
+}

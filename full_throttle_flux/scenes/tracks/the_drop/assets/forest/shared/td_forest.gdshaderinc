@@ -44,9 +44,10 @@ float td_hash(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
 }
 
-// How much of this version a tree standing at `origin` shows, 0..1.
-float td_share(vec3 origin, vec3 eye) {
-	float d = distance(origin, eye) + (td_hash(floor(origin.xz * 8.0)) - 0.5) * lod_spread;
+// How much of this version a tree standing at `origin` shows, 0..1. A tree planted smaller changes nearer by as much (down to half), so
+// every tree changes at the same size in the picture.
+float td_share(vec3 origin, vec3 eye, float size) {
+	float d = distance(origin, eye) / clamp(size, 0.5, 1.0) + (td_hash(floor(origin.xz * 8.0)) - 0.5) * lod_spread;
 	float come = lod_from > 0.0 ? clamp((d - lod_from) / lod_cross + 0.5, 0.0, 1.0) : 1.0;
 	float go = lod_to > 0.0 ? 1.0 - clamp((d - lod_to) / lod_cross + 0.5, 0.0, 1.0) : 1.0;
 	return clamp(min(come, go) / 0.6, 0.0, 1.0);

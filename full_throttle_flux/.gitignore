@@ -20,3 +20,6 @@ mono_crash.*.json
 .directory
 .DS_Store
 *~
+
+# Made by tools/the_drop/forest/make_forest.py, only needed to plant The Drop again
+recipes/the_drop_forest/fields/

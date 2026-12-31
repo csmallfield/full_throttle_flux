@@ -1,0 +1,42 @@
+{
+ "about": "Broken stone in patches at the foot of the cliffs.",
+ "id": "rock.scree",
+ "layer": "primary",
+ "cell_m": 16,
+ "assets": {
+  "scree_a": 1,
+  "scree_b": 1
+ },
+ "density_per_100m2": 3.2,
+ "density_by": [
+  {
+   "of": "scree",
+   "smoothstep": [
+    0.1,
+    0.8
+   ]
+  }
+ ],
+ "filters": {
+  "room_m": [
+   5,
+   60
+  ],
+  "scree": [
+   0.1,
+   1
+  ]
+ },
+ "thinning": "packed",
+ "spacing_m": 3.6,
+ "scale": {
+  "min": 0.7,
+  "max": 1.5,
+  "curve": 1.5
+ },
+ "sink_m": 0.06,
+ "turn": {
+  "along": "downhill",
+  "spread_degrees": 40
+ }
+}

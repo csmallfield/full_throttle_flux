@@ -1,0 +1,21 @@
+{
+ "about": "The Drop's forest and rocks for the world builder's rules (addons/worldbuilder, format in core/ground_recipe.gd and rules/rule_checks.gd). Its ground is recipes/the_drop's own; it is a recipe of its own so that shaping the land and planting it stay two steps. tools/the_drop/forest/make_forest.py makes the fields, bake_forest.gd runs the rules and saves the places. Nothing here runs in the game.",
+ "format": 1,
+ "seed": 53,
+ "size_m": 3072,
+ "piece_m": 256,
+ "cell_m": 2,
+ "fields": {},
+ "height": [
+  {
+   "about": "The Drop's finished heights.",
+   "kind": "heightmap",
+   "field": "terrain"
+  }
+ ],
+ "paint": {
+  "road_half_width_m": 3,
+  "road_falloff_m": 2
+ },
+ "roads": []
+}
