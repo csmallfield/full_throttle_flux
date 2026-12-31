@@ -6,7 +6,7 @@ class_name RacePositionTracker
 ## - Laps completed
 ## - Position along track (spline offset 0-1)
 ##
-## Position = (laps_completed * 1.0) + spline_offset
+## Position = (laps_completed * 1.0) + spline_offset, see race_progress()
 ## Higher progress = further ahead in race
 
 # ============================================================================
@@ -117,11 +117,7 @@ func _calculate_positions() -> void:
 			# Get spline offset (0-1 position along track)
 			var spline_offset: float = spline_helper.world_to_spline_offset(ship.global_position)
 			
-			# Calculate total progress
-			# Lap count starts at 1, so subtract 1 for the formula
-			var progress: float = float(lap_count - 1) + spline_offset
-			
-			entry.progress = progress
+			entry.progress = race_progress(lap_count, spline_offset, entry.progress)
 			entry.lap = lap_count
 			entry.spline_offset = spline_offset
 	
@@ -144,6 +140,15 @@ func _calculate_positions() -> void:
 			entry.position = new_position
 	
 	positions_updated.emit(current_positions)
+
+## Laps driven. The lap count and the offset don't turn over at the same moment,
+## and on the grid, just behind the line, the offset is that of the end of a lap.
+## So of the readings a lap apart, take the one nearest to where the ship was
+## before (0 at the start): a ship on the grid is a little below 0, not near 1.
+static func race_progress(lap_count: int, spline_offset: float, before: float) -> float:
+	# Lap count starts at 1
+	var progress := float(lap_count - 1) + spline_offset
+	return progress + clampf(roundf(before - progress), -1.0, 1.0)
 
 func _compare_progress(a: Dictionary, b: Dictionary) -> bool:
 	"""Sort comparison - higher progress first."""
