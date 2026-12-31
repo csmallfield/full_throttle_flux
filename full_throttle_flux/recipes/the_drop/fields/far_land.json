@@ -1,0 +1,21 @@
+{
+ "about": "The land beyond The Drop's core map, made by tools/the_drop/make_land.py. bake_land.gd makes it a mesh; no height term reads it.",
+ "generator": {
+  "backend": "image",
+  "source": "tools/the_drop/make_land.py"
+ },
+ "size_px": 257,
+ "m_per_px": 48,
+ "origin_m": [
+  -6168.0,
+  -6168.0
+ ],
+ "units": "m",
+ "range": [
+  -130.0,
+  784.0
+ ],
+ "edge": "clamp",
+ "filter": "bilinear",
+ "image": "far_land.r16"
+}

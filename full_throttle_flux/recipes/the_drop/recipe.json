@@ -1,0 +1,18 @@
+{
+	"about": "The Drop's ground for the world builder (addons/worldbuilder, format in core/ground_recipe.gd). The heights come whole from tools/the_drop/make_land.py, which keeps them under the track's clearance envelope, so no term here may add to them. tools/the_drop/bake_land.gd bakes it into scenes/tracks/the_drop/land/.",
+	"format": 1,
+
+	"seed": 41,
+	"size_m": 3072,
+	"piece_m": 256,
+	"cell_m": 2,
+
+	"fields": {},
+
+	"height": [
+		{"about": "Finished heights, one for every sample of the map.", "kind": "heightmap", "field": "terrain"}
+	],
+
+	"paint": {"road_half_width_m": 3, "road_falloff_m": 2},
+	"roads": []
+}

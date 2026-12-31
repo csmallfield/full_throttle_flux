@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/tracks/the_drop/assets/summit/td_summit_Tower/materials/building_detail.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/assets/summit/td_summit_Tower/textures/T_SummitTower_Detail.png" id="d"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/assets/summit/td_summit_Tower/textures/T_SummitTower_D_BaseColor.png" id="a"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/assets/summit/td_summit_Tower/textures/T_SummitTower_D_ORM.png" id="o"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/assets/summit/td_summit_Tower/textures/T_SummitTower_D_Normal_GL.png" id="n"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/assets/summit/td_summit_Tower/textures/T_SummitTower_D_Emissive.png" id="e"]
+
+[resource]
+resource_name = "m_summit_tower_d"
+shader = ExtResource("s")
+shader_parameter/base_map = ExtResource("a")
+shader_parameter/orm_map = ExtResource("o")
+shader_parameter/normal_map = ExtResource("n")
+shader_parameter/emissive_map = ExtResource("e")
+shader_parameter/detail_map = ExtResource("d")

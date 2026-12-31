@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tracks/the_drop/land/drop_land.gd" id="1_land"]
+[ext_resource type="Resource" path="res://scenes/tracks/the_drop/land/drop_land_map.res" id="2_map"]
+[ext_resource type="Mesh" path="res://scenes/tracks/the_drop/land/drop_far_land.res" id="3_far"]
+
+[sub_resource type="StandardMaterial3D" id="Sea"]
+resource_name = "sea_blockout"
+albedo_color = Color(0.03, 0.09, 0.13, 1)
+metallic_specular = 0.3
+roughness = 0.3
+
+[sub_resource type="PlaneMesh" id="SeaPlane"]
+material = SubResource("Sea")
+size = Vector2(64000, 64000)
+subdivide_width = 23
+subdivide_depth = 23
+
+[node name="DropLand" type="Node3D"]
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("1_land")
+map = ExtResource("2_map")
+far_land = ExtResource("3_far")
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 284, -66.2, 608)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("SeaPlane")

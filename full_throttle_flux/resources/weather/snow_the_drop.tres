@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeatherPreset" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weather_preset.gd" id="1_weather"]
+
+[resource]
+script = ExtResource("1_weather")
+display_name = "Snow (light, clear air)"
+kind = 2
+intensity = 0.25
+frost = 0.4
+precipitation = 0.25
+humidity = 0.55
+ground_wind = 3.0
+surface_change_time = 40.0
+fog_density = 0.00016
