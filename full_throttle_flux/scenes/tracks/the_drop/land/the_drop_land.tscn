@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" path="res://scenes/tracks/the_drop/land/drop_land.gd" id="1_land"]
 [ext_resource type="Resource" path="res://scenes/tracks/the_drop/land/drop_land_map.res" id="2_map"]
-[ext_resource type="Mesh" path="res://scenes/tracks/the_drop/land/drop_far_land.res" id="3_far"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/land/drop_far_land.scn" id="3_far"]
+[ext_resource type="Material" path="res://scenes/tracks/the_drop/land/drop_ground.tres" id="4_look"]
 
 [sub_resource type="StandardMaterial3D" id="Sea"]
 resource_name = "sea_blockout"
@@ -21,7 +22,9 @@ subdivide_depth = 23
 [node name="Ground" type="Node3D" parent="."]
 script = ExtResource("1_land")
 map = ExtResource("2_map")
-far_land = ExtResource("3_far")
+material = ExtResource("4_look")
+
+[node name="FarLand" parent="." instance=ExtResource("3_far")]
 
 [node name="Sea" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 284, -66.2, 608)

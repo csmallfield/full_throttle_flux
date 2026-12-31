@@ -1,10 +1,65 @@
 {
-	"about": "Blockout ground layers: plain colours only, no textures yet (phase 3 adds them).",
-	"layers": [
-		{"id": "snow", "about": "Snow wherever nothing else claims the ground.", "color": [0.80, 0.84, 0.90], "weight": {"base": 1}},
-		{"id": "rock", "about": "Bare dark rock where snow can't lie.", "color": [0.17, 0.18, 0.20],
-			"weight": {"base": 0, "terms": [{"of": "slope_degrees", "smoothstep_degrees": [40, 52], "op": "add", "amount": 1}], "overlay": true}},
-		{"id": "ice", "about": "Blue-grey ice and wet stone along the sea (sea level is -66.2).", "color": [0.40, 0.52, 0.60],
-			"weight": {"base": 0, "terms": [{"of": "height", "smoothstep_m": [-61, -65], "op": "add", "amount": 1}], "overlay": true}}
-	]
+ "about": "Ground layers for the world builder's rules (scatter by layer). They don't draw the ground: land/drop_ground.tres does, and bake_land.gd sets snow and rock from textures/map_shape.png, as drawn.",
+ "layers": [
+  {
+   "id": "snow",
+   "about": "Snow wherever nothing else claims the ground.",
+   "color": [
+    0.8,
+    0.84,
+    0.9
+   ],
+   "weight": {
+    "base": 1
+   }
+  },
+  {
+   "id": "rock",
+   "about": "Bare rock. Written over by bake_land.gd.",
+   "color": [
+    0.1,
+    0.1,
+    0.11
+   ],
+   "weight": {
+    "base": 0,
+    "terms": [
+     {
+      "of": "slope_degrees",
+      "smoothstep_degrees": [
+       40,
+       52
+      ],
+      "op": "add",
+      "amount": 1
+     }
+    ],
+    "overlay": true
+   }
+  },
+  {
+   "id": "ice",
+   "about": "Ice and wet stone along the sea (sea level is -66.2).",
+   "color": [
+    0.4,
+    0.52,
+    0.6
+   ],
+   "weight": {
+    "base": 0,
+    "terms": [
+     {
+      "of": "height",
+      "smoothstep_m": [
+       -61,
+       -65
+      ],
+      "op": "add",
+      "amount": 1
+     }
+    ],
+    "overlay": true
+   }
+  }
+ ]
 }

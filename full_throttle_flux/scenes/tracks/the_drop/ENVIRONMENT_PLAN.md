@@ -52,10 +52,10 @@ Each phase adds what the next one needs to know here.
 
 1. `godot --path . -s res://tools/the_drop/sample_track.gd` writes `track_samples.json`. Only when the track changes. Needs a window.
 2. `python tools/the_drop/make_land.py` shapes the heights from the samples and `land_config.json` into
-   `recipes/the_drop/fields/`. Half a minute, same input gives the same bytes. Needs numpy, scipy, numba. `--preview DIR` draws maps
-   (matplotlib). It prints the raised stretches; `land_report.json` has the gap under the road every 10 m of lap.
-3. `godot --headless --path . -s res://tools/the_drop/bake_land.gd` bakes the recipe into `land/drop_land_map.res` (14 MB) and
-   `land/drop_far_land.res` (1 MB). The game only reads these two, so an exported build never bakes.
+   `recipes/the_drop/fields/`, and paints `land/textures/map_shape.png` and `far_shape.png`. About 2.5 minutes, same input gives the same bytes.
+   Needs numpy, scipy, numba and Pillow. `--preview DIR` draws maps (matplotlib), `--far-only` tries the mountains without saving. It prints the raised stretches; `land_report.json` has the gap under the road every 10 m of lap.
+3. `godot --headless --path . --import`, for the two pictures. Then `godot --headless --path . -s res://tools/the_drop/bake_land.gd` bakes the recipe into
+   `land/drop_land_map.res` (8 MB) and `land/drop_far_land.scn` (3 MB); `-- far` bakes only the second. An exported build never bakes.
 4. Check: `tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_7_live.tscn DropCity`,
    `tools/the_drop/tower_view.gd` (where the tower shows), `tools/the_drop/shots.gd -- <outdir>` (pictures, weather on).
 
@@ -64,11 +64,11 @@ To change the land, edit `land_config.json` (hand-placed heights, streams, raise
 **Choices.**
 
 - World builder: copied to `addons/worldbuilder` from its repo at c72a81e, without `sky`, `debug` and `surface/optional`. The plugin isn't
-  enabled. It gives us the recipe, bake, layer weights, ground material and later scatter and water.
+  enabled. It gives us the recipe, bake, layer weights and later scatter and water. The ground material is our own since phase 3.
 - No streaming. The land is 3 km across and a ship crosses a 256 m piece in a second or two. `drop_land.gd` builds every piece on the
-  thread pool while the track loads (about 0.9 s) in up to four distances. Pieces beside the road stop at the 4 m mesh: the 8 and 16 m ones cut
+  thread pool while the track loads (0.2-1.1 s) in up to four distances. Pieces beside the road stop at the 4 m mesh: the 8 and 16 m ones cut
   corners up through the road.
-- Beyond the core map (3,072 m) one coarse mesh reaches 6 km each way, sea on the west and south. `drop_land.gd` raises the camera's far to
+- Beyond the core map (3,072 m) 107 simplified tiles (456,000 triangles) reach 9.2 km each way, sea on the west and south. `drop_land.gd` raises the camera's far to
   34 km, or the sea would end in a visible edge. The racing camera leaves it at Godot's 4 km.
 
 **Numbers.**
@@ -79,8 +79,8 @@ To change the land, edit `land_config.json` (hand-placed heights, streams, raise
   `land_config.json` ("tower"), because the ground is shaped to its oval: change both.
 - It was first placed right behind the hairpin at (1235, 424, 232). There the walls of the road itself hid it on the whole climb. 118 m further
   south and 26 m higher it clears them.
-- Raised stretches: over water around 1,925-2,025, creeks at 2,220-2,330 (up to 32 m) and 2,610-2,710 (32 m), a hollow at 4,250-4,310 (14 m), the
-  north valley at 6,420-6,490 (16 m). Elsewhere the ground is mostly 1-4 m under the envelope.
+- Raised stretches, as of phase 3: over water at 1,980-2,040 (18 m), creeks at 2,210-2,340 (up to 32 m) and 2,610-2,710 (31 m), a hollow at 4,250-4,310 (15 m), the
+  north valley at 6,420-6,490 (16 m). Elsewhere the ground is mostly under 4 m below the envelope (median 0.8 m).
 
 **Known faults.**
 
@@ -88,12 +88,12 @@ To change the land, edit `land_config.json` (hand-placed heights, streams, raise
 - Walls hide the ground close to the road on most of the lap, so what the player sees is what stands higher than the walls or lies far off.
 - The rim of the tower's own hill shows as a line from behind (phase 6).
 - Light snow draws faint blocky patches as well as flakes. They come from the shared far-snow shader, not from this level.
-- Rock edges are soft and the steepest cuts (3,000-3,500, below the upper road) are plain. The sun's patch on the plain sea is too strong.
+- The sun's patch on the plain sea is too strong. (Soft rock edges and plain cuts: see phase 3.)
 - The sky is greyer than the concept's deep blue.
 
 **For the next phases.**
 
-- 2-3: layers are plain colours in `recipes/the_drop/layers.json` (snow, rock from 40-52 degrees, ice at the shore); `bake_land.gd` keeps one splat plane, enough for
+- 2-3: the layers in `recipes/the_drop/layers.json` (snow, rock, ice) are only data for scatter rules since phase 3; `bake_land.gd` keeps one splat plane, enough for
   four layers. More layers means keeping the second. `drop_land.gd` doesn't place scatter: the baked map can hold it, but something has to draw it.
   Things on the ground must stay out of the envelope too.
 - 4: the sea is a plain plane in `the_drop_land.tscn`; the recipe has no water block yet. Waves must stay under about 0.9 m at the foot of the drop.
@@ -168,3 +168,64 @@ colour, at every distance. About 0.15 is nearly bare, 0.85 heavily loaded. The t
 - Mix used in the test: Norway 27 %, Engelmann 35 %, lodgepole 13 %, black 17 %, small 8 %. Toward the summit: fewer tall ones, more black and small
   spruce, then bare rock.
 - Set the trunk foot slightly into the ground on slopes: it ends flat, at the tree's origin for the spruces and about 0.4 m below it for the lodgepole.
+
+### Phase 3: ground
+
+**What is there.** `DropLand` draws the core map (`Ground`, 3 km) and the mountains (`FarLand`, 18.4 km) with one shader,
+`land/drop_ground.gdshaderinc`. `drop_ground.tres` and `far_land.tres` hold their sizes and looks. `land/shore_ice.tres` is a plain ice material for phase 4.
+
+**Making it again.** The land: the steps under phase 1. The textures: `python tools/the_drop/ground/render_textures.py [snow] [rock] [ice]`,
+then `--import`. It needs Substance Designer 11. Snow and ice are graphs of our own (scripts in `tools/the_drop/ground/`, `.sbs` and `.sbsar` in
+`D:/04_projects/substance_experiments/ftf_snow_windpack` and `ftf_ice_shore`); rock is the SDB library's `rock_cliff` with settings in that script.
+
+**How the look is decided.** `make_land.py` paints `textures/map_shape.png` (1 m a texel) and `far_shape.png` (9 m): the ground's normal, how open
+it is to the sky, and how bare it is. Every mesh distance reads the same picture, so they shade alike.
+
+- Rock: from about 41 degrees (`rock.bare_degrees`). Projected from two sides, never from above, in layers that dip like the ledges in the land.
+  Tiles of 10 and 58 m. The rock's own relief moves the edge of the snow, so it follows ledges and cracks.
+- Snow: everything else, turned to the wind (40 degrees, as the weather). Tiles of 9 and 43 m, patches of crust and loose snow at 137 and 460 m.
+- Shore: wet stone up to about 2 m above the sea, ice from 0.3 to about 5 m on ground flatter than about 40 degrees.
+- The small tiles fade out between 170 and 420 m, and the snow's edge softens with the ground a pixel covers. Both are against sparkle.
+- The shader ignores the weather's frost, so nothing is whitened twice. Wetness darkens the rock.
+
+**Shape.** Steep ground gets beds 8-18 m thick, jointed blocks and gullies, all cut downwards. A bluff of about 5 m runs along the sea, and open snow has wind
+drifts. The mountains are cut by simulated rivers and reach 1,947 m. There are **no separate outcrop or cliff meshes**: the height field was judged enough
+at race speed.
+
+**For phase 4 (water).** The sea plane is unchanged at -66.2. The waterline follows the 2 m height grid, so it is angular from close up: surf, an ice foot or
+floes should cover it. `shore_ice.tres` is mapped in world space (8 m a tile), so on a drifting floe the pattern would slide: turn `uv1_world_triplanar` off there.
+
+**For phase 5 (forest and rocks).** Read `land/drop_land_map.res` (`StreamedMap`): `height_at(x, z)` for the height, and `splat[0]` for the layers, four bytes a
+sample every 2 m in the order snow, rock, ice, unused. Rock there is what the shader draws, before ledges move its edge. Slope: the red and green of `map_shape.png`.
+Boulders and outcrops would help most on the plain cut at 3,500 and at the foot of the cliffs.
+
+**For phase 6 (tower hill).** Give the hill in the tower's package `drop_ground.tres`. It works from world position, but takes the normal and
+bareness from `map_shape.png`, so the hill must follow the core map's ground or it will be shaded as if it did. Not tried.
+
+**Checks on the final land.** Clearance: 605 meshes, 0 intrusions. The tower shows as much as before or slightly more at every place tested.
+A full race with 8 ships finished without errors or warnings in the log. A second `make_land.py` run gave the same bytes.
+
+**Frame time** (RTX 3080, 1080p, GPU). In races of 15 s, all scenery shown against hidden. The same build varies a lot from run to run:
+
+| | Shown | Hidden | Difference |
+|---|---|---|---|
+| Phase 1 | 3.21, 3.25 ms | 3.07, 2.90 ms | 0.14, 0.35 ms |
+| Phase 3, four pairs | 4.74, 3.51, 3.65, 4.38 ms | 2.74, 2.75, 2.99, 3.95 ms | 2.00, 0.76, 0.66, 0.43 ms |
+
+A fifth shown run, without a hidden one, gave 3.83 ms. Steadier, from 24 fixed cameras round the lap without ships: 2.58 ms without the ground, 3.24 and 3.26 ms
+with it, so the ground costs about 0.67 ms. Of that the shader is about 0.2, its shadows 0.2 and the mountains 0.1 ms. Phase 1's ground wasn't measured this way.
+
+**Memory and size.** The land takes 50 MB of textures and 107 MB of mesh buffers in video memory. `land/` is 76 MB on disk (64 MB of it PNG), was about 16 MB.
+
+**Known faults.**
+
+- From the sea, the big cliff beside the plunge looks a little too regular: its ledges and gullies repeat almost as a grid.
+- The cut at 3,500 is still the plainest face: the clearance ceiling limits its shape.
+- Close to the shore (about 5 m) steep gullies show a hard crease, ice is stretched down their sides and wet rock looks smeared.
+- A thin, very even line of snow runs along a ledge on the cliff at 4,900.
+- Small snow patches on rock are near a pixel in size at 150-300 m. In still frames they hold together, but against a 4K reference the error didn't improve with the
+  softer edge. Nobody has judged it in motion.
+- The small teeth beside the road in the picture of the foot of the drop are the shadow map's texels, not the ground. Shadow settings are shared, so they stay.
+- The shadows on the far mountains are painted in for the sun at 232 / 25 degrees (`sun_azimuth`, `sun_elevation` in `land_config.json`). If phase 8 moves
+  the sun, change those and make the land again.
+- Only looked at in this level's light snow.
