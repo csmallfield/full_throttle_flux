@@ -1,0 +1,5 @@
+# Exported games go here (Project > Export). Only the empty folders are in git.
+*
+!*/
+!.gitignore
+!.gitkeep
