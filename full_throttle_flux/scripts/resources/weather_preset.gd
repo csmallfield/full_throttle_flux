@@ -126,20 +126,8 @@ enum Kind { CLEAR, RAIN, SNOW, FOG, DUST_STORM }
 ## Frost glitters as in sunlight.
 @export var glitter: bool = true
 
-## Torn sheets of snow that pass by in the air, and snakes of it streaming over the road and the walls, 0..1. Snow only, on tracks with
-## fine_far_snow.
-@export_range(0.0, 1.0) var snow_veils: float = 0.0
-@export_range(0.0, 1.0) var snow_drift: float = 0.0
-
-## A cube of blown snow (tools/the_drop/make_veils.py) that the veils are cut from: sheets with grain and torn edges that the camera flies
-## through. Without one they're drawn from plain noise.
-@export var veil_noise: Texture3D
-
 ## How the snow looks that ships throw up in this weather, if not as usual (resources/fx/particles_powder.tres). Read as a race starts.
 @export var kicked_snow: FxParticlePreset
-
-## Nothing streams over what lies lower than this (a sea), metres.
-@export var no_drift_below: float = -1000.0
 
 ## How wild a sea that knows storms gets: 0 = its usual self, 1 a strong breeze, 2 a gale, 3 a full storm.
 @export_range(0.0, 3.0) var sea_storm: float = 0.0

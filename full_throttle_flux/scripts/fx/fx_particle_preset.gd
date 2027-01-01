@@ -71,7 +71,3 @@ class_name FxParticlePreset
 @export_range(0.0, 2.0) var normal_strength: float = 0.6
 @export_range(0.0, 2.0) var backlight: float = 0.5
 @export var emission_boost: float = 0.0
-## A cube of noise (green: wisps, blue: grain) that stays put in the air and tears the puffs, so that they don't read as round balls.
-@export var torn_by: Texture3D
-## How large that cube is in the air, metres.
-@export var torn_m: float = 12.0

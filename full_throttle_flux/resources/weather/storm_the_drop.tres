@@ -1,8 +1,7 @@
-[gd_resource type="Resource" script_class="WeatherPreset" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="WeatherPreset" format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/weather_preset.gd" id="1_weather"]
 [ext_resource type="Resource" path="res://scenes/tracks/the_drop/weather/drop_storm_snow.tres" id="2_look"]
-[ext_resource type="Texture3D" path="res://scenes/tracks/the_drop/weather/drop_veils.res" id="3_veils"]
 [ext_resource type="Resource" path="res://scenes/tracks/the_drop/weather/drop_kicked_snow.tres" id="4_kicked"]
 
 [resource]
@@ -11,20 +10,20 @@ display_name = "Arctic storm"
 kind = 2
 intensity = 1.0
 wetness = 0.1
-frost = 0.7
+frost = 1.0
 precipitation = 1.0
 humidity = 0.9
 surface_change_time = 30.0
 ground_wind = 24.0
 sky_preset = "dark_storm"
 sky_mood = 1.0
-fog_density = 0.002
+fog_density = 0.0036
 sun_scale = 0.16
-fog_sky_affect = 0.35
+fog_sky_affect = 0.55
 line_glow = 0.55
 sky_values = {
 "cloud_shadow_color": Color(0.085, 0.125, 0.165, 1),
-"fog_color": Color(0.2, 0.268, 0.325, 1),
+"fog_color": Color(0.265, 0.335, 0.392, 1),
 "horizon_color": Color(0.29, 0.37, 0.43, 1),
 "zenith_color": Color(0.055, 0.085, 0.12, 1),
 "coverage": 0.86,
@@ -53,14 +52,10 @@ environment_values = {
 "ambient_light_color": Color(0.7, 0.79, 0.88, 1),
 "fog_aerial_perspective": 0.7
 }
-gusts = 1.0
+gusts = 0.35
 gust_seconds = 13.0
 lull_fog = 0.27
 precip_look = ExtResource("2_look")
 glitter = false
-snow_veils = 0.36
-veil_noise = ExtResource("3_veils")
 kicked_snow = ExtResource("4_kicked")
-snow_drift = 0.85
-no_drift_below = -62.0
 sea_storm = 3.0

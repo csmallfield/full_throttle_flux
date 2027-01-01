@@ -201,14 +201,6 @@ env_line_glow={
 "type": "float",
 "value": 0.0
 }
-env_snow_drift={
-"type": "vec4",
-"value": Vector4(0, 0, 0, 0)
-}
-env_drift_mps={
-"type": "float",
-"value": 0.0
-}
 env_track_length={
 "type": "float",
 "value": 0.0

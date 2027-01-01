@@ -41,7 +41,6 @@
 shader_type spatial;
 
 #include "res://shaders/env/env_surface.gdshaderinc"
-#include "res://shaders/env/snow_drift.gdshaderinc"
 #include "res://shaders/track/surface_aa.gdshaderinc"
 #include "res://shaders/track/modules/surface_common.gdshaderinc"
 #include "res://shaders/track/modules/ribs.gdshaderinc"
@@ -56,8 +55,6 @@ shader_type spatial;
 
 global uniform int track_surface_debug;
 global uniform int track_surface_tier;
-global uniform vec4 env_snow_drift;    // snow streaming over the road: rgb its light, a how much (WeatherFx)
-global uniform float env_drift_mps;    // how fast
 
 // Set per mesh: the path's length (TrackRoadSegment) and whether s is
 // distance along MainSpline, so the weather zone mask applies (EnvSurfaces).
@@ -543,18 +540,6 @@ void fragment() {
 		e.keep = o.keep;
 		e.recess = o.recess;
 		env_surface_apply(e, TIME);
-		// Snow streaming over it, close to the camera. Further out precip_far.gdshader draws it over everything.
-		if (env_snow_drift.a > 0.0) {
-			float away = length(VERTEX);
-			float streams = env_snow_drift.a * spindrift_near(e.world_pos - CAMERA_POSITION_WORLD) * spindrift_level(e.world_normal.y);
-			if (streams > 0.0) {
-				streams *= spindrift(e.world_pos, away, env_wind.xy, TIME * env_drift_mps);
-				e.albedo *= 1.0 - streams;
-				e.specular *= 1.0 - streams;
-				e.metallic *= 1.0 - streams;
-				e.emission = mix(e.emission, env_snow_drift.rgb, streams);
-			}
-		}
 
 		ALBEDO = e.albedo;
 		ROUGHNESS = e.roughness;

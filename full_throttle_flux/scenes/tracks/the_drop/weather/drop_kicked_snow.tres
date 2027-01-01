@@ -1,7 +1,6 @@
-[gd_resource type="Resource" script_class="FxParticlePreset" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FxParticlePreset" format=3]
 
 [ext_resource type="Script" path="res://scripts/fx/fx_particle_preset.gd" id="1_preset"]
-[ext_resource type="Texture3D" path="res://scenes/tracks/the_drop/weather/drop_veils.res" id="2_veils"]
 
 [resource]
 script = ExtResource("1_preset")
@@ -20,11 +19,9 @@ grow = 3.0
 color = Color(0.86, 0.9, 0.96, 1)
 use_track_dust_color = false
 brightness_min = 0.9
-opacity = 0.11
+opacity = 0.09
 erosion = 0.7
 core_darken = 0.05
 normal_strength = 0.15
 backlight = 0.7
 emission_boost = 0.25
-torn_by = ExtResource("2_veils")
-torn_m = 7.0

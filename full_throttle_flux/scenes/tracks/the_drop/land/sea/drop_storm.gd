@@ -8,13 +8,11 @@ extends Node3D
 ##   tiles    SeaTiles whole: waves, breaking and foam, three compute passes a frame
 ##   spray    SeaSpray, seen from further: torn off the crests by the wind
 ##   bursts   DropStormBursts: where waves beat on the cliffs, and on the road's wall
-##   plumes   DropPlumes: snow blown off the land's ridges, cliffs and treetops. Not the sea's, but the storm's
 ##   sound    DropStormSound: wind, surf, and the waves that beat on the shore
 
 const DropSeaMap := preload("res://scenes/tracks/the_drop/land/sea/drop_sea_map.gd")
 const DropSeaWaves := preload("res://scenes/tracks/the_drop/land/sea/drop_sea_waves.gd")
 const DropStormBursts := preload("res://scenes/tracks/the_drop/land/sea/drop_storm_bursts.gd")
-const DropPlumes := preload("res://scenes/tracks/the_drop/land/drop_plumes.gd")
 const DropStormSound := preload("res://scenes/tracks/the_drop/land/sea/drop_storm_sound.gd")
 const SeaTiles := preload("res://addons/worldbuilder/water/sea_tiles.gd")
 const SeaSpray := preload("res://addons/worldbuilder/water/sea_spray.gd")
@@ -44,7 +42,6 @@ var waves: DropSeaWaves
 var tiles: SeaTiles
 var spray: SeaSpray
 var bursts: DropStormBursts
-var plumes: DropPlumes
 var sound: DropStormSound
 var material: ShaderMaterial
 var foot: ShaderMaterial        ## The ice along the shore, with the water that runs off it.
@@ -87,8 +84,6 @@ func prepare(of: DropSeaMap, like: ShaderMaterial, wild: float, way: Vector2) ->
 		each.set_shader_parameter(&"ripple_tex", like.get_shader_parameter(&"ripple_tex"))
 	add_child(spray)
 	add_child(bursts)
-	plumes = DropPlumes.new()
-	add_child(plumes)
 	sound = DropStormSound.new(waves, load(MAP).steep, load(MAP).wall_tops)
 	add_child(sound)
 	var far_land: ShaderMaterial = load(FAR_LAND)
@@ -144,11 +139,10 @@ func follow(clock: float, camera: Camera3D) -> void:
 	if tiles.ready:
 		spray.follow(waves, tiles, eye, 120.0, true)
 	bursts.follow(waves)
-	plumes.follow(EnvironmentState.find(get_tree()) if not Engine.is_editor_hint() else null, get_process_delta_time())
 	if _world:       # the haze comes and goes in gusts
 		var haze := _haze()
 		material.set_shader_parameter(&"sea_haze", haze)
-		for each: ShaderMaterial in [spray.material_override, bursts.look, plumes.look]:
+		for each: ShaderMaterial in [spray.material_override, bursts.look]:
 			each.set_shader_parameter(&"land_haze", haze)
 
 
@@ -166,7 +160,7 @@ func light(sun: DirectionalLight3D, around: Environment) -> void:
 	material.set_shader_parameter(&"sun", Vector4(toward.x, toward.y, toward.z, clampf(sun.light_energy * 0.5, 0.0, 1.0)))
 	var c := sun.light_color.srgb_to_linear() * sun.light_energy
 	var sky := Color(0.49, 0.62, 0.78).srgb_to_linear() * around.ambient_light_energy if around else Color.BLACK
-	for each: ShaderMaterial in [spray.material_override, bursts.look, plumes.look]:
+	for each: ShaderMaterial in [spray.material_override, bursts.look]:
 		# spray is lit from all round: a good deal of the sky's light with the sun's
 		var most := SPRAY_LIGHT if each == spray.material_override else 1.0
 		each.set_shader_parameter(&"land_light", Vector3(c.r + sky.r, c.g + sky.g, c.b + sky.b) * most)

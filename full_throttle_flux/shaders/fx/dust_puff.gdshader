@@ -28,9 +28,6 @@ uniform float soft_depth = 0.35;                        // metres of blend into 
 uniform float near_fade_start = 1.5;                    // metres from the camera: gone...
 uniform float near_fade_end = 6.0;                      // ...to fully visible
 uniform float emission_boost = 0.0;                     // spray / powder catch a little light
-uniform bool torn = false;                              // FxParticlePreset.torn_by
-uniform sampler3D torn_by : repeat_enable, filter_linear_mipmap, hint_default_white;
-uniform float torn_m = 12.0;
 uniform sampler2D depth_tex : hint_depth_texture, filter_linear;
 
 varying float v_life;
@@ -62,14 +59,6 @@ void fragment() {
 	// Wisps (low thickness) dissolve first as the puff ages.
 	float d = v_life * erosion;
 	dens *= smoothstep(d - 0.05, d + 0.25, thick + 0.15);
-
-	// Torn by noise that stays where it is in the air: puffs side by side fit together to one cloud instead of a heap of balls.
-	if (torn) {
-		vec3 at = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz / torn_m;
-		float n = texture(torn_by, at).g * 0.65 + texture(torn_by, at * 3.7).b * 0.35;
-		float cut = mix(0.22, 0.55, v_life);
-		dens *= smoothstep(cut, cut + 0.35, n) * 1.5;
-	}
 
 	// Soft particles against the scene behind.
 	float depth = texture(depth_tex, SCREEN_UV).r;
