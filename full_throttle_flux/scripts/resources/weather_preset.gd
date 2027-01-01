@@ -105,6 +105,12 @@ enum Kind { CLEAR, RAIN, SNOW, FOG, DUST_STORM }
 ## The same for the track's Environment (fog_aerial_perspective...).
 @export var environment_values: Dictionary = {}
 
+## The same for the sky's material (sun_disk_energy, mie_strength...), for what the controller doesn't set.
+@export var sky_material_values: Dictionary = {}
+
+## The same for the track's sun (light_specular...).
+@export var sun_values: Dictionary = {}
+
 ## How much the snow, the haze and the wind near the road come and go in gusts (0 = always the same).
 @export_range(0.0, 1.0) var gusts: float = 0.0
 
@@ -124,6 +130,13 @@ enum Kind { CLEAR, RAIN, SNOW, FOG, DUST_STORM }
 ## fine_far_snow.
 @export_range(0.0, 1.0) var snow_veils: float = 0.0
 @export_range(0.0, 1.0) var snow_drift: float = 0.0
+
+## A cube of blown snow (tools/the_drop/make_veils.py) that the veils are cut from: sheets with grain and torn edges that the camera flies
+## through. Without one they're drawn from plain noise.
+@export var veil_noise: Texture3D
+
+## How the snow looks that ships throw up in this weather, if not as usual (resources/fx/particles_powder.tres). Read as a race starts.
+@export var kicked_snow: FxParticlePreset
 
 ## Nothing streams over what lies lower than this (a sea), metres.
 @export var no_drift_below: float = -1000.0

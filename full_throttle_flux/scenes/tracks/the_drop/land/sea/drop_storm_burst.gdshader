@@ -21,6 +21,8 @@ uniform float bright = 1.1;
 uniform float wall_bright = 1.55;          // at the road: the lights along the wall shine into it
 uniform float over_road : hint_range(0.0, 1.0) = 0.12;     // how much of it is left where it's blown over the road
 uniform float drawn_wide = 1.5;              // WIDE in make_splash.py
+uniform float drop_m = 0.055;                // half as thick as single drops are close by, metres
+uniform float drop_shutter = 0.030;          // and for how many seconds of their way they're drawn
 
 #include "res://addons/worldbuilder/lod/gusts.gdshaderinc"
 #include "res://addons/worldbuilder/water/sea_waves.gdshaderinc"
@@ -40,6 +42,38 @@ varying flat vec2 inland;
 varying float up01;
 varying flat float shade;
 varying flat float wall_top;
+varying flat vec2 card_m;     // how large the card is by now
+varying flat vec4 flying;     // how fast a drop flies, m/s: across at the middle, more of it to the side, more of it higher up; and up where it's not thrown
+varying flat float flying_up; // and more of it higher up
+
+// Single drops close by. The picture's own are blurred blobs as large as a hand, which look like thick snowflakes from the road. So where the
+// water has come apart, drops of 5 to 15 cm, soft at the edge and most of them small, are put into fine cells of the card instead, drawn out along the way they fly. As many as
+// the picture has water there, so the burst keeps its mass. Places on the card are ways a drop is thrown, so these fly their true way as well.
+float fine_drops(vec2 uv, vec2 on_card, vec2 cells, float pixel_m, float age, float lasts, int salt) {
+	vec2 p = uv * cells;
+	vec2 c = floor(p);
+	vec2 cell_m = card_m / cells;
+	float h = gust_hash(c + vec2(float(salt) * 37.0, float(salt) * 11.0));
+	vec2 dice = vec2(fract(h * 61.7), fract(h * 973.3));
+	vec2 mid = (c + 0.5) / cells;
+	vec3 water = textureLod(splash_tex, (clamp(mid, 0.03, 0.97) + on_card) * 0.5, 3.0).rgb;
+	float there = step(h, water.r * 2.4 - 0.03) * (1.0 - smoothstep(-0.10, 0.10, age * lasts - water.b - 0.3 * (dice.x - 0.5)));
+	if (there <= 0.0) {
+		return 0.0;
+	}
+	vec2 v = vec2(flying.x + flying.y * (mid.x * 2.0 - 1.0) + flying.z * (1.0 - mid.y), flying.w + flying_up * (1.0 - mid.y));
+	float fast = max(length(v), 0.01);
+	v /= fast;
+	float most = min(cell_m.x, cell_m.y) * 0.46;
+	float half_long = min(fast * drop_shutter * 0.5, most * 0.9);
+	float thick = min(drop_m * mix(0.5, 1.5, dice.y * dice.y), most * 0.5);
+	float drawn = max(thick, pixel_m * 0.75);           // never finer than a pixel: paler instead
+	vec2 room = max(cell_m * 0.5 - abs(v) * half_long - drawn, vec2(0.0));
+	vec2 d = (fract(p) - 0.5) * cell_m - (dice * 2.0 - 1.0) * room;
+	d.y = -d.y;
+	float along = clamp(dot(d, v), -half_long, half_long);
+	return (1.0 - smoothstep(0.35, 1.0, length(d - v * along) / drawn)) * min(1.0, thick / drawn) * there;
+}
 
 float one_of(vec2 p, float n) {
 	return gust_hash(floor(p * 3.0) + vec2(mod(n, 512.0) * 7.0, n * 3.0));
@@ -61,6 +95,9 @@ void vertex() {
 	inland = way;
 	up01 = 1.0 - UV.y;
 	shade = 1.0;
+	card_m = vec2(1.0);
+	flying = vec4(0.0);
+	flying_up = 0.0;
 	if (away < far_m) {
 		vec2 shelter = sea_shelter(foot.xz);
 		float high = sea_high(shelter.x, shelter.y);
@@ -110,6 +147,12 @@ void vertex() {
 				p.xz += wind * (t - flown) * (0.35 + 0.9 * q.y);
 				p.xz -= way * fast * flown * 0.06 * q.y;          // thrown back a little by what it beat on
 				p.y += q.y * fast * flown - fallen;
+				float slower = exp(-DRAG * t);
+				float to_side = fast / drawn_wide * mix(0.85, 1.25, dice2);
+				card_m = vec2(2.0 * (to_side * flown + 0.9), fast * flown);
+				flying = vec4(dot(side, wind) * 0.35 * (1.0 - slower) * mirrored, to_side * slower,
+						(dot(side, wind) * 0.9 * (1.0 - slower) - dot(side, way) * fast * slower * 0.06) * mirrored, -G * (1.0 - slower) / DRAG);
+				flying_up = fast * slower;
 			}
 			VERTEX = p;
 			float near = smoothstep(7.0, 20.0, away);
@@ -144,7 +187,25 @@ void fragment() {
 		// from far off drops are smaller than a pixel: there they count by how much of it they cover
 		float fine = clamp(length(fwidth(UV)) * 190.0 - 0.35, 0.0, 1.0);
 		float cut = mix(0.05 + 0.48 * age * age, -0.02 + 0.10 * age * age, fine);
-		alpha = smoothstep(cut, cut + mix(0.38, 0.55, fine), water.r) * left * (slot == 3 ? 0.85 : 0.96) * (1.0 - smoothstep(0.82, 1.0, age));
+		alpha = smoothstep(cut, cut + mix(0.38, 0.55, fine), water.r) * left;
+		float pixel_m = length(fwidth(UV) * card_m) * 0.7;
+		float near = 1.0 - smoothstep(0.10, 0.24, pixel_m);
+		if (near > 0.0) {
+			// what's left of the picture close by is its thick water; where that's torn, fine drops
+			vec2 on_card = vec2(float(slot % 2), float(slot / 2));
+			float round_it = textureLod(splash_tex, (clamp(UV, 0.045, 0.955) + on_card) * 0.5, 3.6).r;       // not the picture beside it
+			float whole = smoothstep(0.30, 0.66, round_it);
+			float lasts = mix(1.05, 0.72, about.w);
+			float drops = fine_drops(UV, on_card, vec2(190.0, 130.0), pixel_m, age, lasts, slot);
+			drops = max(drops, fine_drops(UV, on_card, vec2(110.0, 77.0), pixel_m, age, lasts, slot + 7));
+			drops = max(drops, 0.8 * fine_drops(UV, on_card, vec2(330.0, 226.0), pixel_m, age, lasts, slot + 13));
+			// and a breath of the finest spray between them
+			float breath = 0.34 * smoothstep(0.05, 0.60, round_it) * left;
+			alpha = mix(alpha, max(alpha * mix(0.10, 1.0, whole), 1.0 - (1.0 - drops) * (1.0 - breath)), near);
+			water.g = mix(water.g, max(water.g, 0.72 * (1.0 - whole)), near);
+		}
+		alpha *= (slot == 3 ? 0.85 : 0.96) * (1.0 - smoothstep(0.82, 1.0, age));
+		alpha *= smoothstep(0.004, 0.03, UV.y) * smoothstep(0.0, 0.02, 0.5 - abs(UV.x - 0.5));          // nor a line of it along the card's edge
 		color = lit * shade * mix(0.30, 1.18, smoothstep(0.20, 0.90, water.g)) * mix(0.74, 1.06, smoothstep(0.0, 0.55, up01));
 		// lumps and hollows larger than a finger: they go along with the water, as all in these pictures does
 		float lump = texture(ripple_tex, UV * vec2(0.30, 0.17) + foot.xz * 0.37 + about.x * 0.21).b * 0.6 + texture(ripple_tex, UV * vec2(0.75, 0.31) + foot.zx * 0.19).b * 0.4;

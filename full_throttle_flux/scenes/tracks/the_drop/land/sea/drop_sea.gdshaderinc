@@ -66,7 +66,11 @@ vec4 land_mirrored(vec3 from, vec3 way, float rough) {
 		t *= 1.85;
 	}
 	there /= weight;
+#ifdef STORM
+	vec3 lit = there.g * (sky_light + sun_light * 0.45);      // red has the clear day's sunny sides and shadows in it
+#else
 	vec3 lit = there.r * sun_light + there.g * sky_light;
+#endif
 	lit = mix(sea_haze.rgb, lit, exp(-there.a * sea_haze.a));
 	float soft = 0.02 + rough * 0.5;
 	return vec4(lit, smoothstep(-soft, soft, most));

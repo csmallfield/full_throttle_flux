@@ -124,6 +124,8 @@ var _change_time: float = 20.0
 
 var _sky_base := {}          # the track's authored values of the sky keys
 var _env_base := {}          # ...and of the WorldEnvironment fog keys
+var _sky_material_base := {} # ...and, once a weather changes them, of the sky's material and the sun
+var _sun_base := {}
 var _env_tween: Tween
 var _sky_tween: Tween
 var _published := {}         # uniform name -> last value sent
@@ -191,6 +193,8 @@ func _exit_tree() -> void:
 	if _env_tween and _env_tween.is_valid():
 		_env_tween.kill()
 	_restore_env_fog()
+	_restore(_sky_material(), _sky_material_base)
+	_restore(_sun(), _sun_base)
 	# Globals outlive the scene: leave menus and the next track dry and clean.
 	wetness = 0.0
 	frost = 0.0
@@ -347,6 +351,8 @@ func _apply_sky(preset: WeatherPreset, instant: bool) -> void:
 	_apply_env_fog(preset, instant)
 	if sky == null:
 		return
+	var material_target := _target_for(_sky_material(), _sky_material_base, preset.sky_material_values, "shader_parameter/")
+	var sun_target := _target_for(_sun(), _sun_base, preset.sun_values)
 	for k in preset.sky_values:       # what no other weather changes is still the track's own
 		if not _sky_base.has(k):
 			_sky_base[k] = sky.get(k)
@@ -389,10 +395,44 @@ func _apply_sky(preset: WeatherPreset, instant: bool) -> void:
 	if instant or preset.sky_transition_time <= 0.0:
 		for k in target:
 			sky.set(k, target[k])
+		_restore(_sky_material(), material_target)
+		_restore(_sun(), sun_target)
 		return
 	_sky_tween = sky.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
 	for k in target:
 		_sky_tween.tween_property(sky, k, target[k], preset.sky_transition_time)
+	for k in material_target:
+		_sky_tween.tween_property(_sky_material(), k, material_target[k], preset.sky_transition_time)
+	for k in sun_target:
+		_sky_tween.tween_property(_sun(), k, sun_target[k], preset.sky_transition_time)
+
+
+func _sky_material() -> ShaderMaterial:
+	if world_env == null or world_env.environment == null or world_env.environment.sky == null:
+		return null
+	return world_env.environment.sky.sky_material as ShaderMaterial
+
+
+func _sun() -> DirectionalLight3D:
+	return sky.get_node_or_null(sky.sun) as DirectionalLight3D if sky else null
+
+
+## What `of` should get in a weather with these values: them, and the track's own for all that an earlier weather has changed.
+func _target_for(of: Object, base: Dictionary, values: Dictionary, prefix := "") -> Dictionary:
+	if of == null:
+		return {}
+	for k: String in values:
+		if not base.has(prefix + k):
+			base[prefix + k] = of.get(prefix + k)
+	var target := base.duplicate()
+	for k: String in values:
+		target[prefix + k] = values[k]
+	return target
+
+
+func _restore(of: Object, values: Dictionary) -> void:
+	for k in values:
+		of.set(k, values[k])
 
 
 # ============================================================================

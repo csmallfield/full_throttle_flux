@@ -48,6 +48,12 @@ uniform float forest_paint = 0.0;              // 1: draw the forest itself, for
 uniform vec3 forest_dark : source_color = vec3(0.13, 0.19, 0.17);
 uniform vec3 forest_snow : source_color = vec3(0.62, 0.68, 0.70);
 
+#ifdef FAR_LAND
+group_uniforms storm;
+uniform float flat_light = 0.0;                // 1: under a storm's sky, without the sun's shadows that are painted into shape_map (drop_storm.gd)
+uniform sampler2D open_map : filter_linear_mipmap_anisotropic, repeat_disable, hint_default_white;    // how open it lies to the sky (make_storm_light.py)
+#endif
+
 group_uniforms sea;
 uniform float sea_level = -66.2;
 uniform float shore = 1.0;                     // 0: no wet stone or ice
@@ -226,6 +232,13 @@ void fragment() {
 	}
 
 	float open_sky = shape.b;
+#ifdef FAR_LAND
+	if (flat_light > 0.0) {
+		// light comes from all of a storm's sky: no side of a mountain is the sunny one, and only hollows are darker
+		open_sky = mix(open_sky, texture(open_map, at.xz / map_size + 0.5).r, flat_light);
+		normal = normalize(mix(normal, vec3(0.0, 1.0, 0.0), 0.6 * flat_light));
+	}
+#endif
 	color *= mix(mix(shade_tint, vec3(0.6), rock), vec3(1.0), open_sky);
 	color *= 1.0 - 0.3 * env_wetness * rock;
 	// small bumps average out with distance; the highlight they spread has to widen instead

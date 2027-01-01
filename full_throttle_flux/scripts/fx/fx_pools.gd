@@ -69,6 +69,8 @@ func _ready() -> void:
 	var quality := FxSettings.active()
 	for path in PRESETS:
 		var pr := load(path) as FxParticlePreset
+		if presets.size() == Kind.POWDER and env.weather and env.weather.kicked_snow:
+			pr = env.weather.kicked_snow
 		if pr == null:
 			pr = FxParticlePreset.new()
 		presets.append(pr)
@@ -173,6 +175,10 @@ func _apply_look(pr: FxParticlePreset, mat: ShaderMaterial) -> void:
 	mat.set_shader_parameter("normal_strength", pr.normal_strength)
 	mat.set_shader_parameter("backlight", pr.backlight)
 	mat.set_shader_parameter("emission_boost", pr.emission_boost)
+	if pr.torn_by:
+		mat.set_shader_parameter("torn", true)
+		mat.set_shader_parameter("torn_by", pr.torn_by)
+		mat.set_shader_parameter("torn_m", pr.torn_m)
 
 
 static func _carrier_material(pr: FxParticlePreset) -> ParticleProcessMaterial:

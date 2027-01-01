@@ -1,7 +1,9 @@
-[gd_resource type="Resource" script_class="WeatherPreset" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="WeatherPreset" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/weather_preset.gd" id="1_weather"]
 [ext_resource type="Resource" path="res://scenes/tracks/the_drop/weather/drop_storm_snow.tres" id="2_look"]
+[ext_resource type="Texture3D" path="res://scenes/tracks/the_drop/weather/drop_veils.res" id="3_veils"]
+[ext_resource type="Resource" path="res://scenes/tracks/the_drop/weather/drop_kicked_snow.tres" id="4_kicked"]
 
 [resource]
 script = ExtResource("1_weather")
@@ -37,6 +39,15 @@ sky_values = {
 "ambient_energy": 0.86,
 "sun_tint": Color(0.62, 0.9, 1.4, 1)
 }
+sky_material_values = {
+"sun_disk_energy": 0.0,
+"mie_strength": 0.0,
+"halo_strength": 0.8,
+"silver_lining": 0.3
+}
+sun_values = {
+"light_specular": 0.0
+}
 environment_values = {
 "adjustment_saturation": 0.95,
 "ambient_light_color": Color(0.7, 0.79, 0.88, 1),
@@ -48,6 +59,8 @@ lull_fog = 0.27
 precip_look = ExtResource("2_look")
 glitter = false
 snow_veils = 0.36
+veil_noise = ExtResource("3_veils")
+kicked_snow = ExtResource("4_kicked")
 snow_drift = 0.85
 no_drift_below = -62.0
 sea_storm = 3.0

@@ -42,6 +42,9 @@ var fine_far := false
 var _own: PrecipLook      # the weather's own look, if it has one
 var _way := Vector3.FORWARD
 var _gone := 0.0
+var _air_snow: Texture3D
+var _air_at := Vector3.ZERO
+var _air_gone := 0.0
 
 var _cam_prev := Vector3.INF
 var _cam_vel := Vector3.ZERO
@@ -185,7 +188,27 @@ func _stream(delta: float) -> void:
 		far_mat.set_shader_parameter("wind_mps", env.wind_speed)
 		far_mat.set_shader_parameter("eye", far.global_position)
 		far_mat.set_shader_parameter("no_drift_below", w.no_drift_below)
+	_fly_through_air(w.veil_noise if veils > 0.0 else null, delta)
 	far_mat.set_shader_parameter("streak", clampf(speed * look.shutter, 0.0, look.max_length) * 0.5)
+
+
+## The veils cut from a cube of blown snow (WeatherPreset.veil_noise): where the camera is in the air, which the wind carries along.
+func _fly_through_air(snow: Texture3D, delta: float) -> void:
+	if snow != _air_snow:
+		_air_snow = snow
+		far_mat.set_shader_parameter("has_air", snow != null)
+		far_mat.set_shader_parameter("air_snow", snow)
+	if snow == null:
+		return
+	var with := env.wind_direction
+	var v := Vector3(_cam_vel.x * with.x + _cam_vel.z * with.y - env.wind_speed, _cam_vel.y, _cam_vel.z * with.x - _cam_vel.x * with.y)
+	var speed := v.length()
+	_air_at += v * delta
+	_air_gone = fposmod(_air_gone + speed * delta, 34.0 * 64.0)      # SHEET_M in the shader
+	far_mat.set_shader_parameter("air_at", _air_at)
+	far_mat.set_shader_parameter("air_gone", _air_gone)
+	far_mat.set_shader_parameter("air_way", v / speed if speed > 0.1 else Vector3.LEFT)
+	far_mat.set_shader_parameter("air_rush", smoothstep(40.0, 80.0, speed))
 
 
 ## Per-kind look, from its PrecipLook (resources/weather/precip).

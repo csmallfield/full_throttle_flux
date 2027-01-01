@@ -28,7 +28,8 @@ One subagent at a time; the lead session checks each phase in the game and commi
 |---|---|---|
 | A | First look: sky, snow and sea together, good enough to judge the mood | done |
 | B | Sea: waves from the crest less even and with more white water, spray at the foot of the drop as a highlight of the lap, spray on cliffs that looks like water, water by the road's wall, shore and ice | done |
-| C | Sky, snow and sound: no brush strokes in the blown snow, no moon and bright patch at the start, far mountains and the sea's mirror picture in storm light, snow off ridges and treetops, wind and surf to hear; speed; all checks | |
+| C1 | Picture: no brush strokes in the blown snow, no moon and bright patch at the start, far mountains and the sea's mirror picture in storm light, snow off ridges and treetops, finer drops at the foot | done |
+| C2 | Sound: wind and surf to hear. Then speed and all checks | |
 
 **The user on phase A (2027-01-01):** the mood is right, and it should **not** get wilder: keep how dense the snow is and how far one sees. They like the list of improvements above. A race on The Drop starts in the clear day or the storm **at random, for now**; no row in the menu.
 
@@ -107,7 +108,8 @@ Single frames of 0.2 to 1.1 s came in 4 of 9 storm races and 2 of 8 on the clear
 ### After phase A
 
 - **Random weather:** `random_weather` in `resources/track_fx/the_drop_environment.tres` lists the clear day and the storm, each as likely. `EnvironmentState.install(..., true)` picks, and only the race modes ask for it; tools that install it themselves still get the default. A restart picks again. **Tests of a race must name their weather:** `FTF_WEATHER=snow_the_drop` is the clear day, `FTF_WEATHER=storm_the_drop` the storm.
-- **Bug found by the user: a clear circle around the ship in the snow on the road.** The streaming snow is drawn over the finished picture from its depth, and was left out close to the camera so that it wouldn't lie on the ships. Now the road's own shader (`shaders/track/track_surface.gdshader`) draws the nearest part, which runs under the ships, and hands over to `precip_far.gdshader` between 10 and 24 m. Both use the same pattern, `shaders/env/snow_drift.gdshaderinc`; change it there. Close by, a stream is many thin threads, so the markings on the road stay readable. The shared shader values are `env_snow_drift` and `env_drift_mps`.
+- **Bug found by the user: a clear circle around the ship in the snow on the road.** The streaming snow is drawn over the finished picture from its depth, and was left out close to the camera so that it wouldn't lie on the ships. Now the road's own shader (`shaders/track/track_surface.gdshader`) draws the nearest part, which runs under the ships, and hands over to `precip_far.gdshader` further out. Both use the same pattern, `shaders/env/snow_drift.gdshaderinc`; change it there. Close by, a stream is many thin threads, so the markings on the road stay readable. The shared shader values are `env_snow_drift` and `env_drift_mps`.
+- **The same bug once more, and its real cause.** The user still saw a ring that wiped the road. `precip_far` is drawn on a cylinder of 30 m around the camera, and a road inside that hides it. The road's own part ended at 24 m, so from 24 to 30 m there was no snow at all. The fine threads close by also took away 60 % of it. Now the road draws it out to 36 m and hands over until 56 m, the threads keep the amount the same, and in the storm the cylinder is four times as tall, for roads that go steeply down. `tools/the_drop/snow_ring.gd` measures in the finished picture how much snow lies on the road by distance; run it after any change to this snow. **Nothing in `precip_far` can show on things closer than 30 m.**
 
 ### Phase B: the sea
 
@@ -180,3 +182,63 @@ That is no more than the storm took after phase A (5.96 to 6.36 ms): the new wav
 **Checked again by the lead session:** both wave checks (0.405 m and 0.365 m), clearance, two races each without a log: storm 6.13 and 6.29 ms GPU, clear day 5.48 and 5.44 ms, longest frame 15.4 ms; storm, clear day and Utopia with a log: no errors or warnings. Frames of 0.1 to 0.3 s came only in two of those three runs with a log (clear day and Utopia), not in the storm.
 
 **Left for C from this phase:** single drops close to the camera at the foot look like thick snowflakes; they should be stretched along their way or be finer.
+
+### Phase C1: the picture
+
+Same mood and, as far as it can be measured, the same amount of snow. No sound yet (C2).
+
+**Blown snow without brush strokes.** The veils were noise on a cylinder round the camera, which looks like strokes fanned across the sky. Now there is a cube of snow (`weather/drop_veils.res`, 7 MB) that was stirred like real air, with sheets, wisps and grain. `blown_snow()` in `precip_far.gdshader` cuts it into eight slices that stay where they are in the air: the camera comes up to them, they open and go past. So there is depth, nothing points at one place, and no cylinder shows.
+
+- On for a weather that has `veil_noise`. Without it the old veils are drawn, so no other weather changes.
+- Made by `python tools/the_drop/make_veils.py`, then `godot --path . -s res://tools/the_drop/bake_veils.gd` (this needs a window, without one the cube comes out empty).
+- How much: `snow_veils` in the preset as before, or `air_strength` in the shader. How large sheets and wisps are: the three numbers 790, 290 and 88 (metres) in `blown_snow()`.
+
+**No moon.** The storm's sky no longer draws the sun's disc or the glow round it, and the sun leaves no bright patch on the road. A faint, wide, lighter area in the cloud is left. The preset has two new lists for this, `sky_material_values` and `sun_values`. They are put back when the weather changes. The scene as a whole is as bright as before.
+
+**Storm light on what's far away.** The mountains' picture had the sun's shadows painted in. `make_storm_light.py` takes them out again (`far_open.png`), and `far_land.gdshader` uses that in the storm, with slopes that are lit from all of the sky instead of from one side (`flat_light`). The land mirrored in the sea no longer has sunny sides either. Haze is as it was. `drop_storm.gd` turns this on and off.
+
+**Snow off ridges, cliffs and treetops.** New: `land/drop_plumes.gd` and `drop_plumes.gdshader`. 314 places (95 ridges, 69 cliffs, 150 groups of trees), each one card along the wind with the same snow on it as in the air, so neighbours join to one torn sheet. A gust brings more of it, here sooner and there later; in a lull about a fifth is left. No particles.
+
+- `python tools/the_drop/make_plumes.py` picks the places (40 seconds): crests as the wind sees them, that a race camera can see, and whose snow doesn't fly through the road's space. `--preview DIR` draws a map. Run it again after changes of the land, the forest or the track.
+- How thick, wide and bright: `thick`, `wide`, `bright` in the shader, for ridges, cliffs and trees. If `wide` changes, change it in `make_plumes.py` too, which checks the road's space with it.
+
+**Finer drops at the foot.** Close by, the picture's drops were blobs as large as a hand. Now `fine_drops()` in `drop_storm_burst.gdshader` puts drops of 5 to 15 cm there, most of them small, drawn out along the way they fly, as many as the picture has water. Thick water stays as it was, and so does everything further off. `drop_m` is half their thickness, `drop_shutter` how far they are drawn out. Thin lines along the cards' upper edge, which phase B had too, are gone.
+
+**Snow that ships throw up.** Found in the review: behind other ships at the top of the drop it was a heap of round white balls. A weather can now bring its own look for it (`kicked_snow` in the preset, read as a race starts). The storm's is `weather/drop_kicked_snow.tres`: paler, gone sooner, carried off by the wind, and torn by the same cube of snow as the veils (`torn_by`, in `shaders/fx/dust_puff.gdshader`). Dust, spray and the snow on other tracks are as before.
+
+**Costs.** Races of 80 s with 8 ships at 1920x1080 and shadows, in turn, without a log file (RTX 3080), with the lead session's change of the snow on the road in it:
+
+| | GPU | Half of all frames under | 95 % under | Longest |
+|---|---|---|---|---|
+| Storm | 6.33, 6.16, 6.31 ms | 7.7 to 8.3 ms | 10.9 ms | 14.8, 14.8, 18.7 ms |
+| Storm before C1 | 6.39 ms | 7.7 ms | 10.2 ms | 14.1 ms |
+| Clear day | 5.45, 5.44, 5.45 ms | 6.4 to 6.5 ms | 10.2 ms | 13.5, 16.2, 14.6 ms |
+| Clear day before C1 | 5.40 ms | 6.4 ms | 10.0 ms | 14.5 ms |
+
+With the new snow behind the ships, in the lead session's check afterwards: storm 6.38, 6.48 and 6.46 ms, longest frame 13.6, 15.3 and 14.9 ms; clear day 5.42 ms, 14.5 ms; Utopia in heavy snow 3.81 ms, 14.2 ms. No errors or warnings in the logs of all three.
+
+So the new picture costs about nothing. One of the three storm races had a single frame of 18.7 ms, which is above the goal. A first round isn't in the table, because another Godot was running then (storm 6.61 ms now and 6.76 ms before, longest frame 19.9 and 19.3 ms; clear day 5.50 and 5.47 ms).
+
+**Checked.**
+
+- Clear day (16 pictures) and Utopia in heavy snow (9 pictures), before and after: the same in every pixel, but for one to three pixels by 1 of 255 in a few of them. The old version does that between two runs of its own too. In one run one clear-day picture (6,300 m) had 930 pixels that differed, nearly all by a few steps at most; the next run was the same as before again.
+- Amount of blown snow: how much brighter the veils make the upper part of the picture, over 13 views from the road: 10.4 of 255 before, 10.5 now. The brightest spots are a little less bright than before.
+- Average brightness of 20 pictures in five groups, before and after: no group changed by more than 3 of 255.
+- Plumes: of 36 places all round the lap, with the gust rising or falling, they change more than 2 % of the picture at 14: the start and finish straight, 600 to 800 m, 2,200 m, 3,200 m, 3,800 to 4,000 m, and 5,800 to 7,000 m.
+- Clear day, storm, clear day without leaving the level: light, sky, far mountains, sea and floes come back. Longest frame after the change 16.9 ms.
+- `check_clearance.gd`: 729 meshes, 0 intrusions. It doesn't know the plumes; `make_plumes.py` checks those itself.
+- Two storm races with a log file, one of them with everything in its final state: no errors, no warnings.
+- The snow on the road (`snow_ring.gd`): PASS, least 90 % of the average.
+- The waves and their map weren't touched, so the wave checks weren't run again.
+
+**Known faults.**
+
+- In some strong gusts a sheet straight ahead looks like a round puff of cotton for a moment (seen at 1,130 m).
+- In the strongest gusts haze hides the far ridges, so their plumes only show while a gust rises or falls.
+- A plume seen from behind its crest can look more like a small cloud than like something torn off (200 m and 3,800 m).
+- The storm light on the mountains is a small change: most of the time they are deep in haze.
+- Spray in front of snowy slopes is still white on white.
+
+**Not tested.** Other graphics settings, the close and nose views, the cameras after the finish, an exported build, a PC slower than an RTX 3080, a person driving it.
+
+**For C2.** `EnvironmentState.gust` (0 to 1) is what the snow, the haze and the plumes follow, so wind sounds can follow it too. Plumes aren't worth a sound of their own.
