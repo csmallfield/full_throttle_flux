@@ -13,7 +13,7 @@
  "units": "m",
  "range": [
   -130.0,
-  452.0
+  514.0
  ],
  "edge": "clamp",
  "filter": "bilinear",

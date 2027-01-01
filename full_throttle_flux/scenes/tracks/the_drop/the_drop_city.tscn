@@ -4,12 +4,15 @@
 [ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/land/the_drop_land.tscn" id="2_land"]
 [ext_resource type="Script" path="res://scenes/tracks/the_drop/assets/forest/shared/drop_forest.gd" id="3_forest"]
 [ext_resource type="Resource" path="res://scenes/tracks/the_drop/assets/forest/drop_forest_places.res" id="4_places"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/assets/supports/drop_supports.scn" id="5_supports"]
 
 [node name="DropCity" type="Node3D"]
 
 [node name="DropLand" parent="." instance=ExtResource("2_land")]
 
 [node name="TheDrop_Layout" parent="." instance=ExtResource("1_layout")]
+
+[node name="DropSupports" parent="." instance=ExtResource("5_supports")]
 
 [node name="Forest" type="Node3D" parent="."]
 script = ExtResource("3_forest")

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Where on the lap the summit tower can be seen from the race camera: rays from the chase camera to eight heights up
-## the tower, stopped by the ground, the road and the walls (not by other ships), and then by the forest too.
+## the tower, stopped by the ground, the road, its walls and its supports (not by other ships), and then by the forest too.
 ##   godot --headless --path . -s res://tools/the_drop/tower_view.gd -- [step, default 50] [save=<views.json>]
 ## Prints per lap metre: how much of the tower's height is in the clear, how much of that is in the picture, both again with
 ## the trees, and where it stands in the picture (0,0 = the middle, 1 = the edge; "out" = outside the frame). A tree stops a ray that
@@ -29,6 +29,8 @@ func _initialize() -> void:
 		var made: Array = node.get_meshes()
 		if made.size() == 2:
 			_solid(made[1], node.global_transform * (made[0] as Transform3D))
+	for node in track.find_children("d????_near", "MeshInstance3D", true, false):      # the track's supports
+		_solid(node.mesh, node.global_transform)
 	await physics_frame
 	await physics_frame
 	var tower: Node3D = track.find_child("td_summit_Tower", true, false)

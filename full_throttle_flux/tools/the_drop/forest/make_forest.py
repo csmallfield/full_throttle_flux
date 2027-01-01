@@ -31,7 +31,7 @@ from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.dirname(HERE))
-from make_land import CFG, CELL, SEA, SIZE, Track, fbm, sample, smoothstep      # noqa: E402
+from make_land import CFG, CELL, SEA, SIZE, Track, fbm, sample, smoothstep, summit_hill      # noqa: E402
 
 CF = json.load(open(os.path.join(HERE, "forest_config.json"), encoding="utf-8"))
 OUT = os.path.join(ROOT, "recipes", "the_drop_forest", "fields")
@@ -139,7 +139,8 @@ def views(H):
     passes = wave < np.quantile(wave, v["near_share"])
     for r, may in zip(rows, passes):
         cam = np.array(r[1:4], float)
-        for h in sorted(r[10])[v["skip"]:]:
+        # the lowest height may hide behind trees. Where the tower is clear from 72 m up, that is the one at 40 m, which lies inside its hill and isn't listed
+        for h in sorted(r[10])[0 if r[10] and min(r[10]) == 72 else v["skip"]:]:
             keep_under(top, H, cam, tower + [0, h, 0], v["half_m"], v["crown_m"], v["near_m"], may, 1e9)
     tall = np.tan(np.radians(82.5 / 2))
     sea = 0
@@ -329,13 +330,12 @@ def main():
     under = G - C[which, 1].reshape(N, N)
     tall = beside * smoothstep(t["tall_m"][1] + 14, t["tall_m"][1], near) * smoothstep(-t["tall_drop_m"], -t["tall_drop_m"] + 8, under) * smoothstep(0.28, 0.5, growth) * ground * salt
     cover *= smoothstep(0.02, 0.45, growth) * ground * salt
-    # the tower's own hill stays open
+    # no trees among the tower's buildings; rocks stay clear of its walls and of the yard in front of it
     tw = CFG["tower"]
-    ty = np.radians(tw["yaw_degrees"])
-    tx, tz = X - tw["x"], Z - tw["z"]
-    oval = np.hypot((tx * np.cos(ty) - tz * np.sin(ty)) / (tw["half_m"][0] + 22), (tx * np.sin(ty) + tz * np.cos(ty)) / (tw["half_m"][1] + 22))
-    cover *= smoothstep(1.0, 1.25, oval)
-    room = np.where(oval < 1.0, 0.0, room)
+    tx, ty = summit_hill.model_axes(tw, X, Z)
+    cover *= smoothstep(1.1, 1.4, summit_hill.rim(tx, ty))
+    clear = np.maximum(smoothstep(12, 8, summit_hill.away_from_walls(tw, X, Z)[0]), (np.abs(tx - 24) < 75) & (ty < -60) & (ty > -125))
+    room = np.where(clear > 0, 0.0, room)
     inside = cover > 0.45
     edge = np.where(inside, ndi.distance_transform_edt(inside), -ndi.distance_transform_edt(~inside)) * PX
     edge = ndi.gaussian_filter(np.clip(edge, -64, 64), 0.7)
@@ -375,6 +375,8 @@ def main():
     face = smoothstep(0.6, 0.9, bare) * smoothstep(110, 60, near) * smoothstep(33, 40, steep)
     rim = smoothstep(0.15, 0.4, cliff) * (1 - smoothstep(0.75, 0.95, cliff))
     outcrop = np.clip(0.9 * lines + 0.55 * rim * smoothstep(-0.2, 0.8, unit[1]) + 0.8 * face, 0, 1)
+    # the tower's hill has crags of its own (make_land.py). The large pieces' snow skirts stood out of its round ground like plinths
+    outcrop *= smoothstep(1.6, 1.9, summit_hill.rim(tx, ty))
     over = G - SEA
     foot = cKDTree(ice_foot())
     away = foot.query(np.stack([X.ravel(), Z.ravel()], 1))[0].reshape(N, N)

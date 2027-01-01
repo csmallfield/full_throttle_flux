@@ -30,8 +30,9 @@
 	"about_drifts": "wind_degrees: where the wind blows to, 0 = north (-z), 90 = east. As the weather's own wind.",
 	"drifts": {"wind_degrees": 40, "big_m": 1.5, "small_m": 0.35},
 
-	"about_tower": "Where td_summit_Tower stands (its own z = 0 at y) and how it's turned; half_m: its oval of hill. The layout must say the same.",
-	"tower": {"x": 1255, "y": 450, "z": 350, "yaw_degrees": 108, "half_m": [156, 124], "blend": 2.2, "quiet_m": [170, 420]},
+	"about_tower": "Where td_summit_Tower stands (its own z = 0 at y) and how it's turned. The layout must say the same. Its hill is tower/summit_hill.py, exact up to true_to times the oval round the buildings (152 x 126 m to a side), gone at blend; falls_m: how far it drops in between for each oval. crags: [x, y, reach, height] of rock in the model's own axes (x right, y back, metres). bank_m: how high snow lies against the walls.",
+	"tower": {"x": 1255, "y": 450, "z": 350, "yaw_degrees": 108, "true_to": 0.95, "blend": 2.1, "falls_m": 26, "bank_m": 1.5, "quiet_m": [150, 420],
+		"crags": [[70, -20, 17, 6], [80, -42, 14, 7], [98, -28, 13, 6], [-36, -68, 14, 4.5], [-96, -40, 15, 6], [-112, 6, 16, 7], [-82, 50, 15, 6.5], [-30, 76, 17, 7], [66, 70, 17, 8], [112, 34, 18, 8], [135, -10, 18, 9], [22, 104, 24, 9], [-120, 70, 22, 9], [128, 90, 24, 10], [125, -78, 20, 7]]},
 
 	"about_sea": "make_sea.py. step_m: the sea map's points. calm: how much of the open water upwind is taken away round the road's low stretch (and half as much of the coast's own waves), calm_m: over how many metres. sea_clearance.py says whether it's enough. mirror_px: the picture of the land that the sea mirrors.",
 	"sea": {"step_m": 4, "calm": 0.55, "calm_m": 120, "mirror_px": 1024},

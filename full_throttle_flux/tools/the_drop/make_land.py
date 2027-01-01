@@ -46,6 +46,9 @@ from scipy import sparse
 from scipy.sparse.linalg import splu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "tower"))
+import summit_hill      # noqa: E402
+
 CFG = json.load(open(os.path.join(HERE, "land_config.json"), encoding="utf-8"))
 TEXTURES = os.path.normpath(os.path.join(HERE, "..", "..", "scenes", "tracks", "the_drop", "land", "textures"))
 FIELDS = os.path.normpath(os.path.join(HERE, "..", "..", "recipes", "the_drop", "fields"))
@@ -547,6 +550,46 @@ def rock_forms(X, Z, H, where):
     return np.where(where > 0, np.where(bare > 0, H1, np.minimum(H1, H)), H)
 
 
+def summit(X, Z, H):
+    """The hill the tower's footings were made for (tower/summit_hill.py), run out into the mountain round it, with crags on its flanks."""
+    tower = CFG["tower"]
+    x, y = summit_hill.model_axes(tower, X, Z)
+    rim = summit_hill.rim(x, y)
+    near = rim < tower["blend"] + 0.05
+    x, y, r = x[near], y[near], rim[near]
+    k = np.minimum(1.0, tower["true_to"] / np.maximum(r, 1e-6))      # further out the edge's height carries on, falling slowly
+    hill = tower["y"] + summit_hill.natural(6 + (x - 6) * k, -12 + (y + 12) * k) - np.maximum(r - tower["true_to"], 0) * tower["falls_m"]
+    out = H.copy()
+    out[near] += (hill - out[near]) * (1 - smoothstep(tower["true_to"] - 0.25, tower["blend"], r))
+    away, _, _ = summit_hill.away_from_walls(tower, X[near], Z[near])
+    crag = np.zeros(len(r))
+    for cx, cy, reach, high in tower["crags"]:
+        crag = np.maximum(crag, high * np.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (reach * reach)))
+    XN, ZN = X[near][None], Z[near][None]
+    lumps = ridged(XN, ZN, 34.0, 4, 0.55, SEED + 211)[0] * 1.5 + 0.35 * fbm(XN, ZN, 11.0, 2, 0.5, SEED + 213)[0]
+    out[near] += crag * smoothstep(0.42, 0.66, lumps * np.minimum(crag / 3.0, 1.0)) * smoothstep(3.0, 9.0, away)
+    return out
+
+
+def wall_drifts(X, Z, H):
+    """Snow banked against the tower's buildings: long on the side away from the wind, a scoured hollow and a low bank on the other."""
+    tower = CFG["tower"]
+    near = np.hypot(X - tower["x"], Z - tower["z"]) < 230
+    away, dx, dz = summit_hill.away_from_walls(tower, X[near], Z[near])
+    x, y = summit_hill.model_axes(tower, X[near], Z[near])
+    a = np.radians(CFG["drifts"]["wind_degrees"])
+    lee = dx * np.sin(a) - dz * np.cos(a)
+    uneven = np.clip(0.8 + 1.3 * fbm(X[near][None], Z[near][None], 19.0, 3, 0.5, SEED + 217)[0], 0.1, 1.6)
+    reach = 3.4 + 3.6 * np.clip(lee, 0, 1)
+    bank = tower["bank_m"] * (0.55 + 0.45 * lee) * np.exp(-(away / reach) ** 2) * uneven
+    bank -= 0.45 * np.clip(-lee, 0, 1) * np.exp(-((away - 5.5) / 2.2) ** 2)
+    # kept clear: the quay and its yard, and the ground before the rear gate
+    clear = np.maximum(smoothstep(-58, -66, y) * smoothstep(90, 78, x) * smoothstep(-40, -30, x), smoothstep(42, 50, y) * smoothstep(24, 18, np.abs(x - 28)))
+    out = H.copy()
+    out[near] += bank * (1 - clear) * (away > 0)
+    return out
+
+
 def shore(X, Z, H, where):
     """A low bluff of rock and ice along the sea, broken into points and coves. Rounded: the mesh has a point every 2 m, and
     a joint or a step narrower than that shows as a crease."""
@@ -811,19 +854,12 @@ def main():
         floor = 0.25 / (np.sqrt(2 * np.pi) * s)     # about a quarter of what one straight stretch gives on its line
         H += num / np.maximum(den, floor)
 
-    # the tower stands on its own oval of snowy hill: the ground laps a little over the oval's rim and stays under it inside
-    a = np.radians(tower["yaw_degrees"])
-    ox, oz = X - tower["x"], Z - tower["z"]
-    lx, lz = ox * np.cos(a) - oz * np.sin(a), ox * np.sin(a) + oz * np.cos(a)
-    oval = np.hypot(lx / tower["half_m"][0], lz / tower["half_m"][1])
-    want = tower["y"] - 3.2 + 4.6 * smoothstep(0.88, 1.03, oval)
-    H += (want - H) * (1 - smoothstep(1.02, tower["blend"], oval))
-
     # up to full size
     n2, X2, Z2 = grid(SIZE, CELL)
     H = sample(H, SIZE, work, X2, Z2, 3)
     road2 = sample(road, SIZE, work, X2, Z2)
     H += fbm(X2, Z2, 26.0, 3, 0.5, SEED + 17) * CFG["bumps_m"] * smoothstep(30, 80, road2)
+    H = summit(X2, Z2, H)
 
     # 7. clearance. The ceiling starts 5 m outside the envelope: the pieces along the road are drawn 4 m apart from afar
     _, cf, rf, uf = track.fine(1.0)
@@ -853,7 +889,8 @@ def finish(track, H, far_h, road2, top):
     _, X2, Z2 = grid(SIZE, CELL)
 
     # 8. rock
-    lone = smoothstep(tower["half_m"][0] * 1.05, tower["half_m"][0] * 1.7, np.hypot(X2 - tower["x"], Z2 - tower["z"]))
+    away, _, _ = summit_hill.away_from_walls(tower, X2, Z2)      # nothing is cut away under the tower's footings
+    lone = smoothstep(9, 42, away)
     inland = smoothstep(8, 130, np.minimum(SIZE / 2 - np.abs(X2), SIZE / 2 - np.abs(Z2)))     # the rim stays as the far land has it
     # from 34 m off the centreline: the ground right under the road stays, so no gap opens there
     H = rock_forms(X2, Z2, H, smoothstep(33, 38, road2) * lone * inland)
@@ -861,6 +898,7 @@ def finish(track, H, far_h, road2, top):
     # 9. shore and drifts
     H = shore(X2, Z2, H, smoothstep(36, 70, road2) * inland)
     H = drifts(X2, Z2, H, smoothstep(38, 90, road2) * (0.15 + 0.85 * lone) * inland)
+    H = wall_drifts(X2, Z2, H)
     H = np.minimum(H, top)
     H = np.maximum(H, CFG["sea_bed_m"])
     # no specks of land out at sea
@@ -871,7 +909,7 @@ def finish(track, H, far_h, road2, top):
 
     save("terrain", H, SIZE, CELL, "The Drop's ground, made by tools/the_drop/make_land.py.")
     save("far_land", far_h, FAR_SIZE, FAR_FINE, "The land beyond The Drop's core map, made by tools/the_drop/make_land.py. bake_land.gd makes it a mesh; no height term reads it.")
-    core_map(H, lone)
+    core_map(H, smoothstep(0.5, 4.0, away))
     far_map(far_h, H)
     report(track, H)
     if preview:

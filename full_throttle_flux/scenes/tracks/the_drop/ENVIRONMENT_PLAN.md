@@ -21,7 +21,7 @@ Approved by the user on 2026-12-31. A lead session runs one subagent per phase, 
 - The road is banked and offset from the spline (`groundGeo`'s own transform, `road_xf`), so measure undersides from the real meshes, not the spline.
 - Clearance: nothing inside ±31 m sideways of the centreline, 2 m below to 19 m above, in the road's banked frame (`tools/utopia/check_clearance.gd`; it can't see the forest and rocks, which have their own check: `tools/the_drop/forest/check_forest.gd`).
 - Terrain, trees and water must not collide with ships or change physics.
-- Tower game package: `asset_experiments/building_03/game/export/summit_tower/` (git-ignored; copy, never edit there). Its base includes an oval of snowy hill, 304 x 252 m at the rim, origin at the footprint's middle at z = 0.
+- Tower game package: `asset_experiments/building_03/game/export/summit_tower/` (git-ignored; copy, never edit there). Since phase 6 the level has its own version, without the oval of snowy hill, rebuilt by `tools/the_drop/tower/` (phase 6). Origin still at the footprint's middle at z = 0.
 - World builder: `D:\01_github\01_godot\worldbuilder`, read-only. Copy what is needed into this project. No class names clash (40 there, 169 here).
 - Frame time: the world builder's oak forest takes 12.5-13.7 ms on high (RTX 3080, 1080p); a Utopia race took about 3.8 ms GPU. The forest here must be much lighter. Budgets are goals to report against, not gates. The GTX 1080 Ti minimum card cannot be tested here.
 
@@ -56,9 +56,11 @@ Each phase adds what the next one needs to know here.
    Needs numpy, scipy, numba and Pillow. `--preview DIR` draws maps (matplotlib), `--far-only` tries the mountains without saving, `--keep FILE.npz` and `--from FILE.npz` skip the slow first part while trying rock and shore. It prints the raised stretches; `land_report.json` has the gap under the road every 10 m of lap.
 3. `godot --headless --path . --import`, for the two pictures. Then `godot --headless --path . -s res://tools/the_drop/bake_land.gd` bakes the recipe into
    `land/drop_land_map.res` (8 MB) and `land/drop_far_land.scn` (3 MB); `-- far` bakes only the second. An exported build never bakes.
-4. The sea and its ice (phase 4), because they follow the shore: `python tools/the_drop/make_sea.py`, then
+4. The track's supports (phase 6), because they reach down to the land: `python tools/the_drop/supports/make_supports.py`, then
+   `godot --headless --path . -s res://tools/the_drop/supports/bake_supports.gd`.
+5. The sea and its ice (phase 4), because they follow the shore: `python tools/the_drop/make_sea.py`, then
    `godot --headless --path . -s res://tools/the_drop/bake_sea.gd`, then the wave check (`sea_clearance.gd` and `sea_clearance.py`, see phase 4).
-5. Check: `tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_7_live.tscn DropCity`,
+6. The forest (phase 5), then check: `tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_7_live.tscn DropCity`,
    `tools/the_drop/tower_view.gd` (where the tower shows), `tools/the_drop/shots.gd -- <outdir>` (pictures, weather on).
 
 To change the land, edit `land_config.json` (hand-placed heights, streams, raised stretches, cliffs, ridge sizes), not the baked files.
@@ -78,17 +80,16 @@ To change the land, edit `land_config.json` (hand-placed heights, streams, raise
 - Sea level **-66.2**. The lowest real road or wall point is -65.22 at (-502, 1293), so the gap is 0.98 m. The raw spline is misleading here: the
   road is tilted by its own transform and ends about 23 m lower.
 - Tower: `summit/td_summit_Tower` at (1255, 450, 350), yaw 108 degrees, scale 1. The model's front is -Z. The same numbers are in
-  `land_config.json` ("tower"), because the ground is shaped to its oval: change both.
+  `land_config.json` ("tower"), because the land itself is now the hill the buildings stand on: change both, and make the land, supports, sea and forest again.
 - It was first placed right behind the hairpin at (1235, 424, 232). There the walls of the road itself hid it on the whole climb. 118 m further
   south and 26 m higher it clears them.
-- Raised stretches, as of phase 4: over water at 1,980-2,040 (18 m), creeks at 2,210-2,340 (up to 32 m) and 2,610-2,710 (31 m), a hollow at 4,250-4,300 (15 m), the
+- Raised stretches, as of phase 4 (all on supports since phase 6): over water at 1,980-2,040 (18 m), creeks at 2,210-2,340 (up to 32 m) and 2,610-2,710 (31 m), a hollow at 4,250-4,300 (15 m), the
   north valley at 6,420-6,490 (16 m). Elsewhere the ground is mostly under 4 m below the envelope (median 0.8 m).
 
 **Known faults.**
 
 - The tower is hidden from 1,150 to 2,300: the ship's own walls are in the way. The land isn't, and no sensible hill is high enough.
 - Walls hide the ground close to the road on most of the lap, so what the player sees is what stands higher than the walls or lies far off.
-- The rim of the tower's own hill shows as a line from behind (phase 6).
 - Light snow draws faint blocky patches as well as flakes. They come from the shared far-snow shader, not from this level.
 - The sky is greyer than the concept's deep blue.
 
@@ -191,9 +192,6 @@ at race speed.
 **Reading the land from a script.** Read `land/drop_land_map.res` (`StreamedMap`): `height_at(x, z)` for the height, and `splat[0]` for the layers, four bytes a
 sample every 2 m in the order snow, rock, ice, unused. Rock there is what the shader draws, before ledges move its edge. Slope: the red and green of `map_shape.png`.
 
-**For phase 6 (tower hill).** Give the hill in the tower's package `drop_ground.tres`. It works from world position, but takes the normal and
-bareness from `map_shape.png`, so the hill must follow the core map's ground or it will be shaded as if it did. Not tried.
-
 **Checks on the final land.** Clearance: 605 meshes, 0 intrusions. The tower shows as much as before or slightly more at every place tested.
 A full race with 8 ships finished without errors or warnings in the log. A second `make_land.py` run gave the same bytes.
 
@@ -229,7 +227,7 @@ with it, so the ground costs about 0.67 ms. Of that the shader is about 0.2, its
   the hill and mountains mirrored from a picture made beforehand, the low road mirrored and the water dark under it, foam at the shore, wind lanes that break up the sun's glitter.
 - `Ice` (`drop_ice.scn`, 36 meshes, 122,639 triangles): an ice foot along 4.8 km of shore and 1,519 floes from 0.3 to 69 m wide, 24 of them over 15 m.
 
-**Making it again** (after any change to the land near the shore; step 4 under phase 1):
+**Making it again** (after any change to the land near the shore; step 5 under phase 1):
 
 1. `python tools/the_drop/make_sea.py` (`--preview DIR` draws a plan) writes to `.godot/the_drop_sea/`, which isn't kept. Also needs contourpy and shapely. Settings: "sea" and "ice" in `land_config.json`.
 2. `godot --headless --path . -s res://tools/the_drop/bake_sea.gd` writes `drop_sea_map.res` (7.0 MB) and `drop_ice.scn` (1.8 MB).
@@ -302,7 +300,7 @@ The single frames of 0.3-2.6 s in these runs came from the test: Godot's output 
 
 ### Phase 5: forest and rocks
 
-**What is there.** 178,969 trees and 16,169 rocks, drawn by the `Forest` node in `the_drop_city.tscn`. Positions are baked; nothing is worked out in the game.
+**What is there** (counts as of phase 5; phase 6 moved a few hundred, see `forest_report.json`). 178,969 trees and 16,169 rocks, drawn by the `Forest` node in `the_drop_city.tscn`. Positions are baked; nothing is worked out in the game.
 
 | Trees | | Rocks | |
 |---|---|---|---|
@@ -327,7 +325,7 @@ Snow lies on top and drifts against the foot, by the ground's height and slope t
 
 **Rebuild,** in this order, from the project folder (steps 1-5 only if the land or the sea changed):
 
-1. `tools/the_drop/make_land.py`, `bake_land.gd`, `sample_track.gd`, `make_sea.py`, `bake_sea.gd`
+1. `tools/the_drop/make_land.py`, `bake_land.gd`, `sample_track.gd`, `supports/make_supports.py`, `supports/bake_supports.gd`, `make_sea.py`, `bake_sea.gd`
 2. `tower_view.gd -- 10 save=res://tools/the_drop/view_samples.json`: the views to keep free
 3. `tools/the_drop/forest/make_rocks.gd` (headless): the rock meshes
 4. `python tools/the_drop/forest/make_forest.py`: the fields, about half a minute. It needs `.godot/the_drop_sea/`, which `make_sea.py` leaves
@@ -336,13 +334,13 @@ Snow lies on top and drifts against the foot, by the ground's height and slope t
 
 `recipes/the_drop_forest/fields/` (17 MB) is made by step 4, isn't needed by the game and is not in git (`.gitignore`).
 
-**Clearance: 0 intrusions.** `check_clearance.gd` only looks at `MeshInstance3D` and counts 640 meshes, as in phase 4: **it doesn't see the forest at all.** `check_forest.gd` tests the real triangles of the nearest
+**Clearance: 0 intrusions.** `check_clearance.gd` only looks at `MeshInstance3D` and counts 640 meshes, as in phase 4 (729 since phase 6): **it doesn't see the forest at all.** `check_forest.gd` tests the real triangles of the nearest
 version of every tree and rock near the road (18,490 and 1,067) against the envelope, and once more with 0.6 m for swaying: 0 both times. It also puts one tree in the road and must find it. Without that,
 a first version reported 0 because Jolt had run out of bodies (10,240 at most), so it now works in batches.
 
 **Views.** The bake keeps trees out of the rays in `view_samples.json`, except groups within 110 m of the camera on a tenth of the lap.
 
-- Tower, `tower_view.gd` every 10 m, eight heights each, in the picture and in the clear: 1,228 without trees, 1,157 with them (94 %). It is hidden completely only at 3,950 and 4,150-4,180.
+- Tower, `tower_view.gd` every 10 m, eight heights each, in the picture and in the clear: 1,228 without trees, 1,157 with them (94 %). Since phase 6 the lowest height lies inside the hill and never counts, so compare with the numbers there. It is hidden completely only at 3,950 and 4,150-4,180.
 - Sea from the race camera, 1,050-1,900: 99.4 % of the rays that reach it pass the trees.
 
 **Drawing.** `DropForest` uses rendering server instances without nodes, by squares, in three sorts (`DropForestMap`): near the road and seen from it, all versions; deep or hidden behind the walls, the last two; far, only the flat one.
@@ -370,12 +368,7 @@ To save more, look at rocks (about 0.5 ms), then at the third version of the tre
 
 **Loading, memory, size.** Loading takes about 0.9 s longer: 0.48 s for the places file and 0.42 s to build. Video memory: +635 MB. On disk: about 10 MB for the game, and 17 MB of fields.
 
-**For phase 6 (tower and supports).**
-
-- Raised stretches that need supports: 1,980-2,040, 2,210-2,340, 2,610-2,710, 4,250-4,300 and 6,420-6,490. The nearest trunk stands 32.6 m from the road's middle and the nearest rock 31.9 m, and few are nearer than 34 m. Wider footings: raise `room.plan_m` and bake again.
-- The tower's surroundings are bare on purpose: only stunted trees reach near it. If the tower's own hill replaces the ground, trees and rocks on it keep the old height. Bake again after the land's height map has changed,
-  or keep the forest out there with the `room` field.
-- New buildings aren't known to `tower_view.gd` or the forest.
+Trees and rocks keep off the tower's buildings and its yard, the large rocks off its whole hill: see phase 6.
 
 **For phase 7.** Nothing stands over the walls or above the road up to 19 m. Tall trees show over both walls at the start straight, 600-900, 6,000-6,300 and 6,900: high equipment there would hide them.
 
@@ -393,3 +386,68 @@ To save more, look at rocks (about 0.5 ms), then at the third version of the tre
 - Rocks are coarse from less than about 5 m. No race camera comes that near.
 - About half of the 857 shore boulders lie partly or wholly under water. They have no foam of their own.
 - The sea's mirror picture has no forest in it.
+
+### Phase 6: tower and supports
+
+**The hill.** The tower's package no longer has ground of its own. Its oval of snow is gone from the model, and the land has the same hill instead, so it is drawn with `drop_ground.tres` like the rest.
+
+- `tools/the_drop/tower/summit_hill.py` holds the hill the model was built on. `make_land.py` follows it to about 0.2 m under the buildings, then lets it run out into the mountain, with 15 crags (`crags` in `land_config.json`: x and y in the
+  model's metres, size, height) and drifts against the walls. `footprint.png` says where the walls are. The land now reaches 514 m.
+- Nearly all of the change is within 300 m of the tower. Small ones (99 % under 0.6 m) reach further, because the rivers and drifts are worked out again.
+- No trees on the hill. Boulders and scree lie there, but no outcrops or ribs: on such round ground their snow skirts stood out like plinths.
+
+**The model.** `patch_model.py` changes a copy of the film model, then the `building-assets` game steps run again. Position, look, materials and distances are as approved.
+
+- The brace through the balcony: the ties between the two raking girders are gone. A concrete beam in the ground between their shoes takes the spread. Two galleries that ran into a girder moved beside it, and a stair that ended in it is a caged ladder.
+- Red obstruction lights: on three roof masts, and at 165 m on corners. They are part of the mesh, with no light source, so they cost nothing. Windows and lights glow in the dark; in this level's daylight they are only just noticeable.
+- No loose pieces in the game version (28,042 checked). `summit_tower.glb` went from 58.9 to 54.2 MB.
+- Again: `bash tools/the_drop/tower/build_tower.sh <work folder>`, then `--import`. About 20 minutes. Needs Blender 5.0, `asset_experiments/building_03` and the skill. Only needed if `patch_model.py` changes.
+  Run once from start to end: the same GLB to the byte, textures the same but for the bake's noise. **If `footprint.png` changes by even a pixel, the land changes in small ways all over the map:** then make the land and everything after it again.
+
+**The supports.** `DropSupports` in `the_drop_city.tscn`. Each edge of the road is looked at by itself every 2 m, from its real underside:
+
+| Gap under the edge | What is built | How much |
+|---|---|---|
+| Up to 0.12 m | nothing | |
+| Up to 8 m | retaining wall with a white coping, pilasters, anchor plates and a snow bank | 6.6 km, both edges together |
+| More | steel edge girder on concrete piers, abutments at its ends | 4.5 km, 162 piers, tallest 36.2 m |
+| Low over the sea, 1,904-1,978 | sea wall with an ice foot | |
+
+So the piers stand on far more of the lap than the five raised stretches: nearly all of 1,080-2,740, 3,040-4,120 and 4,210-5,270, mostly under the outer edge only, where the road is cut into a slope. Piers are 26 m apart with one open edge and 36 m with two.
+A pier has one column per open edge and a crosshead that follows the road's bank and slope; with one column it runs into the hill. Tall single columns are strutted to the rock, pairs are braced. Three piers stand in the sea, on caissons with ice collars.
+
+- Rebuild, after every `make_land.py`: `make_supports.py` (`WHERE=1` lists problems), then `bake_supports.gd`. `dump_road.gd` first, only if the track changes. All in `tools/the_drop/supports/`, numbers in `supports_report.json`.
+- One material, `assets/supports/drop_supports.tres`. Its snow is drawn as the ground's and reads the ground's maps. **If `snow_*` in `drop_ground.gdshaderinc` changes, change it there too.**
+- 45 pieces of 160 m, each near (to 420 m, casts shadows) and far (to 3,000 m, no shadows): 161,000 and 78,000 triangles.
+
+**Clearance: no exception was needed.** The track's outer walls reach lower (2.13-2.65 m under the middle, in the banked frame) than the slab (1.9 m). The supports meet the road there, under the walls, and stay below the envelope's -2 m. `make_supports.py` also tests points 0.6 m apart
+over every face against the same envelope: highest -2.01 m, none inside. An early version tested only corners and missed 5 places that `check_clearance.gd` found.
+
+**Checks on the final content.** `check_clearance.gd`: 729 meshes, 0 intrusions. `check_forest.gd`: 0, and 0 with sway. Waves: PASS, least gap 0.365 m, as before. The supports don't come into that check: they stand in the water on purpose, with ice round them.
+No tree or rock stands in a support; the nearest is 3.6 m away (measured once, in a script that isn't kept).
+
+**Tower view:** 1,178 of the rays show the tower, 1,120 with trees (95 %). Phase 5's 1,228 and 1,157 had one height more: 40 m up, which is now inside the hill. Without it they were 1,177 and about 1,120. `tower_view.gd` now counts supports as in the way.
+
+**Cost** (RTX 3080, 1080p, GPU, High shadows):
+
+| | Supports hidden | Shown |
+|---|---|---|
+| 15 fixed cameras, average of four rounds | 6.34 ms | 6.39 ms (+0.05, worst +0.12 at 2,300) |
+| Races of 45 s, four pairs in alternating order | 6.25, 6.22, 6.41, 6.37 | 6.19, 6.39, 6.24, 6.24 (no difference) |
+
+Video memory +31 MB, loading +0.11 s, 9.6 MB on disk. A full race with 8 ships on the final content finished without errors or warnings in the log: 6.27 ms, longest frame 46.1 ms (phase 5: 42-44). The pairs and fixed cameras were measured one rebuild earlier; only the land's finest shapes and a few trees moved since.
+
+**For phase 7.**
+
+- Keep equipment off the edge girders' outer face and the copings, or test it with `check_clearance.gd`. A walkway or pipes under the road fit between the piers.
+- From the climb (2,400-3,500) players see the viaduct at 4,300-5,000 side on, and pass close below it at 3,300-3,600. Lights or signs there would be seen most.
+
+**For phase 8.** The red lights and windows would show more in dimmer light. The supports' rime is on the faces that look into the wind (`wind`, 40 degrees as everywhere).
+
+**Known faults.**
+
+- On the right at 3,346-3,414 a slot of up to 0.3 m is left between the supports and the road's underside. It didn't show in any picture.
+- Footings on sheer rock end in a slanted lower edge where the block goes into the face.
+- The outcrops and ribs of phase 5 may show their pale skirts on other round ground too. Only the tower's hill was cleared of them.
+- Race cameras rarely see the retaining walls or what is under the road: they are seen from across the valley, and from outside the track.
+- Only looked at in this level's light snow.
