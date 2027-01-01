@@ -19,11 +19,14 @@ const GROUND_MASK := 1
 const WALL_MASK := 4
 const OUT := "res://scenes/tracks/utopia/utopia_road_rails.tscn"
 
-## Optional args (other tracks): -- <track scene> <output rails scene>
+## Optional args (other tracks): -- <track scene> <output rails scene> [outer reach, default 45]
+## The outer face is found by a ray cast back in from this far from the road's middle. Where another stretch of road runs
+## close beside (The Drop: 36 m), start it nearer than that, or it finds the neighbour's wall.
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var track_path := args[0] if args.size() > 0 else "res://scenes/tracks/test_circuit_3_live.tscn"
 	var out_path := args[1] if args.size() > 1 else OUT
+	var outer_reach := float(args[2]) if args.size() > 2 else 0.0
 	var track: Node3D = load(track_path).instantiate()
 	for n in ["UtopiaCity", "UtopiaLighting", "HairpinCity", "HairpinLighting", "SwoopyCity", "SwoopyLighting"]:
 		if track.has_node(n):
@@ -77,7 +80,7 @@ func _initialize() -> void:
 				face = h["position"]
 			pts["WallFace" + sfx].append(face)
 			# outer face: cast back inward from well outside
-			var oo: Vector3 = o + dir * 45.0
+			var oo: Vector3 = o + dir * (outer_reach if outer_reach > 0.0 else 45.0)
 			var ho := _ray(space, oo, face + dir * 0.5, WALL_MASK)
 			var outer: Vector3 = face + dir * 7.5
 			if ho.is_empty():

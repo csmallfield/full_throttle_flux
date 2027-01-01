@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="UtopiaGreebleStyle" format=3]
+
+[ext_resource type="Script" path="res://tools/utopia/greeble_rule.gd" id="1_rrye4"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_seam.res" id="2_3rdgh"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_stud.res" id="3_k8x66"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_grate.res" id="4_krotw"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_rib.res" id="5_di0bd"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_wall_dash.res" id="6_4lmyt"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_heater.res" id="7_n7b2q"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_snow_pole.res" id="8_gutpv"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_sensor_pod.res" id="9_nfqcl"]
+[ext_resource type="Script" path="res://tools/utopia/greeble_style.gd" id="10_fpc76"]
+
+[sub_resource type="Resource" id="Resource_rrye4"]
+script = ExtResource("1_rrye4")
+mesh = ExtResource("2_3rdgh")
+side = "center"
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_3rdgh"]
+script = ExtResource("1_rrye4")
+mesh = ExtResource("3_k8x66")
+slots_per_bay = 2
+slot_phase = 0.5
+lateral = 8.5
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_k8x66"]
+script = ExtResource("1_rrye4")
+mesh = ExtResource("4_krotw")
+slot_phase = 0.5
+lateral = 15.5
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_krotw"]
+script = ExtResource("1_rrye4")
+layer = "wall_face"
+mesh = ExtResource("5_di0bd")
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_di0bd"]
+script = ExtResource("1_rrye4")
+layer = "wall_face"
+mesh = ExtResource("6_4lmyt")
+slots_per_bay = 4
+slot_phase = 0.5
+offset = Vector3(0, 0.75, 0)
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_4lmyt"]
+script = ExtResource("1_rrye4")
+layer = "wall_top"
+mesh = ExtResource("7_n7b2q")
+slot_phase = 0.5
+side = "left"
+offset = Vector3(1.6, 0, 0)
+
+[sub_resource type="Resource" id="Resource_n7b2q"]
+script = ExtResource("1_rrye4")
+layer = "wall_top"
+mesh = ExtResource("7_n7b2q")
+slot_phase = 0.5
+side = "right"
+offset = Vector3(1.6, 0, 0)
+
+[sub_resource type="Resource" id="Resource_gutpv"]
+script = ExtResource("1_rrye4")
+layer = "wall_top"
+mesh = ExtResource("8_gutpv")
+offset = Vector3(-0.8, 0, 0)
+upright = 1.0
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_nfqcl"]
+script = ExtResource("1_rrye4")
+layer = "wall_top"
+mesh = ExtResource("9_nfqcl")
+pattern = "--x"
+slot_phase = 0.25
+side = "left"
+
+[resource]
+script = ExtResource("10_fpc76")
+style_name = "frost"
+bay_length = 20.0
+rules = Array[ExtResource("1_rrye4")]([SubResource("Resource_rrye4"), SubResource("Resource_3rdgh"), SubResource("Resource_k8x66"), SubResource("Resource_krotw"), SubResource("Resource_di0bd"), SubResource("Resource_4lmyt"), SubResource("Resource_n7b2q"), SubResource("Resource_gutpv"), SubResource("Resource_nfqcl")])

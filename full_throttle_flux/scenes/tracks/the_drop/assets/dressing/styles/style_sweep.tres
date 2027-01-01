@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="UtopiaGreebleStyle" format=3]
+
+[ext_resource type="Script" path="res://tools/utopia/greeble_rule.gd" id="1_hjk3k"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_hazard_edge.res" id="2_lh46r"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_stud.res" id="3_v6xcr"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_chevron_sign.res" id="4_6a4qk"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_chevron_sign_r.res" id="5_31ev5"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_rib.res" id="6_ldl4k"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_wall_dash.res" id="7_58jcy"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_sensor_pod.res" id="8_mmdul"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_bollard.res" id="9_p1t21"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_snow_pole.res" id="10_hvj2q"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_cabinet.res" id="11_so577"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_pipe_run.res" id="12_14qq1"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_seam.res" id="13_7o518"]
+[ext_resource type="Script" path="res://tools/utopia/greeble_style.gd" id="14_8h08t"]
+
+[sub_resource type="Resource" id="Resource_hjk3k"]
+script = ExtResource("1_hjk3k")
+mesh = ExtResource("2_lh46r")
+lateral = 15.5
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_lh46r"]
+script = ExtResource("1_hjk3k")
+mesh = ExtResource("3_v6xcr")
+slots_per_bay = 2
+slot_phase = 0.5
+lateral = 8.5
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_v6xcr"]
+script = ExtResource("1_hjk3k")
+layer = "wall_face"
+mesh = ExtResource("4_6a4qk")
+mesh_right = ExtResource("5_31ev5")
+side = "right"
+offset = Vector3(0, -0.2, 0)
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_6a4qk"]
+script = ExtResource("1_hjk3k")
+layer = "wall_face"
+mesh = ExtResource("6_ldl4k")
+side = "left"
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_31ev5"]
+script = ExtResource("1_hjk3k")
+layer = "wall_face"
+mesh = ExtResource("7_58jcy")
+slot_phase = 0.5
+side = "left"
+offset = Vector3(0, 0.75, 0)
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_ldl4k"]
+script = ExtResource("1_hjk3k")
+layer = "wall_top"
+mesh = ExtResource("8_mmdul")
+pattern = "x----"
+slot_phase = 0.5
+side = "right"
+
+[sub_resource type="Resource" id="Resource_58jcy"]
+script = ExtResource("1_hjk3k")
+layer = "wall_top"
+mesh = ExtResource("9_p1t21")
+pattern = "x--"
+side = "left"
+
+[sub_resource type="Resource" id="Resource_xypno"]
+script = ExtResource("1_hjk3k")
+layer = "wall_top"
+mesh = ExtResource("10_hvj2q")
+side = "right"
+offset = Vector3(1.3, 0, 0)
+upright = 1.0
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_p7xla"]
+script = ExtResource("1_hjk3k")
+layer = "wall_top"
+mesh = ExtResource("11_so577")
+pattern = "--x---"
+side = "left"
+offset = Vector3(0.3, 0, 0)
+
+[sub_resource type="Resource" id="Resource_mmdul"]
+script = ExtResource("1_hjk3k")
+layer = "wall_face"
+mesh = ExtResource("12_14qq1")
+slots_per_bay = 3
+slot_phase = 0.5
+mesh_length = 1.0
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_p1t21"]
+script = ExtResource("1_hjk3k")
+mesh = ExtResource("13_7o518")
+side = "center"
+cast_shadows = false
+
+[resource]
+script = ExtResource("14_8h08t")
+style_name = "sweep"
+rules = Array[ExtResource("1_hjk3k")]([SubResource("Resource_hjk3k"), SubResource("Resource_lh46r"), SubResource("Resource_v6xcr"), SubResource("Resource_6a4qk"), SubResource("Resource_31ev5"), SubResource("Resource_ldl4k"), SubResource("Resource_58jcy"), SubResource("Resource_xypno"), SubResource("Resource_p7xla"), SubResource("Resource_mmdul"), SubResource("Resource_p1t21")])

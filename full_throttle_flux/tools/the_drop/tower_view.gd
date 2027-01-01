@@ -1,11 +1,12 @@
 extends SceneTree
 ## Where on the lap the summit tower can be seen from the race camera: rays from the chase camera to eight heights up
-## the tower, stopped by the ground, the road, its walls and its supports (not by other ships), and then by the forest too.
-##   godot --headless --path . -s res://tools/the_drop/tower_view.gd -- [step, default 50] [save=<views.json>]
+## the tower, stopped by the ground, the road, its walls, supports and dressing (not by other ships), and then by the forest too.
+##   godot --path . -s res://tools/the_drop/tower_view.gd -- [step, default 50] [save=<views.json>]
+## WITH a window since phase 7: headless Godot can't read the places of the dressing's MultiMeshes, and would leave it out.
 ## Prints per lap metre: how much of the tower's height is in the clear, how much of that is in the picture, both again with
 ## the trees, and where it stands in the picture (0,0 = the middle, 1 = the edge; "out" = outside the frame). A tree stops a ray that
 ## passes through its crown's outline (DropForestMap.outlines) less a fifth, since the edge of a crown lets light through.
-## save: the cameras and what each sees of the tower without trees, for make_forest.py, which keeps trees out of those rays.
+## save: the cameras and what each sees of the tower without trees and dressing, for make_forest.py and drop_dresser.gd, which keep out of those rays.
 
 const ASPECT := 1920.0 / 1080.0
 
@@ -31,6 +32,19 @@ func _initialize() -> void:
 			_solid(made[1], node.global_transform * (made[0] as Transform3D))
 	for node in track.find_children("d????_near", "MeshInstance3D", true, false):      # the track's supports
 		_solid(node.mesh, node.global_transform)
+	var dressing := 0
+	for node in (track.find_children("*", "MultiMeshInstance3D", true, false) if save == "" else []):      # what stands on the walls and over the road
+		if String(node.name).begins_with("ground_") or String(node.name).begins_with("wall_face_"):
+			continue
+		var shape: ConcavePolygonShape3D = node.multimesh.mesh.create_trimesh_shape()
+		shape.backface_collision = true
+		for i in node.multimesh.instance_count:
+			_solid(node.multimesh.mesh, node.global_transform * node.multimesh.get_instance_transform(i), shape)
+			dressing += 1
+	if DisplayServer.get_name() == "headless":
+		dressing = 0
+		push_warning("tower_view: headless, so the track dressing isn't counted")
+	print("TOWER with %d pieces of track dressing" % dressing)
 	await physics_frame
 	await physics_frame
 	var tower: Node3D = track.find_child("td_summit_Tower", true, false)
@@ -95,10 +109,10 @@ func _on_line(kit: UtopiaKit, line: BakedRacingLine, d: float) -> Vector3:
 	return kit.center(d) + kit.frame(d).x * line.get_lateral_at(d / kit.length)
 
 
-func _solid(mesh: Mesh, at: Transform3D) -> void:
+func _solid(mesh: Mesh, at: Transform3D, made: Shape3D = null) -> void:
 	var body := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
-	shape.shape = mesh.create_trimesh_shape()
+	shape.shape = made if made else mesh.create_trimesh_shape()
 	(shape.shape as ConcavePolygonShape3D).backface_collision = true
 	body.add_child(shape)
 	root.add_child(body)

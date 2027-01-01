@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="UtopiaGreebleStyle" format=3]
+
+[ext_resource type="Script" path="res://tools/utopia/greeble_rule.gd" id="1_ve0l2"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_seam.res" id="2_h38n6"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_stud.res" id="3_3q6p3"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_grate.res" id="4_gqd4h"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_rib.res" id="5_5ti3n"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_wall_dash.res" id="6_imxuq"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_heater.res" id="7_u716t"]
+[ext_resource type="Script" path="res://tools/utopia/greeble_style.gd" id="8_10oyh"]
+
+[sub_resource type="Resource" id="Resource_rrye4"]
+script = ExtResource("1_ve0l2")
+mesh = ExtResource("2_h38n6")
+side = "center"
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_3rdgh"]
+script = ExtResource("1_ve0l2")
+mesh = ExtResource("3_3q6p3")
+slots_per_bay = 2
+slot_phase = 0.5
+lateral = 8.5
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_k8x66"]
+script = ExtResource("1_ve0l2")
+mesh = ExtResource("4_gqd4h")
+slot_phase = 0.5
+lateral = 15.5
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_krotw"]
+script = ExtResource("1_ve0l2")
+layer = "wall_face"
+mesh = ExtResource("5_5ti3n")
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_di0bd"]
+script = ExtResource("1_ve0l2")
+layer = "wall_face"
+mesh = ExtResource("6_imxuq")
+slots_per_bay = 4
+slot_phase = 0.5
+offset = Vector3(0, 0.75, 0)
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_4lmyt"]
+script = ExtResource("1_ve0l2")
+layer = "wall_top"
+mesh = ExtResource("7_u716t")
+slot_phase = 0.5
+side = "left"
+offset = Vector3(1.6, 0, 0)
+
+[sub_resource type="Resource" id="Resource_ve0l2"]
+script = ExtResource("1_ve0l2")
+layer = "wall_top"
+mesh = ExtResource("7_u716t")
+pattern = "--x"
+slot_phase = 0.5
+side = "right"
+offset = Vector3(1.6, 0, 0)
+
+[resource]
+script = ExtResource("8_10oyh")
+style_name = "frost_low"
+bay_length = 20.0
+rules = Array[ExtResource("1_ve0l2")]([SubResource("Resource_rrye4"), SubResource("Resource_3rdgh"), SubResource("Resource_k8x66"), SubResource("Resource_krotw"), SubResource("Resource_di0bd"), SubResource("Resource_4lmyt"), SubResource("Resource_ve0l2")])

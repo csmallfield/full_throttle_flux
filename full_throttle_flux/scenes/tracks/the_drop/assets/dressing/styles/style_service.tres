@@ -1,0 +1,135 @@
+[gd_resource type="Resource" script_class="UtopiaGreebleStyle" format=3]
+
+[ext_resource type="Script" path="res://tools/utopia/greeble_rule.gd" id="1_50tgg"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_seam.res" id="2_rwrn5"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_hazard_edge.res" id="3_a174r"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_grate.res" id="4_pxort"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_deck_vent.res" id="5_hafxh"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_deck_plate.res" id="6_aybgk"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_pipe_run.res" id="7_0t53l"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_wall_panel.res" id="8_dnyed"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_rib.res" id="9_r7ycy"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_sensor_pod.res" id="10_dc05w"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_bollard.res" id="11_bbsfw"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_wall_dash.res" id="12_6kei7"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_pipe_top.res" id="13_e8xql"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_cabinet.res" id="14_3gjaj"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/dressing/pieces/td_snow_pole.res" id="15_imcfu"]
+[ext_resource type="Script" path="res://tools/utopia/greeble_style.gd" id="16_bb0a1"]
+
+[sub_resource type="Resource" id="Resource_50tgg"]
+script = ExtResource("1_50tgg")
+mesh = ExtResource("2_rwrn5")
+side = "center"
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_rwrn5"]
+script = ExtResource("1_50tgg")
+mesh = ExtResource("3_a174r")
+lateral = 15.5
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_a174r"]
+script = ExtResource("1_50tgg")
+mesh = ExtResource("4_pxort")
+slot_phase = 0.5
+lateral = 15.5
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_pxort"]
+script = ExtResource("1_50tgg")
+mesh = ExtResource("5_hafxh")
+slots_per_bay = 2
+probability = 0.3
+lateral = 8.0
+jitter = Vector3(2, 0, 2)
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_hafxh"]
+script = ExtResource("1_50tgg")
+mesh = ExtResource("6_aybgk")
+pattern = "-x"
+slot_phase = 0.5
+probability = 0.7
+side = "center"
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_aybgk"]
+script = ExtResource("1_50tgg")
+layer = "wall_face"
+mesh = ExtResource("7_0t53l")
+slots_per_bay = 2
+slot_phase = 0.5
+mesh_length = 1.0
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_0t53l"]
+script = ExtResource("1_50tgg")
+layer = "wall_face"
+mesh = ExtResource("8_dnyed")
+slot_phase = 0.5
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_dnyed"]
+script = ExtResource("1_50tgg")
+layer = "wall_face"
+mesh = ExtResource("9_r7ycy")
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_r7ycy"]
+script = ExtResource("1_50tgg")
+layer = "wall_top"
+mesh = ExtResource("10_dc05w")
+pattern = "--x-"
+slot_phase = 0.5
+side = "right"
+
+[sub_resource type="Resource" id="Resource_dc05w"]
+script = ExtResource("1_50tgg")
+layer = "wall_top"
+mesh = ExtResource("11_bbsfw")
+pattern = "-x--"
+side = "right"
+
+[sub_resource type="Resource" id="Resource_bbsfw"]
+script = ExtResource("1_50tgg")
+layer = "wall_face"
+mesh = ExtResource("12_6kei7")
+slots_per_bay = 2
+pattern = "x-"
+slot_phase = 0.5
+offset = Vector3(0, 0.75, 0)
+cast_shadows = false
+
+[sub_resource type="Resource" id="Resource_6kei7"]
+script = ExtResource("1_50tgg")
+layer = "wall_top"
+mesh = ExtResource("13_e8xql")
+slots_per_bay = 2
+slot_phase = 0.5
+side = "left"
+offset = Vector3(-1.5, 0, 0)
+mesh_length = 8.0
+
+[sub_resource type="Resource" id="Resource_e8xql"]
+script = ExtResource("1_50tgg")
+layer = "wall_top"
+mesh = ExtResource("14_3gjaj")
+pattern = "x---"
+side = "right"
+offset = Vector3(0.3, 0, 0)
+
+[sub_resource type="Resource" id="Resource_3gjaj"]
+script = ExtResource("1_50tgg")
+layer = "wall_top"
+mesh = ExtResource("15_imcfu")
+pattern = "x-"
+offset = Vector3(1.3, 0, 0)
+upright = 1.0
+cast_shadows = false
+
+[resource]
+script = ExtResource("16_bb0a1")
+style_name = "service"
+bay_length = 16.0
+rules = Array[ExtResource("1_50tgg")]([SubResource("Resource_50tgg"), SubResource("Resource_rwrn5"), SubResource("Resource_a174r"), SubResource("Resource_pxort"), SubResource("Resource_hafxh"), SubResource("Resource_aybgk"), SubResource("Resource_0t53l"), SubResource("Resource_dnyed"), SubResource("Resource_r7ycy"), SubResource("Resource_dc05w"), SubResource("Resource_bbsfw"), SubResource("Resource_6kei7"), SubResource("Resource_e8xql"), SubResource("Resource_3gjaj")])

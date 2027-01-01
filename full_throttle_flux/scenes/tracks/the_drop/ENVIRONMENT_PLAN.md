@@ -19,7 +19,7 @@ Approved by the user on 2026-12-31. A lead session runs one subagent per phase, 
 - Spline bounds x -519..1087, z -71..1287. No stretch passes over another (nearest other stretch is over 40 m away in plan), so a heightfield works.
 - Lowest road point about y -39 at (-487, 1267), lap metre 1,940. Start straight y 320. Summit y 437.
 - The road is banked and offset from the spline (`groundGeo`'s own transform, `road_xf`), so measure undersides from the real meshes, not the spline.
-- Clearance: nothing inside ±31 m sideways of the centreline, 2 m below to 19 m above, in the road's banked frame (`tools/utopia/check_clearance.gd`; it can't see the forest and rocks, which have their own check: `tools/the_drop/forest/check_forest.gd`).
+- Clearance: nothing inside ±31 m sideways of the centreline, 2 m below to 19 m above, in the road's banked frame (`tools/utopia/check_clearance.gd`; it can't see the forest and rocks, which have their own check: `tools/the_drop/forest/check_forest.gd`). The track's own dressing stands inside that space on purpose, checked by `tools/the_drop/dressing/check_dressing.gd`.
 - Terrain, trees and water must not collide with ships or change physics.
 - Tower game package: `asset_experiments/building_03/game/export/summit_tower/` (git-ignored; copy, never edit there). Since phase 6 the level has its own version, without the oval of snowy hill, rebuilt by `tools/the_drop/tower/` (phase 6). Origin still at the footprint's middle at z = 0.
 - World builder: `D:\01_github\01_godot\worldbuilder`, read-only. Copy what is needed into this project. No class names clash (40 there, 169 here).
@@ -46,7 +46,7 @@ Each phase adds what the next one needs to know here.
 ### Phase 1: blockout
 
 **What is there.** `DropCity` in the track scene holds `DropLand` (ground and sea, `land/the_drop_land.tscn`) and
-`TheDrop_Layout` (the tower). `DropLighting` replaces the old sun and environment. Nothing under them has collision.
+`TheDrop_Layout` (the tower). `DropLighting` replaces the old sun and environment. Nothing under them has collision. Since then also `DropSupports` (phase 6) and `DropDressing` (phase 7).
 
 **Making the land again** (each step only needs the ones before it):
 
@@ -60,8 +60,8 @@ Each phase adds what the next one needs to know here.
    `godot --headless --path . -s res://tools/the_drop/supports/bake_supports.gd`.
 5. The sea and its ice (phase 4), because they follow the shore: `python tools/the_drop/make_sea.py`, then
    `godot --headless --path . -s res://tools/the_drop/bake_sea.gd`, then the wave check (`sea_clearance.gd` and `sea_clearance.py`, see phase 4).
-6. The forest (phase 5), then check: `tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_7_live.tscn DropCity`,
-   `tools/the_drop/tower_view.gd` (where the tower shows), `tools/the_drop/shots.gd -- <outdir>` (pictures, weather on).
+6. The forest (phase 5) and the track dressing (phase 7), then check: `tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_7_live.tscn DropCity`,
+   `tools/the_drop/tower_view.gd` (where the tower shows; with a window since phase 7), `tools/the_drop/shots.gd -- <outdir>` (pictures, weather on).
 
 To change the land, edit `land_config.json` (hand-placed heights, streams, raised stretches, cliffs, ridge sizes), not the baked files.
 
@@ -330,7 +330,8 @@ Snow lies on top and drifts against the foot, by the ground's height and slope t
 3. `tools/the_drop/forest/make_rocks.gd` (headless): the rock meshes
 4. `python tools/the_drop/forest/make_forest.py`: the fields, about half a minute. It needs `.godot/the_drop_sea/`, which `make_sea.py` leaves
 5. `tools/the_drop/forest/bake_forest.gd` (headless): the places, about a minute. Then `--import`
-6. The checks: `check_forest.gd`, `check_clearance.gd`, `tower_view.gd -- 10`
+6. `build_dressing.gd` (phase 7): the dressing keeps out of the same views
+7. The checks: `check_forest.gd`, `check_clearance.gd`, `check_dressing.gd`, `tower_view.gd -- 10`
 
 `recipes/the_drop_forest/fields/` (17 MB) is made by step 4, isn't needed by the game and is not in git (`.gitignore`).
 
@@ -370,7 +371,7 @@ To save more, look at rocks (about 0.5 ms), then at the third version of the tre
 
 Trees and rocks keep off the tower's buildings and its yard, the large rocks off its whole hill: see phase 6.
 
-**For phase 7.** Nothing stands over the walls or above the road up to 19 m. Tall trees show over both walls at the start straight, 600-900, 6,000-6,300 and 6,900: high equipment there would hide them.
+**For phase 7** (done). Nothing of the land, forest, tower or supports stands over the walls or above the road up to 19 m; the dressing does since phase 7. Tall trees show over both walls at the start straight, 600-900, 6,000-6,300 and 6,900: high equipment there would hide them.
 
 **For phase 8.**
 
@@ -426,7 +427,7 @@ over every face against the same envelope: highest -2.01 m, none inside. An earl
 **Checks on the final content.** `check_clearance.gd`: 729 meshes, 0 intrusions. `check_forest.gd`: 0, and 0 with sway. Waves: PASS, least gap 0.365 m, as before. The supports don't come into that check: they stand in the water on purpose, with ice round them.
 No tree or rock stands in a support; the nearest is 3.6 m away (measured once, in a script that isn't kept).
 
-**Tower view:** 1,178 of the rays show the tower, 1,120 with trees (95 %). Phase 5's 1,228 and 1,157 had one height more: 40 m up, which is now inside the hill. Without it they were 1,177 and about 1,120. `tower_view.gd` now counts supports as in the way.
+**Tower view:** 1,178 of the rays show the tower, 1,120 with trees (95 %). Phase 5's 1,228 and 1,157 had one height more: 40 m up, which is now inside the hill. Without it they were 1,177 and about 1,120. `tower_view.gd` now counts supports as in the way, and since phase 7 the track dressing too: 1,171 and 1,117.
 
 **Cost** (RTX 3080, 1080p, GPU, High shadows):
 
@@ -451,3 +452,92 @@ Video memory +31 MB, loading +0.11 s, 9.6 MB on disk. A full race with 8 ships o
 - The outcrops and ribs of phase 5 may show their pale skirts on other round ground too. Only the tower's hill was cleared of them.
 - Race cameras rarely see the retaining walls or what is under the road: they are seen from across the valley, and from outside the track.
 - Only looked at in this level's light snow.
+
+### Phase 7: track dressing
+
+**What is there.** `DropDressing` in `the_drop_city.tscn`, three parts. Nothing in it has collision, and the track scene itself didn't change.
+
+- `TrackDresser`: 6,877 pieces in 20 zones, placed by rules on a grid of bays, as on Utopia.
+- `Landmarks`: start gantry, chequered boards, grid slots, three lattice bridges (2,240, 3,230, 3,480), countdown boards before five hard corners, six wind socks, and a lit orange panel over every pier of the viaduct (4,130-5,060), for the view from the climb.
+- `WallSnow`: uneven snow on both wall tops, shaped on the real walls.
+
+`TrackGreebles` was no option: it takes its road from `TrackRoadSegment` children, and this track is made of CSG shapes. So the rails are surveyed from the real road and walls, as on Utopia.
+
+**Styles.** Service and hairpin are the shared styles, with the shared pieces repainted in the tower's white, orange-red and dark steel (`td_*.res`, copies; the shared ones are untouched). Their 20 m fins are left out, because they would hide trees and tower. Added: an insulated pipe along
+one wall, cabinets, snow poles. *Service lit* has lamps, *sweep* is hairpin at twice the spacing for wide bends. *Frost*, *frost low* and *frost hairpin* are the colder set: heaters on the wall tops, pale lights in a quick row, little else.
+
+| Lap metres | Zone | Style | Corner |
+|---|---|---|---|
+| 0-340 | start straight | service | |
+| 340-600 | first hairpin | hairpin | left 135 degrees, radius 41 |
+| 600-890 | forest bend | hairpin, mirrored | right 98, r 58 |
+| 890-1,130 | crest | frost | |
+| 1,130-1,800 | plunge | frost low | |
+| 1,800-2,090 | foot | frost hairpin | left 121, r 43 |
+| 2,090-2,690 | climb | service lit | wide right at 2,320-2,550 |
+| 2,690-3,180 | valley bend | sweep | left 134, r 134 |
+| 3,180-3,780 | under the viaduct | service lit | |
+| 3,780-4,130 | cliff hairpin | hairpin, mirrored | right 213, r 36 |
+| 4,130-4,660 | viaduct | service, mirrored | |
+| 4,660-4,980 | ridge sweep | sweep | left 88, r 110 |
+| 4,980-5,240 | esses left | sweep | left 63, r 78 |
+| 5,240-5,510 | esses right | sweep, mirrored | right 101, r 74 |
+| 5,510-5,610 | summit approach | frost | |
+| 5,610-5,860 | summit hairpin | frost hairpin | left 157, r 28 |
+| 5,860-6,040 | summit descent | frost hairpin, mirrored | right 55, r 72 |
+| 6,040-6,280 | forest hairpin | hairpin | left 138, r 52 |
+| 6,280-6,480 | north valley | hairpin, mirrored | right 77, r 63 |
+| 6,480-7,100 | north straight | service | |
+
+Chevrons are always on the outside wall. Ground pieces keep off the start line and the painted words and arrows (`KEEP_CLEAR`). The track has no boost pads; if it gets some, add them there.
+
+**The road is creased.** Where it hardly bends, its mesh has triangles over 100 m long, and where it also banks they fold it: at 4,240-4,400 it lies up to 1.2 m beside any smooth frame. Pieces placed on rails alone floated or sank there.
+So `DropDresser` (a child class of `UtopiaZoneDresser`, `assets/dressing/drop_dresser.gd`) sets every piece on the real triangles, and seams are made of eight parts across the road.
+
+**Rebuild** (all in `tools/the_drop/dressing/`):
+
+1. Only if the track's shape changes: `tools/utopia/survey_road.gd -- <track scene> <assets/dressing/drop_road_rails.scn> 33`, then `dump_surface.gd` (headless). The 33 is how far out it looks for the walls' outer faces; the default 45 hits the neighbouring stretch at 3,700.
+2. `make_pieces.gd` (headless): pieces and their paint. Then `--import` if pieces are new.
+3. `build_dressing.gd`, **with a window** (headless Godot loses MultiMesh places): styles, zones and everything else. It overwrites changes made in the editor. To try something, change a zone or style on `TrackDresser` and press Rebuild.
+4. `check_dressing.gd`, **with a window** too.
+
+After a change of the land or the tower's place: `view_samples.json` first (phase 5, step 2), then steps 3 and 4. The tower's place is also in `build_dressing.gd`.
+
+**Checks on the final content.**
+
+- `check_dressing.gd`: PASS. It tests the real triangles of every piece. Over the flat road 0 of 4,394 pieces up to 11.3 m, and 0 up to 13 m; the two pieces placed wrongly on purpose are both found. The highest ground piece is 0.29 m over the road.
+  No piece reaches past 29.4 m sideways or 20.7 m up. None is within 2.5 m of the 24 cinematic cameras (whether one blocks their view wasn't checked).
+- Trees, rocks and supports: `check_clearance.gd` 729 meshes, 0 intrusions; `check_forest.gd` 0, and 0 with sway. Both again with the space raised to 21 m, because the bridges reach over its 19 m: 0. That run was a few rebuilds earlier, with the same bridges. `check_forest.gd` leaves `DropDressing` out, or it would report every piece of it.
+- Headroom: in a race the ships' highest point was 4.2 m over the road, so their camera is at about 8 m. The start gantry's lowest edge is 13.2 m, the bridges' 15.2 m.
+- Tower, `tower_view.gd -- 10`, which now counts the dressing as in the way: 1,171 rays, 1,117 with trees (1,178 and 1,120 without the dressing). 17 pieces are left out to keep it so (`view_samples.json`, as for the trees).
+- A full race with 8 ships to the finish: no errors or warnings, 6.26 ms GPU, longest frame 45.7 ms (phase 6: 46.1).
+- Flicker: consecutive frames of a race at 60 fps, eight in a row looked at in three places (near 2,100, near 3,500 and before the start line). Nothing flickered or jumped.
+
+**Cost** (RTX 3080, 1080p, High shadows, 2027-01-01):
+
+| | Hidden | Shown |
+|---|---|---|
+| Races of 80 s, three pairs in alternating order, GPU | 6.45, 6.46, 6.43 ms | 6.33, 6.56, 6.40 ms (no difference) |
+| The same, processor time for drawing | 2.21, 2.15, 2.21 ms | 2.33, 2.39, 2.40 ms (+0.18) |
+| The same, draw calls | 1,654 | 1,824 (+170) |
+| 17 fixed cameras, GPU average | 6.41 ms | 6.47 ms (+0.06, worst +0.13 at 3,500 and 4,300) |
+
+The goal was +0.4 ms. Video memory +40 MB for 514 MultiMeshes, loading about +0.2 s, 3.3 MB on disk. The pairs, cameras and checks were all measured on the final content.
+What keeps it cheap: one MultiMesh per piece and 200 m of lap whatever the zone, one material, a distance for each piece at which it stops being drawn (`FAR` in `make_pieces.gd`), and no shadows from anything flat.
+
+**For phase 8.**
+
+- The lights are only bright paint: they light nothing and don't follow the weather. In dimmer light the lamps (2,090-2,690, 3,180-3,780), heaters and viaduct panels would show much more. `UV2.x` of a piece is its brightness.
+- Rime is painted on the faces that look into the wind (40 degrees, as everywhere); the wind socks point with it. `WIND` in `build_dressing.gd`, and the material.
+- The snow on the walls has its own colour (`drop_wall_snow.tres`), toned for this light.
+
+**For phase 9.** If draw calls matter, `td_far` and the 200 m chunks are the first things to try. `drop_road_surface.scn` and `drop_road_rails.scn` (1.1 MB) are only for rebuilding, and could be left out of exports.
+
+**Known faults.**
+
+- On folded road pieces still don't sit perfectly: kerbs up to 0.24 m above it at one end (6,210), wall pieces up to 0.27 m off the wall, a pipe saddle 0.6 m into it at 4,167. None of it showed in the pictures.
+- In the plunge the heaters and wall snow hide 2.6 % of the sea that the race camera sees, 16 % at worst, at 1,890.
+- The start gantry always shows five red lights. They don't follow the countdown.
+- The two white posts beside the gantry belong to the track's own start line.
+- Large plain grey stretches of wall are left where the snow is thin, most of all in tight corners close to the inner wall.
+- Only looked at in this level's light snow, and only with the normal camera: not with Close, Nose or the widest views.

@@ -7,6 +7,7 @@ extends SceneTree
 ## The same envelope and the same box swept along the road, against the real triangles of every tree and rock near it, each at its own
 ## place, turn and size: all looks but the flat one, so branches count to their tips. Then again with the box SWAY m wider, higher
 ## and lower: the room the wind needs. Trees with no physics in the game get bodies only here.
+## The track dressing (DropDressing) is left out: it belongs inside this envelope, and dressing/check_dressing.gd checks it.
 
 const HALF_W := 31.0
 const H_BOT := -2.0
@@ -51,7 +52,7 @@ func _initialize() -> void:
 					if _near(road, t.origin):
 						_waiting.append([shapes, node.global_transform * t, "%s at (%.0f, %.0f, %.0f)" % [node.map.names[kind], t.origin.x, t.origin.y, t.origin.z]])
 						tested["trees" if kind < node.map.tree_kinds else "rocks"] += 1
-		elif node is MultiMeshInstance3D and node.multimesh and node.multimesh.mesh:
+		elif node is MultiMeshInstance3D and node.multimesh and node.multimesh.mesh and not city.get_path_to(node).get_name(0) == &"DropDressing":
 			var shapes: Array[Shape3D] = [node.multimesh.mesh.create_trimesh_shape()]
 			for i in node.multimesh.instance_count:
 				all += 1
