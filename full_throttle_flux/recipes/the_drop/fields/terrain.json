@@ -1,0 +1,21 @@
+{
+ "about": "The Drop's ground, made by tools/the_drop/make_land.py.",
+ "generator": {
+  "backend": "image",
+  "source": "tools/the_drop/make_land.py"
+ },
+ "size_px": 1537,
+ "m_per_px": 2,
+ "origin_m": [
+  -1537.0,
+  -1537.0
+ ],
+ "units": "m",
+ "range": [
+  -130.0,
+  514.0
+ ],
+ "edge": "clamp",
+ "filter": "bilinear",
+ "image": "terrain.r16"
+}

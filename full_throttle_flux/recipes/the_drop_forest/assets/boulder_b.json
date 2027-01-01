@@ -1,0 +1,15 @@
+{
+ "about": "The world builder's boulder_b, 1 m in radius (tools/the_drop/forest/make_rocks.gd). Look only.",
+ "mesh": "res://scenes/tracks/the_drop/assets/rocks/td_rock_boulder_b_near.res",
+ "lods": false,
+ "far_color": [
+  0.15,
+  0.15,
+  0.16
+ ],
+ "footprint_radius_m": 0.9,
+ "blocks_walking": false,
+ "tags": [
+  "rock"
+ ]
+}

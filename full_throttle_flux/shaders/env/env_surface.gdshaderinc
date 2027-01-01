@@ -22,7 +22,7 @@ global uniform float env_wetness;
 global uniform float env_frost;
 global uniform float env_dust;
 global uniform float env_precip;
-global uniform vec4 env_wind;          // xy = direction (world X, Z), z = m/s
+global uniform vec4 env_wind;          // xy = direction (world X, Z), z = m/s, w = 1: frost doesn't glitter (WeatherPreset.glitter)
 global uniform vec4 env_dust_color;
 // R covered, G standing water, B snow drift, A dust scale / 4. x = d / length.
 global uniform sampler2D env_track_mask : filter_linear, repeat_enable;
@@ -187,7 +187,7 @@ void env_surface_apply(inout EnvSurface s, float time) {
 		s.albedo = mix(s.albedo, s.albedo * vec3(0.8, 0.9, 1.15), ice * 0.5);
 		// Sparkle: sparse, sharp flecks in the frost and snow.
 		vec2 cell = floor(wp.xz * 22.0 + wp.y * 3.0);
-		float fleck = step(0.985, env_hash(cell)) * frost * (0.4 + 0.6 * snow);
+		float fleck = step(0.985, env_hash(cell)) * frost * (0.4 + 0.6 * snow) * (1.0 - env_wind.w);
 		s.emission += vec3(0.8, 0.9, 1.0) * fleck * 0.6;
 	}
 }

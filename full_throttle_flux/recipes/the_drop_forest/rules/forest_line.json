@@ -1,0 +1,101 @@
+{
+ "about": "The tree line: islands of small and black spruce, low and heavy with snow, the last ones before bare snow and rock. Each is the middle of a clump (forest.island).",
+ "id": "forest.line",
+ "layer": "dependent",
+ "cell_m": 32,
+ "assets": {
+  "spruce_small": 1.6,
+  "spruce_black": 1
+ },
+ "density_per_100m2": 1.1,
+ "density_by": [
+  {
+   "of": "growth",
+   "smoothstep": [
+    0.05,
+    0.3
+   ]
+  },
+  {
+   "of": "growth",
+   "smoothstep": [
+    0.35,
+    0.6
+   ],
+   "invert": true
+  }
+ ],
+ "spacing_m": 8.5,
+ "filters": {
+  "growth": [
+   0.05,
+   0.6
+  ],
+  "room_m": [
+   3,
+   60
+  ],
+  "view_m": [
+   6,
+   60
+  ],
+  "bare": [
+   0,
+   0.5
+  ],
+  "slope_degrees": [
+   0,
+   38
+  ],
+  "influence": {
+   "rock": [
+    0,
+    0.05
+   ],
+   "trunk": [
+    0,
+    0.1
+   ],
+   "young": [
+    0,
+    0.3
+   ],
+   "lone": [
+    0,
+    0.1
+   ],
+   "family": [
+    0,
+    0.2
+   ]
+  },
+  "height_m": [
+   -60,
+   1000
+  ]
+ },
+ "scale": {
+  "min": 0.5,
+  "max": 1.15,
+  "curve": 1.2
+ },
+ "scale_by": [
+  {
+   "of": "growth",
+   "smoothstep": [
+    0.05,
+    0.5
+   ],
+   "low": 0.6,
+   "high": 1.0
+  }
+ ],
+ "sink_m": 0.35,
+ "emits": [
+  {
+   "tag": "line",
+   "radius_m": 1.4,
+   "strength": 1
+  }
+ ]
+}

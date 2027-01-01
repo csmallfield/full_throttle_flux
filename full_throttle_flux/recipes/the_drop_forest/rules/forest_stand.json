@@ -1,0 +1,127 @@
+{
+ "about": "The closed forest. Trunks 4.6 m apart at least, so crowns touch and stand into each other as in a real spruce stand; thinner where cover falls off. Trees get lower toward the tree line. As canopy.json of the red oak forest: packed, height and kinds by site.",
+ "id": "forest.stand",
+ "layer": "dependent",
+ "cell_m": 16,
+ "assets": {
+  "spruce_norway": 1,
+  "spruce_engelmann": 1,
+  "pine_lodgepole": 1,
+  "spruce_black": 1
+ },
+ "assets_by": {
+  "spruce_norway": [
+   {
+    "of": "kind_norway",
+    "smoothstep": [
+     0,
+     1
+    ]
+   }
+  ],
+  "spruce_engelmann": [
+   {
+    "of": "kind_engelmann",
+    "smoothstep": [
+     0,
+     1
+    ]
+   }
+  ],
+  "pine_lodgepole": [
+   {
+    "of": "kind_lodgepole",
+    "smoothstep": [
+     0,
+     1
+    ]
+   }
+  ],
+  "spruce_black": [
+   {
+    "of": "kind_black",
+    "smoothstep": [
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "density_per_100m2": 7,
+ "thinning": "packed",
+ "density_by": [
+  {
+   "of": "cover",
+   "smoothstep": [
+    0.12,
+    0.95
+   ]
+  }
+ ],
+ "spacing_m": 4.6,
+ "filters": {
+  "cover": [
+   0.12,
+   1
+  ],
+  "room_m": [
+   3.2,
+   60
+  ],
+  "view_m": [
+   9,
+   60
+  ],
+  "growth": [
+   0.14,
+   1
+  ],
+  "influence": {
+   "rock": [
+    0,
+    0.05
+   ],
+   "tall": [
+    0,
+    0.3
+   ]
+  },
+  "height_m": [
+   -60,
+   1000
+  ]
+ },
+ "scale": {
+  "min": 0.66,
+  "max": 1.16,
+  "curve": 0.8
+ },
+ "scale_by": [
+  {
+   "of": "growth",
+   "smoothstep": [
+    0.12,
+    0.8
+   ],
+   "low": 0.42,
+   "high": 1.0
+  },
+  {
+   "of": "edge_m",
+   "smoothstep": [
+    -10,
+    14
+   ],
+   "low": 0.8,
+   "high": 1.0
+  }
+ ],
+ "sink_m": 0.35,
+ "emits": [
+  {
+   "tag": "trunk",
+   "radius_m": 3.0,
+   "strength": 1
+  }
+ ]
+}

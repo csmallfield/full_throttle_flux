@@ -8,7 +8,7 @@ class_name EnvironmentState
 ## and publishes them every frame as GLOBAL SHADER UNIFORMS (declared in
 ## project.godot [shader_globals]), so any shader can react with no plumbing:
 ##   global uniform float env_wetness;  env_frost;  env_dust;  env_precip;
-##   global uniform vec4  env_wind;     // xy = unit direction (world X, Z), z = m/s
+##   global uniform vec4  env_wind;     // xy = unit direction (world X, Z), z = m/s, w = 1: no glitter in the frost
 ##   global uniform vec4  env_dust_color;
 ##
 ## It also drives the WEATHER part of the track's UtopiaSkyController (cloud
@@ -101,6 +101,11 @@ var wind_direction := Vector2(0.0, -1.0)
 ## m/s near the road.
 var wind_speed: float = 0.0
 var dust_color := DEFAULT_DUST_COLOR
+## The gust that blows now, 0 a lull .. 1 (WeatherPreset.gusts). Without gusts it's 1.
+var gust: float = 1.0
+var _gust_clock: float = 0.0
+var _gusty: bool = false
+var _at_random: bool = false
 
 # --- Targets -------------------------------------------------------------------
 var _t_wetness: float = 0.0
@@ -115,6 +120,8 @@ var _change_time: float = 20.0
 
 var _sky_base := {}          # the track's authored values of the sky keys
 var _env_base := {}          # ...and of the WorldEnvironment fog keys
+var _sky_material_base := {} # ...and, once a weather changes them, of the sky's material and the sun
+var _sun_base := {}
 var _env_tween: Tween
 var _sky_tween: Tween
 var _published := {}         # uniform name -> last value sent
@@ -129,12 +136,13 @@ static func find(tree: SceneTree) -> EnvironmentState:
 
 
 ## Adds an EnvironmentState under `parent` for a track that is already in the
-## tree. `profile` may be null (clean track, clear weather).
-static func install(parent: Node, p_track_root: Node, profile: TrackProfile) -> EnvironmentState:
+## tree. `profile` may be null (clean track, clear weather). `at_random`: a race, which may start in any of the track's random_weather.
+static func install(parent: Node, p_track_root: Node, profile: TrackProfile, at_random := false) -> EnvironmentState:
 	var e := EnvironmentState.new()
 	e.name = "EnvironmentState"
 	e.track_root = p_track_root
 	e.track_environment = profile.environment if profile else null
+	e._at_random = at_random
 	parent.add_child(e)
 	return e
 
@@ -152,6 +160,10 @@ func _ready() -> void:
 	wfx.env = self
 	add_child(wfx)
 	var start: WeatherPreset = track_environment.default_weather if track_environment else null
+	if _at_random and track_environment and not track_environment.random_weather.is_empty():
+		var dice := RandomNumberGenerator.new()     # its own: the AI uses the global one
+		dice.randomize()
+		start = track_environment.random_weather[dice.randi() % track_environment.random_weather.size()]
 	# Tests: FTF_WEATHER=<preset file name in resources/weather>, e.g. rain_heavy
 	var forced := OS.get_environment("FTF_WEATHER")
 	if forced != "":
@@ -177,6 +189,8 @@ func _exit_tree() -> void:
 	if _env_tween and _env_tween.is_valid():
 		_env_tween.kill()
 	_restore_env_fog()
+	_restore(_sky_material(), _sky_material_base)
+	_restore(_sun(), _sun_base)
 	# Globals outlive the scene: leave menus and the next track dry and clean.
 	wetness = 0.0
 	frost = 0.0
@@ -202,6 +216,7 @@ func _process(delta: float) -> void:
 	var w := ShipController._smooth(1.0, delta)
 	wind_direction = wind_direction.lerp(_t_wind_dir, w).normalized()
 	wind_speed = lerpf(wind_speed, _t_wind_speed, w)
+	_blow_gusts(delta)
 	_publish(false)
 	_update_ssr()
 
@@ -269,6 +284,31 @@ func weather_choices() -> Array[WeatherPreset]:
 	return out
 
 
+## How much there is now of something a lull leaves `least` of. 1 in a weather without gusts.
+func gust_share(least: float) -> float:
+	return lerpf(1.0, least, (weather.gusts if weather else 0.0) * (1.0 - gust))
+
+
+## Gusts come in two slow beats that never quite meet, and rise faster than they die. The haze goes straight to the Environment: the sky
+## controller would set the whole sky up again each frame.
+func _blow_gusts(delta: float) -> void:
+	if weather == null or weather.gusts <= 0.0:
+		if _gusty:
+			_gusty = false
+			gust = 1.0
+			if sky and world_env and world_env.environment:
+				world_env.environment.fog_density = sky.fog_density
+		return
+	_gusty = true
+	_gust_clock += delta
+	var t := _gust_clock * TAU / weather.gust_seconds
+	var a := 0.5 + 0.5 * sin(t + 0.55 * sin(t) + 0.6)
+	var b := 0.5 + 0.5 * sin(t * 0.381966 + 2.0)
+	gust = clampf(a * 0.7 + b * 0.5 - 0.1, 0.0, 1.0)
+	if sky and world_env and world_env.environment:
+		world_env.environment.fog_density = sky.fog_density * gust_share(weather.lull_fog)
+
+
 func _wind_dir_for(preset: WeatherPreset) -> Vector2:
 	var deg := 40.0
 	if preset.override_wind_direction:
@@ -306,6 +346,11 @@ func _apply_sky(preset: WeatherPreset, instant: bool) -> void:
 	_apply_env_fog(preset, instant)
 	if sky == null:
 		return
+	var material_target := _target_for(_sky_material(), _sky_material_base, preset.sky_material_values, "shader_parameter/")
+	var sun_target := _target_for(_sun(), _sun_base, preset.sun_values)
+	for k in preset.sky_values:       # what no other weather changes is still the track's own
+		if not _sky_base.has(k):
+			_sky_base[k] = sky.get(k)
 	var target := _sky_base.duplicate()
 	if preset.sky_preset != "":
 		var src: Dictionary = UtopiaSkyController.PRESETS.get(preset.sky_preset, {})
@@ -340,13 +385,49 @@ func _apply_sky(preset: WeatherPreset, instant: bool) -> void:
 
 	if _sky_tween and _sky_tween.is_valid():
 		_sky_tween.kill()
+	for k in preset.sky_values:
+		target[k] = preset.sky_values[k]
 	if instant or preset.sky_transition_time <= 0.0:
 		for k in target:
 			sky.set(k, target[k])
+		_restore(_sky_material(), material_target)
+		_restore(_sun(), sun_target)
 		return
 	_sky_tween = sky.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
 	for k in target:
 		_sky_tween.tween_property(sky, k, target[k], preset.sky_transition_time)
+	for k in material_target:
+		_sky_tween.tween_property(_sky_material(), k, material_target[k], preset.sky_transition_time)
+	for k in sun_target:
+		_sky_tween.tween_property(_sun(), k, sun_target[k], preset.sky_transition_time)
+
+
+func _sky_material() -> ShaderMaterial:
+	if world_env == null or world_env.environment == null or world_env.environment.sky == null:
+		return null
+	return world_env.environment.sky.sky_material as ShaderMaterial
+
+
+func _sun() -> DirectionalLight3D:
+	return sky.get_node_or_null(sky.sun) as DirectionalLight3D if sky else null
+
+
+## What `of` should get in a weather with these values: them, and the track's own for all that an earlier weather has changed.
+func _target_for(of: Object, base: Dictionary, values: Dictionary, prefix := "") -> Dictionary:
+	if of == null:
+		return {}
+	for k: String in values:
+		if not base.has(prefix + k):
+			base[prefix + k] = of.get(prefix + k)
+	var target := base.duplicate()
+	for k: String in values:
+		target[prefix + k] = values[k]
+	return target
+
+
+func _restore(of: Object, values: Dictionary) -> void:
+	for k in values:
+		of.set(k, values[k])
 
 
 # ============================================================================
@@ -472,12 +553,16 @@ func _apply_env_fog(preset: WeatherPreset, instant: bool) -> void:
 	if world_env == null or world_env.environment == null or _env_base.is_empty():
 		return
 	var e := world_env.environment
+	for k in preset.environment_values:
+		if not _env_base.has(k):
+			_env_base[k] = e.get(k)
 	var target := _env_base.duplicate()
 	if preset.height_fog_density >= 0.0:
 		target["fog_height_density"] = preset.height_fog_density
 		target["fog_height"] = road_mean_y + preset.height_fog_top
 	if preset.fog_sky_affect >= 0.0:
 		target["fog_sky_affect"] = preset.fog_sky_affect
+	target.merge(preset.environment_values, true)
 	if _env_tween and _env_tween.is_valid():
 		_env_tween.kill()
 	if instant or preset.sky_transition_time <= 0.0:
@@ -495,7 +580,7 @@ func _publish(force: bool) -> void:
 	_set_global(U_FROST, frost, force)
 	_set_global(U_DUST, dust, force)
 	_set_global(U_PRECIP, precipitation, force)
-	_set_global(U_WIND, Vector4(wind_direction.x, wind_direction.y, wind_speed, 0.0), force)
+	_set_global(U_WIND, Vector4(wind_direction.x, wind_direction.y, wind_speed * gust_share(0.45), 0.0 if weather == null or weather.glitter else 1.0), force)
 	_set_global(U_DUST_COLOR, dust_color, force)
 
 

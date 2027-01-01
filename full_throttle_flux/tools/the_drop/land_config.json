@@ -1,0 +1,93 @@
+{
+	"about": "What make_land.py shapes The Drop's land from. x is east, z is south, y is up, in metres of the track scene. Change it, then run make_land.py and bake_land.gd.",
+	"seed": 41,
+	"sea_level_m": -66.2,
+	"sea_bed_m": -130,
+	"size_m": 3072, "cell_m": 2,
+	"far_size_m": 18432, "far_cell_m": 48, "far_fine_m": 12, "far_map_px": 2048,
+	"about_sun": "As sun_azimuth and sun_elevation in the_drop_lighting.tscn. Only for the shadows painted on the far mountains.",
+	"sun_azimuth": 232, "sun_elevation": 25,
+	"rim_m": 200,
+
+	"tension": 1e-6, "tension_far": 1e-7,
+	"ground_gap_m": 0.8,
+	"clear_margin_m": 0.5,
+	"cut_slope": 0.9,
+
+	"ridges": {"wave_m": 620, "amplitude_m": 105, "middle": 0.42, "warp_m": 130, "warp_wave_m": 700,
+		"full_at_m": 260, "road_m": [40, 240]},
+	"buttress": {"wave_m": 340, "amplitude_m": 74, "road_m": [36, 120]},
+	"lumps_m": 9, "bumps_m": 0.5,
+	"weather": {"drops": 260000, "capacity": 2.0, "erode": 0.35, "deposit": 0.2, "life": 130, "crag_m": 15,
+		"steepest_rock": 1.5, "steepest_snow": 0.95, "snow_smooth_m": 9},
+
+	"about_mountains": "The far land. rise: how fast it lifts against how fast rivers cut it, near the lap and far off (relief is about ten times this, in metres); talus: the steepest flank, rise per metre; years: how long rivers work on each grid (48, 24, 12 m).",
+	"mountains": {"rise": [34, 92], "from_m": [700, 4200], "talus": [1.05, 1.7], "years": [26, 5, 1.6], "joins_m": 1100},
+
+	"about_rock": "Rock shows from about bare_degrees. Shapes: from_slope..full_slope (rise per metre) is where they come in; bed_m: thinnest and thickest layer of a pack (plain beds between packs are up to four times that); ledge_m: the highest ledge; block_m, gully_m: how deep they cut.",
+	"rock": {"bare_degrees": 41, "from_slope": 0.68, "full_slope": 1.0, "bed_m": [6, 15], "ledge_m": 9.0, "block_m": 7.0, "gully_m": 9.0, "drops": 350000, "steepest": 4.0},
+	"shore": {"bluff_m": 5.0, "coves_m": 4.5, "steepest": 1.3},
+	"about_drifts": "wind_degrees: where the wind blows to, 0 = north (-z), 90 = east. As the weather's own wind.",
+	"drifts": {"wind_degrees": 40, "big_m": 1.5, "small_m": 0.35},
+
+	"about_tower": "Where td_summit_Tower stands (its own z = 0 at y) and how it's turned. The layout must say the same. Its hill is tower/summit_hill.py, exact up to true_to times the oval round the buildings (152 x 126 m to a side), gone at blend; falls_m: how far it drops in between for each oval. crags: [x, y, reach, height] of rock in the model's own axes (x right, y back, metres). bank_m: how high snow lies against the walls.",
+	"tower": {"x": 1255, "y": 450, "z": 350, "yaw_degrees": 108, "true_to": 0.95, "blend": 2.1, "falls_m": 26, "bank_m": 1.5, "quiet_m": [150, 420],
+		"crags": [[70, -20, 17, 6], [80, -42, 14, 7], [98, -28, 13, 6], [-36, -68, 14, 4.5], [-96, -40, 15, 6], [-112, 6, 16, 7], [-82, 50, 15, 6.5], [-30, 76, 17, 7], [66, 70, 17, 8], [112, 34, 18, 8], [135, -10, 18, 9], [22, 104, 24, 9], [-120, 70, 22, 9], [128, 90, 24, 10], [125, -78, 20, 7]]},
+
+	"about_sea": "make_sea.py. step_m: the sea map's points. calm: how much of the open water upwind is taken away round the road's low stretch (and half as much of the coast's own waves), calm_m: over how many metres. sea_clearance.py says whether it's enough. mirror_px: the picture of the land that the sea mirrors.",
+	"sea": {"step_m": 4, "calm": 0.55, "calm_m": 120, "mirror_px": 1024},
+	"about_storm_sea": "make_storm_sea.py. slope: how fast the bottom falls away from the shore, least and most. road_low_m: where the road's underside is lower than this over the sea, it counts as a shore. In front of it the water is road_depth_m deep for road_flat_m, then deeper by road_slope. Waves come in with the share road_left at its wall, and full from road_dies_m on. rim_m: where all of it goes over into the open sea at the map's edge. wall_burst_m: how high spray goes up at the wall, metres. road_slant_s: how many seconds later waves reach the wall for every 100 m along it. open_near: how soon off the shore the open sea's waves take over, more: closer.",
+	"storm_sea": {"slope": [0.06, 0.13], "road_low_m": 9.0, "road_depth_m": 1.1, "road_flat_m": 4.0, "road_slope": 0.12, "road_left": 0.55, "road_dies_m": 16.0, "rim_m": 150.0, "wall_burst_m": 38.0, "road_slant_s": 10.0, "open_near": 1.4},
+	"about_ice": "foot_step_m: the ice foot's points along the shore. pack_m: about how far out packed plates reach. road_m: how far floes stay from the middle of the road where it's low. square_m: the squares the meshes are cut into. small_m: floes of a smaller radius are left out far off.",
+	"ice": {"foot_step_m": 1.25, "pack_m": 95, "road_m": 44, "square_m": 512, "small_m": 1.7},
+
+	"about_cliffs": "[x, z, reach, slope]: where the ground may rise steeper than cut_slope from the edge of the clearance envelope.",
+	"cliffs": [[-505, 720, 340, 1.6], [370, 690, 230, 2.0], [180, 530, 200, 1.7]],
+
+	"about_raised": "Lap metres where the ground doesn't rise to the road: over the sea and over the streams.",
+	"raised": [
+		{"name": "sea", "span": [1840, 2040]},
+		{"name": "bowl creek", "span": [2215, 2335]},
+		{"name": "south creek", "span": [2610, 2710]},
+		{"name": "north valley", "span": [6405, 6495]}
+	],
+
+	"about_streams": "bed: [x, z, y] from source to mouth. half_width_m: flat bed. side: rise per metre of the banks.",
+	"streams": [
+		{"name": "bowl creek", "half_width_m": 9, "side": 0.62, "reach_m": 190,
+			"bed": [[-215, 640, 222], [-235, 760, 150], [-280, 880, 98], [-262, 1000, 55], [-238, 1122, 20], [-205, 1230, -38], [-180, 1330, -74]]},
+		{"name": "south creek", "half_width_m": 8, "side": 0.6, "reach_m": 170,
+			"bed": [[190, 740, 212], [150, 830, 170], [118, 930, 122], [104, 1037, 90], [120, 1140, 36], [150, 1250, -20], [160, 1340, -74]]},
+		{"name": "north valley", "half_width_m": 16, "side": 0.42, "reach_m": 220,
+			"bed": [[180, 190, 287], [340, 170, 281], [500, 120, 273], [636, 55, 262], [670, -80, 226], [620, -260, 160], [560, -470, 105], [500, -700, 70]]}
+	],
+
+	"about_points": "[x, z, y, weight]: hand-placed heights the sheet passes through.",
+	"points": [
+		[1255, 350, 450, 6], [1250, 190, 424], [1400, 390, 424], [1300, 80, 392], [1400, 200, 392], [1240, 520, 388],
+		[1520, 330, 335], [1510, 60, 290], [1480, 700, 220], [1130, 620, 318], [900, 760, 262], [1100, 880, 178], [760, 900, 210],
+		[560, 960, 148], [640, 1130, 60], [420, 1180, 40], [860, 1180, 30], [1150, 1130, 60], [1450, 1080, 60],
+		[380, 1360, -75], [720, 1400, -80], [1060, 1420, -80], [1420, 1400, -78],
+		[-60, 1330, -72], [-330, 1350, -80], [-470, 1390, -92], [-545, 1195, -78, 3], [-512, 1225, -76, 3], [-505, 1265, -80, 3], [-470, 1262, -77, 3], [-450, 1300, -82, 3], [-425, 1275, -76, 3], [-400, 1310, -80, 2], [-600, 1200, -84], [-620, 1050, -72], [-700, 900, -45], [-765, 760, 10],
+		[-830, 900, -90], [-720, 1250, -110], [-600, 1480, -115], [-250, 1480, -110], [200, 1480, -105], [700, 1500, -110], [1200, 1500, -105],
+		[-650, 620, 195], [-800, 560, 90], [-940, 560, -70], [-640, 400, 270], [-760, 330, 170], [-900, 300, -20], [-960, 280, -85],
+		[-620, 60, 262], [-760, 40, 150], [-900, 0, 0], [-980, -10, -80], [-1100, 300, -110], [-1080, 800, -115], [-1000, 1200, -120], [-1300, 1300, -125], [-1450, 500, -125],
+		[-400, -160, 258], [-150, -190, 245], [150, -210, 240], [-560, -190, 200], [-300, -420, 130], [100, -460, 120], [-700, -350, 90],
+		[-900, -400, -20], [-1050, -450, -85], [500, -900, 62], [100, -800, 78], [900, -780, 90], [-400, -800, 95], [-800, -900, 60], [-1200, -900, -60], [-1400, -400, -110],
+		[1000, -250, 262], [1250, -200, 300], [900, -420, 170], [1300, -500, 200], [1500, -900, 150],
+		[-800, -1500, 250], [0, -1450, 230], [700, -1450, 190], [1450, -1450, 240],
+
+		[2000, 300, 165], [2300, -300, 120], [2150, 900, 60], [2000, 1400, -75], [2600, 1700, -90], [1800, 2000, -110],
+		[2900, 300, 260], [3000, -900, 330], [3600, 200, 520], [3500, 1100, 380], [3700, -1600, 560], [4600, 500, 420], [4600, -1500, 480],
+		[2000, -1900, 330], [1000, -2300, 420], [0, -2500, 400], [-900, -2400, 430], [-1900, -2300, 380], [-2100, -1500, 160], [-2300, -900, -90],
+		[1500, -3400, 560], [200, -3600, 540], [-1200, -3500, 560], [-2600, -3100, 420], [-3200, -2200, -60], [3000, -3200, 620],
+		[5600, 0, 420], [5600, -4500, 500], [0, -5600, 420], [-4500, -5000, 100], [3000, -5600, 520],
+		[-1700, 900, -125], [-2500, 300, -125], [-4000, -500, -125], [-5800, -1500, -125], [-3000, 2000, -125], [-5800, 2500, -125], [-4600, 4100, -125], [-3000, 5000, -125], [-5800, 5800, -125],
+		[0, 2300, -125], [-900, 3400, -125], [900, 2600, -120], [500, 3300, -110], [2400, 2500, -100],
+		[3300, 2300, 60], [3600, 1800, 220], [4300, 2700, 380], [5600, 3000, 400],
+		[1700, 3900, 60], [2300, 4100, 330], [3200, 3800, 420], [1300, 4500, 300], [600, 4600, 60],
+		[8600, 0, 450], [8600, -8600, 450], [8600, 5000, 420], [8600, 8600, 420], [0, -8600, 420], [-4500, -8600, 380], [4500, -8600, 480], [-8600, -8600, 200], [3500, 8600, 420], [7500, -4500, 480],
+		[-8600, -5000, -60], [-8600, 0, -125], [-8600, 4500, -125], [-8600, 8600, -125], [-3000, 8600, -125], [-600, 8000, -120],
+		[-7000, 1500, -125], [-7500, 300, -125], [-7500, 2800, -125], [-8600, 2000, -125], [-6500, 1000, -125], [-7000, 4200, -125], [-6500, 7300, -125], [-4500, 7300, -125], [-7800, 6700, -125], [-6000, 8600, -125], [-4500, 8600, -125], [-3000, 7000, -125], [-7000, -1500, -110], [200, 4500, -90], [3000, 5000, 480], [1600, 5400, 420], [5600, 5600, 420], [-600, 5400, -120]
+	]
+}

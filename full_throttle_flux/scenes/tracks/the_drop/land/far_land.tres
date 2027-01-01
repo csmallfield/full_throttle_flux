@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/tracks/the_drop/land/far_land.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/far_shape.png" id="2"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/snow_color.png" id="3"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/snow_data.png" id="4"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/rock_color.png" id="5"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/rock_data.png" id="6"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/ice_color.png" id="7"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/ice_data.png" id="8"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/far_forest.png" id="9"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/shape_map = ExtResource("2")
+shader_parameter/snow_color = ExtResource("3")
+shader_parameter/snow_data = ExtResource("4")
+shader_parameter/rock_color = ExtResource("5")
+shader_parameter/rock_data = ExtResource("6")
+shader_parameter/ice_color = ExtResource("7")
+shader_parameter/ice_data = ExtResource("8")
+shader_parameter/map_size = 18432.0
+shader_parameter/forest_map = ExtResource("9")
+shader_parameter/forest_paint = 1.0
+shader_parameter/snow_tile_m = Vector2(70, 310)
+shader_parameter/snow_patch_m = Vector2(640, 2300)
+shader_parameter/rock_tile_m = Vector2(80, 270)
+shader_parameter/small_until_m = Vector2(1800, 4500)
+shader_parameter/forest_dark = Color(0.27, 0.33, 0.3, 1)
+shader_parameter/forest_snow = Color(0.74, 0.78, 0.77, 1)

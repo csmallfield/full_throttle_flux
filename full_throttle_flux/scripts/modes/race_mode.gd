@@ -633,8 +633,9 @@ func _process(delta: float) -> void:
 	if ai_avoidance_enabled and is_race_active and Engine.get_process_frames() % 15 == 0:
 		_update_ai_race_positions()
 	
-	# Debug: Print positions periodically
-	if is_race_active and Engine.get_process_frames() % 300 == 0:
+	# Debug builds only: print positions periodically. The print waits for the
+	# log file, so a busy disk makes it a long frame.
+	if OS.is_debug_build() and is_race_active and Engine.get_process_frames() % 300 == 0:
 		if position_tracker:
 			position_tracker.print_positions()
 

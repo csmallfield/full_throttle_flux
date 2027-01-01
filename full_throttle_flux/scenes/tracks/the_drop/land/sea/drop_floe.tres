@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/tracks/the_drop/land/sea/drop_floe.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/ice_color.png" id="2"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/ice_data.png" id="3"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/snow_color.png" id="4"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/snow_data.png" id="5"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/ice_color = ExtResource("2")
+shader_parameter/ice_data = ExtResource("3")
+shader_parameter/snow_color = ExtResource("4")
+shader_parameter/snow_data = ExtResource("5")

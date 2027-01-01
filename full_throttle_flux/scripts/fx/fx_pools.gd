@@ -69,6 +69,8 @@ func _ready() -> void:
 	var quality := FxSettings.active()
 	for path in PRESETS:
 		var pr := load(path) as FxParticlePreset
+		if presets.size() == Kind.POWDER and env.weather and env.weather.kicked_snow:
+			pr = env.weather.kicked_snow
 		if pr == null:
 			pr = FxParticlePreset.new()
 		presets.append(pr)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DropTree" format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/rocks/td_rock_outcrop_c_near.res" id="1_dbxc7"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/rocks/td_rock_outcrop_c_far.res" id="2_acluj"]
+[ext_resource type="Script" path="res://scenes/tracks/the_drop/assets/forest/shared/drop_tree.gd" id="3_31vml"]
+
+[resource]
+script = ExtResource("3_31vml")
+height = 2.1239073
+radius = 8.443665
+looks = Array[Mesh]([ExtResource("1_dbxc7"), ExtResource("2_acluj")])
+ends = PackedFloat32Array(120)
+shadows = Array[Mesh]([ExtResource("2_acluj")])
+shadow_ends = PackedFloat32Array(900)
+slack = 0.0

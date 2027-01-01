@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/tracks/the_drop/drop_sky_material.tres" id="1_sky"]
+[ext_resource type="Script" path="res://tools/utopia/godrays_effect.gd" id="2_env"]
+[ext_resource type="Script" path="res://scripts/rendering/motion_blur_effect.gd" id="9_motionblur"]
+[ext_resource type="Script" path="res://tools/utopia/sky_controller.gd" id="3_ctl"]
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = ExtResource("1_sky")
+process_mode = 2
+radiance_size = 2
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+ambient_light_energy = 1.0
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 0.87
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 3.0
+ssao_intensity = 2.5
+ssao_power = 1.6
+ssil_enabled = true
+ssil_radius = 8.0
+ssil_intensity = 0.8
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.04
+glow_blend_mode = 2
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.5, 0.64, 0.78, 1)
+fog_sun_scatter = 0.03
+fog_density = 0.0001
+fog_aerial_perspective = 0.5
+fog_sky_affect = 0.0
+fog_height = -66.0
+fog_height_density = 0.0
+volumetric_fog_density = 0.01
+volumetric_fog_albedo = Color(0.5, 0.64, 0.78, 1)
+volumetric_fog_anisotropy = 0.7
+volumetric_fog_length = 450.0
+volumetric_fog_detail_spread = 1.5
+volumetric_fog_ambient_inject = 1.0
+volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+ambient_light_color = Color(0.62, 0.76, 0.95, 1)
+ambient_light_sky_contribution = 0.5
+tonemap_agx_white = 2.5
+tonemap_agx_contrast = 1.22
+adjustment_saturation = 1.25
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_ctl"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("2_env")
+intensity = 0.3
+tint = Color(1, 0.8474118, 0.6817647, 1)
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_motionblur"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = true
+needs_normal_roughness = false
+script = ExtResource("9_motionblur")
+
+[sub_resource type="Compositor" id="Compositor_comp"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_motionblur"), SubResource("CompositorEffect_ctl")])
+
+[node name="DropLighting" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+compositor = SubResource("Compositor_comp")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9063078, 0.2301744, -0.3544375, 0, 0.8386706, 0.54463905, 0.42261827, -0.49361062, 0.7600937, 0, 300, 0)
+light_color = Color(1, 0.8474118, 0.6817647, 1)
+light_energy = 3.8
+light_volumetric_fog_energy = 0.0
+light_angular_distance = 0.6
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+directional_shadow_split_1 = 0.03
+directional_shadow_split_2 = 0.1
+directional_shadow_split_3 = 0.32
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.85
+directional_shadow_max_distance = 1600.0
+light_specular = 0.05
+
+[node name="SkyFill" type="DirectionalLight3D" parent="."]
+light_specular = 0.0
+transform = Transform3D(-0.9063078, -0.24589948, 0.34371445, 0, 0.8132977, 0.5818478, -0.42261824, 0.5273332, -0.73709804, 0, 300, 0)
+light_color = Color(0.32500002, 0.45, 0.735, 1)
+light_energy = 0.265
+sky_mode = 1
+
+[node name="SkyController" type="Node" parent="."]
+script = ExtResource("3_ctl")
+world_environment = NodePath("../WorldEnvironment")
+sun = NodePath("../Sun")
+sky_fill = NodePath("../SkyFill")
+preset = "high_altitude"
+sun_azimuth = 232.0
+sun_elevation = 25.0
+sun_energy = 3.8
+sun_tint = Color(1, 1.15, 1.45, 1)
+zenith_color = Color(0.085, 0.205, 0.34, 1)
+horizon_color = Color(0.41, 0.58, 0.72, 1)
+fog_color = Color(0.5, 0.64, 0.78, 1)
+fog_density = 0.0001
+ambient_energy = 1.0
+exposure = 0.87
+ground_darken = 0.0
+coverage = 0.0
+cloud_density = 0.9
+cloud_absorption = 1.5
+cloud_shadow_color = Color(0.48, 0.56, 0.68, 1)
+cirrus_amount = 0.43
+wind_speed = 20.0
+field_tear = 150.0
+god_ray_intensity = 0.0

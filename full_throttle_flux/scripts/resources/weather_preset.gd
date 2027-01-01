@@ -95,3 +95,39 @@ enum Kind { CLEAR, RAIN, SNOW, FOG, DUST_STORM }
 
 ## Blend time for a mid-race sky change.
 @export_range(0.0, 60.0) var sky_transition_time: float = 6.0
+
+@export_group("Storm (as they stand here: off)")
+
+## Values for any property of the track's UtopiaSkyController, set last: for what sky_preset leaves to the track
+## (exposure, cloud_bottom, dark_side...). Another weather gets the track's own values back.
+@export var sky_values: Dictionary = {}
+
+## The same for the track's Environment (fog_aerial_perspective...).
+@export var environment_values: Dictionary = {}
+
+## The same for the sky's material (sun_disk_energy, mie_strength...), for what the controller doesn't set.
+@export var sky_material_values: Dictionary = {}
+
+## The same for the track's sun (light_specular...).
+@export var sun_values: Dictionary = {}
+
+## How much the snow, the haze and the wind near the road come and go in gusts (0 = always the same).
+@export_range(0.0, 1.0) var gusts: float = 0.0
+
+## Seconds from one gust to the next, about.
+@export_range(2.0, 60.0) var gust_seconds: float = 14.0
+
+## The haze in a lull, against fog_density, which is what a gust has. With gusts = 1.
+@export_range(0.0, 1.0) var lull_fog: float = 0.3
+
+## How its rain or snow looks, instead of the kind's own file (resources/weather/precip).
+@export var precip_look: PrecipLook
+
+## Frost glitters as in sunlight.
+@export var glitter: bool = true
+
+## How the snow looks that ships throw up in this weather, if not as usual (resources/fx/particles_powder.tres). Read as a race starts.
+@export var kicked_snow: FxParticlePreset
+
+## How wild a sea that knows storms gets: 0 = its usual self, 1 a strong breeze, 2 a gale, 3 a full storm.
+@export_range(0.0, 3.0) var sea_storm: float = 0.0

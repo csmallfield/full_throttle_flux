@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceBlack/td_forest_SpruceBlack_near.res" id="1_npnsj"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceBlack/td_forest_SpruceBlack_mid.res" id="2_g6yeq"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceBlack/td_forest_SpruceBlack_wide.res" id="3_qijmo"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceBlack/td_forest_SpruceBlack_far.res" id="4_qedp6"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceBlack/td_forest_SpruceBlack_shadow_near.res" id="5_cwqoq"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_SpruceBlack/td_forest_SpruceBlack_shadow_far.res" id="6_e6lsu"]
+
+[node name="td_forest_SpruceBlack" type="Node3D" unique_id=1556197568]
+
+[node name="Near" type="MeshInstance3D" parent="." unique_id=36389866]
+cast_shadow = 0
+custom_aabb = AABB(-1.428, -1, -1.428, 2.856, 17.54, 2.856)
+gi_mode = 0
+visibility_range_end = 82.99951
+mesh = ExtResource("1_npnsj")
+
+[node name="Mid" type="MeshInstance3D" parent="." unique_id=672153109]
+cast_shadow = 0
+custom_aabb = AABB(-1.428, -1, -1.428, 2.856, 17.54, 2.856)
+gi_mode = 0
+visibility_range_begin = 15.000484
+visibility_range_end = 139.99951
+mesh = ExtResource("2_g6yeq")
+
+[node name="Wide" type="MeshInstance3D" parent="." unique_id=600905568]
+cast_shadow = 0
+custom_aabb = AABB(-1.428, -1, -1.428, 2.856, 17.54, 2.856)
+gi_mode = 0
+visibility_range_begin = 72.00049
+visibility_range_end = 196.99951
+mesh = ExtResource("3_qijmo")
+
+[node name="Far" type="MeshInstance3D" parent="." unique_id=2116506943]
+cast_shadow = 0
+custom_aabb = AABB(-1.428, -1, -1.428, 2.856, 17.54, 2.856)
+gi_mode = 0
+visibility_range_begin = 129.00049
+mesh = ExtResource("4_qedp6")
+
+[node name="Shadow_near" type="MeshInstance3D" parent="." unique_id=1882911875]
+cast_shadow = 3
+custom_aabb = AABB(-1.428, -1, -1.428, 2.856, 17.54, 2.856)
+gi_mode = 0
+visibility_range_end = 253.99951
+mesh = ExtResource("5_cwqoq")
+
+[node name="Shadow_far" type="MeshInstance3D" parent="." unique_id=838175945]
+cast_shadow = 3
+custom_aabb = AABB(-1.428, -1, -1.428, 2.856, 17.54, 2.856)
+gi_mode = 0
+visibility_range_begin = 186.00049
+visibility_range_end = 1733.9995
+mesh = ExtResource("6_e6lsu")

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/tracks/the_drop/assets/dressing/drop_wall_snow.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/snow_color.png" id="2"]
+[ext_resource type="Texture2D" path="res://scenes/tracks/the_drop/land/textures/snow_data.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/snow_color = ExtResource("2")
+shader_parameter/snow_data = ExtResource("3")
+shader_parameter/snow_tint = Color(0.84, 0.845, 0.85, 1)

@@ -1,0 +1,51 @@
+{
+ "about": "Made by bake_forest.gd.",
+ "by_kind": {
+  "boulder_a": 2210,
+  "boulder_b": 2309,
+  "boulder_c": 2201,
+  "outcrop_a": 303,
+  "outcrop_b": 280,
+  "outcrop_c": 169,
+  "pine_lodgepole": 17945,
+  "rib_a": 1295,
+  "rib_b": 745,
+  "rib_c": 129,
+  "scree_a": 3452,
+  "scree_b": 3423,
+  "spruce_black": 15716,
+  "spruce_engelmann": 56160,
+  "spruce_norway": 45909,
+  "spruce_small": 43440
+ },
+ "by_rule": {
+  "forest.edge": 41429,
+  "forest.family": 5431,
+  "forest.island": 2440,
+  "forest.line": 599,
+  "forest.lone": 1561,
+  "forest.stand": 66938,
+  "forest.tall": 2379,
+  "forest.under": 26799,
+  "rock.boulder": 5863,
+  "rock.outcrop": 752,
+  "rock.rib": 2169,
+  "rock.scree": 6875,
+  "rock.shore": 857
+ },
+ "far_trees": 31594,
+ "left_out": {
+  "envelope": 18,
+  "no_fit": 353,
+  "view": 242
+ },
+ "made_smaller": {
+  "envelope": 41,
+  "view": 612
+ },
+ "rocks": 16516,
+ "swapped_for_small": 212,
+ "trees": 179170,
+ "trees_near_the_road_behind_walls": 11760,
+ "trees_near_the_road_in_sight": 18122
+}

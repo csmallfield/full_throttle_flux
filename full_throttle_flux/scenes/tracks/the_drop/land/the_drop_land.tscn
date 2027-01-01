@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tracks/the_drop/land/drop_land.gd" id="1_land"]
+[ext_resource type="Resource" path="res://scenes/tracks/the_drop/land/drop_land_map.res" id="2_map"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/land/drop_far_land.scn" id="3_far"]
+[ext_resource type="Material" path="res://scenes/tracks/the_drop/land/drop_ground.tres" id="4_look"]
+[ext_resource type="Script" path="res://scenes/tracks/the_drop/land/sea/drop_sea.gd" id="5_sea"]
+[ext_resource type="Resource" path="res://scenes/tracks/the_drop/land/sea/drop_sea_map.res" id="6_seamap"]
+[ext_resource type="Material" path="res://scenes/tracks/the_drop/land/sea/drop_sea.tres" id="7_sealook"]
+[ext_resource type="Material" path="res://scenes/tracks/the_drop/land/sea/drop_floe.tres" id="8_floe"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/land/sea/drop_ice.scn" id="9_ice"]
+
+[node name="DropLand" type="Node3D"]
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("1_land")
+map = ExtResource("2_map")
+material = ExtResource("4_look")
+
+[node name="FarLand" parent="." instance=ExtResource("3_far")]
+
+[node name="Sea" type="Node3D" parent="."]
+script = ExtResource("5_sea")
+map = ExtResource("6_seamap")
+material = ExtResource("7_sealook")
+floes = ExtResource("8_floe")
+
+[node name="Ice" parent="." instance=ExtResource("9_ice")]

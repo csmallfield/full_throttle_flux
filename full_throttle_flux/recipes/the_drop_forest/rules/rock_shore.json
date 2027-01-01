@@ -1,0 +1,39 @@
+{
+ "about": "Boulders along the waterline where the ice foot is missing.",
+ "id": "rock.shore",
+ "layer": "primary",
+ "cell_m": 16,
+ "assets": {
+  "boulder_a": 1,
+  "boulder_b": 1,
+  "boulder_c": 1
+ },
+ "density_per_100m2": 9,
+ "density_by": [
+  {
+   "of": "shore",
+   "smoothstep": [
+    0.1,
+    0.7
+   ]
+  }
+ ],
+ "filters": {
+  "room_m": [
+   14,
+   60
+  ],
+  "shore": [
+   0.1,
+   1
+  ]
+ },
+ "thinning": "packed",
+ "spacing_m": 2.0,
+ "scale": {
+  "min": 0.5,
+  "max": 2.6,
+  "curve": 2.2
+ },
+ "sink_m": 0.4
+}

@@ -1,3 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/assets/summit/td_summit_Tower/td_summit_Tower.tscn" id="1_tower"]
+
 [node name="TheDrop_Layout" type="Node3D"]
+
+[node name="summit" type="Node3D" parent="."]
+
+[node name="td_summit_Tower" parent="summit" instance=ExtResource("1_tower")]
+transform = Transform3D(-0.3090170, 0, 0.9510565, 0, 1, 0, -0.9510565, 0, -0.3090170, 1255, 450, 350)

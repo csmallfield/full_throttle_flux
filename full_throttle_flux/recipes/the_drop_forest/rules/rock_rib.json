@@ -1,0 +1,42 @@
+{
+ "about": "Harder beds standing out of steep faces, above all of the plain ones cut beside the road: they break the face and hold snow. bake_forest.gd swaps in the one made for the slope.",
+ "id": "rock.rib",
+ "layer": "primary",
+ "cell_m": 32,
+ "assets": {
+  "rib_a": 1,
+  "rib_b": 1,
+  "rib_c": 1
+ },
+ "density_per_100m2": 1.7,
+ "density_by": [
+  {
+   "of": "outcrop",
+   "smoothstep": [
+    0.3,
+    0.9
+   ]
+  }
+ ],
+ "filters": {
+  "room_m": [
+   4,
+   60
+  ],
+  "outcrop": [
+   0.3,
+   1
+  ],
+  "slope_degrees": [
+   37,
+   80
+  ]
+ },
+ "spacing_m": 9,
+ "scale": {
+  "min": 0.5,
+  "max": 1.7,
+  "curve": 1.2
+ },
+ "sink_m": 0.0
+}

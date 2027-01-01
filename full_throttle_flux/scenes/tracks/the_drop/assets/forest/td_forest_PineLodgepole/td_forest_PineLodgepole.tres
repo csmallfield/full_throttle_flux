@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DropTree" format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_PineLodgepole/td_forest_PineLodgepole_near.res" id="1_yrdx6"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_PineLodgepole/td_forest_PineLodgepole_mid.res" id="2_1p0jw"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_PineLodgepole/td_forest_PineLodgepole_wide.res" id="3_j3sfv"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_PineLodgepole/td_forest_PineLodgepole_far.res" id="4_psk2a"]
+[ext_resource type="Script" path="res://scenes/tracks/the_drop/assets/forest/shared/drop_tree.gd" id="5_31w88"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_PineLodgepole/td_forest_PineLodgepole_shadow_near.res" id="6_uk7sk"]
+[ext_resource type="ArrayMesh" path="res://scenes/tracks/the_drop/assets/forest/td_forest_PineLodgepole/td_forest_PineLodgepole_shadow_far.res" id="7_xs13y"]
+
+[resource]
+script = ExtResource("5_31w88")
+height = 20.09
+radius = 3.065
+looks = Array[Mesh]([ExtResource("1_yrdx6"), ExtResource("2_1p0jw"), ExtResource("3_j3sfv"), ExtResource("4_psk2a")])
+ends = PackedFloat32Array(54, 117, 179)
+shadows = Array[Mesh]([ExtResource("6_uk7sk"), ExtResource("7_xs13y")])
+shadow_ends = PackedFloat32Array(220, 1700)

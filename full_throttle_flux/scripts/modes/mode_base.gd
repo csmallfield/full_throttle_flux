@@ -120,7 +120,7 @@ func _load_track() -> void:
 
 	# v35: weather / surface state for the environment FX. Before the ships
 	# spawn, so their ShipEnvProbes find it in _ready.
-	EnvironmentState.install(self, track_instance, track_profile)
+	EnvironmentState.install(self, track_instance, track_profile, true)
 
 	# Find starting grid
 	starting_grid = _find_starting_grid(track_instance)
