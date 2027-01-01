@@ -1,6 +1,8 @@
 shader_type spatial;
 // Baked atlas (UV) plus a tiling grain in metres (UV2) that fades out with distance.
 
+#include "res://scenes/tracks/the_drop/assets/td_orange.gdshaderinc"
+
 uniform sampler2D base_map : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D orm_map : hint_default_white, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_map : hint_normal, filter_linear_mipmap_anisotropic;
@@ -17,7 +19,7 @@ void fragment() {
 	vec3 d = texture(detail_map, UV2).rgb * 2.0 - 1.0;
 	// glazing is smooth: leave it alone
 	float f = (1.0 - smoothstep(detail_near, detail_far, length(VERTEX))) * smoothstep(0.12, 0.3, orm.g);
-	ALBEDO = texture(base_map, UV).rgb * (1.0 + d.b * detail_value * f);
+	ALBEDO = td_orange(texture(base_map, UV).rgb) * (1.0 + d.b * detail_value * f);
 	AO = orm.r;
 	AO_LIGHT_AFFECT = 0.1;
 	ROUGHNESS = clamp(orm.g + d.b * 0.2 * f, 0.04, 1.0);

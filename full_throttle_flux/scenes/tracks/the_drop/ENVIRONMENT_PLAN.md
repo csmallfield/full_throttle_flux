@@ -60,7 +60,7 @@ Each phase adds what the next one needs to know here.
    `godot --headless --path . -s res://tools/the_drop/supports/bake_supports.gd`.
 5. The sea and its ice (phase 4), because they follow the shore: `python tools/the_drop/make_sea.py`, then
    `godot --headless --path . -s res://tools/the_drop/bake_sea.gd`, then the wave check (`sea_clearance.gd` and `sea_clearance.py`, see phase 4).
-6. The forest (phase 5) and the track dressing (phase 7), then check: `tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_7_live.tscn DropCity`,
+6. The forest (phase 5), the track dressing (phase 7) and what is drawn of the forest (`see_forest.gd`, phase 9), then check: `tools/utopia/check_clearance.gd -- res://scenes/tracks/test_circuit_7_live.tscn DropCity`,
    `tools/the_drop/tower_view.gd` (where the tower shows; with a window since phase 7), `tools/the_drop/shots.gd -- <outdir>` (pictures, weather on).
 
 To change the land, edit `land_config.json` (hand-placed heights, streams, raised stretches, cliffs, ridge sizes), not the baked files.
@@ -327,7 +327,8 @@ Snow lies on top and drifts against the foot, by the ground's height and slope t
 4. `python tools/the_drop/forest/make_forest.py`: the fields, about half a minute. It needs `.godot/the_drop_sea/`, which `make_sea.py` leaves
 5. `tools/the_drop/forest/bake_forest.gd` (headless): the places, about a minute. Then `--import`
 6. `build_dressing.gd` (phase 7): the dressing keeps out of the same views
-7. The checks: `check_forest.gd`, `check_clearance.gd`, `check_dressing.gd`, `tower_view.gd -- 10`
+7. `tools/the_drop/forest/see_forest.gd` (since phase 9, with a window, about 15 minutes): what the game draws. Then `--import`. **Without it the game keeps drawing the old forest;** `check_forest.gd` says so
+8. The checks: `check_forest.gd`, `check_clearance.gd`, `check_dressing.gd`, `tower_view.gd -- 10`
 
 `recipes/the_drop_forest/fields/` (17 MB) is made by step 4, isn't needed by the game and is not in git (`.gitignore`).
 
@@ -340,11 +341,11 @@ a first version reported 0 because Jolt had run out of bodies (10,240 at most), 
 - Tower, `tower_view.gd` every 10 m, eight heights each, in the picture and in the clear: 1,228 without trees, 1,157 with them (94 %). Since phase 6 the lowest height lies inside the hill and never counts, so compare with the numbers there. It is hidden completely only at 3,950 and 4,150-4,180.
 - Sea from the race camera, 1,050-1,900: 99.4 % of the rays that reach it pass the trees.
 
-**Drawing.** `DropForest` uses rendering server instances without nodes, by squares, in three sorts (`DropForestMap`): near the road and seen from it, all versions; deep or hidden behind the walls, the last two; far, only the flat one.
+**Drawing** (until phase 9, which changed it: see there). `DropForest` uses rendering server instances without nodes, by squares, in three sorts (`DropForestMap`): near the road and seen from it, all versions; deep or hidden behind the walls, the last two; far, only the flat one.
 The size of the squares is a balance. **On D3D12 every MultiMesh takes at least 64 KB of video memory:** 19,500 small squares took about 1.3 GB, 4,900 large ones 0.4 GB but 1.2 ms more. Now it is 9,028.
 A smaller tree changes version nearer, at the same size in the picture (`td_share` in `td_forest.gdshaderinc`); a tree of full size looks as approved.
 
-**Quality settings,** followed at once: Low effects bring the versions nearer (x 0.7). Shadows of distant trees end at 380 m on Low and High; only Ultra draws them all, which nobody could tell apart in pictures.
+**Quality settings,** followed at once: Low effects bring the versions nearer (x 0.7). Shadows of distant trees end at 700 m on Low and High (380 m until phase 9, but the large squares of that time carried them about as far); only Ultra draws them all, which nobody could tell apart in pictures.
 
 **Frame time** (RTX 3080, 1080p, GPU, the game's default High shadows). **This machine's saved settings have shadows on Low**, so set `FTF_SHADOWS=1` for any bench or picture. Which setting the
 earlier phases' times were taken on wasn't noted; probably Low too.
@@ -363,7 +364,7 @@ earlier phases' times were taken on wasn't noted; probably Low too.
 The goal was +2 on average and +3 at worst, so this is over it. Drawing takes about 1.1 ms more on the processor in a race. No frame in the pairs was longer than 14 ms. A full race has one frame of 42-44 ms, with the forest hidden too.
 To save more, look at rocks (about 0.5 ms), then at the third version of the trees.
 
-**Loading, memory, size.** Loading takes about 0.9 s longer: 0.48 s for the places file and 0.42 s to build. Video memory: +635 MB. On disk: about 10 MB for the game, and 17 MB of fields.
+**Loading, memory, size** (until phase 9, which lowered all three). Loading takes about 0.9 s longer: 0.48 s for the places file and 0.42 s to build. Video memory: +635 MB. On disk: about 10 MB for the game, and 17 MB of fields.
 
 Trees and rocks keep off the tower's buildings and its yard, the large rocks off its whole hill: see phase 6.
 
@@ -525,7 +526,7 @@ What keeps it cheap: one MultiMesh per piece and 200 m of lap whatever the zone,
 - Rime is painted on the faces that look into the wind (40 degrees, as everywhere); the wind socks point with it. `WIND` in `build_dressing.gd`, and the material.
 - The snow on the walls has its own colour (`drop_wall_snow.tres`), toned again in phase 8.
 
-**For phase 9.** If draw calls matter, `td_far` and the 200 m chunks are the first things to try. `drop_road_surface.scn` and `drop_road_rails.scn` (1.1 MB) are only for rebuilding, and could be left out of exports.
+**For phase 9.** If draw calls matter, `td_far` and the 200 m chunks are the first things to try. `drop_road_surface.scn` and `drop_road_rails.scn` (1.1 MB) are only for rebuilding; since phase 9 they are left out of exports.
 
 **Known faults.**
 
@@ -591,14 +592,101 @@ Checked on Utopia in medium snow and in clear weather, with the old files twice 
 **For phase 9.**
 
 - The fix for the snow patches would help the other snowy tracks too (looked at on Utopia): one tick on their `TrackEnvironment`. That is for the user to decide.
-- The menu picture of the track still shows the old light.
+- The menu picture of the track still shows the old light. Done in phase 9.
 
 **Known faults.**
 
-- The tower's orange is lighter than the concept's orange-red in full sun. Its paint could be made deeper; more saturation for the whole picture is too much.
+- The tower's orange is lighter than the concept's orange-red in full sun. Done in phase 9.
 - The sun on the start straight still has a small pure white middle.
 - In Mist and the shared light snow, fog over the sea ends in a visible edge against the clouds.
 - The plain blue sky rises in steps of one brightness level; on a large screen faint bands may show.
 - In the blizzard the tower is only a shadow from 700 m on.
 - The flat trees are still a little greener and paler than the painted forest behind them.
 - Not looked at with Close, Nose and the widest views, in HDR, or on a real screen by a person.
+
+### Phase 9: finish
+
+**Speed.** The level was compared with its state before this phase (5522acf), RTX 3080, 1080p, High shadows:
+
+| | Before | Now |
+|---|---|---|
+| Races of 80 s, 8 ships, three pairs in alternating order, GPU | 6.04, 6.13, 5.99 ms | 5.48, 5.64, 5.46 ms (-0.53) |
+| The same, processor time for drawing | 2.31, 2.46, 2.38 ms | 1.82, 1.83, 1.83 ms (-0.56) |
+| The same, frame p50 / p95 | 8.0 / 11.7 ms | 6.6 / 10.1 ms |
+| 36 fixed cameras, every 200 m, GPU / processor | 5.78 / 2.17 ms | 5.16 / 1.66 ms |
+| Ten dense places (0, 1,120, 2,800, 2,900, 3,900, 5,900, 6,000, 6,300, 6,400, 6,900) | 6.85 / 2.48 ms | 6.16 / 1.81 ms |
+| Of that, forest and rocks | 3.4 ms | 2.7 ms (goal +3) |
+| The densest place, 6,000 | 7.50 / 2.44 ms | 6.48 / 1.60 ms |
+| Draw calls there, picture + shadows | 1,372 + 965 | 662 + 1,335 |
+| Video memory, exported game | 2,608 MB | 1,786 MB (Utopia: 1,274) |
+
+Shadows have more draw calls than before, but lighter ones; the processor time still falls. The 36 cameras were measured before the film trees for the new cameras (below) were added; those are on a layer the race camera skips.
+
+**Where the time was saved: trees that nobody sees.** `DropForest` used to draw 179,170 trees and 16,516 rocks, most of them behind a wall, a hill or other trees.
+`tools/the_drop/forest/see_forest.gd` now looks from 24,977 places a player's camera can be in (every 2 m of the lap, seven across and up, all round, for both distances of versions), and from 11,164 where a camera after the finish can.
+It writes which trees can be seen, in which version, into `drop_forest_drawn.res` (`DropForestDrawn`): 136,038 trees and 7,347 rocks. Trees that only the cameras after the finish see are on render layer 16,
+which `DropForest` takes off the race camera. Shadows are thinned the same way from the sun. In pictures from the lap the only differences are single pixels in the leaves.
+
+**Where the memory was saved.**
+
+- Every MultiMesh takes at least 64 KB on D3D12, so 9,000 of them cost more than the trees in them. All squares now share a few empty MultiMeshes and read their trees from one picture (`td_places.gdshaderinc`). An instance stands at x = its first texel, and its box is moved back by as much.
+- The tower's twelve textures are 2048 instead of 4096 (`process/size_limit` in their `.import` files; the PNGs didn't change). No difference in 71 pictures from the lap nor from 290 m away in the air. The cameras after the finish come nearer, about 200 m; its lettering is sharp there too, but that wasn't compared with the old textures.
+
+**Possible, but visible, so not done:** near shadows of trees only to 132 m instead of 220 (-0.14 ms; seen at 1,500, 5,900 and 6,300).
+
+**The single long frame** of 42-52 ms comes when the player crosses the finish line, and Utopia has it too (48.4 ms here, 47.9 there). It is shared game code, so nothing was changed: `ResultsScreen` builds the results page in that one frame (21 ms),
+`RaceMode` hands the ship to the AI (6 ms), the recorder files the lap (3 ms), and the next physics step takes 14 ms. About 2 s later comes a second one of 20-28 ms, when the cameras take over. Building the page beforehand, or over a few frames, would remove most of it.
+A bench that drives the player's ship also has one of 45 ms at the green light: that is the bench itself.
+
+**Loading,** exported game, from choosing the track to the start of the countdown (4 s more to the green light):
+
+| | The Drop before | The Drop now | Utopia |
+|---|---|---|---|
+| First start, no shaders compiled | 26.9 s | 23.6 and 27.5 s | 12.6 s |
+| Later starts | 5.3 s | 4.5 and 4.7 s | 3.0 s |
+
+In the first start 14.5 s are one frame in which 144 shader pipelines are compiled (Utopia 7.4 s for 96); the picture stands still. In the first lap after that no frame was longer than 18.4 ms. The graphics driver has a cache of its own that wasn't emptied, so the first start on another machine can take longer.
+
+**Exported build.** Left out of all three presets now: `tools/the_drop/`, `recipes/`, `drop_road_surface.scn`, `drop_road_rails.scn` and `drop_forest_places.res`. The game loads none of them. A Windows build was raced for a lap in The Drop and started in Utopia: land, sea, ice, forest, supports, tower,
+equipment, sky and snow are all there, no errors or warnings in the log. Size, the .exe and .pck together: 450 MB without this level (`main`), 879 MB before this phase, **680 MB now**. Linux and macOS weren't exported.
+
+**Tower's orange.** `orange_tint` (0.38, 0.28, 0.55) in `m_summit_tower_a` to `_d.tres`, `drop_supports.tres` and `drop_dressing.tres` deepens the orange-red paint and nothing else (`td_orange.gdshaderinc`). In the sun it was 255 149 92 and is now 247 78 40 close by, 242 84 57 from afar; the concept has 231 86 49.
+To undo it, set `orange_tint` to (1, 1, 1) in all six. Supports and equipment have the same paint, so they got the same setting.
+
+**Menu picture.** `ui/menu/the_drop.jpg` is the plunge at 1,330 m. Made like the others: `{"name":"the_drop","d":1330,"settle":60}`, `FTF_SCALE=0`. (The table in `tools/menu/README.md` still says 2,000.)
+
+**Cameras.**
+
+- Close and Nose: looked at every 4 s of a lap, nothing in the way, no edge of the world.
+- 180 degrees: the same. In tight left corners the camera cuts the track's own wall open beside the ship, and one sees the ground behind it. At that angle the nearest 0.3 m of the picture are several metres wide, so this is the camera's and will happen on other tracks too.
+- **After the finish: trees, equipment or ground hide the ship in 32 of the 74 shots, in some of them completely.** They were baked before this scenery existed. A new bake, with the forest counted in, still has the ship hidden for a moment in 15 of 73; without those, 38 moving shots and 20 fixed spots are left
+  (the fixed ones see 81 % of the lap; the flying ones 91-100 %). That belongs in `resources/track_cameras/test_circuit_7_live.tres`, which this phase wasn't allowed to change, so the file was handed to the lead. The forest is already worked out for both the old and the new cameras.
+  `FTF_FOREST_SOLID=1` makes the camera baker see the trees: `FTF_FOREST_SOLID=1 TC_TRACK=test_circuit_7_live godot --path . -s res://tools/dev/track_camera_baker_boot.gd`. Run `see_forest.gd` after it.
+
+**Quality settings,** a lap with 8 ships each:
+
+| | GPU | Frame p50 / p95 | Video memory |
+|---|---|---|---|
+| Low (900 lines) | 3.71 ms | 4.8 / 9.9 ms | 1,211 MB |
+| Standard, 1080p | 5.5 ms | 6.5 / 10.2 ms | 1,527 MB |
+| High, at 3840 x 2130 | 14.75 ms | 15.3 / 19.0 ms | 2,866 MB |
+
+The level holds together on all three.
+
+**Checks on the final content.** `check_clearance.gd`: 729 meshes, 0 intrusions. `check_forest.gd`: 0, and 0 with sway; it now also says whether the drawn forest was made from the present places. `check_dressing.gd`: PASS. `tower_view.gd -- 10`: 1,171 and 1,117. Wave check: PASS, least gap 0.365 m.
+Two full races with 8 ships: all finish, no errors or warnings, 5.36 and 5.28 ms GPU, 47.6 and 46.8 ms in the frame at the finish.
+Both also had frames of 0.2 to 2.9 s (three and one), always in a frame whose number divides by 300. There `RaceMode` prints the order of the race, and `print` writes to the log file at once. The disks of this machine were stalling at that time:
+the same small writes without the game took up to 3.9 s. Ten earlier races of this phase, one of them in Utopia, had none. It is shared code, in exported builds too, so a player with a busy disk can get it on any track.
+
+**Open after phase 9**
+
+- The new cameras after the finish have to be put in place (above). Until then trees fill some of those shots.
+- The long frame at the finish, in `ResultsScreen` and `RaceMode`, for all tracks.
+- The debug print every 300 frames (`position_tracker.print_positions()` in `RaceMode`), which waits for the disk. It could go, or only run in debug builds.
+- The first start after an installation compiles shaders for about 15 s with a still picture, twice as long as Utopia.
+- `docs/EXPORTING.md` ("What is left out") and the table in `tools/menu/README.md` don't know the changes of this phase.
+- The start gantry's five lights don't follow the countdown.
+- Large plain grey stretches of wall; few tall trees at 2,000-2,600 on the right and 3,200-4,600 on the left.
+- In Mist, and in the shared light snow, fog over the sea ends in a visible edge.
+- `fine_far_snow` would help the other snowy tracks too; the user's choice.
+- Not tested: a GTX 1080 Ti or any card but the RTX 3080, HDR, the Linux and macOS builds, a person driving. With free cameras outside the lap (the editor, debug views) trees are missing: only what the game's cameras can see is drawn.

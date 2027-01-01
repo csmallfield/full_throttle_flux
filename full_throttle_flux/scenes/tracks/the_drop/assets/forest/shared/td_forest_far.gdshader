@@ -4,9 +4,10 @@ shader_type spatial;
 // change to it doesn't show. One picture shows at a time, changing to the next over a short turn: two at once blur the boughs.
 // Never leans: a tree seen from below stays upright.
 // data_tex: normal x and y, depth towards the eye, occlusion. snow_tex: how much of the texel is white at four snow amounts.
-render_mode world_vertex_coords, cull_disabled, alpha_to_coverage_and_one, depth_draw_opaque;
+render_mode skip_vertex_transform, cull_disabled, alpha_to_coverage_and_one, depth_draw_opaque;
 #include "res://addons/worldbuilder/lod/leaf_edge.gdshaderinc"
 #include "td_forest.gdshaderinc"
+#include "td_places.gdshaderinc"
 
 uniform sampler2D color_tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D data_tex : filter_linear_mipmap, repeat_disable;
@@ -33,10 +34,13 @@ varying flat vec3 to_v;
 varying vec2 at;
 
 void vertex() {
-	vec3 base = MODEL_MATRIX[3].xyz;
-	float s = length(MODEL_MATRIX[1].xyz);
-	vec3 middle = base + MODEL_MATRIX[1].xyz * tree_height * 0.5;
-	of_tree = vec2(td_snow_wanted(INSTANCE_CUSTOM.x), td_share(base, MAIN_CAM_INV_VIEW_MATRIX[3].xyz, length(MODEL_MATRIX[1].xyz)));
+	mat4 world;
+	vec4 own;
+	td_tree_at(MODEL_MATRIX, INSTANCE_CUSTOM, INSTANCE_ID, world, own);
+	vec3 base = world[3].xyz;
+	float s = length(world[1].xyz);
+	vec3 middle = base + world[1].xyz * tree_height * 0.5;
+	of_tree = vec2(td_snow_wanted(own.x), td_share(base, MAIN_CAM_INV_VIEW_MATRIX[3].xyz, s));
 	shade = 0.86 + 0.28 * td_hash(floor(base.zx * 8.0));
 	vec3 eye = CAMERA_POSITION_WORLD - middle;
 	float flat_d = max(length(eye.xz), 1e-4);
@@ -54,13 +58,14 @@ void vertex() {
 		VERTEX = middle;
 	}
 	at = UV;
-	vec3 local = transpose(mat3(MODEL_MATRIX)) * vec3(dir.x, 0.0, dir.y);
+	vec3 local = transpose(mat3(world)) * vec3(dir.x, 0.0, dir.y);
 	frame = vec2(fract(atan(local.x, local.z) / TAU + 1.0) * YAWS,
 			tilt < TILT_1 ? tilt / TILT_1 : 1.0 + (tilt - TILT_1) / (TILT_2 - TILT_1));
 	right_v = mat3(VIEW_MATRIX) * right;
 	up_v = mat3(VIEW_MATRIX) * up;
 	to_v = mat3(VIEW_MATRIX) * to;
-	NORMAL = to;
+	VERTEX = (VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	NORMAL = to_v;
 }
 
 void take(vec2 cell, float w, vec2 dx, vec2 dy, inout vec4 a, inout vec4 d, inout vec4 s) {

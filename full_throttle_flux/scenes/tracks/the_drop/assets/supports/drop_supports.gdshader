@@ -5,6 +5,8 @@ shader_type spatial;
 //   UV         metres along and up the face    UV2      light left under the road (0..1), how much snow may lie here
 // 2 to 5 texture samples, 9 on a snow bank, whose snow is drawn as the ground's (drop_ground.gdshaderinc: change both). Joints and tie holes are drawn from UV and fade where they get finer than a pixel.
 
+#include "res://scenes/tracks/the_drop/assets/td_orange.gdshaderinc"
+
 uniform sampler2D wear : filter_linear_mipmap_anisotropic, repeat_enable;       // make_wear.py
 uniform sampler2D snow_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D snow_data : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -43,7 +45,7 @@ void fragment() {
 	float concrete = 1.0 - step(0.25, COLOR.a);
 	float snowy = step(0.75, COLOR.a);
 	float high = at.y - sea_level;
-	vec3 color = COLOR.rgb;
+	vec3 color = td_orange(COLOR.rgb);
 	float rough = 0.5;
 	float metal = 0.0;
 	float spec = 0.5;

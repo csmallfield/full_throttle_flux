@@ -5,4 +5,5 @@
 
 [resource]
 shader = ExtResource("1")
+shader_parameter/orange_tint = Vector3(0.38, 0.28, 0.55)
 shader_parameter/wear = ExtResource("2")

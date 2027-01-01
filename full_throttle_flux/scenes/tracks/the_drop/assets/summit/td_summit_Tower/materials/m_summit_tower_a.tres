@@ -10,6 +10,7 @@
 [resource]
 resource_name = "m_summit_tower_a"
 shader = ExtResource("s")
+shader_parameter/orange_tint = Vector3(0.38, 0.28, 0.55)
 shader_parameter/base_map = ExtResource("a")
 shader_parameter/orm_map = ExtResource("o")
 shader_parameter/normal_map = ExtResource("n")

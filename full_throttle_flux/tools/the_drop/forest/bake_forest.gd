@@ -4,8 +4,8 @@ extends SceneTree
 ##
 ##   godot --headless --path . -s res://tools/the_drop/forest/bake_forest.gd
 ##
-## Out: scenes/tracks/the_drop/assets/forest/drop_forest_places.res (DropForestMap), so an exported game never bakes, and
-## tools/the_drop/forest/forest_report.json with the counts.
+## Out: scenes/tracks/the_drop/assets/forest/drop_forest_places.res (DropForestMap), and tools/the_drop/forest/forest_report.json with
+## the counts. The game draws none of it before see_forest.gd has run on the finished level.
 ## The rules place things by field; here each one near the road is then measured against the real envelope with the outline of its
 ## own mesh, and made smaller or left out. The same goes for the protected views (view_m). Then come its height on the ground, its
 ## snow, and for rocks how they lie. The same input gives the same places.
@@ -105,7 +105,7 @@ func _initialize() -> void:
 	var file := FileAccess.open("res://tools/the_drop/forest/forest_report.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, " ") + "\n")
 	file.close()
-	print("FOREST BAKED: %s, saved %s, %.1f MB" % [JSON.stringify(report), error_string(err), FileAccess.get_file_as_bytes(OUT).size() / 1048576.0])
+	print("FOREST BAKED: %s, saved %s, %.1f MB. Next: the dressing, then see_forest.gd" % [JSON.stringify(report), error_string(err), FileAccess.get_file_as_bytes(OUT).size() / 1048576.0])
 	quit()
 
 

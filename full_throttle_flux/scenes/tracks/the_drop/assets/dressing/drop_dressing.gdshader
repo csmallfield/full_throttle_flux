@@ -5,6 +5,8 @@ shader_type spatial;
 //   UV         roughness, metal                         UV2.x    how strongly it shines
 // One texture sample.
 
+#include "res://scenes/tracks/the_drop/assets/td_orange.gdshaderinc"
+
 uniform sampler2D wear : filter_linear_mipmap_anisotropic, repeat_enable;       // the supports' (make_wear.py)
 uniform vec3 snow_tint : source_color = vec3(0.93, 0.95, 0.97);
 uniform vec2 wind = vec2(0.643, -0.766);       // where it blows to (x, z), as in drop_ground.gdshaderinc
@@ -25,7 +27,7 @@ void fragment() {
 	float side = abs(n.x) > abs(n.z) ? at.z : at.x;
 	vec4 w = texture(wear, (abs(n.y) > 0.7 ? at.xz : vec2(side, at.y)) / 7.0);
 	float shines = step(0.001, UV2.x);
-	vec3 color = COLOR.rgb * mix(mix(0.90, 1.05, w.r) * mix(1.0, 0.78, w.g * w.g), 1.0, shines);
+	vec3 color = mix(td_orange(COLOR.rgb), COLOR.rgb, shines) * mix(mix(0.90, 1.05, w.r) * mix(1.0, 0.78, w.g * w.g), 1.0, shines);
 	float rough = mix(UV.x * mix(0.9, 1.15, w.r), 0.5, shines);
 	float lie = smoothstep(0.52, 0.74, n.y + (w.r - 0.5) * 0.35) * smoothstep(0.1, 0.5, COLOR.a);
 	float into = dot(n.xz, -wind);

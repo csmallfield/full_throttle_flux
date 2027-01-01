@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/the_drop_layout.tscn" id="1_layout"]
 [ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/land/the_drop_land.tscn" id="2_land"]
 [ext_resource type="Script" path="res://scenes/tracks/the_drop/assets/forest/shared/drop_forest.gd" id="3_forest"]
-[ext_resource type="Resource" path="res://scenes/tracks/the_drop/assets/forest/drop_forest_places.res" id="4_places"]
+[ext_resource type="Resource" path="res://scenes/tracks/the_drop/assets/forest/drop_forest_drawn.res" id="4_drawn"]
 [ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/assets/supports/drop_supports.scn" id="5_supports"]
 [ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/assets/dressing/drop_dressing.scn" id="6_dressing"]
 
@@ -19,4 +19,4 @@
 
 [node name="Forest" type="Node3D" parent="."]
 script = ExtResource("3_forest")
-map = ExtResource("4_places")
+drawn = ExtResource("4_drawn")

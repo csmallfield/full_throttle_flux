@@ -4,6 +4,9 @@ shader_type spatial;
 // drifted against the foot. DropForest gives each one the ground it stands on in INSTANCE_CUSTOM:
 // x and y the ground's normal (x, z), z how far the ground lies over the rock's origin, w more or less snow.
 
+render_mode skip_vertex_transform;
+#include "res://scenes/tracks/the_drop/assets/forest/shared/td_places.gdshaderinc"
+
 uniform sampler2D snow_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D snow_data : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rock_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -31,16 +34,21 @@ varying float over;
 varying flat vec2 own;
 
 void vertex() {
-	float d = distance(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz) / clamp(length(MODEL_MATRIX[1].xyz), 0.4, 2.0);
+	mat4 world;
+	vec4 its;
+	td_rock_at(MODEL_MATRIX, INSTANCE_CUSTOM, INSTANCE_ID, world, its);
+	float d = distance(world[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz) / clamp(length(world[1].xyz), 0.4, 2.0);
 	if (d < lod_from || (lod_to > 0.0 && d >= lod_to)) {
 		VERTEX = vec3(0.0);
 	}
-	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
-	vec2 g = INSTANCE_CUSTOM.xy;
+	at = (world * vec4(VERTEX, 1.0)).xyz;
+	facing = normalize(mat3(world) * NORMAL);
+	VERTEX = (VIEW_MATRIX * vec4(at, 1.0)).xyz;
+	NORMAL = mat3(VIEW_MATRIX) * (transpose(inverse(mat3(world))) * NORMAL);
+	vec2 g = its.xy;
 	ground_n = vec3(g.x, sqrt(max(1.0 - dot(g, g), 0.05)), g.y);
-	over = dot(at - MODEL_MATRIX[3].xyz - vec3(0.0, INSTANCE_CUSTOM.z, 0.0), ground_n);
-	own = vec2(INSTANCE_CUSTOM.w, fract(dot(MODEL_MATRIX[3].xz, vec2(0.137, 0.731))));
+	over = dot(at - world[3].xyz - vec3(0.0, its.z, 0.0), ground_n);
+	own = vec2(its.w, fract(dot(world[3].xz, vec2(0.137, 0.731))));
 }
 
 float folds(vec2 q) {

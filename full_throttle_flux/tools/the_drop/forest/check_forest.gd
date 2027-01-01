@@ -7,6 +7,7 @@ extends SceneTree
 ## The same envelope and the same box swept along the road, against the real triangles of every tree and rock near it, each at its own
 ## place, turn and size: all looks but the flat one, so branches count to their tips. Then again with the box SWAY m wider, higher
 ## and lower: the room the wind needs. Trees with no physics in the game get bodies only here.
+## It tests the places (drop_forest_places.res); what the game draws is a part of them, and the check says if it was made from others.
 ## The track dressing (DropDressing) is left out: it belongs inside this envelope, and dressing/check_dressing.gd checks it.
 
 const HALF_W := 31.0
@@ -40,6 +41,7 @@ func _initialize() -> void:
 	var all := 0
 	for node in city.find_children("*", "", true, false):
 		if node is DropForest:
+			print("FOREST DRAWN: %s" % ("made from these places" if node.drawn.made_from == DropForestDrawn.hash_of(node.map) else "OLD, run see_forest.gd"))
 			for kind in node.map.kinds.size():
 				var tree: DropTree = node.map.kinds[kind]
 				var shapes: Array[Shape3D] = []

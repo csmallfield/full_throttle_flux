@@ -9,6 +9,7 @@
 
 [resource]
 shader = ExtResource("1")
+shader_parameter/orange_tint = Vector3(0.38, 0.28, 0.55)
 shader_parameter/wear = ExtResource("2")
 shader_parameter/snow_color = ExtResource("3")
 shader_parameter/snow_data = ExtResource("4")

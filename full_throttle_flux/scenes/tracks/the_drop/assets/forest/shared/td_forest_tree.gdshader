@@ -3,9 +3,10 @@ shader_type spatial;
 // color_tex: colour and coverage. data_tex: normal x and y, snow threshold, occlusion.
 // Vertex colour: r light from the sky, g open from above, b along the bough (sway), a 0.5 if snow lies on the front only + seed.
 // Leaf edges go to MSAA's samples (leaf_edge.gdshaderinc, mode 1), which is why this draws in the transparent pass with a depth prepass.
-render_mode cull_disabled, alpha_to_coverage_and_one, depth_draw_opaque;
+render_mode skip_vertex_transform, cull_disabled, alpha_to_coverage_and_one, depth_draw_opaque;
 #include "res://addons/worldbuilder/lod/leaf_edge.gdshaderinc"
 #include "td_forest.gdshaderinc"
+#include "td_places.gdshaderinc"
 
 uniform sampler2D color_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D data_tex : filter_linear_mipmap_anisotropic, repeat_disable;
@@ -17,14 +18,21 @@ varying flat vec2 of_tree;           // snow wanted, how much of this version sh
 varying flat float shade;            // each tree a little lighter or darker
 
 void vertex() {
+	mat4 world;
+	vec4 own;
+	td_tree_at(MODEL_MATRIX, INSTANCE_CUSTOM, INSTANCE_ID, world, own);
 	float seed = fract(COLOR.a * 2.0);
-	crown = (MODELVIEW_MATRIX * vec4(normalize(vec3(VERTEX.x, 0.30 * length(VERTEX.xz) + 0.05, VERTEX.z)), 0.0)).xyz;
-	VERTEX = td_wind(VERTEX, COLOR.b, seed, MODEL_MATRIX, TIME);
-	of_tree = vec2(td_snow_wanted(INSTANCE_CUSTOM.x), td_share(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz, length(MODEL_MATRIX[1].xyz)));
-	shade = 0.86 + 0.28 * td_hash(floor(MODEL_MATRIX[3].zx * 8.0));
+	crown = mat3(VIEW_MATRIX) * (mat3(world) * normalize(vec3(VERTEX.x, 0.30 * length(VERTEX.xz) + 0.05, VERTEX.z)));
+	VERTEX = td_wind(VERTEX, COLOR.b, seed, world, TIME);
+	of_tree = vec2(td_snow_wanted(own.x), td_share(world[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz, length(world[1].xyz)));
+	shade = 0.86 + 0.28 * td_hash(floor(world[3].zx * 8.0));
 	if (of_tree.y <= 0.0) {
 		VERTEX = vec3(0.0);
 	}
+	VERTEX = (VIEW_MATRIX * (world * vec4(VERTEX, 1.0))).xyz;
+	NORMAL = mat3(VIEW_MATRIX) * (mat3(world) * NORMAL);
+	TANGENT = mat3(VIEW_MATRIX) * (mat3(world) * TANGENT);
+	BINORMAL = mat3(VIEW_MATRIX) * (mat3(world) * BINORMAL);
 }
 
 void fragment() {
