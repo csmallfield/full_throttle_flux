@@ -47,8 +47,10 @@ vec4 land_mirrored(vec3 from, vec3 way, float rough) {
 	float t = 9.0;
 	for (int i = 0; i < LOOKS; i++) {
 		vec3 p = from + way * t;
-		vec4 land = textureLod(land_map, (p.xz - land_at.xy) / land_at.z, 0.0);
-		float over = (land.a - p.y) / (t + 6.0);
+		vec2 uv = (p.xz - land_at.xy) / land_at.z;
+		vec4 land = textureLod(land_map, uv, 0.0);
+		vec2 off = abs(uv - 0.5);
+		float over = mix((land.a - p.y) / (t + 6.0), -1.0, smoothstep(0.485, 0.499, max(off.x, off.y)));   // no land past the picture's edge
 		most = max(most, over);
 		float w = exp(clamp(over, -1.0, 1.0) * 14.0);
 		there += vec4(land.rgb, t) * w;

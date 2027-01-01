@@ -24,6 +24,7 @@ uniform float sky_energy : hint_range(0.0, 4.0) = 1.0;
 uniform float mie_strength : hint_range(0.0, 4.0) = 0.9;
 uniform float mie_eccentricity : hint_range(0.0, 0.99) = 0.82;
 uniform float halo_strength : hint_range(0.0, 2.0) = 0.35;
+uniform float sun_band : hint_range(0.0, 1.0) = 0.25;         // the sun's light along the horizon on its side
 uniform float sun_disk_size : hint_range(0.0, 5.0) = 0.9;     // degrees
 uniform float sun_disk_energy : hint_range(0.0, 50.0) = 16.0;
 // night: stars and the glow of a lit city on the horizon + cloud undersides
@@ -101,7 +102,7 @@ vec3 atmosphere(vec3 dir, vec3 sun_dir, vec3 sun_col, float glow) {
 	// sun-side warmth along the horizon
 	float mu = dot(dir, sun_dir);
 	float horizon_band = exp(-max(y, 0.0) * 6.0);
-	sky += sun_col * horizon_band * max(mu, 0.0) * 0.25;
+	sky += sun_col * horizon_band * max(mu, 0.0) * sun_band;
 	// below the horizon
 	sky = mix(sky, mix(horizon_color, ground_color, clamp(-y * 3.0, 0.0, 1.0)), smoothstep(0.0, -0.04, y));
 	// city light pollution: warm band hugging the horizon

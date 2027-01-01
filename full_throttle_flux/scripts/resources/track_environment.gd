@@ -19,6 +19,10 @@ class_name TrackEnvironment
 ## Empty = default_weather only.
 @export var allowed_weather: Array[WeatherPreset] = []
 
+## Draws distant snow as single fine flakes. Off: thresholded noise, which shows
+## as angular patches against dark ground, sea and sky.
+@export var fine_far_snow: bool = false
+
 @export_group("FX zones")
 
 ## Hand-authored zones (metres along MainSpline).

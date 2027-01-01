@@ -22,7 +22,7 @@ const STEP_M := 32.0      ## As WaterSurfaces.SEA_STEP: the mesh moves in steps 
 @export var swell_m := 0.35
 @export var usual_wind := Vector3(0.643, -0.766, 3.0)   ## Without an EnvironmentState (menus, the editor): the way it blows and m/s.
 ## Light from all of the sky on level ground, against the sky's own (ambient_light_energy): what the mirrored land is lit with.
-@export var sky_share := Color(0.78, 0.98, 1.2)
+@export var sky_share := Color(0.49, 0.62, 0.78)
 
 var waves: DropSeaWaves
 var tiles: DropSeaTiles

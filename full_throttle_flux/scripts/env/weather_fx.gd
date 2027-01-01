@@ -19,6 +19,10 @@ const FAR_SHADER := "res://shaders/env/precip_far.gdshader"
 const HUGE_AABB := AABB(Vector3(-20000, -2000, -20000), Vector3(40000, 4000, 40000))
 ## Seconds for the cover cut-out to fade.
 const COVER_FADE := 0.25
+## Fine far snow: one flake's opacity against a near one's, and the metres after
+## which its pattern repeats (4096 cells of 5 m in precip_far.gdshader).
+const FAR_FLAKE_SHARE := 0.8
+const FAR_REPEAT := 20480.0
 
 var env: EnvironmentState
 var near: GPUParticles3D
@@ -33,6 +37,10 @@ var look: PrecipLook
 ## Shown share 0..1 after cover (for tests and the overlay).
 var shown: float = 0.0
 var covered: float = 0.0
+## Distant snow as single flakes, where the track asks for it.
+var fine_far := false
+var _way := Vector3.FORWARD
+var _gone := 0.0
 
 var _cam_prev := Vector3.INF
 var _cam_vel := Vector3.ZERO
@@ -140,7 +148,24 @@ func _process(delta: float) -> void:
 	draw_mat.set_shader_parameter("tint", tint)
 	far_mat.set_shader_parameter("tint", tint)
 	far_mat.set_shader_parameter("opacity", (look.far_opacity if look else 0.15) * shown)
+	if fine_far:
+		_stream(delta)
 	far.global_position = cp
+
+
+## Fine far snow (TrackEnvironment.fine_far_snow): how the camera moves through it.
+func _stream(delta: float) -> void:
+	var speed := _cam_vel.length()
+	if speed > 3.0:
+		_way = _cam_vel / speed
+	_gone = fposmod(_gone + speed * delta, FAR_REPEAT)
+	far_mat.set_shader_parameter("flakes", look.opacity * FAR_FLAKE_SHARE)
+	far_mat.set_shader_parameter("amount", shown)
+	far_mat.set_shader_parameter("fall", look.fall_speed)
+	far_mat.set_shader_parameter("way", _way)
+	far_mat.set_shader_parameter("gone", _gone)
+	far_mat.set_shader_parameter("rush", smoothstep(8.0, 35.0, speed))
+	far_mat.set_shader_parameter("streak", clampf(speed * look.shutter, 0.0, look.max_length) * 0.5)
 
 
 ## Per-kind look, from its PrecipLook (resources/weather/precip).
@@ -148,6 +173,8 @@ func _configure(k: int) -> void:
 	look = PrecipLook.for_kind(k)
 	if look:
 		look.configure(process_mat, draw_mat, far_mat)
+	fine_far = k == WeatherPreset.Kind.SNOW and env.track_environment != null and env.track_environment.fine_far_snow
+	far_mat.set_shader_parameter("flakes", look.opacity * FAR_FLAKE_SHARE if fine_far else 0.0)
 
 
 ## After an edit to the current look (Sky Lab): applies it again.

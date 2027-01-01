@@ -90,8 +90,7 @@ To change the land, edit `land_config.json` (hand-placed heights, streams, raise
 
 - The tower is hidden from 1,150 to 2,300: the ship's own walls are in the way. The land isn't, and no sensible hill is high enough.
 - Walls hide the ground close to the road on most of the lap, so what the player sees is what stands higher than the walls or lies far off.
-- Light snow draws faint blocky patches as well as flakes. They come from the shared far-snow shader, not from this level.
-- The sky is greyer than the concept's deep blue.
+- The blocky patches of distant snow and the grey sky of this phase are gone since phase 8.
 
 **For the next phases.**
 
@@ -100,7 +99,7 @@ To change the land, edit `land_config.json` (hand-placed heights, streams, raise
   Things on the ground must stay out of the envelope too.
 - 4: done. The recipe still has no water block: the sea has its own steps (phase 4).
 - 5: weather is `resources/weather/snow_the_drop.tres`, used by `resources/track_fx/the_drop_environment.tres`. It sets no height fog, on purpose: that is placed
-  from the road's mean height (about 280 m) and would fill the valley. The other weathers on the list are the shared ones and weren't looked at here.
+  from the road's mean height (about 280 m) and would fill the valley. Three of the shared weathers did exactly that, so the level has its own versions of them since phase 8.
 
 ### Phase 2: trees
 
@@ -133,7 +132,7 @@ and behind, snow 0.15, 0.5 and 0.85 (`test_trees.gd` match, `match_far.py`; 1.00
 | Before | 12.5 | 0.59 | 0.27 | 4.5 points | 0.81 |
 | Now | 6.2 | 0.79 | 0.79 | 1.5 points | 0.94 |
 
-**Snow.** Wanted amount = the material's `snow_amount` + the tree's own amount + 0.12 x the weather's frost (`env_frost`, 0.4 in this level's light snow).
+**Snow.** Wanted amount = the material's `snow_amount` + the tree's own amount + 0.12 x the weather's frost (`env_frost`, 0.35 in this level's light snow since phase 8, 0.4 before).
 `snow_amount` is 0.55, black spruce 0.46, small spruce 0.40 (`SNOW_OF` in `build_trees.gd`). It lands on what is open to the sky, in the weather's own snow
 colour, at every distance. About 0.15 is nearly bare, 0.85 heavily loaded. The trees don't use the shared weather surface code, so nothing whitens them twice.
 
@@ -158,7 +157,6 @@ colour, at every distance. About 0.15 is nearly bare, 0.85 heavily loaded. The t
 - The small spruce's snow lies in sharper, whiter strokes than its needles when seen from a few metres, and its last mesh is ragged if looked at closer than
   it is used (80 m). The lodgepole's tufts are slightly leaf-like up close.
 - Soft shadows show a dot pattern. That is the game's own shadow filter: the plain test figure has it too.
-- Only looked at in this level's light snow. The other weathers weren't tried.
 
 **Planting.** Phase 5 rewrote `DropForest`: on the level it draws from a baked map of places, see there. `plant(tree, places, snow)` is still there for the test stand only.
 A tree needs a uniform scale and a turn about y only: a tilted tree would break the flat picture. There is no collision.
@@ -215,8 +213,7 @@ with it, so the ground costs about 0.67 ms. Of that the shader is about 0.2, its
   softer edge. Nobody has judged it in motion.
 - The small teeth beside the road in the picture of the foot of the drop are the shadow map's texels, not the ground. Shadow settings are shared, so they stay.
 - The shadows on the far mountains are painted in for the sun at 232 / 25 degrees (`sun_azimuth`, `sun_elevation` in `land_config.json`). If phase 8 moves
-  the sun, change those and make the land again.
-- Only looked at in this level's light snow.
+  the sun, change those and make the land again. It didn't.
 
 ### Phase 4: water
 
@@ -261,9 +258,9 @@ waves at its own middle; it doesn't drift. Small ones aren't drawn beyond 900 m.
 **For phase 8.**
 
 - The sea takes the sun's colour and strength, the sky's strength and the fog from the level's own `Sun` and `WorldEnvironment` twice a second. Its colour is `deep_color` in `drop_sea.tres`.
-- `sky_share` in `drop_sea.gd` is the colour of the sky's light on mirrored land. Set it again if the sky changes. The mirror picture has the shadows of the sun at 232 / 25 degrees painted in, like the mountains.
-- The middle of the sun's streak is pure white from the crest. A dimmer or higher sun, or more roughness (`rough` in `water_own`), softens it.
-- Weathers with rain, or winds near 12 m/s, weren't looked at.
+- `sky_share` in `drop_sea.gd` is the colour of the sky's light on mirrored land, times the environment's `ambient_light_energy`. Set it again if either changes (phase 8 did). The mirror picture has the shadows of the sun at 232 / 25 degrees painted in, like the mountains.
+- The middle of the sun's streak was pure white from the crest. Since phase 8 the sun's own `light_specular` is low, and the streak keeps its shape.
+- Weathers with rain weren't looked at.
 
 **Checks.** Clearance: 640 meshes, 0 intrusions. Tower view: about as in phase 3 (places where it's clear 676 instead of 674, shown 240 instead of 239, small shifts both ways). A full race with 8 ships ran without errors or warnings in the log.
 Flicker: 64 frames in a row at race speed without snowfall, against the same frames in 4K (brightness, of 255; the road surface in the same frames for comparison):
@@ -296,7 +293,6 @@ The single frames of 0.3-2.6 s in these runs came from the test: Godot's output 
 - The ice foot's edge is an even band from some angles, and where it is missing the wet rock is a thin straight strip.
 - There is no foam at the road itself, because the water never touches it.
 - Contour-like rock lines run over the snow on some gentle slopes near the shore.
-- Light snowfall draws faint blocky patches over the dark sea, more visible than on snow. They come from the shared far-snow shader.
 
 ### Phase 5: forest and rocks
 
@@ -375,9 +371,8 @@ Trees and rocks keep off the tower's buildings and its yard, the large rocks off
 
 **For phase 8.**
 
-- The trees' flat pictures and shadows on the ground follow the sun. The dark snow under trees (`forest_shade`, `forest_dark`) and the painted far forest don't, and are toned for this light.
-- Fog helps the change from flat trees to painted forest at 2,200-2,700 m. With thinner fog, look at `far_shore_n` again.
-- Only looked at in this level's light snow.
+- The trees' flat pictures and shadows on the ground follow the sun. The dark snow under trees (`forest_shade`, `forest_dark`) and the painted far forest don't. The painted forest was toned again in phase 8.
+- Fog helps the change from flat trees to painted forest at 2,200-2,700 m. Looked at again in phase 8.
 
 **Known faults.**
 
@@ -451,7 +446,6 @@ Video memory +31 MB, loading +0.11 s, 9.6 MB on disk. A full race with 8 ships o
 - Footings on sheer rock end in a slanted lower edge where the block goes into the face.
 - The outcrops and ribs of phase 5 may show their pale skirts on other round ground too. Only the tower's hill was cleared of them.
 - Race cameras rarely see the retaining walls or what is under the road: they are seen from across the valley, and from outside the track.
-- Only looked at in this level's light snow.
 
 ### Phase 7: track dressing
 
@@ -529,7 +523,7 @@ What keeps it cheap: one MultiMesh per piece and 200 m of lap whatever the zone,
 
 - The lights are only bright paint: they light nothing and don't follow the weather. In dimmer light the lamps (2,090-2,690, 3,180-3,780), heaters and viaduct panels would show much more. `UV2.x` of a piece is its brightness.
 - Rime is painted on the faces that look into the wind (40 degrees, as everywhere); the wind socks point with it. `WIND` in `build_dressing.gd`, and the material.
-- The snow on the walls has its own colour (`drop_wall_snow.tres`), toned for this light.
+- The snow on the walls has its own colour (`drop_wall_snow.tres`), toned again in phase 8.
 
 **For phase 9.** If draw calls matter, `td_far` and the 200 m chunks are the first things to try. `drop_road_surface.scn` and `drop_road_rails.scn` (1.1 MB) are only for rebuilding, and could be left out of exports.
 
@@ -540,4 +534,71 @@ What keeps it cheap: one MultiMesh per piece and 200 m of lap whatever the zone,
 - The start gantry always shows five red lights. They don't follow the countdown.
 - The two white posts beside the gantry belong to the track's own start line.
 - Large plain grey stretches of wall are left where the snow is thin, most of all in tight corners close to the inner wall.
-- Only looked at in this level's light snow, and only with the normal camera: not with Close, Nose or the widest views.
+- Only looked at with the normal camera: not with Close, Nose or the widest views.
+
+### Phase 8: weather and light
+
+**What is there.** A clear, cold, sunny day with light snowfall, toned after the concept. `DropLighting` (`the_drop_lighting.tscn`) holds sun, sky and picture settings. The sun didn't move (232 / 25 degrees), so nothing that has its shadows painted in had to be made again.
+
+Colours in the pictures, 0-255, race camera or a fixed view:
+
+| | Before | Now | Concept |
+|---|---|---|---|
+| Sky, high / low | 79 100 127 / 117 139 160 | 36 80 117 / 69 119 154 | 47 78 100 / 90 138 174 |
+| Sunlit snow on the tower's hill, from afar / nearby | 168 171 180 / not measured | 200 205 219 / 239 242 250 | 243 244 247 |
+| Snow in the shade | 116 130 150 | 136 163 192 | |
+| Tower's orange, from afar / nearby | 232 148 125 / not measured | 255 163 122 / 255 152 98 | 231 86 49 |
+| The sun on the road at the crest, share pure white | 97 % | 0 | |
+| The same on the start straight | 71 % | 21 % | |
+
+**Settings and why.**
+
+- **Own sky material,** `drop_sky_material.tres`. Before, the level used Utopia's. `UtopiaSkyController` writes its values into that material, so a track with its own sky should have its own file.
+- No cloud heaps (`coverage` 0), only thin high ice cloud (`cirrus_amount` 0.43). Below 0.01 the sky shader leaves the heaps out, and with `god_ray_intensity` 0 the god rays aren't drawn. That is where the time saved comes from.
+- The grey wash round the sun came from fog lit by the sun (`fog_sun_scatter` 0.3, now 0.03), fog over the sky (`fog_sky_affect`, now 0), a wide glow (`mie_*`, `halo_strength`) and a fixed bright band at the horizon (`sun_band`, now 0.05).
+- **Shade** is lit by half the sky and half a fixed blue (`ambient_light_sky_contribution` 0.5, `ambient_light_color`). With only the sky, as before, `ambient_energy` does nothing at all.
+- **Sun:** `sun_energy` 3.8, a whiter tint, and `light_specular` 0.05. The low value is for the road: frost makes it glossy, and the sun's mirror image was a white blob.
+- **Picture:** AgX as everywhere, with `tonemap_agx_white` 2.5, `tonemap_agx_contrast` 1.22 and `adjustment_saturation` 1.25. They decide how white the snow is and how orange the tower. More than about 1.3 saturation makes the yellow stripes and the ships glaring.
+- **Fog** 0.0001 and bluer: the mountains still fall back, and the tower stays clear.
+- **Changed with the light:** the sea's `sky_share` (0.49, 0.62, 0.78), and the painted far forest (`forest_dark`, `forest_snow` in `far_land.tres`), which had become a dark blotch beside the pale flat trees. The snow on the walls (`snow_tint` in `drop_wall_snow.tres`, 0.98 to 0.84), which was flat pure white in the sun and now is as bright as the ground's. The shade under the trees, snow on the supports, windows, red lights, lamps and panels still fit and weren't touched.
+- **The sea's mirror picture** ended at the far land's edge and was stretched outwards from there: a striped wedge behind the headland from the crest. The old haze hid it. Rays past the edge now meet no land (`drop_sea.gdshader`).
+
+**Distant snow without patches.** The patches were noise of 1-2 m cells, cut off hard. `fine_far_snow` on a track's `TrackEnvironment` draws single flakes instead, in three layers round the camera that stream past with its speed. It is off by default and on here, for all snow weathers.
+
+**Weathers.** All six were looked at from nine or ten places:
+
+| Weather | File | Found |
+|---|---|---|
+| Snow, light, clear air (default) | `resources/weather/snow_the_drop.tres` | frost 0.4 to 0.35, fog 0.00016 to 0.0001 |
+| Clear, light snow | the shared ones | good as they are |
+| Snow, Blizzard, Mist | `weather/drop_snow_medium`, `drop_snow_heavy`, `drop_mist` | **the shared ones couldn't be raced here:** their height fog starts at the road's mean height (274 m) and hid everything at 1,600, the ship too. The level's own have none, and thinner fog |
+
+Height fog depends only on how low a place is, not on how far away. So it suits no track with 480 m between its highest and lowest road. `FTF_WEATHER` only finds files in `resources/weather`, so the level's own can't be forced with it; the debug overlay cycles through them.
+
+**Changes to shared files** (all off or the same by default):
+
+- `shaders/env/precip_far.gdshader`, `scripts/env/weather_fx.gd`, `scripts/resources/track_environment.gd`: `fine_far_snow`.
+- `scenes/tracks/utopia/sky/utopia_sky_common.gdshaderinc`: `sun_band`, 0.25 as before.
+
+Checked on Utopia in medium snow and in clear weather, with the old files twice and the new ones once: the same pictures but for falling snow and the pulsing light strips, which also differ between two old runs.
+
+**To change it,** open `the_drop_lighting.tscn`. Colours, sun and fog: `SkyController`. Shade, picture: `WorldEnvironment`. Glow, cloud shapes: the material. The sky's light on things follows about 60 frames late. After a change of `ambient_energy` or the sky's colour, set `sky_share` again.
+
+**Checks on the final content.** `check_clearance.gd`: 729 meshes, 0 intrusions. `check_forest.gd`: 0, and 0 with sway. `check_dressing.gd`: PASS. `tower_view.gd -- 10`: 1,171 and 1,117, as before. A full race with 8 ships: all finish, no errors or warnings in the log, 5.72 ms GPU, longest frame 51.9 ms (phase 7: 45.7; a single frame). In 12 bursts of 16 frames from a race nothing flickered. All of this, and the cost, was measured before the last change, the colour of the wall snow; the pictures and a race of 75 s without errors came after it. The wave check wasn't needed: waves and `strength` didn't change, and the blizzard's 12 m/s is the strongest wind it covers.
+
+**Cost** (RTX 3080, 1080p, High shadows). Races of 80 s, old against new in alternating order, GPU: 6.29, 6.38, 6.59 ms before, 5.85, 5.87, 5.88 ms now: **0.55 ms less**. Draw calls are the same. The flakes in a blizzard, races of 50 s, off against on: 6.93, 7.20 and 7.14, 7.29 ms, so about 0.15 ms. Not measured with fixed cameras.
+
+**For phase 9.**
+
+- The fix for the snow patches would help the other snowy tracks too (looked at on Utopia): one tick on their `TrackEnvironment`. That is for the user to decide.
+- The menu picture of the track still shows the old light.
+
+**Known faults.**
+
+- The tower's orange is lighter than the concept's orange-red in full sun. Its paint could be made deeper; more saturation for the whole picture is too much.
+- The sun on the start straight still has a small pure white middle.
+- In Mist and the shared light snow, fog over the sea ends in a visible edge against the clouds.
+- The plain blue sky rises in steps of one brightness level; on a large screen faint bands may show.
+- In the blizzard the tower is only a shadow from 700 m on.
+- The flat trees are still a little greener and paler than the painted forest behind them.
+- Not looked at with Close, Nose and the widest views, in HDR, or on a real screen by a person.
