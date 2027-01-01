@@ -142,4 +142,4 @@ func _start() -> void:
 	GameManager.select_race_difficulty(Settings.get_value("game/difficulty"))
 	GameManager.select_track(_tracks[_index])
 	MusicPlaylistManager.fade_out_for_race()
-	get_tree().change_scene_to_file("res://scenes/race_launcher.tscn")
+	LoadingScreen.open_race(get_tree())

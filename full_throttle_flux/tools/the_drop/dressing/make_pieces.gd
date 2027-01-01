@@ -331,5 +331,6 @@ func _start_gantry() -> void:
 		for k in 5:
 			var c := Vector3(-6.0 + 3.0 * k, 15.6, z)
 			bar(c, c + Vector3(0, 0, 0.22 * face), 1.15, 1.15, 14, "steel")
-			bar(c + Vector3(0, 0, 0.2 * face), c + Vector3(0, 0, 0.3 * face), 0.9, 0.9, 14, "red" if face > 0.0 else "ice")
+			if face < 0.0:       # on the other side StartLights has them (scripts/tracks/start_lights.gd)
+				bar(c + Vector3(0, 0, 0.2 * face), c + Vector3(0, 0, 0.3 * face), 0.9, 0.9, 14, "ice")
 	_save("start_gantry")

@@ -380,7 +380,7 @@ func reset_race() -> void:
 ## The same race again, from the grid.
 func restart_race() -> void:
 	_drop_race()
-	get_tree().reload_current_scene()
+	LoadingScreen.open_race(get_tree())
 
 
 ## Back to the main menu, without saving anything.

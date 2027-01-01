@@ -26,6 +26,8 @@ var camera_instance: Node3D
 @export var debug_spectator_enabled: bool = true
 var hud: HUDRace
 var director: CinematicDirector
+## Files needed at the finish, loaded beforehand: reading them there is a dropped frame.
+var _kept: Array[Resource] = []
 ## Flies the player's ship once they have finished.
 var player_takeover_ai: AIShipController
 var starting_grid: StartingGrid
@@ -288,6 +290,9 @@ func _setup_director() -> void:
 	director.player = ship_instance
 	director.spectator = get_node_or_null("AISpectator")
 	add_child(director)
+	var track_id := AILineTrainer.track_id_for(track_instance)
+	_kept.append(AILineTrainer.load_trained_line(track_id, ship_instance.profile.ship_id if ship_instance.profile else ""))
+	_kept.append(TrackCameras.load_for(track_id))
 
 ## The player has finished: an AI flies their ship on and the cameras take over.
 func _finish_flying() -> void:
