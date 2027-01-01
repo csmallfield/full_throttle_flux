@@ -29,7 +29,7 @@ One subagent at a time; the lead session checks each phase in the game and commi
 | A | First look: sky, snow and sea together, good enough to judge the mood | done |
 | B | Sea: waves from the crest less even and with more white water, spray at the foot of the drop as a highlight of the lap, spray on cliffs that looks like water, water by the road's wall, shore and ice | done |
 | C1 | Picture: no brush strokes in the blown snow, no moon and bright patch at the start, far mountains and the sea's mirror picture in storm light, snow off ridges and treetops, finer drops at the foot | done |
-| C2 | Sound: wind and surf to hear. Then speed and all checks | |
+| C2 | Sound: wind and surf to hear. Then speed and all checks | done |
 
 **The user on phase A (2027-01-01):** the mood is right, and it should **not** get wilder: keep how dense the snow is and how far one sees. They like the list of improvements above. A race on The Drop starts in the clear day or the storm **at random, for now**; no row in the menu.
 
@@ -242,3 +242,69 @@ So the new picture costs about nothing. One of the three storm races had a singl
 **Not tested.** Other graphics settings, the close and nose views, the cameras after the finish, an exported build, a PC slower than an RTX 3080, a person driving it.
 
 **For C2.** `EnvironmentState.gust` (0 to 1) is what the snow, the haze and the plumes follow, so wind sounds can follow it too. Plumes aren't worth a sound of their own.
+
+### Phase C2: the sound
+
+Wind, surf and single waves, only in the storm. `drop_storm.gd` makes one `DropStormSound` (`land/sea/drop_storm_sound.gd`) together with the sea. Nothing else in the game knows about it.
+
+**Wind.** Four loops: a low roar (`wind_body`), a howl, a whistle and the hiss of snow. Each follows `EnvironmentState.gust` in its own way, and each gets slowly louder, fainter, higher and lower on its own. They are 15 to 31 s long and start at a random place, so the whole doesn't repeat. The whistle only comes in gusts. Roar and hiss grow by 1.5 and 4 dB with the player's speed.
+
+**Surf.** `surf_far` is the rumble and `surf_near` the breaking water. How loud both are comes from the shore around the ears, piece by piece, and the near one comes from where most of it is.
+
+**Waves that hit.** When a wave comes to a cliff or to the road's wall, how high it throws and when its water clears the wall is worked out with the same formulas as in `drop_storm_burst.gdshader`. **Change one, change both.** The sound is planned about a second ahead. From 45 m on, sound takes its time (340 m/s). Of hits that come close together only the loudest is heard, at most 8 at once. Further than 260 m there's only a boom.
+
+**When it starts and stops.** It fades in for 3 s with the level, and out for 2 to 2.5 s when the weather changes. It stops with the pause menu like the ships' sounds, and goes on through the finish and the results. With a restart or the way back to the menu the level goes at once, and its sound with it, like all others.
+
+**How to change it.**
+
+- All of the storm: the volume of the channel **Storm** in the audio panel (`default_bus_layout.tres`). It runs through SFX, so the player's "Sound effects" setting turns it down too.
+- One part: the constants at the top of `drop_storm_sound.gd`, in dB: `BODY`, `HOWL`, `WHISTLE`, `SNOW` (in a lull, in a full gust), `SURF_FAR`, `SURF_NEAR`, `NEAR` and `FAR` (the hits).
+- The sounds themselves: `python tools/the_drop/make_storm_sounds.py` makes all 14 files (4.2 MB) from noise, `--check DIR` measures and draws them. Nothing was recorded or downloaded. A new loop file needs `loop` switched on in its import settings. The single hits are .wav on purpose: starting an .ogg takes 0.6 ms, a .wav next to nothing.
+- After `bake_storm_sea.gd`, or a change of `UNEVEN` in `drop_storm.gd`: `godot --headless --path . -s res://tools/the_drop/bake_storm_shore.gd`, and the same with `-- check`.
+
+**How loud** (one lap with 8 ships, all volumes at their defaults, LUFS):
+
+| | Storm | Engines | Music, with three songs |
+|---|---|---|---|
+| Lull, up on the land | -39 | -35 | -25 to -27 |
+| Gust | -34 | -35 | -25 to -27 |
+| Strongest gust | -30 | -36 | -26 to -28 |
+| Foot of the drop, 3 s | -25 | -28 | -25 to -33 |
+| Loudest second there | -23.5 | -30.5 | -26 to -33 |
+
+- Master peaks where two ships touch at the top of the drop: -0.3, +0.1 and +0.25 dB with three songs, the last two for a single sample. Without the storm's sound it's -0.3, +0.1 and +0.2 dB, so that was there before. At the foot of the drop Master peaks at -6.7 to -8.5 dB, and the Storm channel alone never above -11 dB.
+- Contacts, countdown and other effects are at least 11 dB over the storm at their loud moments.
+- Wind and gust go together: 0.87 to 0.89 (1 would be perfect), 8 dB between lull and gust.
+
+**In step with the picture.** Measured in a film of the game with a still camera at the foot of the drop, where only a few places threw very bright water. At the road's wall the water came into view within about 0.1 s of the moment worked out for it in 16 of 18 bursts, and the sound, where it stood clear of the others, came 0.07 s early to 0.07 s late in 11 of 13. Two weak bursts that hardly clear the wall were seen 0.17 and 0.37 s after their sound. On a cliff 4 of 4 came within 0.03 s, apart from the way through the air.
+
+**Files.** Peaks -2.5 to -15 dB, no clipping, DC offset below 0.0002. Seams of the loops, measured in what Godot plays: no gap, and no sharper than other moments of the same loop.
+
+**Costs.** Races of 62 s with 8 ships, each flown twice from the same random start: with the sound, and with the code from before this phase (1920x1080, shadows, RTX 3080, every frame measured):
+
+| Random start | Average with, before | 99 % under, with and before | Longest with, before | GPU with, before |
+|---|---|---|---|---|
+| 13 | 8.45, 8.42 ms | 17.2, 17.0 ms | 27.1, 22.1 ms | 7.11, 7.11 ms |
+| 21 | 7.91, 7.87 ms | 13.2, 13.1 ms | 15.2, 16.4 ms | 6.50, 6.50 ms |
+| 22 | 9.04, 9.01 ms | 17.0, 17.0 ms | 26.2, 23.0 ms | 7.98, 8.00 ms |
+| 23 | 8.38, 8.33 ms | 16.5, 16.5 ms | 25.5, 26.7 ms | 7.04, 7.05 ms |
+
+So the sound costs about 0.04 ms. The table also shows something that was there before: **how a storm race goes decides how long its frames are.** When ships bunch up after the start, single frames take 15 ms on the GPU. `race_bench` starts at random each time, so single storm races can't be compared with each other: eight with the sound had 6.3 to 7.0 ms GPU and a longest frame of 14.4 to 24.1 ms, six without it 6.5 ms and 14.0 to 15.1 ms. To judge a change, give both races the same `seed()`. Clear day 5.52 ms GPU, longest 14.9 ms; Utopia in heavy snow 3.81 ms, 13.5 ms.
+
+**Checked.**
+
+- Clear day and Utopia in heavy snow, one lap each with and without this phase: effects and engines are the same in every sample, no player uses the Storm channel, and it's silent. Only the song differs, which is picked at random each time.
+- The race itself: the player's ship, driven by the AI, flies exactly the same way with and without the storm's sound (same random start, 3,794 frames).
+- Pause, going on, restart, finish, results, back to the menu, clear day after a storm, storm during a race and back, back and forth quickly, leaving while it fades: no sound and no node of it left over each time, no errors. In the pause its players and the sea's clock stand still and go on from there.
+- `check_clearance.gd`, `check_forest.gd`, `check_dressing.gd`, `snow_ring.gd` and both wave checks (storm and clear day): all pass, 0 intrusions. None of them can see sound; they only show that nothing else changed.
+- Races on the clear day, in the storm and on Utopia with a log file: 0 errors, 0 warnings.
+
+**Known faults.**
+
+- Nobody has listened to it yet. Everything above is measured or read from spectrograms. Whether the howl sounds cold and the hits sound like water is for a person to say.
+- In strong gusts the storm is louder than the engines, by 2 to 6 dB. Most of that is below 500 Hz, where the engines have little, but between 500 and 2,000 Hz it's also 3 to 6 dB over them. The music stays in front. At the foot of the drop the storm is louder than both for about 2 s, on purpose.
+- The hits there come every third of a second and run into each other: more one big roar that swells than waves one could count.
+- Sound and picture can be further apart for low bursts that barely clear the wall (see above).
+- If the weather changes to storm during a race, which the game doesn't do, there's one long frame (about 0.35 s). Most of it is the sea; the sound's own part is 30 to 80 ms. Changing back to the clear day took 20 to 30 ms at most in four tries, and 221 ms once; why is not known.
+
+**Not tested.** Headphones or speakers of any kind, the "night" and other loudness ranges and mono in the audio settings, the close and nose views, an exported build, a slower PC, a person driving.

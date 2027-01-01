@@ -9,11 +9,13 @@ extends Node3D
 ##   spray    SeaSpray, seen from further: torn off the crests by the wind
 ##   bursts   DropStormBursts: where waves beat on the cliffs, and on the road's wall
 ##   plumes   DropPlumes: snow blown off the land's ridges, cliffs and treetops. Not the sea's, but the storm's
+##   sound    DropStormSound: wind, surf, and the waves that beat on the shore
 
 const DropSeaMap := preload("res://scenes/tracks/the_drop/land/sea/drop_sea_map.gd")
 const DropSeaWaves := preload("res://scenes/tracks/the_drop/land/sea/drop_sea_waves.gd")
 const DropStormBursts := preload("res://scenes/tracks/the_drop/land/sea/drop_storm_bursts.gd")
 const DropPlumes := preload("res://scenes/tracks/the_drop/land/drop_plumes.gd")
+const DropStormSound := preload("res://scenes/tracks/the_drop/land/sea/drop_storm_sound.gd")
 const SeaTiles := preload("res://addons/worldbuilder/water/sea_tiles.gd")
 const SeaSpray := preload("res://addons/worldbuilder/water/sea_spray.gd")
 const MAP := "res://scenes/tracks/the_drop/land/sea/drop_storm_sea.res"
@@ -43,6 +45,7 @@ var tiles: SeaTiles
 var spray: SeaSpray
 var bursts: DropStormBursts
 var plumes: DropPlumes
+var sound: DropStormSound
 var material: ShaderMaterial
 var foot: ShaderMaterial        ## The ice along the shore, with the water that runs off it.
 var map: DropSeaMap             ## The calm sea's, with the storm's places.
@@ -86,6 +89,8 @@ func prepare(of: DropSeaMap, like: ShaderMaterial, wild: float, way: Vector2) ->
 	add_child(bursts)
 	plumes = DropPlumes.new()
 	add_child(plumes)
+	sound = DropStormSound.new(waves, load(MAP).steep, load(MAP).wall_tops)
+	add_child(sound)
 	var far_land: ShaderMaterial = load(FAR_LAND)
 	far_land.set_shader_parameter(&"open_map", load(FAR_OPEN))
 	far_land.set_shader_parameter(&"flat_light", 1.0)
@@ -168,6 +173,7 @@ func light(sun: DirectionalLight3D, around: Environment) -> void:
 
 
 func stop() -> void:
+	sound.leave()
 	tiles.free_all([material, spray.move] as Array[ShaderMaterial])
 	var far_land: ShaderMaterial = load(FAR_LAND)
 	far_land.set_shader_parameter(&"flat_light", null)
