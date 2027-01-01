@@ -23,4 +23,5 @@ cd game && bash build_game.sh 1 2 3 4 5 6 kept
 A="$GAME/scenes/tracks/the_drop/assets/summit/td_summit_Tower"
 cp export/summit_tower/summit_tower.glb "$A/"                 # the materials, the scene and the import settings in the project stay
 cp export/summit_tower/textures/*.png "$A/textures/"
+python "$HERE/lighten.py"                                      # as light as a race needs it
 echo "installed in $A"
