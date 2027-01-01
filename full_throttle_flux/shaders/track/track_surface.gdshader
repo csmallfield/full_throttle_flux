@@ -546,7 +546,7 @@ void fragment() {
 		// Snow streaming over it, close to the camera. Further out precip_far.gdshader draws it over everything.
 		if (env_snow_drift.a > 0.0) {
 			float away = length(VERTEX);
-			float streams = env_snow_drift.a * spindrift_near(away) * spindrift_level(e.world_normal.y);
+			float streams = env_snow_drift.a * spindrift_near(e.world_pos - CAMERA_POSITION_WORLD) * spindrift_level(e.world_normal.y);
 			if (streams > 0.0) {
 				streams *= spindrift(e.world_pos, away, env_wind.xy, TIME * env_drift_mps);
 				e.albedo *= 1.0 - streams;

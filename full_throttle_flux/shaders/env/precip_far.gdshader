@@ -149,8 +149,8 @@ float veils_at(vec3 dir, float scene_away) {
 
 // Spindrift over the road, the walls and the snow, from the depth of what's drawn there. Not close by, where it would lie on the ships too:
 // there the road draws it itself (spindrift_near).
-float drift_at(vec3 p, float away, float flat_by) {
-	float road = spindrift_near(away);
+float drift_at(vec3 p, vec3 camera, float away, float flat_by) {
+	float road = spindrift_near(p - camera);
 	float shown = (1.0 - smoothstep(140.0, 330.0, away)) * step(no_drift_below, p.y) * spindrift_level(flat_by);
 	if (shown <= 0.0 || road >= 1.0) {
 		return 0.0;
@@ -160,6 +160,9 @@ float drift_at(vec3 p, float away, float flat_by) {
 }
 
 void vertex() {
+	if (drift > 0.0) {
+		VERTEX.y *= 4.0;      // or a road that goes steeply down would be seen below its end, without snow on it
+	}
 	v_local = VERTEX;
 }
 
@@ -179,7 +182,8 @@ void fragment() {
 			vec3 up = cross(dFdx(there), dFdy(there));
 			float flat_by = abs(up.y) / max(length(up), 1e-9);
 			if (drift > 0.0 && scene_away < 330.0) {
-				open *= 1.0 - drift_at(there, scene_away, flat_by);
+				// from the picture's own camera: `eye` can be a frame behind it, and then this wouldn't fit what the road draws
+				open *= 1.0 - drift_at((INV_VIEW_MATRIX * vec4(seen.xyz / seen.w, 1.0)).xyz, CAMERA_POSITION_WORLD, scene_away, flat_by);
 			}
 			if (veils > 0.0) {
 				open *= 1.0 - veils_at(dir, scene_away);
