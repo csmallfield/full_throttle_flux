@@ -172,7 +172,7 @@ func _begin_storm(wild: float, way: Vector2) -> void:
 		var box := part.mesh.get_aabb()
 		# the highest waves, and how far they carry water sideways
 		part.custom_aabb = box.grow(16.0).expand(box.get_center() + Vector3.UP * 36.0).expand(box.get_center() + Vector3.DOWN * 36.0)
-	_show_floes(false)
+	_ice(false)
 
 
 func _end_storm() -> void:
@@ -182,16 +182,18 @@ func _end_storm() -> void:
 	storm.stop()
 	storm.queue_free()
 	storm = null
-	_show_floes(true)
+	_ice(true)
 
 
-# Loose ice: a storm breaks it up. The ice foot stays, the waves run up over it.
-func _show_floes(yes: bool) -> void:
+# Loose ice: a storm breaks it up. The ice foot stays, the waves run up over it and water runs off it.
+func _ice(calm: bool) -> void:
 	var ice := get_parent().get_node_or_null(^"Ice")
 	if ice:
 		for each in ice.get_children():
 			if not each.name.begins_with("foot"):
-				each.visible = yes
+				each.visible = calm
+			elif each is GeometryInstance3D:
+				each.material_override = null if calm else storm.foot
 
 
 func sea_strength(mps: float) -> float:

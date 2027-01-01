@@ -15,16 +15,23 @@ const DropStormBursts := preload("res://scenes/tracks/the_drop/land/sea/drop_sto
 const SeaTiles := preload("res://addons/worldbuilder/water/sea_tiles.gd")
 const SeaSpray := preload("res://addons/worldbuilder/water/sea_spray.gd")
 const MAP := "res://scenes/tracks/the_drop/land/sea/drop_storm_sea.res"
+const FOOT := "res://scenes/tracks/the_drop/land/sea/drop_storm_foot.gdshader"
+const FOOT_LIKE := "res://scenes/tracks/the_drop/land/sea/drop_ice_foot.tres"
 const LOOK := "res://scenes/tracks/the_drop/land/sea/drop_storm_sea.gdshader"
 
 const SWELL_M := 2.0            ## The swell in a strong breeze, metres; a storm's is about 1.5 times that.
 const HEIGHT := 1.35            ## Times the height of the wind's own waves.
 const FOAM := 7.0               ## Times how much of the sea breaks.
 const FOAM_LASTS := 3.2
+const CROSSING := 0.75          ## How far the long waves' ways are spread: crests are short and cross each other.
+const SWELL_TURN := 38.0        ## Degrees the swell comes in beside the wind's waves.
+const UNEVEN := Vector2(0.85, 1.0)     ## How unlike each other the waves along the shore are, and how patchily the open sea breaks.
+const SPILLS := 1.7             ## Times how far white water comes down the front of a breaking wave.
 const DEEP := Color(0.055, 0.1, 0.098)     ## The water's own colour, drop_sea.tres' is lighter.
 const SPRAY := 9000             ## Bits of spray off the open sea's crests.
 const SPRAY_M := 900.0          ## As far off as they fly.
 const SPRAY_LARGER := 2.4       ## Times the world builder's size: it's mostly seen from a few hundred metres.
+const SPRAY_LIGHT := 1.7        ## Times the light on it: it was grey against white water.
 
 var strength: float = 0.0
 var waves: DropSeaWaves
@@ -32,6 +39,7 @@ var tiles: SeaTiles
 var spray: SeaSpray
 var bursts: DropStormBursts
 var material: ShaderMaterial
+var foot: ShaderMaterial        ## The ice along the shore, with the water that runs off it.
 var map: DropSeaMap             ## The calm sea's, with the storm's places.
 
 var _world: Environment
@@ -42,6 +50,7 @@ func prepare(of: DropSeaMap, like: ShaderMaterial, wild: float, way: Vector2) ->
 	name = "Storm"
 	strength = wild
 	tiles = SeaTiles.new()
+	tiles.spills = SPILLS
 	if not tiles.prepare():
 		return false
 	map = lay(of)
@@ -60,13 +69,16 @@ func prepare(of: DropSeaMap, like: ShaderMaterial, wild: float, way: Vector2) ->
 	var box := AABB(Vector3.ONE * -SPRAY_M * 1.2, Vector3.ONE * SPRAY_M * 2.4)
 	spray.custom_aabb = box
 	spray.visibility_aabb = box
-	bursts = DropStormBursts.new(load(MAP).steep)
-	for to: ShaderMaterial in [material, spray.move, bursts.move]:
+	bursts = DropStormBursts.new(load(MAP).steep, load(MAP).wall_tops, map.level)
+	foot = load(FOOT_LIKE).duplicate()
+	foot.shader = load(FOOT)
+	for to: ShaderMaterial in [material, spray.move, bursts.look, foot]:
 		give_places(to)
 		waves.push_weather(to)
-	for each: GPUParticles3D in [spray, bursts]:
-		(each.material_override as ShaderMaterial).set_shader_parameter(&"ripple_tex", like.get_shader_parameter(&"ripple_tex"))
-		add_child(each)
+	for each: ShaderMaterial in [spray.material_override, bursts.look, foot]:
+		each.set_shader_parameter(&"ripple_tex", like.get_shader_parameter(&"ripple_tex"))
+	add_child(spray)
+	add_child(bursts)
 	return true
 
 
@@ -87,6 +99,9 @@ static func make_waves(over: DropSeaMap) -> DropSeaWaves:
 	made.height = HEIGHT
 	made.foam_lasts = FOAM_LASTS
 	made.foam = FOAM
+	made.crossing = CROSSING
+	made.swell_turn = SWELL_TURN
+	made.uneven = UNEVEN
 	return made
 
 
@@ -98,6 +113,7 @@ func give_places(to: ShaderMaterial) -> void:
 func follow(clock: float, camera: Camera3D) -> void:
 	waves.clock = clock
 	waves.push_time(material)
+	waves.push_time(foot)
 	if camera == null:
 		return
 	# the spray is put down in the world, and its box goes with the camera
@@ -112,12 +128,12 @@ func follow(clock: float, camera: Camera3D) -> void:
 		tiles.give(spray.move)
 	if tiles.ready:
 		spray.follow(waves, tiles, eye, 120.0, true)
-		bursts.follow(waves, eye, 120.0, true)
+	bursts.follow(waves)
 	if _world:       # the haze comes and goes in gusts
 		var haze := _haze()
 		material.set_shader_parameter(&"sea_haze", haze)
-		for each: GPUParticles3D in [spray, bursts]:
-			(each.material_override as ShaderMaterial).set_shader_parameter(&"land_haze", haze)
+		for each: ShaderMaterial in [spray.material_override, bursts.look]:
+			each.set_shader_parameter(&"land_haze", haze)
 
 
 func _haze() -> Vector4:
@@ -134,9 +150,10 @@ func light(sun: DirectionalLight3D, around: Environment) -> void:
 	material.set_shader_parameter(&"sun", Vector4(toward.x, toward.y, toward.z, clampf(sun.light_energy * 0.5, 0.0, 1.0)))
 	var c := sun.light_color.srgb_to_linear() * sun.light_energy
 	var sky := Color(0.49, 0.62, 0.78).srgb_to_linear() * around.ambient_light_energy if around else Color.BLACK
-	for each: GPUParticles3D in [spray, bursts]:
+	for each: ShaderMaterial in [spray.material_override, bursts.look]:
 		# spray is lit from all round: a good deal of the sky's light with the sun's
-		(each.material_override as ShaderMaterial).set_shader_parameter(&"land_light", Vector3(c.r + sky.r, c.g + sky.g, c.b + sky.b))
+		var most := 1.0 if each == bursts.look else SPRAY_LIGHT
+		each.set_shader_parameter(&"land_light", Vector3(c.r + sky.r, c.g + sky.g, c.b + sky.b) * most)
 
 
 func stop() -> void:

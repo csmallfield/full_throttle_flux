@@ -39,7 +39,7 @@ func ready_for_heights() -> void:
 
 ## The numbers of the wave table and the weather, for tools/the_drop/sea_clearance.py.
 func numbers() -> Dictionary:
-	return {"kx": _kx.duplicate(), "kz": _kz.duplicate(), "tall": _tall.duplicate(), "lean": _lean.duplicate(), "table": table(), "coast": [_coast.x, _coast.y], "surf": _surf,
+	return {"kx": _kx.duplicate(), "kz": _kz.duplicate(), "tall": _tall.duplicate(), "lean": _lean.duplicate(), "table": _waves(), "coast": [_coast.x, _coast.y], "surf": _surf,
 			"crowd": [_crowd.x, _crowd.y, _crowd.z, _crowd.w], "way": [_direction.x, _direction.y],
 			"wind_weights": _wind_weights, "swell_weights": _swell_weights, "level": level, "corner": [_corner.x, _corner.y],
 			"step": _step, "side": _side, "open_side": _open_side}

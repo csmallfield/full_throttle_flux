@@ -29,8 +29,9 @@ func _initialize() -> void:
 	map.open_a = ImageTexture.create_from_image(Image.create_from_data(n, n, false, Image.FORMAT_RGBA8, halves[0]))
 	map.open_b = ImageTexture.create_from_image(Image.create_from_data(n, n, false, Image.FORMAT_RGBA8, halves[1]))
 	var numbers := FileAccess.get_file_as_bytes(IN + "/storm_steep.f32").to_float32_array()
-	for k in range(0, numbers.size(), 4):
+	for k in range(0, numbers.size(), 5):
 		map.steep.append(Vector4(numbers[k], numbers[k + 1], numbers[k + 2], numbers[k + 3]))
+		map.wall_tops.append(numbers[k + 4])
 	var err := ResourceSaver.save(map, OUT, ResourceSaver.FLAG_COMPRESS)
 	print("STORM SEA BAKED: %d steep places, %s, %.1f MB" % [map.steep.size(), error_string(err), FileAccess.get_file_as_bytes(OUT).size() / 1048576.0])
 	quit()

@@ -6,6 +6,9 @@
 // contact shadows and MSAA on its waterline, and reads neither the screen nor the depth.
 // With STORM defined (drop_storm_sea.gdshader) white water covers what's mirrored and light comes through the crests.
 #define WATER_OWN
+#ifdef STORM
+#define WATER_TORN
+#endif
 
 group_uniforms the_drop;
 uniform sampler2D land_map : hint_default_black, repeat_disable, filter_linear;
@@ -23,6 +26,7 @@ uniform float lap_foam : hint_range(0.0, 2.0) = 1.0;
 uniform vec3 shallow_color : source_color = vec3(0.10, 0.20, 0.21);
 #ifdef STORM
 uniform float crest_m = 5.0;                       // how high a high crest is, metres
+uniform float shore_wash : hint_range(0.0, 2.0) = 1.0;     // white water along the shore and the road's wall
 uniform vec3 white_glow = vec3(0.34, 0.36, 0.37);
 uniform vec3 crest_glow = vec3(0.030, 0.115, 0.095);    // what light through a thin crest keeps of the sky's
 #endif
@@ -120,10 +124,33 @@ void water_own(vec3 at, vec2 at_rest, float up_m, vec4 place, vec3 look, vec3 n,
 		mirror.a *= worth;
 	}
 #ifdef STORM
+	if (place.y < 14.0 && away < 1400.0) {
+		// Along the shore and the road's wall the water never comes to rest. Each wave pushes in and spreads white water over the last metres;
+		// then it runs back out and the white tears into strings that get thinner until the next one comes. What's drawn on the water goes
+		// some metres in and out again with it, and is torn up anew each time.
+		float from_m = max(place.x - 0.9, 0.0) * 8.0 + 1.5;
+		float turn = beat.x + place.y / 8.5 + 0.55 * (own_noise(at_rest / 150.0 + vec2(7.3, 1.9)) - 0.5) + 0.29 * (own_noise(at_rest / 47.0 + vec2(2.7, 5.1)) - 0.5);
+		float since = fract(turn - 0.20);
+		vec2 in_way = place.zw / max(length(place.zw), 1e-4);
+		vec2 on = at_rest - in_way * 2.0 * sin(since * 6.283);
+		float patches = own_noise(at_rest / 19.0 + vec2(beat.y * 3.1, 2.0)) * 0.6 + own_noise(on / 6.5 + 4.1) * 0.4;
+		float reach = mix(16.0, 42.0, own_noise(at_rest / 33.0 + vec2(8.0, beat.y * 1.7)));
+		float fresh = smoothstep(0.0, 0.05, since) * exp(-since * 2.3);
+		float cover = (0.30 + 0.85 * fresh) * (1.0 - smoothstep(reach * 0.3, reach, from_m));
+		cover = max(cover, (0.50 + 0.30 * fresh) * (1.0 - smoothstep(2.0, 7.0, from_m)));      // right at the wall it's always white
+		cover = clamp(cover * mix(0.45, 1.25, patches) * shore_wash, 0.0, 0.88);
+		float fine = 1.0 - smoothstep(160.0, 600.0, away);
+		float torn = texture(froth_tex, on / 3.1).a * 0.45 + texture(froth_tex, on.yx / 9.7 + 0.3).a * 0.55;
+		float white = smoothstep(0.92 - cover, 1.62 - cover * 0.70, mix(0.5, torn, fine) + 0.25 * cover) * smoothstep(0.02, 0.2, cover);
+		white *= mix(1.0, 0.45 + 0.9 * texture(froth_tex, on / 0.93 + 0.7).a, fine * (1.0 - smoothstep(40.0, 160.0, away)));      // bubbles and holes
+		white = clamp(white, 0.0, 1.0);
+		color = mix(color, mix(vec3(0.16, 0.30, 0.30), vec3(0.64, 0.71, 0.73), smoothstep(0.15, 0.75, white)), white * 0.92);
+		rough = mix(rough, 0.6, white);
+	}
 	// white water mirrors nothing, and is the only thing in this sea that's bright
 	float froth = smoothstep(0.12, 0.34, dot(color, vec3(0.3, 0.5, 0.2)));
 	mirror.a *= 1.0 - froth;
-	color *= 1.0 + 0.55 * froth;
+	color *= 1.0 + 0.75 * froth;
 	light += white_glow * froth * (sky_light + sun_light * 0.3);      // light goes round inside it, so its shaded sides aren't grey
 	// light through the crests, where they're thin and seen from behind: as in water_body.gdshaderinc's see-through sea
 	vec2 ahead = normalize(look.xz + 1e-5);
@@ -136,6 +163,9 @@ void water_own(vec3 at, vec2 at_rest, float up_m, vec4 place, vec3 look, vec3 n,
 		color += shallow_color * 0.35 * exp(-max(place.x, 0.0) * 0.9);
 		// each wave laps up and leaves a line, then a thinning lace that drifts off
 		float turn = beat.x + place.y / 8.5 + 0.55 * (own_noise(at_rest / 150.0 + vec2(7.3, 1.9)) - 0.5);
+#ifdef STORM
+		turn += 0.29 * (own_noise(at_rest / 47.0 + vec2(2.7, 5.1)) - 0.5);       // as sea_angle with DropStorm.UNEVEN
+#endif
 		float since = fract(turn + own_noise(at_rest / 13.0) * 0.35 + 0.75);
 		float lap = exp(-since * 2.6) * smoothstep(0.0, 0.09, since);      // comes up at once, but without an edge
 		float fine = 1.0 - smoothstep(90.0, 320.0, away);

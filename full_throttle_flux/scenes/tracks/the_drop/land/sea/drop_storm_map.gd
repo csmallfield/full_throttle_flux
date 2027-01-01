@@ -7,3 +7,4 @@ extends Resource
 @export var open_a: Texture2D
 @export var open_b: Texture2D
 @export var steep: PackedVector4Array      ## Where waves beat on something: x, z, the way ashore as an angle, the highest wave thrown up, metres.
+@export var wall_tops: PackedFloat32Array  ## For each of them how high over the sea the road's wall ends there, metres; 0: no road there.

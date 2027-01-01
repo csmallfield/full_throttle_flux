@@ -26,21 +26,27 @@ from make_land import CELL, CFG, SEA, SIZE, fbm, grid, sample, smoothstep
 SC = CFG["storm_sea"]
 STEP = CFG["sea"]["step_m"]
 FAR_S = 90.0
+WALL_AT = 30.5     # metres from the road's middle: where its wall is
+WALL_M = 6.0       # how high the wall is over the road beside it
 OPEN_S = 36.0      # from so many seconds off the shore on there's only the open sea (sea_inshore in the shader)
 
 
 def low_road(track):
-    """Metres from the road where it hangs low over the sea, for each metre of the map; 0 under it."""
+    """Metres from the road where it hangs low over the sea, for each metre of the map, 0 under it; and the lap metre that's nearest."""
     n = int(SIZE)
     under = np.zeros((n, n), bool)
+    lap = np.zeros((n, n), np.float32)
     d, c, r, u = track.fine(0.5)
     for lat in np.arange(-31.0, 31.01, 0.5):
         p = c + r * lat - u * 2.1
-        p = p[p[:, 1] < SEA + SC["road_low_m"]]
-        i, j = np.floor(p[:, [0, 2]] + SIZE / 2).astype(int).T
+        low = p[:, 1] < SEA + SC["road_low_m"]
+        i, j = np.floor(p[low][:, [0, 2]] + SIZE / 2).astype(int).T
         under[j, i] = True
+        lap[j, i] = d[low]
+    near = ndi.distance_transform_edt(~under, return_distances=False, return_indices=True)
+    lap = ndi.gaussian_filter(lap[tuple(near)], 6.0)
     under = ndi.binary_closing(under, iterations=2)
-    return ndi.distance_transform_edt(~under)
+    return ndi.distance_transform_edt(~under), lap
 
 
 def unsmooth(k):
@@ -53,7 +59,7 @@ def places(H, away, track):
     n = away.shape[0]
     g = np.arange(n) * STEP - SIZE / 2
     X, Z = np.meshgrid(g, g)
-    near = ndi.map_coordinates(low_road(track), [(Z + SIZE / 2) - 0.5, (X + SIZE / 2) - 0.5], order=1, mode="nearest")
+    near, lap = (ndi.map_coordinates(f, [(Z + SIZE / 2) - 0.5, (X + SIZE / 2) - 0.5], order=1, mode="nearest") for f in low_road(track))
     true = np.maximum(SEA - sample(ndi.gaussian_filter(H, 1.0), SIZE, CELL, X, Z), away * 0.3)
     dice = np.clip(0.5 + fbm(X.ravel()[None], Z.ravel()[None], 260.0, 3, 0.5, land.SEED + 401)[0].reshape(n, n) * 1.3, 0, 1)
     slope = SC["slope"][0] + (SC["slope"][1] - SC["slope"][0]) * dice
@@ -73,7 +79,10 @@ def places(H, away, track):
         w = smoothstep(sigma * 1.5, sigma * 4.0, off)
         blurred = blurred * (1 - w) + ndi.gaussian_filter(T, sigma / STEP) * w
     # further out the seconds go faster than a wave could: the open sea's own waves, which are much higher, are to come close
-    T = np.minimum(blurred + 0.9 * np.maximum(blurred - 11.0, 0), FAR_S)
+    T = np.minimum(blurred + SC["open_near"] * np.maximum(blurred - 11.0, 0), FAR_S)
+    # Waves reach the road's wall at a slant, one end of it before the other: so there's always one beating on it somewhere
+    last = lap[near < 1].max()
+    T = np.where(away > 0, T + SC["road_slant_s"] * np.clip((last - lap) / 100.0, 0, 3) * (1 - smoothstep(30.0, 110.0, near)), T)
     # beyond the map it's all as deep as at its rim: it gets there softly, or a storm's waves would show the line
     edge = SIZE / 2 - np.maximum(np.abs(X), np.abs(Z))
     rim = smoothstep(8.0, SC["rim_m"], edge)
@@ -95,8 +104,10 @@ def places(H, away, track):
     return out, near, true
 
 
-def steep(H, place, away, near, true):
-    """x, z, the way ashore (an angle), how high a wave can be thrown up there, metres: as SeaBursts.find_steep, over this map."""
+def steep(H, place, away, near, true, track):
+    """x, z, the way ashore (an angle), how high a wave can be thrown up there, metres, and how high over the sea the road's wall ends there
+    (0: no road): as SeaBursts.find_steep, over this map."""
+    _, c, r, _ = track.fine(1.0)
     n = place.shape[0]
     g = np.arange(n) * STEP - SIZE / 2
     at = lambda field, x, z: ndi.map_coordinates(field, [(z + SIZE / 2) / STEP, (x + SIZE / 2) / STEP], order=1, mode="nearest")
@@ -115,15 +126,20 @@ def steep(H, place, away, near, true):
         way /= l
         if near[jj, ii] < away[jj, ii]:             # the road's wall, where there's open sea in front of it
             far = [at(away, np.array([x - way[0] * t]), np.array([z - way[1] * t]))[0] for t in (20.0, 45.0, 80.0)]
-            if min(far) > 15.0:
-                out.append((x, z, np.arctan2(way[1], way[0]), SC["wall_burst_m"]))
+            k = np.hypot(c[:, 0] - x, c[:, 2] - z).argmin()
+            out_way = r[k, [0, 2]] / np.hypot(*r[k, [0, 2]])
+            lat = (x - c[k, 0]) * out_way[0] + (z - c[k, 2]) * out_way[1]
+            # only outside the wall, and where it runs along the road: nothing is thrown up from under the road, or it would come through it
+            if min(far) > 15.0 and abs(lat) > WALL_AT and abs(way @ out_way) > 0.7:
+                out_way *= -np.sign(lat)
+                out.append((x, z, np.arctan2(out_way[1], out_way[0]), SC["wall_burst_m"], c[k, 1] + r[k, 1] * np.sign(lat) * 31.0 + WALL_M - SEA))
             continue
         deep = at(true, np.array([x - way[0] * 8]), np.array([z - way[1] * 8]))[0]
         high = [sample(H, SIZE, CELL, np.array([x + way[0] * t]), np.array([z + way[1] * t]))[0] - SEA for t in (8.0, 16.0)]
         if deep < 1.2 or high[0] < 1.0:
             continue
         tall = min(deep * 1.5 + 1.5, 7.0) * smoothstep(2.0, 5.0, deep + high[0]) * (1.0 + 0.6 * smoothstep(4.0, 16.0, high[1]))
-        out.append((x, z, np.arctan2(way[1], way[0]), tall))
+        out.append((x, z, np.arctan2(way[1], way[0]), tall, 0.0))
     return np.array(out, np.float32)
 
 
@@ -138,12 +154,12 @@ def main():
     outlines = sea.ice_foot(H, top, exposed)[3]
     _, away = sea.places(H, outlines)
     place, near, true = places(H, away, track)
-    spots = steep(H, place, away, near, true)
+    spots = steep(H, place, away, near, true, track)
     place.tofile(os.path.join(sea.OUT, "storm_places.f32"))
     np.clip(np.round(open_all * 255), 0, 255).astype(np.uint8).tofile(os.path.join(sea.OUT, "storm_open.u8"))
     spots.astype("<f4").tofile(os.path.join(sea.OUT, "storm_steep.f32"))
     json.dump({"side": place.shape[0], "shelter_side": open_all.shape[0], "steep": len(spots)}, open(os.path.join(sea.OUT, "storm.json"), "w", newline="\n"))
-    print("storm sea: %d steep places, %d of them at the road" % (len(spots), (spots[:, 3] == np.float32(SC["wall_burst_m"])).sum()))
+    print("storm sea: %d steep places, %d of them at the road" % (len(spots), (spots[:, 4] > 0).sum()))
     if "--preview" in sys.argv:
         picture(sys.argv[sys.argv.index("--preview") + 1], place, spots, track)
 

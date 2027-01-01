@@ -9,6 +9,7 @@ group_uniforms sea;
 uniform vec2 sea_beat = vec2(0.0);   // the waves at the coast: the part of the period gone by, and how many have come (0..1023)
 uniform vec2 sea_coast = vec2(0.0);  // how high they are far out: from the swell, and from the wind with much open water, metres
 uniform float sea_surf = 0.0;        // how big the surf is, 0: as on a quiet day, 1: a storm's
+uniform vec2 sea_sets = vec2(0.0);   // (Full Throttle Flux) SeaWaves.uneven: 0..1 how unlike each other the coast's waves are, and how patchily the open sea breaks
 uniform sampler2D sea_open_a : hint_default_white, repeat_disable, filter_linear;   // open water upwind for eight winds
 uniform sampler2D sea_open_b : hint_default_white, repeat_disable, filter_linear;
 uniform vec3 sea_open_at = vec3(0.0, 0.0, 1.0);   // the pictures' corner x, z and width, as sea_at
@@ -37,6 +38,9 @@ float sea_front(float depth, float high) {
 // The coast's wave at a place as an angle: it rises through the middle at 0, a whole turn is the next wave. `arrive`: seconds to the shore.
 float sea_angle(vec2 xz, float depth, float arrive, float high) {
 	float turns = sea_beat.x + arrive / SEA_PERIOD + 0.55 * (gust_noise(xz / 150.0 + vec2(7.3, 1.9)) - 0.5);
+	if (sea_sets.x > 0.0) {
+		turns += sea_sets.x * 0.34 * (gust_noise(xz / 47.0 + vec2(2.7, 5.1)) - 0.5);
+	}
 	float lean = sea_front(depth, high);
 	return turns * SEA_TURN + lean * sin(turns * SEA_TURN);
 }
@@ -44,7 +48,13 @@ float sea_angle(vec2 xz, float depth, float arrive, float high) {
 // How high wave `number` (a whole one) is there, 1 being usual.
 float sea_size(vec2 xz, float number) {
 	float counted = mod(number, 1024.0);
-	return mix(0.4, 1.3, gust_noise(xz / 75.0 + vec2(counted * 7.31, counted * 3.17)));
+	float usual = mix(0.4, 1.3, gust_noise(xz / 75.0 + vec2(counted * 7.31, counted * 3.17)));
+	if (sea_sets.x <= 0.0) {
+		return usual;
+	}
+	// crests of a limited length, and after a few small waves some large ones
+	float one = gust_noise(xz / 41.0 + vec2(counted * 5.23, counted * 9.71));
+	return mix(usual, mix(0.12, 1.3, smoothstep(0.26, 0.66, one)) * mix(0.62, 1.0, gust_noise(vec2(counted * 0.37, 4.5))), sea_sets.x);
 }
 
 // Where the water last ran up dry land to. x: metres over the sea's level, y: how many seconds ago.

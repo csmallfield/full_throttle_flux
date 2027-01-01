@@ -10,6 +10,8 @@
 //   WATER_OWN     (Full Throttle Flux) solid water with a last word from the shader that includes this: it defines the function
 //                 water_own before the include, which gets what's known of the place and may change colour, roughness, light
 //                 and what's mirrored. Such a sea has no dry places on its map (land covers it), so it never discards.
+//   WATER_TORN    (Full Throttle Flux) a storm's sea seen from high up: old foam keeps its lines along the wind, and stays white, as far off as
+//                 torn_m says, and some of it lies in lines where nothing broke for a while.
 //
 // What a vertex carries (WaterSurfaces writes it):
 //   VERTEX    the water's level, metres (tilted where a channel runs down)
@@ -50,6 +52,12 @@ uniform float wet_bed : hint_range(0.0, 1.0) = 0.72;       // a bed under water 
 uniform vec3 aerated : source_color = vec3(0.30, 0.42, 0.42);   // water full of air, under and between the foam
 uniform sampler2D ripple_tex : hint_default_black, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D ripple_soft_tex : hint_default_black, repeat_enable, filter_linear_mipmap;    // the same picture, read more cheaply: for foam
+
+#ifdef WATER_TORN
+uniform vec2 torn_m = vec2(900.0, 2200.0);                 // metres to the eye between which the lines fade
+uniform float torn_old : hint_range(0.0, 3.0) = 1.6;       // times how white old foam is
+uniform float torn_rows : hint_range(0.0, 1.0) = 0.22;     // how white the lines are where nothing broke
+#endif
 
 group_uniforms water_kind;
 uniform float murk = 1.0;          // how many times as cloudy as clear_per_m says (channels carry silt and air)
@@ -646,12 +654,25 @@ void fragment() {
 		vec2 on_foam = at_rest - sea_foam_at.xy;
 		vec2 blown = vec2(dot(on_foam, sea_way), dot(on_foam, vec2(-sea_way.y, sea_way.x)));
 		float old = max(white.z - white.y * 0.8, 0.0) * 0.8 + 0.3 * white.y;
+#ifdef WATER_TORN
+		// Three sizes of lines, each as far off as it's wider than a pixel. Of each two that cross at a small angle, or their cells would show
+		float lined = sea_streaks * (1.0 - smoothstep(torn_m.x, torn_m.y, away));
+		vec2 waver = vec2(blown.x, blown.y + (gust_noise(blown / vec2(210.0, 130.0)) - 0.5) * 60.0);
+		float rows = (gust_noise(vec2(waver.x, waver.y + waver.x * 0.10) / vec2(230.0, 13.0)) + gust_noise(vec2(waver.x, waver.y - waver.x * 0.13) / vec2(170.0, 10.0) + 3.1)) * 0.5;
+		rows = mix(rows, (gust_noise(vec2(waver.x, waver.y + waver.x * 0.07) / vec2(83.0, 4.6)) + gust_noise(vec2(waver.x, waver.y - waver.x * 0.09) / vec2(61.0, 3.7) + 11.7)) * 0.5, 0.5 * (1.0 - smoothstep(300.0, 900.0, away)));
+		rows = mix(rows, gust_noise(waver / vec2(37.0, 2.4) + 7.3), 0.3 * (1.0 - smoothstep(80.0, 300.0, away)));
+		rows = smoothstep(0.36, 0.66, rows);
+		float fresh = smoothstep(0.02, 0.7, white.z);
+		old = old * fresh * torn_old * mix(1.0, 0.35 + 1.1 * rows, lined);
+		old = max(old, torn_rows * lined * rows * rows * (0.3 + 0.7 * smoothstep(0.0, 0.2, white.z)));
+#else
 		float lined = sea_streaks * (1.0 - smoothstep(250.0, 800.0, away));
 		if (lined > 0.0 && old > 0.02) {
 			float line = gust_noise(blown / vec2(95.0, 8.0));    // noise: a picture would show its repeat
 			line = mix(line, gust_noise(blown / vec2(37.0, 2.6) + 7.3), 0.4 * (1.0 - smoothstep(80.0, 300.0, away)));
 			old *= mix(1.0, 2.0 * smoothstep(0.32, 0.68, line), lined);
 		}
+#endif
 		bool off_shore = surf.x <= max(white.y, old);
 		vec2 laid = off_shore ? blown * vec2(1.0, 1.5) : at_rest;
 		// Four sizes, from bubbles to whole patches. What's smaller than a pixel would speckle, so far off the small ones go even.
@@ -668,7 +689,11 @@ void fragment() {
 		// the same foam on less water is denser
 		float tight = clamp(crest.y, 0.55, 1.7);
 		float patch_of = smoothstep(0.08, 1.0, white.y * mix(tight, 1.0, 0.4)) * 0.56;
+#ifdef WATER_TORN
+		lace = min(old * tight, 1.0) * mix(smoothstep(0.42, 0.95, pattern.z * 0.8 + pattern.w * 0.3), 0.30 + 0.5 * smoothstep(0.35, 0.75, pattern.w), haze) * 0.85;
+#else
 		lace = min(old * tight, 1.0) * mix(smoothstep(0.50, 1.0, pattern.z * 0.8 + pattern.w * 0.3), 0.3, haze) * mix(0.5, 0.75, lined);
+#endif
 		float crests = max(smoothstep(0.08, 0.95, white.x + (pattern.z + pattern.w - 1.0) * 0.75 * smoothstep(0.0, 0.4, white.x)), patch_of);
 		crests = max(crests - 0.05 * (1.0 - haze), 0.0);    // a trace of foam would show its pattern in the sun's reflection
 		cover = min(crests + surf.x * 0.85, 1.0);

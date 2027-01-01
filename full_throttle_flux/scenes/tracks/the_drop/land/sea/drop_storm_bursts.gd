@@ -1,60 +1,65 @@
-extends "res://addons/worldbuilder/water/sea_bursts.gd"
-## Spray where a storm's waves beat on The Drop's cliffs and on the wall of its low road. As the world builder's, but seen from a few
-## hundred metres up: more places at a time, further off, and larger. Places at the road get three times the spray.
+extends Node3D
+## Spray where a storm's waves beat on The Drop's cliffs and on the wall of its low road. All places are there from the start, each with SLOTS
+## cards, and the shader works out the rest from the sea's clock: drop_storm_burst.gdshader says how. No particles, and nothing to do each frame.
+## Places close together are one patch: see-through things are drawn from back to front patch by patch, and those out of sight aren't drawn.
 
-const PLACES := 160
-const BITS := 6000
-const FAR_M := 850.0
-const LARGER := 2.3
-const AT_ROAD := 14.0      ## Only the places at the road's wall can throw it up higher than this (config "storm_sea", wall_burst_m).
-const AGAIN_M := 40.0       ## The camera moves this far before they're picked again.
+const SeaWaves := preload("res://addons/worldbuilder/water/sea_waves.gd")
+const LOOK := "res://scenes/tracks/the_drop/land/sea/drop_storm_burst.gdshader"      # loaded only when there's a storm
+const SPLASH := "res://scenes/tracks/the_drop/land/sea/drop_splash.png"
+const SLOTS := 5           ## As in the shader.
+const PATCH_M := 180.0
+const ROOM_M := 45.0       ## How far spray gets from where it's thrown up.
 
-
-func _init(steep: PackedVector4Array) -> void:
-	super(steep)
-	amount = BITS
-	lifetime = 5.0
-	(material_override as ShaderMaterial).set_shader_parameter(&"larger", LARGER)
-	custom_aabb = AABB(Vector3.ONE * -FAR_M * 1.1, Vector3.ONE * FAR_M * 2.2)
-	visibility_aabb = custom_aabb
-	_image = Image.create_empty(PLACES, 1, false, Image.FORMAT_RGBAF)
-	_texture = ImageTexture.create_from_image(_image)
-	move.set_shader_parameter(&"steep_tex", _texture)
+var look := ShaderMaterial.new()
 
 
-func follow(waves: SeaWaves, eye: Vector3, _spray_m: float, runs: bool) -> void:
-	var at := Vector2(eye.x, eye.z)
-	if at.distance_squared_to(_picked_at) > AGAIN_M * AGAIN_M:
-		_pick(at, FAR_M)
-	visible = _picked > 0
-	if not visible:
-		return
-	global_position = eye
-	waves.push_time(move)
-	move.set_shader_parameter(&"pace", float(runs))
-	move.set_shader_parameter(&"sea_level", waves.level)
-	var blow := (9.0 + 5.5 * waves.strength()) * 0.6
-	var look := material_override as ShaderMaterial
-	move.set_shader_parameter(&"blow", blow)
-	look.set_shader_parameter(&"blow", blow)
-	look.set_shader_parameter(&"sea_way", waves.foam_way().normalized())
+func _init(steep: PackedVector4Array, wall_tops: PackedFloat32Array, level: float) -> void:
+	name = "Bursts"
+	look.shader = load(LOOK)
+	look.set_shader_parameter(&"splash_tex", load(SPLASH))
+	# At the road's wall water goes up a second time, half a wave later, where what it threw back meets the next one. So whenever somebody drives
+	# past there's a fresh burst in front of them: one alone would leave gaps of four seconds, and the whole curve takes less than two.
+	var patches: Dictionary[Vector2i, Array] = {}      # of which place, and how much later as a share of a wave
+	for k in steep.size():
+		var wall := wall_tops[k] > 0.0
+		var patch := Vector2i(1 << 20, 0) if wall else Vector2i((Vector2(steep[k].x, steep[k].y) / PATCH_M).floor())
+		var places: Array = patches.get_or_add(patch, [])
+		places.append(Vector2(k, 0.0))
+		if wall:
+			places.append(Vector2(k, 0.5))
+	var card := QuadMesh.new()
+	card.size = Vector2.ONE
+	for places: Array in patches.values():
+		_add(places, steep, wall_tops, level, card)
 
 
-func _pick(at: Vector2, reach: float) -> void:
-	_picked_at = at
-	var near: Array[Vector2] = []       # how far off, and which
-	for k in _steep.size():
-		var off := Vector2(_steep[k].x, _steep[k].y).distance_to(at)
-		if off < reach and _steep[k].w > 0.8:
-			for again in 3 if _steep[k].w > AT_ROAD else 1:
-				near.append(Vector2(off, k))
-	near.sort()
-	# every other one and so on, so that they reach as far as there's shore in sight
-	_picked = mini(near.size(), PLACES)
-	for k in _picked:
-		@warning_ignore("integer_division")
-		var each := _steep[int(near[k * near.size() / _picked].y)]
-		_image.set_pixel(k, 0, Color(each.x, each.y, each.z, each.w))
-	if _picked > 0:
-		_texture.update(_image)
-	move.set_shader_parameter(&"steep_count", _picked)
+func _add(places: Array, steep: PackedVector4Array, wall_tops: PackedFloat32Array, level: float, card: Mesh) -> void:
+	var box := AABB(Vector3(steep[int(places[0].x)].x, level, steep[int(places[0].x)].y), Vector3.ZERO)
+	for place: Vector2 in places:
+		box = box.expand(Vector3(steep[int(place.x)].x, level, steep[int(place.x)].y))
+	var middle := box.get_center()
+	box.position -= middle
+	var all := MultiMesh.new()
+	all.transform_format = MultiMesh.TRANSFORM_3D
+	all.use_custom_data = true
+	all.mesh = card
+	all.instance_count = places.size() * SLOTS
+	for n in places.size():
+		var place := steep[int(places[n].x)]
+		for slot in SLOTS:
+			all.set_instance_transform(n * SLOTS + slot, Transform3D(Basis.IDENTITY, Vector3(place.x, level, place.y) - middle))
+			all.set_instance_custom_data(n * SLOTS + slot, Color(place.z, place.w, places[n].y, wall_tops[int(places[n].x)]))
+	var patch := MultiMeshInstance3D.new()
+	patch.multimesh = all
+	patch.material_override = look
+	patch.position = middle
+	patch.custom_aabb = box.grow(ROOM_M)
+	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	patch.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	patch.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(patch)
+
+
+func follow(waves: SeaWaves) -> void:
+	waves.push_time(look)
+	look.set_shader_parameter(&"blow", (9.0 + 5.5 * waves.strength()) * 0.55)      # in the lee of the rock

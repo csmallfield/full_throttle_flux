@@ -74,6 +74,15 @@ var swell_turn: float = 0.0:         ## Degrees the swell's way is turned off th
 	set(v):
 		swell_turn = v
 		_remake()
+var crossing: float = 0.0:           ## (Full Throttle Flux) 0..1: how far the long waves' ways are spread too. 0: they all go about one way, in long even lines.
+	set(v):
+		crossing = v
+		_own_table = _make_table(v) if v > 0.0 else PackedFloat64Array()
+		_remake()
+var uneven := Vector2.ZERO:          ## (Full Throttle Flux) 0..1 each: x how unlike each other the coast's waves are, y how much the open sea breaks in some places and not in others. sea_sets in the shader.
+	set(v):
+		uneven = v
+		_remake()
 
 var level: float = 0.0
 var clock: float = 0.0               ## Seconds: the time the sea is drawn at.
@@ -200,14 +209,23 @@ func _make_shelter(water: WaterMap) -> void:
 		open_images.append(Image.create_from_data(_open_side, _open_side, false, Image.FORMAT_RGBA8, bytes))
 
 
+var _own_table := PackedFloat64Array()       # with `crossing`: this sea's own
 static var _table := PackedFloat64Array()   # for each wave: how often it crosses its tile each way, its phase (turns), how often it comes in LOOP_S, its length and how much of the spectrum it stands for
 
 
 ## The waves there are, whatever the weather: lengths spread evenly over each tile's, directions round the wind's, close to it for the long ones
 ## (long ones that cross make a weave, seen from a mountain) and wide for the short.
 static func table() -> PackedFloat64Array:
-	if not _table.is_empty():
-		return _table
+	if _table.is_empty():
+		_table = _make_table(0.0)
+	return _table
+
+
+func _waves() -> PackedFloat64Array:
+	return table() if _own_table.is_empty() else _own_table
+
+
+static func _make_table(crosses: float) -> PackedFloat64Array:
 	var made := PackedFloat64Array()
 	for tile in TILES.size():
 		var about := TILES[tile]
@@ -219,7 +237,7 @@ static func table() -> PackedFloat64Array:
 				var k := ring * WAYS + way
 				var dice := func(n: int) -> float: return Hash64.channel(9, "sea_wave", Vector2i(tile, 0), k, n)
 				var long: float = float(about.waves[0]) * exp(-ratio * (ring + dice.call(0)))
-				var spread := deg_to_rad(13.0 if tile == 0 else lerpf(58.0, 8.0, smoothstep(log(5.0), log(170.0), log(long))))
+				var spread := deg_to_rad(lerpf(13.0, 40.0, crosses) if tile == 0 else lerpf(58.0, lerpf(8.0, 36.0, crosses), smoothstep(log(5.0), log(170.0), log(long))))
 				var part: float = (way + 0.1 + 0.8 * dice.call(1)) / WAYS
 				var angle := clampf(spread * 0.6 * log(part / (1.0 - part)), -1.5, 1.5) - deg_to_rad(about.turn)
 				var best := Vector2i.ZERO
@@ -234,8 +252,7 @@ static func table() -> PackedFloat64Array:
 				taken[best] = true
 				var is_long := wide / Vector2(best).length()
 				made.append_array([best.x, best.y, dice.call(2), roundf(sqrt(GRAVITY * TAU / is_long) * LOOP_S / TAU), is_long, ratio / WAYS])
-	_table = made
-	return _table
+	return made
 
 
 ## The heights for this weather. The wind's waves have the usual spectrum (Pierson and Moskowitz 1964), except that the short ones are never
@@ -243,7 +260,7 @@ static func table() -> PackedFloat64Array:
 func _remake() -> void:
 	if _places.is_empty():
 		return
-	var waves := table()
+	var waves := _waves()
 	var row := 1
 	while row < WEATHER.size() - 1 and _strength > float(WEATHER[row].wind):
 		row += 1
@@ -323,7 +340,7 @@ func _remake() -> void:
 
 ## The waves as SeaTiles' shader takes them, eight numbers each.
 func for_tiles() -> PackedFloat32Array:
-	var waves := table()
+	var waves := _waves()
 	var out := PackedFloat32Array()
 	for i in WAVES:
 		out.append_array([waves[i * 6], waves[i * 6 + 1], waves[i * 6 + 2], waves[i * 6 + 3], _kx[i], _kz[i], _tall[i], _lean[i]])
@@ -460,7 +477,7 @@ func for_foam() -> Array[Vector4]:
 	var open_step := _step * (_side - 1) / (_open_side - 1)
 	return [Vector4(_corner.x - _step * 0.5, _corner.y - _step * 0.5, _step * _side, 0.0), Vector4(_corner.x - open_step * 0.5, _corner.y - open_step * 0.5, open_step * _open_side, 0.0),
 			Vector4(w[0], w[1], w[2], w[3]), Vector4(w[4], w[5], w[6], w[7]), Vector4(s[0], s[1], s[2], s[3]), Vector4(s[4], s[5], s[6], s[7]),
-			_turn_c, _turn_s, Vector4(_breaks.x, _breaks.y, float(_weather.lasts) * foam_lasts, minf(_crowd.y, 9.0)), _steep, _crowd, Vector4(_direction.x, _direction.y, _weather.streaks, _surf), Vector4(_coast.x, _coast.y, 0.0, 0.0)]
+			_turn_c, _turn_s, Vector4(_breaks.x, _breaks.y, float(_weather.lasts) * foam_lasts, minf(_crowd.y, 9.0)), _steep, _crowd, Vector4(_direction.x, _direction.y, _weather.streaks, _surf), Vector4(_coast.x, _coast.y, uneven.x, uneven.y)]
 
 
 ## How much each of the eight winds of WaterMap.open counts for one blowing toward `angle`.
@@ -486,6 +503,7 @@ func push_weather(to: ShaderMaterial) -> void:
 	to.set_shader_parameter(&"sea_usual", _steep)
 	to.set_shader_parameter(&"sea_coast", _coast)
 	to.set_shader_parameter(&"sea_surf", _surf)
+	to.set_shader_parameter(&"sea_sets", uneven)
 	_push_shelter(to)
 	push_time(to)
 
@@ -517,7 +535,7 @@ func _set_now(time: float) -> void:
 	if time == _at:
 		return
 	_at = time
-	var waves := table()
+	var waves := _waves()
 	var part := part_at(time)
 	_now.resize(WAVES)
 	for i in WAVES:
@@ -711,16 +729,27 @@ func _high(shelter: Vector2) -> float:
 
 func _breaker(xz: Vector2, place: Vector4, high: float, beat: Vector2) -> Vector4:
 	var turns := beat.x + place.y / PERIOD + 0.55 * (noise(xz / 150.0 + Vector2(7.3, 1.9)) - 0.5)
+	if uneven.x > 0.0:
+		turns += uneven.x * 0.34 * (noise(xz / 47.0 + Vector2(2.7, 5.1)) - 0.5)
 	var lean := lerpf(0.72, 0.9, smoothstep(0.0, 0.5, _surf)) * (1.0 - smoothstep(0.8, 3.5, place.x / (high + 0.05)))
 	var angle := turns * TAU + lean * sin(turns * TAU)
 	var number := fposmod(floorf(angle / TAU + 0.25) + beat.y, COUNTED)
-	var size := lerpf(0.4, 1.3, noise(xz / 75.0 + Vector2(number * 7.31, number * 3.17)))
+	var size := _size(xz, number)
 	var shoal := clampf(pow(9.0 / maxf(place.x, 0.5), 0.25), 1.0, 1.5)
 	var most := 0.78 * maxf(place.x, 0.0)
 	var run_up := 0.32 * high * lerpf(1.0, 0.62, smoothstep(1.5, 5.5, high)) * (1.0 - smoothstep(0.0, 1.1 * high + 0.1, place.x)) * _ends(place.y)
 	var rough := smoothstep(0.0, 0.2, _surf)
 	return Vector4(angle, _held(high * shoal * size, most) + run_up * size, _held(high * shoal * 0.85, most) + run_up * 0.85,
 			smoothstep(lerpf(0.7, 0.85, rough), lerpf(1.5, 1.25, rough), high * shoal * size / (most + 0.05)))
+
+
+# sea_size in the shader.
+func _size(xz: Vector2, number: float) -> float:
+	var usual := lerpf(0.4, 1.3, noise(xz / 75.0 + Vector2(number * 7.31, number * 3.17)))
+	if uneven.x <= 0.0:
+		return usual
+	var one := noise(xz / 41.0 + Vector2(number * 5.23, number * 9.71))
+	return lerpf(usual, lerpf(0.12, 1.3, smoothstep(0.26, 0.66, one)) * lerpf(0.62, 1.0, noise(Vector2(number * 0.37, 4.5))), uneven.x)
 
 
 ## The coast's wave that reached a place at the shore last. x: how many seconds ago, y: how high it was out there, metres, z: its number. SeaBursts
@@ -734,7 +763,7 @@ func hit_at(xz: Vector2) -> Vector3:
 	var number := fposmod(floorf(turns + 0.5) + beat.y, COUNTED)
 	# ahead of its crest the number is the next wave's already, as in the shader
 	var own := 0.55 + 0.75 * noise(xz * 0.21 + Vector2(fposmod(number, 64.0) * 3.7, 1.3))
-	return Vector3(fposmod(turns, 1.0) * PERIOD, high * lerpf(0.4, 1.3, noise(xz / 75.0 + Vector2(number * 7.31, number * 3.17))) * own, number)
+	return Vector3(fposmod(turns, 1.0) * PERIOD, high * _size(xz, number) * own, number)
 
 
 ## The turn of sea_angle at which the coast's wave is highest, a little before a quarter because its front is the steeper side.

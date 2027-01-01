@@ -27,7 +27,7 @@ One subagent at a time; the lead session checks each phase in the game and commi
 | | What | State |
 |---|---|---|
 | A | First look: sky, snow and sea together, good enough to judge the mood | done |
-| B | Sea: waves from the crest less even and with more white water, spray at the foot of the drop as a highlight of the lap, spray on cliffs that looks like water, water by the road's wall, shore and ice | |
+| B | Sea: waves from the crest less even and with more white water, spray at the foot of the drop as a highlight of the lap, spray on cliffs that looks like water, water by the road's wall, shore and ice | done |
 | C | Sky, snow and sound: no brush strokes in the blown snow, no moon and bright patch at the start, far mountains and the sea's mirror picture in storm light, snow off ridges and treetops, wind and surf to hear; speed; all checks | |
 
 **The user on phase A (2027-01-01):** the mood is right, and it should **not** get wilder: keep how dense the snow is and how far one sees. They like the list of improvements above. A race on The Drop starts in the clear day or the storm **at random, for now**; no row in the menu.
@@ -108,3 +108,75 @@ Single frames of 0.2 to 1.1 s came in 4 of 9 storm races and 2 of 8 on the clear
 
 - **Random weather:** `random_weather` in `resources/track_fx/the_drop_environment.tres` lists the clear day and the storm, each as likely. `EnvironmentState.install(..., true)` picks, and only the race modes ask for it; tools that install it themselves still get the default. A restart picks again. **Tests of a race must name their weather:** `FTF_WEATHER=snow_the_drop` is the clear day, `FTF_WEATHER=storm_the_drop` the storm.
 - **Bug found by the user: a clear circle around the ship in the snow on the road.** The streaming snow is drawn over the finished picture from its depth, and was left out close to the camera so that it wouldn't lie on the ships. Now the road's own shader (`shaders/track/track_surface.gdshader`) draws the nearest part, which runs under the ships, and hands over to `precip_far.gdshader` between 10 and 24 m. Both use the same pattern, `shaders/env/snow_drift.gdshaderinc`; change it there. Close by, a stream is many thin threads, so the markings on the road stay readable. The shared shader values are `env_snow_drift` and `env_drift_mps`.
+
+### Phase B: the sea
+
+Only the sea changed. Snow, sky, light and how far one sees are as the user liked them.
+
+**Waves from the crest.** The long waves came from nearly one direction and the coast's waves were one even train. Now crests are short, cross each other and differ in height and spacing, and big sets follow small ones.
+
+| In `drop_storm.gd` | Value | What it does |
+|---|---|---|
+| `CROSSING` | 0.75 | How far the long waves' directions are spread. 0: all from one side, as before |
+| `SWELL_TURN` | 38 | Degrees the swell comes in beside the wind's waves |
+| `UNEVEN` | 0.85, 1.0 | How unlike each other the coast's waves are, and how patchily the open sea breaks |
+| `SPILLS` | 1.7 | How far white water comes down the front of a breaking wave |
+| `SPRAY_LIGHT` | 1.7 | Spray off the crests was grey against white water |
+
+- Old foam now trails off in rows along the wind (`WATER_TORN` in the world builder's `water_body.gdshaderinc`, set for the storm only).
+- The coast's even waves start closer to the shore, so more of the view is open sea (`open_near` in the config).
+- All of this is in `addons/worldbuilder/water/` as options marked "(Full Throttle Flux)" which are off by default: `SeaWaves.crossing`, `SeaWaves.uneven`, `SeaTiles.spills`, `WATER_TORN`.
+
+**Spray at the wall and on cliffs.** `drop_storm_bursts.gd` is new. It no longer uses particles. At each of 1,131 places there are five upright cards, and `drop_storm_burst.gdshader` works out from the sea's clock when a wave came, how high it throws and where each drop is by now. So it is in step with the waves, costs no script time and looks the same at every frame rate.
+
+- The picture `drop_splash.png` shows how fast each drop is thrown, not where it is. Stretched by the time gone by and falling as a whole, every drop flies its true way: up fast, slower, over, down. Films tear first, then fingers, drops last. The wind carries them inland. The fifth card is mist.
+- Made by `python tools/the_drop/make_splash.py`, then imported.
+- **Why there is always something to see at the foot:** the driver is there for less than two seconds and waves come every 8.5 s. So waves reach the wall at a slant (`road_slant_s`: 10 s later for every 100 m along it), and each place throws twice per wave, the second time half a wave later and high where the first was low. At the wall it goes up to about 40 m. The first burst can be seen from the crest at 1,330 m.
+- Water blown over the wall is thinned to an eighth (`over_road`), so the road and the racing line stay clear.
+- Drawn in patches of 180 m, so trees in front of and behind it sort properly.
+
+**Bug from phase A, fixed:** one of the places "at the wall" was under the middle of the road (lap metre 1,988) and threw water up through the deck. `make_storm_sea.py` now only keeps places outside the wall that face it (35), and stores how high the wall is at each.
+
+**Water by the wall and along the shore.**
+
+- More of each wave reaches the wall: `road_left` 0.55 (was 0.12), `road_depth_m` 1.1 (was 0.7), `road_flat_m` 4, `road_slope` 0.12, `road_dies_m` 16.
+- White water in the last 15 to 40 m: each wave pushes it in, then it runs back and tears into strings (`shore_wash` in `drop_sea.gdshaderinc`, `STORM` part).
+- Water runs off the ice foot after each wave (`drop_storm_foot.gdshader`, put on for the storm only). Its snow is partly washed off.
+- The loose floes stay hidden.
+
+**How to change it.** As in phase A. New in `storm_sea` of `land_config.json`: `road_slant_s`, `open_near`; `wall_burst_m` is now the height of the spray at the wall in metres. Height on cliffs: `cliff_throws`, brightness: `bright` and `wall_bright`, all in `drop_storm_burst.gdshader`.
+
+**Costs.** Races of 80 s with 8 ships at 1920x1080 and shadows, three rounds in turn, without a log file (RTX 3080; the smallest PC the game is meant for wasn't tested):
+
+| | GPU | Half of all frames under | 95 % under | Longest |
+|---|---|---|---|---|
+| Storm | 6.06, 6.11, 6.16 ms | 7.7 ms | 10.3 ms | 16.7 ms |
+| Clear day | 5.58, 5.46, 5.53 ms | 6.6 ms | 10.0 ms | 14.7 ms |
+
+That is no more than the storm took after phase A (5.96 to 6.36 ms): the new waves and white water cost what the particles saved. The splash picture was touched up after these races; two more in the storm gave 6.06 and 6.14 ms, longest frame 15.0 ms.
+
+**Checked.**
+
+- Waves in the storm: PASS, least gap 0.405 m. In phase A hardly any moving water came near the road, so that test was easy to pass. Now water moves right up to the wall, and the highest it gets there over all 17 winds is 0.95 m. Clear day: PASS, 0.365 m as before.
+- Clear day: ten pictures from fixed places, before and after. Eight are the same in every pixel. Two differ in one pixel by the smallest step there is (1 of 255); the old version does that between two runs of its own too.
+- `check_clearance.gd`: 729 meshes, 0 intrusions.
+- A storm race with a log file: no errors, no warnings.
+- Clear day, storm, clear day without leaving the level: the clear day comes back with its floes, ice and sea; longest frame after the change 17 ms.
+- Spray at the foot: six passes at different times of the waves, 30 pictures looked at, and the filmed race. It was in all of them; in two of the six passes it was clearly smaller.
+
+**Known faults.**
+
+- Late in their fall the single drops at the wall can look like thick snowflakes.
+- In front of snowy slopes the spray is white on white. It reads best against dark rock and sky.
+- The second burst at the wall is meant to be the wave thrown back, but no such wave is drawn. One only sees this from outside over the sea.
+- Behind the lowest part of the curve (from lap metre 1,980) there is no spray: the road already climbs there.
+- The water running off the ice foot is hard to see from the road.
+- The far mountains and the sea's mirror picture still have the clear day's light (phase C).
+
+**Not tested.** Other graphics settings, the close and nose views, the cameras after the finish, an exported build, a person driving it.
+
+**For C.** The times of all bursts come from `sea_beat` and the map's seconds to the shore, so surf sounds can be timed from the same numbers (`SeaWaves.hit_at`; the places are in `drop_storm_sea.res`, those at the road have `wall_tops` above 0). If the storm's light changes, look at `bright`, `wall_bright` and `SPRAY_LIGHT` again. Any change of the map, `SWELL_M`, `HEIGHT`, `CROSSING` or `UNEVEN` needs the wave check; it takes about five minutes.
+
+**Checked again by the lead session:** both wave checks (0.405 m and 0.365 m), clearance, two races each without a log: storm 6.13 and 6.29 ms GPU, clear day 5.48 and 5.44 ms, longest frame 15.4 ms; storm, clear day and Utopia with a log: no errors or warnings. Frames of 0.1 to 0.3 s came only in two of those three runs with a log (clear day and Utopia), not in the storm.
+
+**Left for C from this phase:** single drops close to the camera at the foot look like thick snowflakes; they should be stretched along their way or be finer.

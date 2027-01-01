@@ -92,6 +92,7 @@ layout(set = 0, binding = 0, std430) restrict readonly buffer About { vec4 about
 #define streaks about[11].z
 #define sea_surf about[11].w
 #define sea_coast about[12].xy
+#define sea_sets about[12].zw
 #define sea_beat beat.xy
 #define curl_from beat.zw
 // The one place in the square round the camera that a texel stands for, in texels.
@@ -130,6 +131,10 @@ void main() {
 			rise += textureLod(sea_slope_tex, vec3(uv, float(i)), 0.0).xy * much;
 		}
 		float pinched = sea_pinched(pull.xyz, rise, pull.w) / sea_breaks_here(share);
+		if (sea_sets.y > 0.0) {      // (Full Throttle Flux) sets of waves that break and calmer water between them, which go on slower than the waves
+			vec2 set = (xz - sea_way * ((sea_beat.x + sea_beat.y) * SEA_PERIOD * 6.0)) / vec2(230.0);
+			pinched *= mix(1.0, 0.62 + 0.72 * gust_noise(set) + 0.25 * (gust_noise(set * 3.7 + 5.0) - 0.5), sea_sets.y);
+		}
 		float breaking = smoothstep(sea_breaks.x, sea_breaks.y, pinched);
 		made = vec4(breaking, breaking * sea_near_crest(rise), clamp(pull.w / 8.0, 0.0, 1.0), 0.0);
 	}
@@ -164,6 +169,7 @@ void main() {
 	} else if (any(lessThan(from, ivec2(0))) || any(greaterThanEqual(from, ivec2(side)))) {
 		now = square < 2 ? imageLoad(foam, ivec3(ivec2(floor(vec2(cell) / 4.0)) & (side - 1), square + 1)) : vec4(0.0);
 	}
+	float spill = SPILLS;     // (Full Throttle Flux) SeaTiles.spills
 	float spot = gust_noise(at_foam / max(2.3, texel * 2.0)) * 0.6 + gust_noise(at_foam / max(7.1, texel * 5.0) + 3.7) * 0.4;
 	// It spills down the front: what breaks a little upwind has come down to here, further from a large breaker, and in tongues.
 	float breaking = 0.0;
@@ -174,15 +180,15 @@ void main() {
 	float turn = textureLod(breaks, vec3(at_foam / (float(side) * texel), float(square)), 0.0).w;
 	vec2 way = vec2(cos(turn), sin(turn));
 	for (int i = -BAND; i < 5; i++) {
-		vec4 there = textureLod(breaks, vec3((at_foam - way * (float(i) * STEP_M)) / (float(side) * texel), float(square)), 0.0);
+		vec4 there = textureLod(breaks, vec3((at_foam - way * (float(i) * STEP_M * spill)) / (float(side) * texel), float(square)), 0.0);
 		int k = (i + BAND) % BAND;
 		float before = ahead[k];
 		ahead[k] = there.y;
 		if (i < 0) {
 			continue;
 		}
-		float reach = (1.0 + 7.0 * there.z) * (0.4 + 1.2 * spot);
-		float come = there.y * (1.0 - before) * (1.0 - smoothstep(0.6 * reach, reach + 0.6, float(i) * STEP_M));
+		float reach = (1.0 + 7.0 * there.z) * (0.4 + 1.2 * spot) * spill;
+		float come = there.y * (1.0 - before) * (1.0 - smoothstep(0.6 * reach, reach + 0.6, float(i) * STEP_M * spill));
 		large = come > breaking ? there.z : large;
 		breaking = max(breaking, come);
 	}
@@ -207,6 +213,7 @@ var foam := Texture2DArrayRD.new()
 var curls: Array[Vector4] = [Vector4.ZERO, Vector4.ZERO, Vector4.ZERO, Vector4.ZERO]    ## curl_at and curl_is of sea_waves.gdshaderinc, twice (SeaCurls).
 var curls_from := Vector2.ZERO       ## And curl_from.
 var ready: bool = false              ## The pictures are there.
+var spills: float = 1.0              ## (Full Throttle Flux) Times how far white water comes down the front of a wave: for seas higher than the world builder's. Before `prepare`.
 
 var _rd: RenderingDevice
 var _rids: Array[RID] = []           # to free, the last made first
@@ -245,7 +252,7 @@ func prepare() -> bool:
 	var plunging := RegEx.create_from_string("(?m)^uniform .*$").sub(waves.get_slice("// --- curls", 1).get_slice("// --- end of curls", 0), "", true)
 	shared += "\n//" + plunging
 	for code: String in [TILES_GLSL.replace("@WIDE@", ", ".join(wide)).replace("@EACH@", str(SeaWaves.EACH)),
-			BREAK_GLSL.replace("@SQUARES@", SQUARES_GLSL).replace("@SHARED@", shared), FOAM_GLSL.replace("@SQUARES@", SQUARES_GLSL).replace("@SHARED@", _function(gusts, "float gust_hash") + _function(gusts, "float gust_noise"))]:
+			BREAK_GLSL.replace("@SQUARES@", SQUARES_GLSL).replace("@SHARED@", shared), FOAM_GLSL.replace("SPILLS", "%.3f" % spills).replace("@SQUARES@", SQUARES_GLSL).replace("@SHARED@", _function(gusts, "float gust_hash") + _function(gusts, "float gust_noise"))]:
 		var source := RDShaderSource.new()
 		source.source_compute = code
 		var made := _rd.shader_compile_spirv_from_source(source)
