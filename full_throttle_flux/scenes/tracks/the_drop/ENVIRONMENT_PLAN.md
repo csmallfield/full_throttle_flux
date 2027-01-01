@@ -678,15 +678,14 @@ Two full races with 8 ships: all finish, no errors or warnings, 5.36 and 5.28 ms
 Both also had frames of 0.2 to 2.9 s (three and one), always in a frame whose number divides by 300. There `RaceMode` prints the order of the race, and `print` writes to the log file at once. The disks of this machine were stalling at that time:
 the same small writes without the game took up to 3.9 s. Ten earlier races of this phase, one of them in Utopia, had none. It is shared code, in exported builds too, so a player with a busy disk can get it on any track.
 
+**Done after phase 9, on the user's word:** the new cameras after the finish are in place (a full race: the view was blocked for 1.7 of 150 s); `fine_far_snow` is on for Utopia, the only other track with weather; the position print in `RaceMode` runs in debug builds only.
+
 **Open after phase 9**
 
-- The new cameras after the finish have to be put in place (above). Until then trees fill some of those shots.
 - The long frame at the finish, in `ResultsScreen` and `RaceMode`, for all tracks.
-- The debug print every 300 frames (`position_tracker.print_positions()` in `RaceMode`), which waits for the disk. It could go, or only run in debug builds.
 - The first start after an installation compiles shaders for about 15 s with a still picture, twice as long as Utopia.
 - `docs/EXPORTING.md` ("What is left out") and the table in `tools/menu/README.md` don't know the changes of this phase.
 - The start gantry's five lights don't follow the countdown.
 - Large plain grey stretches of wall; few tall trees at 2,000-2,600 on the right and 3,200-4,600 on the left.
 - In Mist, and in the shared light snow, fog over the sea ends in a visible edge.
-- `fine_far_snow` would help the other snowy tracks too; the user's choice.
 - Not tested: a GTX 1080 Ti or any card but the RTX 3080, HDR, the Linux and macOS builds, a person driving. With free cameras outside the lap (the editor, debug views) trees are missing: only what the game's cameras can see is drawn.
