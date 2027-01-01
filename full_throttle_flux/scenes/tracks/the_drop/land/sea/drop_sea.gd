@@ -5,9 +5,13 @@ extends Node3D
 ## The ice along the shore and the floes are drop_ice.scn: floes ride the same waves, so their material is fed here too.
 ##
 ## Look only: no collision, and no ship asks it for a height. How high it can come under the road: tools/the_drop/sea_clearance.py.
+##
+## In a weather with `sea_storm` (WeatherPreset) drop_storm.gd takes over: another table of waves over other depths, white water, spray, and a
+## material of its own. Nothing of it is loaded or drawn in the other weathers, and when it goes the sea is as it was.
 
 const DropSeaMap := preload("res://scenes/tracks/the_drop/land/sea/drop_sea_map.gd")
 const DropSeaWaves := preload("res://scenes/tracks/the_drop/land/sea/drop_sea_waves.gd")
+const DropStorm := preload("res://scenes/tracks/the_drop/land/sea/drop_storm.gd")
 const DropSeaTiles := preload("res://scenes/tracks/the_drop/land/sea/drop_sea_tiles.gd")
 const RIPPLES := preload("res://addons/worldbuilder/water/ripples.res")
 const STEP_M := 32.0      ## As WaterSurfaces.SEA_STEP: the mesh moves in steps its rings fit into, so no vertex swims.
@@ -27,6 +31,7 @@ const STEP_M := 32.0      ## As WaterSurfaces.SEA_STEP: the mesh moves in steps 
 var waves: DropSeaWaves
 var tiles: DropSeaTiles
 var load_ms := 0.0
+var storm: DropStorm            ## While there's one.
 
 var _parts: Array[MeshInstance3D] = []
 var _blows := Vector3.ZERO      # the wind the waves were last made for
@@ -72,6 +77,8 @@ func _exit_tree() -> void:
 			all.append(floes)
 		tiles.free_all(all)
 		tiles = null
+	if storm:
+		_end_storm()
 
 
 func _process(delta: float) -> void:
@@ -92,6 +99,9 @@ func _process(delta: float) -> void:
 		_look_in = 0.5
 		_follow_weather()
 		_light()
+	if storm:
+		storm.follow(waves.clock, camera)
+		return
 	waves.push_time(material)
 	if floes:
 		waves.push_time(floes)
@@ -99,12 +109,17 @@ func _process(delta: float) -> void:
 		tiles.update(waves)
 
 
-func _set_up(to: ShaderMaterial) -> void:
+## What a material with the sea's waves in it has to know of the land.
+static func give_places(to: ShaderMaterial, map: DropSeaMap) -> void:
 	for pair: Array in [[&"sea_map", map.places, &"sea_at"], [&"sea_open_a", map.open_a, &"sea_open_at"], [&"sea_open_b", map.open_b, &"sea_open_at"]]:
 		var picture: Texture2D = pair[1]
 		var texel := map.size / (picture.get_width() - 1)      # the first and last texel's middles are the map's edges
 		to.set_shader_parameter(pair[0], picture)
 		to.set_shader_parameter(pair[2], Vector3(map.corner.x - texel * 0.5, map.corner.y - texel * 0.5, map.size + texel))
+
+
+func _set_up(to: ShaderMaterial) -> void:
+	give_places(to, map)
 	if to != material:
 		return
 	var ripples := ImageTexture.create_from_image(RIPPLES)
@@ -128,12 +143,55 @@ func _wind() -> Vector3:
 ## direction turns every wave about, so that waits until the wind has settled, and is done at once.
 func _follow_weather() -> void:
 	var wind := _wind()
+	var state := EnvironmentState.find(get_tree()) if not Engine.is_editor_hint() else null
+	var wild: float = state.weather.sea_storm if state and state.weather else 0.0
+	if storm and not is_equal_approx(wild, storm.strength):
+		_end_storm()
+	if wild > 0.0 and storm == null:
+		_begin_storm(wild, state._t_wind_dir)
+	if storm:       # the calm sea's waves wait as they are
+		return
 	var settled := wind.distance_to(_was) < 0.01
 	_was = wind
 	if settled and Vector2(wind.x, wind.y).dot(Vector2(_blows.x, _blows.y)) < 0.998:
 		_blow(wind)
 	elif absf(wind.z - _blows.z) > (0.02 if settled else 0.4):
 		_blow(Vector3(_blows.x, _blows.y, wind.z))
+
+
+func _begin_storm(wild: float, way: Vector2) -> void:
+	var begun := DropStorm.new()
+	if not begun.prepare(map, material, wild, way):
+		begun.free()
+		return
+	storm = begun
+	storm.waves.clock = waves.clock
+	add_child(storm, false, Node.INTERNAL_MODE_BACK)
+	for part in _parts:
+		part.material_override = storm.material
+		var box := part.mesh.get_aabb()
+		# the highest waves, and how far they carry water sideways
+		part.custom_aabb = box.grow(16.0).expand(box.get_center() + Vector3.UP * 36.0).expand(box.get_center() + Vector3.DOWN * 36.0)
+	_show_floes(false)
+
+
+func _end_storm() -> void:
+	for part in _parts:
+		part.material_override = material
+		part.custom_aabb = part.mesh.get_aabb().grow(4.0)
+	storm.stop()
+	storm.queue_free()
+	storm = null
+	_show_floes(true)
+
+
+# Loose ice: a storm breaks it up. The ice foot stays, the waves run up over it.
+func _show_floes(yes: bool) -> void:
+	var ice := get_parent().get_node_or_null(^"Ice")
+	if ice:
+		for each in ice.get_children():
+			if not each.name.begins_with("foot"):
+				each.visible = yes
 
 
 func sea_strength(mps: float) -> float:
@@ -154,6 +212,7 @@ func _blow(wind: Vector3) -> void:
 
 ## What the mirrored land is lit with, from the level's own light and haze.
 func _light() -> void:
+	var to := storm.material if storm else material
 	var around := get_world_3d().environment if get_world_3d() else null
 	var world: Node = get_tree().root.find_child("WorldEnvironment", true, false) if around == null else null
 	if world is WorldEnvironment:
@@ -163,9 +222,11 @@ func _light() -> void:
 		sun = each
 	if sun:
 		var c := sun.light_color.srgb_to_linear() * sun.light_energy
-		material.set_shader_parameter(&"sun_light", Vector3(c.r, c.g, c.b))
+		to.set_shader_parameter(&"sun_light", Vector3(c.r, c.g, c.b))
 	if around:
 		var s := sky_share.srgb_to_linear() * around.ambient_light_energy
-		material.set_shader_parameter(&"sky_light", Vector3(s.r, s.g, s.b))
+		to.set_shader_parameter(&"sky_light", Vector3(s.r, s.g, s.b))
 		var f := around.fog_light_color.srgb_to_linear() * around.fog_light_energy
-		material.set_shader_parameter(&"sea_haze", Vector4(f.r, f.g, f.b, around.fog_density if around.fog_enabled else 0.0))
+		to.set_shader_parameter(&"sea_haze", Vector4(f.r, f.g, f.b, around.fog_density if around.fog_enabled else 0.0))
+	if storm:
+		storm.light(sun, around)

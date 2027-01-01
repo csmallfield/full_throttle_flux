@@ -11,6 +11,7 @@ const MOST := 5000
 const REACH_M := 400.0       ## As far as it's drawn at QualityPreset.water_spray_m = 120, the high preset's.
 
 var move := ShaderMaterial.new()
+var reach_most_m: float = REACH_M     ## (Full Throttle Flux) Instead of REACH_M, for a sea that's watched from high up. Up to 1,800.
 
 
 func _init() -> void:
@@ -48,7 +49,7 @@ func follow(waves: SeaWaves, tiles: SeaTiles, eye: Vector3, spray_m: float, runs
 	tiles.push(move)
 	move.set_shader_parameter(&"eye", eye)
 	move.set_shader_parameter(&"much", minf(much, 1.0))
-	move.set_shader_parameter(&"reach_m", REACH_M * minf(spray_m / 120.0, 1.2))
+	move.set_shader_parameter(&"reach_m", reach_most_m * minf(spray_m / 120.0, 1.2))
 	move.set_shader_parameter(&"pace", float(runs))
 	move.set_shader_parameter(&"sea_level", waves.level)
 	var blow := 9.0 + 5.5 * waves.strength()

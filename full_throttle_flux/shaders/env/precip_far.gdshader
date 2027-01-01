@@ -28,6 +28,15 @@ uniform float gone = 0.0;                 // how far it has come, m
 uniform float rush = 0.0;                 // 1 = at speed: the flakes stream past
 uniform float streak = 0.0;               // half a flake's smear at this speed, m
 
+group_uniforms blizzard;
+// Snow that's blown along, not falling: both 0 = none (WeatherPreset.snow_veils and snow_drift turn them on, for fine flakes only).
+uniform float veils = 0.0;                // torn sheets of snow in the air, passing by
+uniform float drift = 0.0;                // snakes of snow streaming over whatever stands there
+uniform vec2 wind_way = vec2(0.0, -1.0);  // where the wind blows to (x, z)
+uniform float wind_mps = 20.0;
+uniform vec3 eye = vec3(0.0);             // the camera in the world
+uniform float no_drift_below = -1000.0;   // no snakes lower than this (the sea)
+
 varying vec3 v_local;
 
 float h21(vec2 p) {
@@ -114,6 +123,59 @@ float far_flakes(vec3 dir, float scene_away, float px) {
 	return 1.0 - open;
 }
 
+// Noise over whole numbers, which doesn't get coarse a few thousand metres out. 0..1
+float wind_noise(vec2 p, int salt) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	ivec2 c = ivec2(i);
+	return mix(mix(h_int(c, salt), h_int(c + ivec2(1, 0), salt), u.x), mix(h_int(c + ivec2(0, 1), salt), h_int(c + ivec2(1, 1), salt), u.x), u.y);
+}
+
+// Sheets of snow standing at three distances round the camera, in the world and carried along by the wind. Never a closed wall.
+float veils_at(vec3 dir, float scene_away) {
+	float open = 1.0;
+	// low over the ground and along the horizon, not overhead (the cylinder this is drawn on ends there too)
+	float low = (1.0 - smoothstep(0.08, 0.50, dir.y)) * (1.0 - 0.9 * smoothstep(0.06, 0.34, -dir.y)) * (1.0 - smoothstep(0.3, 0.58, -dir.y));
+	if (low <= 0.0) {
+		return 0.0;
+	}
+	vec2 across = vec2(-wind_way.y, wind_way.x);
+	for (int i = 0; i < 3; i++) {
+		float away = i == 0 ? 34.0 : (i == 1 ? 85.0 : 210.0);
+		float soft = clamp((scene_away - away) / (away * 0.35), 0.0, 1.0);
+		if (soft <= 0.0) {
+			continue;
+		}
+		vec3 p = eye + dir * away;
+		float scale = 5.0 + away * 0.13;
+		float along = dot(p.xz, wind_way) - TIME * wind_mps * (1.0 + 0.15 * float(i));
+		float aside = dot(p.xz, across) * 0.8 + p.y * 1.1;
+		vec2 q = vec2(along / (scale * 1.9), aside / scale);
+		q.y += (wind_noise(q * vec2(0.8, 0.6), 11 + i) - 0.5) * 1.3;
+		float n = wind_noise(q, 21 + i) * 0.48 + wind_noise(q * vec2(1.9, 3.1), 31 + i) * 0.27 + wind_noise(q * vec2(3.3, 8.3), 41 + i) * 0.18
+				+ wind_noise(q * vec2(7.1, 15.0), 71 + i) * 0.07;
+		float bank = wind_noise(vec2(along / 190.0, dot(p.xz, across) / 130.0), 51 + i);       // they come in banks
+		open *= 1.0 - veils * soft * low * smoothstep(0.40, 0.78, n) * smoothstep(0.25, 0.75, bank);
+	}
+	return 1.0 - open;
+}
+
+// Spindrift: thin streams over the road, the walls and the snow, long with the wind. From the depth of what's drawn there.
+float drift_at(vec3 p, float away, float flat_by) {
+	float shown = smoothstep(10.0, 24.0, away) * (1.0 - smoothstep(140.0, 330.0, away)) * step(no_drift_below, p.y) * smoothstep(0.72, 0.90, flat_by);
+	if (shown <= 0.0) {
+		return 0.0;
+	}
+	float along = dot(p.xz, wind_way) - TIME * wind_mps * 0.8 - p.y * 0.7;
+	float aside = dot(p.xz, vec2(-wind_way.y, wind_way.x));
+	aside += (wind_noise(vec2(along / 17.0, aside / 11.0), 61) - 0.5) * 5.0 + (wind_noise(vec2(along / 6.0, aside / 5.0), 62) - 0.5) * 1.4;
+	float n = wind_noise(vec2(along / 15.0, aside / 1.15), 63) * 0.6 + wind_noise(vec2(along / 6.5, aside / 0.48), 64) * 0.4;
+	n = mix(n, 0.5, smoothstep(90.0, 260.0, away) * 0.6);
+	float bank = wind_noise(vec2(along / 46.0, aside / 27.0), 65);
+	return drift * shown * smoothstep(0.42, 0.74, n) * smoothstep(0.20, 0.62, bank);
+}
+
 void vertex() {
 	v_local = VERTEX;
 }
@@ -125,7 +187,22 @@ void fragment() {
 		vec4 seen = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, there, 1.0);
 		float px = max(length(dFdx(dir)), length(dFdy(dir)));
 		ALBEDO = tint.rgb;
-		ALPHA = far_flakes(dir, length(seen.xyz / max(seen.w, 1e-7)), px) * (1.0 - smoothstep(0.55, 0.95, abs(v_local.y) / 25.0));
+		float scene_away = length(seen.xyz / max(seen.w, 1e-7));
+		ALPHA = far_flakes(dir, scene_away, px) * (1.0 - smoothstep(0.55, 0.95, abs(v_local.y) / 25.0));
+		if (veils + drift > 0.0) {
+			float open = 1.0 - ALPHA;
+			vec3 there = eye + dir * scene_away;
+			// how level it is there: on a wall the streams would hang like curtains
+			vec3 up = cross(dFdx(there), dFdy(there));
+			float flat_by = abs(up.y) / max(length(up), 1e-9);
+			if (drift > 0.0 && scene_away < 330.0) {
+				open *= 1.0 - drift_at(there, scene_away, flat_by);
+			}
+			if (veils > 0.0) {
+				open *= 1.0 - veils_at(dir, scene_away);
+			}
+			ALPHA = 1.0 - open;
+		}
 	} else {
 	float radius = length(v_local.xz);
 	float circ = 6.2831853 * radius;

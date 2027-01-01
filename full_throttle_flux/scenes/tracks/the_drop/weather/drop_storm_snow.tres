@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="PrecipLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/precip_look.gd" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+fall_speed = 2.6
+wind_carry = 1.0
+fall_spread = 0.35
+sway = 1.0
+density_scale = 1.0
+width = 0.026
+min_length = 0.035
+max_length = 1.0
+shutter = 0.018
+roundness = 0.75
+opacity = 0.58
+near_fade = 1.5
+far_cells = Vector2(0.9, 0.5)
+far_scroll = Vector2(0.3, 1.4)
+far_threshold = 0.72
+far_sharpness = 0.08
+far_opacity = 0.22
+tint_target = Color(0.80, 0.90, 1, 1)
+tint_mix = 0.6
+tint_from_dust = false

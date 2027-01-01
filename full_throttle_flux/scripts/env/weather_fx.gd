@@ -39,6 +39,7 @@ var shown: float = 0.0
 var covered: float = 0.0
 ## Distant snow as single flakes, where the track asks for it.
 var fine_far := false
+var _own: PrecipLook      # the weather's own look, if it has one
 var _way := Vector3.FORWARD
 var _gone := 0.0
 
@@ -115,8 +116,10 @@ func _process(delta: float) -> void:
 
 	var w: WeatherPreset = env.weather
 	var k: int = w.kind if w else WeatherPreset.Kind.CLEAR
-	if k != kind:
+	var own: PrecipLook = w.precip_look if w else null
+	if k != kind or own != _own:
 		kind = k
+		_own = own
 		_configure(kind)
 	# Cover from the camera's ship (the chase camera exposes `ship`).
 	var target_cover := 0.0
@@ -128,7 +131,7 @@ func _process(delta: float) -> void:
 	covered = move_toward(covered, target_cover, delta / COVER_FADE)
 	var falling := kind == WeatherPreset.Kind.RAIN or kind == WeatherPreset.Kind.SNOW \
 		or kind == WeatherPreset.Kind.DUST_STORM
-	shown = env.precipitation * (1.0 - covered) if falling else 0.0
+	shown = env.precipitation * env.gust_share(0.55) * (1.0 - covered) if falling else 0.0
 	# Snow reads denser than rain at the same rate: its look thins it.
 	var density := shown * (look.density_scale if look else 1.0)
 	var on := shown > 0.002
@@ -148,16 +151,19 @@ func _process(delta: float) -> void:
 	draw_mat.set_shader_parameter("tint", tint)
 	far_mat.set_shader_parameter("tint", tint)
 	far_mat.set_shader_parameter("opacity", (look.far_opacity if look else 0.15) * shown)
+	far.global_position = cp
 	if fine_far:
 		_stream(delta)
-	far.global_position = cp
 
 
 ## Fine far snow (TrackEnvironment.fine_far_snow): how the camera moves through it.
 func _stream(delta: float) -> void:
-	var speed := _cam_vel.length()
+	var past := _cam_vel
+	if _own:      # a storm's snow comes at the camera from the side it blows from
+		past -= Vector3(env.wind_direction.x, 0.0, env.wind_direction.y) * (env.wind_speed * look.wind_carry)
+	var speed := past.length()
 	if speed > 3.0:
-		_way = _cam_vel / speed
+		_way = past / speed
 	_gone = fposmod(_gone + speed * delta, FAR_REPEAT)
 	far_mat.set_shader_parameter("flakes", look.opacity * FAR_FLAKE_SHARE)
 	far_mat.set_shader_parameter("amount", shown)
@@ -165,12 +171,22 @@ func _stream(delta: float) -> void:
 	far_mat.set_shader_parameter("way", _way)
 	far_mat.set_shader_parameter("gone", _gone)
 	far_mat.set_shader_parameter("rush", smoothstep(8.0, 35.0, speed))
+	var w := env.weather
+	var veils := w.snow_veils * env.gust_share(0.25) * (1.0 - covered)
+	var drift := w.snow_drift * env.gust_share(0.45) * (1.0 - covered)
+	far_mat.set_shader_parameter("veils", veils)
+	far_mat.set_shader_parameter("drift", drift)
+	if veils + drift > 0.0:
+		far_mat.set_shader_parameter("wind_way", env.wind_direction)
+		far_mat.set_shader_parameter("wind_mps", env.wind_speed)
+		far_mat.set_shader_parameter("eye", far.global_position)
+		far_mat.set_shader_parameter("no_drift_below", w.no_drift_below)
 	far_mat.set_shader_parameter("streak", clampf(speed * look.shutter, 0.0, look.max_length) * 0.5)
 
 
 ## Per-kind look, from its PrecipLook (resources/weather/precip).
 func _configure(k: int) -> void:
-	look = PrecipLook.for_kind(k)
+	look = _own if _own else PrecipLook.for_kind(k)
 	if look:
 		look.configure(process_mat, draw_mat, far_mat)
 	fine_far = k == WeatherPreset.Kind.SNOW and env.track_environment != null and env.track_environment.fine_far_snow

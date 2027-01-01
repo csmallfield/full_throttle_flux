@@ -65,8 +65,8 @@ void process() {
 				xz = eye.xz + vec2(cos(turn), sin(turn)) * off;
 				vec2 at_foam = xz - sea_foam_at.xy;
 				vec2 from = abs(at_foam - sea_foam_at.zw);
-				int square = max(from.x, from.y) < 124.0 ? 0 : 1;
-				there = textureLod(sea_break_tex, vec3(at_foam / (square == 0 ? 256.0 : 1024.0), float(square)), 0.0);
+				int square = max(from.x, from.y) < 124.0 ? 0 : (max(from.x, from.y) < 500.0 ? 1 : 2);     // the third only if reach_m is more than usual
+				there = textureLod(sea_break_tex, vec3(at_foam / (square == 0 ? 256.0 : (square == 1 ? 1024.0 : 4096.0)), float(square)), 0.0);
 				found = there.y > 0.25 + 0.5 * dice(state) && (!mist || there.z > 0.3 + 0.3 * dice(state));
 			}
 			if (found) {
