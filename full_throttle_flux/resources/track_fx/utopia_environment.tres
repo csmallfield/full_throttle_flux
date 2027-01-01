@@ -19,4 +19,5 @@
 [resource]
 script = ExtResource("1_env")
 allowed_weather = [ExtResource("w0_clear"), ExtResource("w1_rain_light"), ExtResource("w2_rain_medium"), ExtResource("w3_rain_heavy"), ExtResource("w4_snow_light"), ExtResource("w5_snow_medium"), ExtResource("w6_snow_heavy"), ExtResource("w7_fog_light"), ExtResource("w8_fog_medium"), ExtResource("w9_fog_heavy"), ExtResource("w10_dust_storm_light"), ExtResource("w11_dust_storm_medium"), ExtResource("w12_dust_storm_heavy")]
+fine_far_snow = true
 zone_sets = [ExtResource("2_cover")]
