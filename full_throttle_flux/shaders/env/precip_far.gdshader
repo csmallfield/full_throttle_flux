@@ -37,6 +37,8 @@ uniform float wind_mps = 20.0;
 uniform vec3 eye = vec3(0.0);             // the camera in the world
 uniform float no_drift_below = -1000.0;   // no snakes lower than this (the sea)
 
+#include "res://shaders/env/snow_drift.gdshaderinc"
+
 varying vec3 v_local;
 
 float h21(vec2 p) {
@@ -55,13 +57,6 @@ float vnoise(vec2 p, float period) {
 	float x1 = mod(i.x + 1.0, period);
 	return mix(mix(h21(vec2(x0, i.y)), h21(vec2(x1, i.y)), u.x),
 		mix(h21(vec2(x0, i.y + 1.0)), h21(vec2(x1, i.y + 1.0)), u.x), u.y);
-}
-
-float h_int(ivec2 c, int salt) {
-	uvec2 q = uvec2(c) * uvec2(1597334677u, 3812015801u) + uint(salt) * 2654435769u;
-	uint h = (q.x ^ q.y) * 1597334677u;
-	h = (h ^ (h >> 15u)) * 2246822519u;
-	return float((h ^ (h >> 13u)) & 0xffffffu) / 16777216.0;
 }
 
 // One flake in each cell of a surface. p: metres on it, cell: a cell's size, around: how many cells go round,
@@ -123,15 +118,6 @@ float far_flakes(vec3 dir, float scene_away, float px) {
 	return 1.0 - open;
 }
 
-// Noise over whole numbers, which doesn't get coarse a few thousand metres out. 0..1
-float wind_noise(vec2 p, int salt) {
-	vec2 i = floor(p);
-	vec2 f = fract(p);
-	vec2 u = f * f * (3.0 - 2.0 * f);
-	ivec2 c = ivec2(i);
-	return mix(mix(h_int(c, salt), h_int(c + ivec2(1, 0), salt), u.x), mix(h_int(c + ivec2(0, 1), salt), h_int(c + ivec2(1, 1), salt), u.x), u.y);
-}
-
 // Sheets of snow standing at three distances round the camera, in the world and carried along by the wind. Never a closed wall.
 float veils_at(vec3 dir, float scene_away) {
 	float open = 1.0;
@@ -161,19 +147,16 @@ float veils_at(vec3 dir, float scene_away) {
 	return 1.0 - open;
 }
 
-// Spindrift: thin streams over the road, the walls and the snow, long with the wind. From the depth of what's drawn there.
+// Spindrift over the road, the walls and the snow, from the depth of what's drawn there. Not close by, where it would lie on the ships too:
+// there the road draws it itself (spindrift_near).
 float drift_at(vec3 p, float away, float flat_by) {
-	float shown = smoothstep(10.0, 24.0, away) * (1.0 - smoothstep(140.0, 330.0, away)) * step(no_drift_below, p.y) * smoothstep(0.72, 0.90, flat_by);
-	if (shown <= 0.0) {
+	float road = spindrift_near(away);
+	float shown = (1.0 - smoothstep(140.0, 330.0, away)) * step(no_drift_below, p.y) * spindrift_level(flat_by);
+	if (shown <= 0.0 || road >= 1.0) {
 		return 0.0;
 	}
-	float along = dot(p.xz, wind_way) - TIME * wind_mps * 0.8 - p.y * 0.7;
-	float aside = dot(p.xz, vec2(-wind_way.y, wind_way.x));
-	aside += (wind_noise(vec2(along / 17.0, aside / 11.0), 61) - 0.5) * 5.0 + (wind_noise(vec2(along / 6.0, aside / 5.0), 62) - 0.5) * 1.4;
-	float n = wind_noise(vec2(along / 15.0, aside / 1.15), 63) * 0.6 + wind_noise(vec2(along / 6.5, aside / 0.48), 64) * 0.4;
-	n = mix(n, 0.5, smoothstep(90.0, 260.0, away) * 0.6);
-	float bank = wind_noise(vec2(along / 46.0, aside / 27.0), 65);
-	return drift * shown * smoothstep(0.42, 0.74, n) * smoothstep(0.20, 0.62, bank);
+	float all = drift * shown * spindrift(p, away, wind_way, TIME * wind_mps);
+	return all * (1.0 - road) / (1.0 - all * road);     // over what the road has drawn that makes `all`
 }
 
 void vertex() {

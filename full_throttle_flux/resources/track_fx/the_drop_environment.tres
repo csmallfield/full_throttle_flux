@@ -12,5 +12,6 @@
 [resource]
 script = ExtResource("1_env")
 default_weather = ExtResource("w_drop")
+random_weather = [ExtResource("w_drop"), ExtResource("w8_storm")]
 allowed_weather = [ExtResource("w_drop"), ExtResource("w0_clear"), ExtResource("w4_snow_light"), ExtResource("w5_snow_medium"), ExtResource("w6_snow_heavy"), ExtResource("w7_fog_light"), ExtResource("w8_storm")]
 fine_far_snow = true

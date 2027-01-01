@@ -26,11 +26,11 @@ One subagent at a time; the lead session checks each phase in the game and commi
 
 | | What | State |
 |---|---|---|
-| A | First look: sky, snow and sea together, good enough to judge the mood | built and checked, waiting for the user's view |
-| B | After the user has seen it: finish sea, shore, ice, spray at the road | |
-| C | Finish sky, snow, light and land; speed; all checks; how a player chooses the weather | |
+| A | First look: sky, snow and sea together, good enough to judge the mood | done |
+| B | Sea: waves from the crest less even and with more white water, spray at the foot of the drop as a highlight of the lap, spray on cliffs that looks like water, water by the road's wall, shore and ice | |
+| C | Sky, snow and sound: no brush strokes in the blown snow, no moon and bright patch at the start, far mountains and the sea's mirror picture in storm light, snow off ridges and treetops, wind and surf to hear; speed; all checks | |
 
-Open for the user: a player can't choose a weather today, only the debug overlay can. A "Weather" row on the track page would be a change to the menu they designed.
+**The user on phase A (2027-01-01):** the mood is right, and it should **not** get wilder: keep how dense the snow is and how far one sees. They like the list of improvements above. A race on The Drop starts in the clear day or the storm **at random, for now**; no row in the menu.
 
 ## Notes from each phase
 
@@ -76,7 +76,7 @@ Open for the user: a player can't choose a weather today, only the debug overlay
 | Clear day, now | 5.42 ms | 6.47 ms | 10.0 ms |
 | Clear day, before phase A | 5.46 ms | 6.54 ms | 10.2 ms |
 
-Single frames of 0.2 to 1.1 s came in 4 of 9 storm races and 2 of 8 on the clear day. The game's own scripts took their normal time in the two that were recorded. The cause isn't known. The lead session's own races afterwards, without a log file (`--log-file NUL`), had none: 4 in the storm (GPU 5.96 to 6.36 ms) and 3 on the clear day (5.36 to 5.50 ms), longest frame 15.3 ms in both. In phase 9 such frames came from writing the log to a slow disk, which may be the cause here too. C should watch for them.
+Single frames of 0.2 to 1.1 s came in 4 of 9 storm races and 2 of 8 on the clear day. The game's own scripts took their normal time in the two that were recorded. The cause isn't known. The lead session's own races afterwards, without a log file (`--log-file NUL`), had none: 4 in the storm (GPU 5.96 to 6.36 ms) and 3 on the clear day (5.36 to 5.50 ms), longest frame 15.3 ms in both. In phase 9 such frames came from writing the log to a slow disk, which may be the cause here too. One of 334 ms also came on Utopia in snow, again in a race that wrote a log file, so it isn't the storm. C should still watch for them.
 
 **Checked.**
 
@@ -103,3 +103,8 @@ Single frames of 0.2 to 1.1 s came in 4 of 9 storm races and 2 of 8 on the clear
 **For B.** The wall's spray is the first thing to make stronger: the places at the road (`AT_ROAD`) in `drop_storm_bursts.gd`, `wall_burst_m` in the config. Break up the parallel lines. Any change of the map needs the wave check.
 
 **For C.** Snow's wind must stay the same while it falls: the flakes' places are worked out from wind times time, so a changing wind makes them jump. That is why gusts change how much snow there is and not its speed. Keep `wetness` at 0.15 or less, or the road's mirror effect switches on and costs more.
+
+### After phase A
+
+- **Random weather:** `random_weather` in `resources/track_fx/the_drop_environment.tres` lists the clear day and the storm, each as likely. `EnvironmentState.install(..., true)` picks, and only the race modes ask for it; tools that install it themselves still get the default. A restart picks again. **Tests of a race must name their weather:** `FTF_WEATHER=snow_the_drop` is the clear day, `FTF_WEATHER=storm_the_drop` the storm.
+- **Bug found by the user: a clear circle around the ship in the snow on the road.** The streaming snow is drawn over the finished picture from its depth, and was left out close to the camera so that it wouldn't lie on the ships. Now the road's own shader (`shaders/track/track_surface.gdshader`) draws the nearest part, which runs under the ships, and hands over to `precip_far.gdshader` between 10 and 24 m. Both use the same pattern, `shaders/env/snow_drift.gdshaderinc`; change it there. Close by, a stream is many thin threads, so the markings on the road stay readable. The shared shader values are `env_snow_drift` and `env_drift_mps`.

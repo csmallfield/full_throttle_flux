@@ -31,6 +31,8 @@ const U_DUST_COLOR := &"env_dust_color"
 const U_TRACK_MASK := &"env_track_mask"
 const U_TRACK_LENGTH := &"env_track_length"
 const U_LINE_GLOW := &"env_line_glow"
+const U_SNOW_DRIFT := &"env_snow_drift"
+const U_DRIFT_MPS := &"env_drift_mps"
 ## Wet roads only sell with reflections: SSR on above this wetness (it is off
 ## in the authored lighting), where FxSettings allows it.
 const SSR_WETNESS := 0.15
@@ -101,10 +103,13 @@ var wind_direction := Vector2(0.0, -1.0)
 ## m/s near the road.
 var wind_speed: float = 0.0
 var dust_color := DEFAULT_DUST_COLOR
+## Snow streaming over the road: rgb = its light (linear), w = how much. WeatherFx sets it.
+var snow_drift := Vector4.ZERO
 ## The gust that blows now, 0 a lull .. 1 (WeatherPreset.gusts). Without gusts it's 1.
 var gust: float = 1.0
 var _gust_clock: float = 0.0
 var _gusty: bool = false
+var _at_random: bool = false
 
 # --- Targets -------------------------------------------------------------------
 var _t_wetness: float = 0.0
@@ -133,12 +138,13 @@ static func find(tree: SceneTree) -> EnvironmentState:
 
 
 ## Adds an EnvironmentState under `parent` for a track that is already in the
-## tree. `profile` may be null (clean track, clear weather).
-static func install(parent: Node, p_track_root: Node, profile: TrackProfile) -> EnvironmentState:
+## tree. `profile` may be null (clean track, clear weather). `at_random`: a race, which may start in any of the track's random_weather.
+static func install(parent: Node, p_track_root: Node, profile: TrackProfile, at_random := false) -> EnvironmentState:
 	var e := EnvironmentState.new()
 	e.name = "EnvironmentState"
 	e.track_root = p_track_root
 	e.track_environment = profile.environment if profile else null
+	e._at_random = at_random
 	parent.add_child(e)
 	return e
 
@@ -156,6 +162,10 @@ func _ready() -> void:
 	wfx.env = self
 	add_child(wfx)
 	var start: WeatherPreset = track_environment.default_weather if track_environment else null
+	if _at_random and track_environment and not track_environment.random_weather.is_empty():
+		var dice := RandomNumberGenerator.new()     # its own: the AI uses the global one
+		dice.randomize()
+		start = track_environment.random_weather[dice.randi() % track_environment.random_weather.size()]
 	# Tests: FTF_WEATHER=<preset file name in resources/weather>, e.g. rain_heavy
 	var forced := OS.get_environment("FTF_WEATHER")
 	if forced != "":
@@ -189,6 +199,7 @@ func _exit_tree() -> void:
 	line_glow = 0.0
 	wind_speed = 0.0
 	dust_color = DEFAULT_DUST_COLOR
+	snow_drift = Vector4.ZERO
 	_publish(true)
 	RenderingServer.global_shader_parameter_set(U_TRACK_LENGTH, 0.0)
 	if world_env and world_env.environment:
@@ -536,6 +547,8 @@ func _publish(force: bool) -> void:
 	_set_global(U_PRECIP, precipitation, force)
 	_set_global(U_WIND, Vector4(wind_direction.x, wind_direction.y, wind_speed * gust_share(0.45), 0.0 if weather == null or weather.glitter else 1.0), force)
 	_set_global(U_DUST_COLOR, dust_color, force)
+	_set_global(U_SNOW_DRIFT, snow_drift, force)
+	_set_global(U_DRIFT_MPS, wind_speed if snow_drift.w > 0.0 else 0.0, force)
 
 
 func _set_global(uniform: StringName, value: Variant, force: bool) -> void:

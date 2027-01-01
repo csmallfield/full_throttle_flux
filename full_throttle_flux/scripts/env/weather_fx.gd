@@ -139,6 +139,7 @@ func _process(delta: float) -> void:
 		near.emitting = on
 	near.visible = on
 	far.visible = on
+	env.snow_drift = Vector4.ZERO
 	if not on:
 		return
 	var wind := Vector3(env.wind_direction.x, 0.0, env.wind_direction.y) * env.wind_speed
@@ -176,6 +177,9 @@ func _stream(delta: float) -> void:
 	var drift := w.snow_drift * env.gust_share(0.45) * (1.0 - covered)
 	far_mat.set_shader_parameter("veils", veils)
 	far_mat.set_shader_parameter("drift", drift)
+	if drift > 0.0:      # the road draws the part close to the camera
+		var light := (far_mat.get_shader_parameter("tint") as Color).srgb_to_linear()
+		env.snow_drift = Vector4(light.r, light.g, light.b, drift)
 	if veils + drift > 0.0:
 		far_mat.set_shader_parameter("wind_way", env.wind_direction)
 		far_mat.set_shader_parameter("wind_mps", env.wind_speed)

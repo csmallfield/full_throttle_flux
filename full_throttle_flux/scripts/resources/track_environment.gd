@@ -15,6 +15,9 @@ class_name TrackEnvironment
 ## Weather a race starts in. Null = clear.
 @export var default_weather: WeatherPreset
 
+## A race starts in one of these, each as likely as the others. Empty = default_weather. Tests can choose: FTF_WEATHER.
+@export var random_weather: Array[WeatherPreset] = []
+
 ## Weathers this track supports (menu / random pick, debug cycling).
 ## Empty = default_weather only.
 @export var allowed_weather: Array[WeatherPreset] = []
