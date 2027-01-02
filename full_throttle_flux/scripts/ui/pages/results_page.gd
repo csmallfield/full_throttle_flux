@@ -10,6 +10,7 @@ var _laps: Array
 var _record: Dictionary          # RaceManager.check_leaderboard_qualification()
 var _asking: bool
 var _saved_as := ""
+var _opened := false
 var _entry: InitialsEntry
 var _table: GridContainer
 
@@ -83,7 +84,17 @@ func _build() -> void:
 			area.add_child(r.sized(76, 34))
 		use_rows(list)
 	frame.add_child(plate)
-	if not MenuStyle.is_wide():
+	if MenuStyle.is_wide():
+		return
+	if _opened:
+		_add_table(race)
+		return
+	# The first time the race goes on behind the page. Both halves in one frame
+	# take longer than a frame has, so the table comes in the next.
+	_opened = true
+	var in_frame := frame
+	await get_tree().process_frame
+	if is_instance_valid(in_frame) and in_frame == frame:
 		_add_table(race)
 
 

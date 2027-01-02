@@ -23,12 +23,16 @@ The settings for all three platforms are in `export_presets.cfg` and appear in *
 From the command line, in the project folder:
 
 ```
-godot --headless --path . --export-release Windows
-godot --headless --path . --export-release Linux
+godot --path . --export-release Windows
+godot --path . --export-release Linux
 godot --headless --path . --export-release macOS
 ```
 
 `--export-debug` makes the debug version. Close the editor first.
+
+Windows and Linux go without `--headless`: their presets prepare the shaders while exporting (**Shader Baker**), and that needs a window. It is off for macOS, where it only works on a Mac and is not tested. Without it nothing fails, but on a computer that has never run the game the first race takes about 20 seconds longer to open.
+
+An export from the command line can shuffle lines in `project.godot`. Undo that with `git checkout project.godot`.
 
 Windows and Linux export from the Windows machine. macOS exports from either, but do it on the Mac if you sign with an Apple account.
 

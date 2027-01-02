@@ -18,6 +18,10 @@ func _ready() -> void:
 
 func _open(total: float, best: float, laps: Array) -> void:
 	_deaf = DEAF_TIME
+	# In this frame the ship goes to an AI and the lap is filed. The page is the
+	# dearest of the three, so it gets a frame of its own.
+	for i in 2:
+		await get_tree().process_frame
 	var host := MenuHost.new()
 	host.over_game = true
 	add_child(host)

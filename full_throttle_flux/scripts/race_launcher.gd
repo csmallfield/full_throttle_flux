@@ -42,6 +42,15 @@ class_name RaceLauncher
 
 var current_mode: ModeBase
 
+## Covers everything until the track has been drawn once.
+var _loading: LoadingScreen
+
+## How full the bar is after the files and after everything is in place.
+const FILES_PART := 0.6
+const SETUP_PART := 0.75
+## Never wait longer than this for quick frames: a slow computer may have none.
+const MAX_WAIT_FRAMES := 60
+
 # ============================================================================
 # INITIALIZATION
 # ============================================================================
@@ -52,20 +61,109 @@ func _ready() -> void:
 	# Verify we have valid selections
 	if not GameManager.has_valid_selection():
 		push_error("RaceLauncher: No valid selection in GameManager!")
+		LoadingScreen.cover(get_tree(), null).leave()
 		_return_to_menu()
 		return
 	
-	# Create and setup the mode (which loads the track)
+	await get_tree().process_frame      # started on its own, the root can't take the screen yet
+	_loading = LoadingScreen.cover(get_tree(), GameManager.get_selected_track())
+	await _loading.drawn()
+	var files := await _load_files()
+	
+	# Create and setup the mode (which puts the track in place)
 	await _create_mode()
+	files.clear()
 	
 	# Setup fallback environment AFTER track is loaded (so we can check what track has)
 	_setup_fallback_environment()
+	
+	await _draw_once()
+	_loading.leave()
 	
 	# Start the race after a brief delay
 	await get_tree().create_timer(0.5).timeout
 	
 	if current_mode:
 		current_mode.start_countdown()
+
+## Loads the track and the ship piece by piece, so the loading screen keeps
+## moving. The mode then finds them already loaded, as long as the returned
+## array holds on to them.
+##
+## Not with ResourceLoader's threads: with sub-threads a track sometimes came out
+## broken (no spline, 1 start in 3), and with one thread a first start took 10 s
+## longer.
+func _load_files() -> Array[Resource]:
+	var track := GameManager.get_selected_track()
+	var paths: Array[String] = []
+	if track.track_scene == null:
+		_add_with_parts("res://scenes/tracks/%s.tscn" % track.track_id, paths)
+	_add_with_parts("res://scenes/ships/%s.tscn" % GameManager.get_selected_ship().ship_id, paths)
+	var files: Array[Resource] = []
+	var from := Time.get_ticks_msec()
+	for i in paths.size():
+		files.append(load(paths[i]))
+		if Time.get_ticks_msec() - from > 25:
+			_loading.progress(lerpf(LoadingScreen.CODE_PART, FILES_PART, float(i) / paths.size()))
+			await get_tree().process_frame
+			from = Time.get_ticks_msec()
+	_loading.progress(FILES_PART)
+	return files
+
+
+## Adds a file to the list, after everything it is made of.
+func _add_with_parts(path: String, paths: Array[String], seen := {}) -> void:
+	if seen.has(path) or not ResourceLoader.exists(path):
+		return
+	seen[path] = true
+	if path.get_extension() in ["tscn", "scn", "tres", "res"]:
+		for part in ResourceLoader.get_dependencies(path):
+			# "uid://...::type::res://..." or only a path
+			var part_path := part.get_slice("::", part.get_slice_count("::") - 1)
+			if not part_path.get_extension() in ["gd", "cs"]:      # code comes with what uses it
+				_add_with_parts(part_path, paths, seen)
+	paths.append(path)
+
+
+## Draws the race behind the loading screen until the frames come quickly. The
+## first ones prepare shaders, which takes seconds the first time on a computer.
+## In one go the picture would stand still so long that Windows calls the game
+## unresponsive, so it is done in three parts: the track and its light without
+## showing anything, then the screen effects, then everything in view.
+func _draw_once() -> void:
+	_loading.progress(SETUP_PART)
+	if DisplayServer.get_name() == "headless":
+		return
+	var camera := get_viewport().get_camera_3d()
+	var blind := Camera3D.new()
+	blind.cull_mask = 0
+	add_child(blind)
+	if camera:
+		blind.global_transform = camera.global_transform
+		blind.make_current()
+	var effects := {}
+	for w: WorldEnvironment in find_children("*", "WorldEnvironment", true, false):
+		effects[w] = w.compositor
+		w.compositor = null
+	await _loading.drawn()
+	_loading.progress(lerpf(SETUP_PART, 1.0, 0.3))
+	await _loading.drawn()
+	for w: WorldEnvironment in effects:
+		w.compositor = effects[w]
+	await _loading.drawn()
+	_loading.progress(lerpf(SETUP_PART, 1.0, 0.7))
+	await _loading.drawn()
+	if camera:
+		camera.make_current()
+	blind.queue_free()
+	var calm := 0
+	for i in MAX_WAIT_FRAMES:
+		var from := Time.get_ticks_msec()
+		await get_tree().process_frame
+		calm = calm + 1 if Time.get_ticks_msec() - from < 50 else 0
+		if calm >= 5:
+			return
+
 
 func _setup_fallback_environment() -> void:
 	"""Only create environment/lighting if the track doesn't have its own."""

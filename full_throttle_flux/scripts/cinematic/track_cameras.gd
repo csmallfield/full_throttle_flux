@@ -47,14 +47,20 @@ const KAMIKAZE_SPEED := 0.35
 
 ## The data for a track, or null if there is none that fits.
 static func for_track(track_id: String, spline: TrackSplineHelper) -> TrackCameras:
-	var path := DIR + track_id + ".tres"
-	if spline == null or not spline.is_valid or not ResourceLoader.exists(path):
+	if spline == null or not spline.is_valid:
 		return null
-	var data := load(path) as TrackCameras
-	if data == null or absf(data.length - spline.total_length) > 1.0:
-		push_warning("TrackCameras: %s was made for another version of this track, bake it again" % path)
+	var data := load_for(track_id)
+	if data == null:
+		return null
+	if absf(data.length - spline.total_length) > 1.0:
+		push_warning("TrackCameras: %s was made for another version of this track, bake it again" % data.resource_path)
 		return null
 	return data
+
+
+static func load_for(track_id: String) -> TrackCameras:
+	var path := DIR + track_id + ".tres"
+	return load(path) as TrackCameras if ResourceLoader.exists(path) else null
 
 
 ## All shots with a place of their own, the tripod spots included, as `takes`.

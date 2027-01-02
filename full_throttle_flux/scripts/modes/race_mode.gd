@@ -165,7 +165,9 @@ func _bake_racing_line() -> void:
 	# Each AI loads a trained line for its own profile when one exists (AIShipController.initialize).
 	# The shared bake is then only a fallback nobody uses, so skip it.
 	var trained_id := AILineTrainer.track_id_for(track_instance)
-	if AILineTrainer.load_trained_line(trained_id, ship_profile.ship_id) != null:
+	var trained := AILineTrainer.load_trained_line(trained_id, ship_profile.ship_id)
+	if trained != null:
+		_kept.append(trained)      # or every AI reads it from the disk again
 		print("RaceMode: trained line available for %s on %s - AI will use it, skipping shared bake" % [
 			ship_profile.ship_id, trained_id])
 		return

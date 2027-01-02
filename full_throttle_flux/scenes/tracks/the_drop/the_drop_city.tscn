@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://scenes/tracks/the_drop/assets/forest/drop_forest_drawn.res" id="4_drawn"]
 [ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/assets/supports/drop_supports.scn" id="5_supports"]
 [ext_resource type="PackedScene" path="res://scenes/tracks/the_drop/assets/dressing/drop_dressing.scn" id="6_dressing"]
+[ext_resource type="Script" path="res://scripts/tracks/start_lights.gd" id="7_lights"]
 
 [node name="DropCity" type="Node3D"]
 
@@ -20,3 +21,7 @@
 [node name="Forest" type="Node3D" parent="."]
 script = ExtResource("3_forest")
 drawn = ExtResource("4_drawn")
+
+[node name="StartLights" type="MultiMeshInstance3D" parent="."]
+transform = Transform3D(0.011078695, 0.00389853, 0.99993104, 0.022989552, 0.99972713, -0.0041524465, -0.9996744, 0.023033971, 0.010986045, 3.5795608, 337.61227, 5.5025463)
+script = ExtResource("7_lights")
