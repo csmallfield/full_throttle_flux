@@ -100,6 +100,8 @@ func _ready() -> void:
 	root.add_child(launcher)
 	# Ships spawn later, once the track is loaded.
 	if OS.get_environment("PROBE_GRIP") != "":
+		while launcher.current_mode == null:      # the track's files are loaded first
+			await get_tree().process_frame
 		var p: ShipProfile = launcher.current_mode.ai_ship_profile
 		p.ai_medium_corner_grip = OS.get_environment("PROBE_GRIP").to_float()
 		p.ai_easy_corner_grip = p.ai_medium_corner_grip

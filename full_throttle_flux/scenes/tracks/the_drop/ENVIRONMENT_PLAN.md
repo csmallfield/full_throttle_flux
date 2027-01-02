@@ -680,12 +680,17 @@ the same small writes without the game took up to 3.9 s. Ten earlier races of th
 
 **Done after phase 9, on the user's word:** the new cameras after the finish are in place (a full race: the view was blocked for 1.7 of 150 s); `fine_far_snow` is on for Utopia, the only other track with weather; the position print in `RaceMode` runs in debug builds only.
 
+**Done 2027-01-02, for all tracks except the lights**
+
+- `LoadingScreen` covers every race while it loads. `RaceLauncher` loads the files piece by piece and draws the track once behind it, in three steps.
+- Exports prepare the shaders (`shader_baker`, Windows and Linux). Exported, from choosing The Drop to the countdown, with nothing cached on the computer: 13.4 s clear, 17.5 s storm, the longest still picture 3.2 and 4.7 s. Later starts: about 5.3 s.
+- The frame at the finish: 47 to 17 ms here, 48 to 18 ms in Utopia. What took longest was the trained line, read from the disk just then; it is loaded beforehand now, and the results page is built in the two frames after.
+- `StartLights` (`the_drop_city.tscn`) follows the countdown: red from the outside in, green on GO. The gantry's piece has no lamps of its own any more, and the countdown's digits moved up so they don't cover them.
+- `ai_race_probe`: same checksums before and after, here and in Utopia.
+
 **Open after phase 9**
 
-- The long frame at the finish, in `ResultsScreen` and `RaceMode`, for all tracks.
-- The first start after an installation compiles shaders for about 15 s with a still picture, twice as long as Utopia.
-- `docs/EXPORTING.md` ("What is left out") and the table in `tools/menu/README.md` don't know the changes of this phase.
-- The start gantry's five lights don't follow the countdown.
+- "What is left out" in `docs/EXPORTING.md` and the table in `tools/menu/README.md` don't know the changes of this phase.
 - Large plain grey stretches of wall; few tall trees at 2,000-2,600 on the right and 3,200-4,600 on the left.
 - In Mist, and in the shared light snow, fog over the sea ends in a visible edge.
 - Not tested: a GTX 1080 Ti or any card but the RTX 3080, HDR, the Linux and macOS builds, a person driving. With free cameras outside the lap (the editor, debug views) trees are missing: only what the game's cameras can see is drawn.

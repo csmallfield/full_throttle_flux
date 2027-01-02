@@ -109,7 +109,7 @@ func _build() -> void:
 	_countdown.add_theme_color_override("font_outline_color", MenuStyle.DARK)
 	_countdown.add_theme_constant_override("outline_size", 24)
 	_countdown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ScreenFit.pin(_countdown, Vector2(0.5, 0), Rect2(460, 68, 1000, 200))
+	ScreenFit.pin(_countdown, Vector2(0.5, 0), Rect2(460, 68 + 50 * (MenuStyle.text_scale() - 1.0), 1000, 200))
 	_countdown.visible = false
 	add_child(_countdown)
 

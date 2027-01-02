@@ -132,6 +132,8 @@ func _add_with_parts(path: String, paths: Array[String], seen := {}) -> void:
 ## showing anything, then the screen effects, then everything in view.
 func _draw_once() -> void:
 	_loading.progress(SETUP_PART)
+	if DisplayServer.get_name() == "headless":
+		return
 	var camera := get_viewport().get_camera_3d()
 	var blind := Camera3D.new()
 	blind.cull_mask = 0
